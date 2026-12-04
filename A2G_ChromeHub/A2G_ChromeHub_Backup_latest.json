@@ -1,0 +1,145 @@
+{
+  "a2g_chromehub_backup": true,
+  "exported_at": "2026-12-04T14:32:54",
+  "config": {
+    "extName": "A2G ChromeHub Pro",
+    "extSlug": "A2G_ChromeHub_Ext",
+    "version": "1.0.0",
+    "defaultLang": "ar",
+    "popupLayout": "grid-2",
+    "popupTheme": "a2g-navy",
+    "includeDisabledInBuild": true,
+    "allowPopupCustomization": true,
+    "githubBackupPath": "A2G_ChromeHub/A2G_ChromeHub_Backup_latest.json"
+  },
+  "modules": [
+    {
+      "id": "video_booster",
+      "name_ar": "مسرّع وتخطي الفيديوهات (1x–50x)",
+      "name_en": "Video Booster Pro (1x-50x)",
+      "name_de": "Video-Booster Pro (1x-50x)",
+      "desc_ar": "تسريع حتى 16x أصلي + توربو 25x/50x + زر إنهاء الفيديو فوراً + منع الإيقاف بالخلفية (مناسب لكروكودايل وغيرها).",
+      "desc_en": "Native speed up to 16x, 25x/50x Turbo Seek, Instant Finish, and Anti-Pause background mode.",
+      "desc_de": "Bis zu 16x Original-Tempo, 25x/50x Turbo, Sofort-Beenden und Anti-Pause im Hintergrund.",
+      "icon": "⚡",
+      "version": "1.0.0",
+      "category": "video",
+      "enabled": true,
+      "builtin": true,
+      "matches": [
+        "*"
+      ],
+      "exclude_domains": [],
+      "settings": {
+        "antiPause": true,
+        "autoMuteFast": true,
+        "showFloatingBar": true
+      },
+      "net_rules": [],
+      "main_world_js": "/* MAIN World Hook: video_booster (Anti-Pause + PlaybackRate Protection) */\nif (window.__A2G_VB_HOOKED__) return;\nwindow.__A2G_VB_HOOKED__ = true;\n\nlet antiPause = true;\nlet lockedSpeed = null;\nlet internalSet = false;\n\nwindow.addEventListener('a2g-vb-config', (e) => {\n  const d = (e && e.detail) || {};\n  if (typeof d.antiPause === 'boolean') antiPause = d.antiPause;\n  if (typeof d.lockedSpeed !== 'undefined') lockedSpeed = d.lockedSpeed;\n});\n\ntry {\n  const origHidden = Object.getOwnPropertyDescriptor(Document.prototype, 'hidden');\n  const origVis = Object.getOwnPropertyDescriptor(Document.prototype, 'visibilityState');\n  Object.defineProperty(Document.prototype, 'hidden', {\n    configurable: true,\n    get: function () { return antiPause ? false : (origHidden && origHidden.get ? origHidden.get.call(this) : false); }\n  });\n  Object.defineProperty(Document.prototype, 'visibilityState', {\n    configurable: true,\n    get: function () { return antiPause ? 'visible' : (origVis && origVis.get ? origVis.get.call(this) : 'visible'); }\n  });\n  const origFocus = Document.prototype.hasFocus;\n  Document.prototype.hasFocus = function () { return antiPause ? true : origFocus.call(this); };\n} catch (_) {}\n\ntry {\n  const BLOCKED = new Set(['visibilitychange', 'webkitvisibilitychange', 'mozvisibilitychange', 'pagehide', 'freeze']);\n  const origAdd = EventTarget.prototype.addEventListener;\n  EventTarget.prototype.addEventListener = function (type, listener, opts) {\n    if (typeof listener === 'function' && (BLOCKED.has(type) || (type === 'blur' && (this === window || this === document)))) {\n      const wrapped = function (evt) { if (antiPause) return; return listener.call(this, evt); };\n      return origAdd.call(this, type, wrapped, opts);\n    }\n    return origAdd.call(this, type, listener, opts);\n  };\n} catch (_) {}\n\ntry {\n  const desc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'playbackRate');\n  if (desc && desc.set && desc.get) {\n    Object.defineProperty(HTMLMediaElement.prototype, 'playbackRate', {\n      configurable: true,\n      get: function () { return desc.get.call(this); },\n      set: function (val) {\n        if (!internalSet && lockedSpeed && lockedSpeed > 1 && Number(val) < lockedSpeed) return;\n        return desc.set.call(this, val);\n      }\n    });\n    window.addEventListener('a2g-vb-force-rate', (e) => {\n      const rate = Number(((e && e.detail) || {}).rate);\n      if (!Number.isFinite(rate) || rate <= 0) return;\n      const clamped = Math.min(16, Math.max(0.25, rate));\n      lockedSpeed = clamped > 1 ? clamped : null;\n      internalSet = true;\n      try {\n        (function walk(r) {\n          if (!r || !r.querySelectorAll) return;\n          r.querySelectorAll('video').forEach((v) => { try { desc.set.call(v, clamped); } catch (_) {} });\n          r.querySelectorAll('*').forEach((el) => { if (el.shadowRoot) walk(el.shadowRoot); });\n        })(document);\n      } finally {\n        internalSet = false;\n      }\n    });\n  }\n} catch (_) {}",
+      "content_css": "/* Floating Bar for video_booster */\n#a2g-vb-root, #a2g-vb-root * { box-sizing: border-box !important; font-family: 'Segoe UI', Tahoma, Arial, sans-serif !important; line-height: 1.3 !important; }\n#a2g-vb-root { position: fixed !important; top: 16px !important; right: 16px !important; z-index: 2147483646 !important; color: #f1f5f9 !important; user-select: none !important; }\n#a2g-vb-pill { display: inline-flex !important; align-items: center !important; gap: 7px !important; background: rgba(7,12,24,0.93) !important; border: 1px solid rgba(56,189,248,0.5) !important; border-radius: 999px !important; padding: 6px 12px !important; cursor: pointer !important; box-shadow: 0 8px 24px rgba(0,0,0,0.45) !important; font-size: 12px !important; font-weight: 700 !important; color: #e2e8f0 !important; }\n#a2g-vb-pill .dot { width: 8px !important; height: 8px !important; border-radius: 50% !important; background: #10b981 !important; box-shadow: 0 0 8px #10b981 !important; }\n#a2g-vb-pill .bdg { background: rgba(56,189,248,0.18) !important; color: #38bdf8 !important; padding: 2px 7px !important; border-radius: 999px !important; font-size: 11px !important; direction: ltr !important; }\n#a2g-vb-panel { width: 288px !important; background: rgba(7,12,24,0.96) !important; border: 1px solid rgba(56,189,248,0.38) !important; border-radius: 14px !important; padding: 12px !important; box-shadow: 0 14px 36px rgba(0,0,0,0.6) !important; display: none !important; flex-direction: column !important; gap: 9px !important; }\n#a2g-vb-root.open #a2g-vb-panel { display: flex !important; }\n#a2g-vb-root.open #a2g-vb-pill { display: none !important; }\n.a2g-vb-hdr { display: flex !important; align-items: center !important; justify-content: space-between !important; padding-bottom: 7px !important; border-bottom: 1px solid rgba(148,163,184,0.18) !important; cursor: move !important; }\n.a2g-vb-ttl { font-size: 12.5px !important; font-weight: 700 !important; color: #38bdf8 !important; }\n.a2g-vb-x { background: rgba(148,163,184,0.16) !important; border: none !important; color: #e2e8f0 !important; width: 24px !important; height: 24px !important; border-radius: 6px !important; cursor: pointer !important; }\n.a2g-vb-g4 { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 5px !important; }\n.a2g-vb-g2 { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }\n.a2g-vb-b { background: #111c33 !important; border: 1px solid rgba(148,163,184,0.22) !important; color: #f1f5f9 !important; border-radius: 8px !important; padding: 6px 4px !important; font-size: 11.5px !important; font-weight: 700 !important; cursor: pointer !important; text-align: center !important; }\n.a2g-vb-b:hover { background: #1b2c4e !important; border-color: #38bdf8 !important; }\n.a2g-vb-b.on { background: #0284c7 !important; border-color: #38bdf8 !important; color: #fff !important; }\n.a2g-vb-b.trb { border-color: rgba(245,158,11,0.5) !important; color: #fbbf24 !important; }\n.a2g-vb-b.trb.on { background: #d97706 !important; color: #fff !important; }\n.a2g-vb-b.fin { background: rgba(16,185,129,0.18) !important; border-color: rgba(16,185,129,0.55) !important; color: #34d399 !important; padding: 8px !important; }\n.a2g-vb-b.fin:hover { background: #059669 !important; color: #fff !important; }\n.a2g-vb-st { font-size: 11px !important; color: #cbd5e1 !important; background: rgba(15,23,42,0.85) !important; border: 1px solid rgba(148,163,184,0.15) !important; border-radius: 8px !important; padding: 5px 8px !important; text-align: center !important; }\n.a2g-vb-ft { font-size: 10px !important; color: #64748b !important; text-align: center !important; direction: ltr !important; }",
+      "content_js": "/* Module Runtime: video_booster */\nconst IS_TOP = (window.self === window.top);\nlet speed = 1;\nlet turboMode = 0;\nlet turboTimer = null;\nlet hasVideo = false;\nlet notifiedTop = false;\nlet uiBuilt = false;\nlet rootEl = null, badgeEl = null, statusEl = null;\n\nfunction collectVideos(r, out) {\n  out = out || [];\n  if (!r || !r.querySelectorAll) return out;\n  r.querySelectorAll('video').forEach((v) => out.push(v));\n  r.querySelectorAll('*').forEach((el) => { if (el.shadowRoot) collectVideos(el.shadowRoot, out); });\n  return out;\n}\n\nfunction pushHook() {\n  const st = api.getSettings();\n  const active = api.isActive();\n  window.dispatchEvent(new CustomEvent('a2g-vb-config', {\n    detail: {\n      antiPause: active && (st.antiPause !== false),\n      lockedSpeed: active ? (turboMode > 0 ? 16 : (speed > 1 ? speed : null)) : null\n    }\n  }));\n}\n\nfunction stopTurbo() {\n  if (turboTimer) { clearInterval(turboTimer); turboTimer = null; }\n}\n\nfunction setRate(val) {\n  const clamped = Math.min(16, Math.max(0.25, Number(val) || 1));\n  const st = api.getSettings();\n  window.dispatchEvent(new CustomEvent('a2g-vb-force-rate', { detail: { rate: clamped } }));\n  const vids = collectVideos(document);\n  vids.forEach((v) => {\n    try {\n      v.playbackRate = clamped;\n      if (st.autoMuteFast !== false && clamped > 2) v.muted = true;\n      if (clamped === 1) v.muted = false;\n    } catch (_) {}\n  });\n}\n\nfunction startTurbo(mult) {\n  stopTurbo();\n  const m = Number(mult) || 25;\n  const tickMs = 120;\n  const extraSeek = Math.max(0.4, (m - 16) * (tickMs / 1000));\n  const st = api.getSettings();\n  setRate(16);\n  collectVideos(document).forEach((v) => {\n    try {\n      if (st.autoMuteFast !== false) v.muted = true;\n      if (v.paused && !v.ended) v.play().catch(() => {});\n    } catch (_) {}\n  });\n  turboTimer = setInterval(() => {\n    if (!api.isActive()) { stopTurbo(); return; }\n    collectVideos(document).forEach((v) => {\n      try {\n        if (v.ended || !Number.isFinite(v.duration) || v.duration <= 2) return;\n        if (v.paused) v.play().catch(() => {});\n        if (v.currentTime >= v.duration - 1.2) {\n          stopTurbo(); turboMode = 0; speed = 1; setRate(1); renderBar(); return;\n        }\n        v.currentTime = Math.min(v.duration - 0.8, v.currentTime + extraSeek);\n        v.dispatchEvent(new Event('timeupdate'));\n      } catch (_) {}\n    });\n  }, tickMs);\n}\n\nfunction finishNow() {\n  stopTurbo(); turboMode = 0;\n  collectVideos(document).forEach((v) => {\n    try {\n      if (Number.isFinite(v.duration) && v.duration > 1) {\n        setRate(1);\n        v.currentTime = Math.max(0, v.duration - 0.35);\n        v.dispatchEvent(new Event('timeupdate'));\n        v.play().catch(() => {});\n      }\n    } catch (_) {}\n  });\n}\n\nfunction skipSec(sec) {\n  collectVideos(document).forEach((v) => {\n    try {\n      if (Number.isFinite(v.duration) && v.duration > 1) {\n        v.currentTime = Math.min(v.duration - 0.5, v.currentTime + sec);\n        v.dispatchEvent(new Event('timeupdate'));\n      }\n    } catch (_) {}\n  });\n}\n\nfunction handleCmd(cmd) {\n  if (!cmd || !cmd.action) return;\n  if (!api.isActive() && cmd.action !== 'PING_VIDEO') return;\n  if (cmd.action === 'SET_SPEED') {\n    stopTurbo(); turboMode = 0; speed = Number(cmd.value) || 1;\n    pushHook(); setRate(speed);\n    if (statusEl) statusEl.textContent = (api.lang() === 'ar' ? 'السرعة: ' : 'Speed: ') + speed + 'x';\n    renderBar();\n  } else if (cmd.action === 'SET_TURBO') {\n    turboMode = Number(cmd.value) || 25; speed = 16;\n    pushHook(); startTurbo(turboMode);\n    if (statusEl) statusEl.textContent = 'Turbo: ' + turboMode + 'x ⚡';\n    renderBar();\n  } else if (cmd.action === 'FINISH') {\n    finishNow();\n    if (statusEl) statusEl.textContent = api.lang() === 'ar' ? 'تم القفز لنهاية الفيديو ✓' : 'Jumped to end ✓';\n    renderBar();\n  } else if (cmd.action === 'SKIP_30') {\n    skipSec(30);\n    if (statusEl) statusEl.textContent = '+30s ✓';\n  } else if (cmd.action === 'VIDEO_FOUND' && IS_TOP) {\n    hasVideo = true; ensureBar(); renderBar();\n  }\n}\n\nfunction ensureBar() {\n  if (!IS_TOP || uiBuilt || !document.body) return;\n  uiBuilt = true;\n  rootEl = document.createElement('div');\n  rootEl.id = 'a2g-vb-root';\n  rootEl.innerHTML = `\n    <div id=\"a2g-vb-pill\"><span class=\"dot\"></span><span>A2G</span><span class=\"bdg\" id=\"a2g-vb-bdg\">1x</span></div>\n    <div id=\"a2g-vb-panel\">\n      <div class=\"a2g-vb-hdr\" id=\"a2g-vb-drag\">\n        <div class=\"a2g-vb-ttl\">⚡ A2G VideoBooster</div>\n        <button class=\"a2g-vb-x\" id=\"a2g-vb-min\">—</button>\n      </div>\n      <div class=\"a2g-vb-g4\">\n        <button class=\"a2g-vb-b\" data-sp=\"1\">1x</button>\n        <button class=\"a2g-vb-b\" data-sp=\"2\">2x</button>\n        <button class=\"a2g-vb-b\" data-sp=\"4\">4x</button>\n        <button class=\"a2g-vb-b\" data-sp=\"8\">8x</button>\n        <button class=\"a2g-vb-b\" data-sp=\"10\">10x</button>\n        <button class=\"a2g-vb-b\" data-sp=\"12\">12x</button>\n        <button class=\"a2g-vb-b\" data-sp=\"15\">15x</button>\n        <button class=\"a2g-vb-b\" data-sp=\"16\">16x</button>\n      </div>\n      <div class=\"a2g-vb-g2\">\n        <button class=\"a2g-vb-b trb\" data-tb=\"25\">🚀 25x Turbo</button>\n        <button class=\"a2g-vb-b trb\" data-tb=\"50\">⚡ 50x Turbo</button>\n      </div>\n      <div class=\"a2g-vb-g2\">\n        <button class=\"a2g-vb-b fin\" id=\"a2g-vb-fin\">⏭️ Finish</button>\n        <button class=\"a2g-vb-b\" id=\"a2g-vb-s30\">⏩ +30s</button>\n      </div>\n      <div class=\"a2g-vb-st\" id=\"a2g-vb-st\">Ready</div>\n      <div class=\"a2g-vb-ft\">👑 © Ahmed Salah Mezaal | A2G Hub</div>\n    </div>`;\n  document.body.appendChild(rootEl);\n  badgeEl = rootEl.querySelector('#a2g-vb-bdg');\n  statusEl = rootEl.querySelector('#a2g-vb-st');\n\n  rootEl.querySelector('#a2g-vb-pill').addEventListener('click', () => rootEl.classList.add('open'));\n  rootEl.querySelector('#a2g-vb-min').addEventListener('click', () => rootEl.classList.remove('open'));\n  rootEl.querySelectorAll('[data-sp]').forEach((b) => b.addEventListener('click', () => api.broadcast({ action: 'SET_SPEED', value: Number(b.dataset.sp) })));\n  rootEl.querySelectorAll('[data-tb]').forEach((b) => b.addEventListener('click', () => api.broadcast({ action: 'SET_TURBO', value: Number(b.dataset.tb) })));\n  rootEl.querySelector('#a2g-vb-fin').addEventListener('click', () => api.broadcast({ action: 'FINISH' }));\n  rootEl.querySelector('#a2g-vb-s30').addEventListener('click', () => api.broadcast({ action: 'SKIP_30' }));\n\n  // Drag\n  let drag = false, sx = 0, sy = 0, sl = 0, st = 0;\n  rootEl.querySelector('#a2g-vb-drag').addEventListener('mousedown', (e) => {\n    if (e.target.closest('button')) return;\n    drag = true; const r = rootEl.getBoundingClientRect();\n    sx = e.clientX; sy = e.clientY; sl = r.left; st = r.top;\n    rootEl.style.right = 'auto'; rootEl.style.left = sl + 'px'; rootEl.style.top = st + 'px';\n    e.preventDefault();\n  });\n  window.addEventListener('mousemove', (e) => {\n    if (!drag) return;\n    rootEl.style.left = Math.max(8, Math.min(window.innerWidth - 60, sl + e.clientX - sx)) + 'px';\n    rootEl.style.top = Math.max(8, Math.min(window.innerHeight - 60, st + e.clientY - sy)) + 'px';\n  });\n  window.addEventListener('mouseup', () => { drag = false; });\n}\n\nfunction renderBar() {\n  if (!IS_TOP || !rootEl) return;\n  const st = api.getSettings();\n  const visible = api.isActive() && hasVideo && (st.showFloatingBar !== false);\n  rootEl.style.display = visible ? 'block' : 'none';\n  rootEl.setAttribute('dir', api.lang() === 'ar' ? 'rtl' : 'ltr');\n  const finBtn = rootEl.querySelector('#a2g-vb-fin');\n  if (finBtn) finBtn.textContent = api.lang() === 'ar' ? '⏭️ إنهاء الفيديو' : (api.lang() === 'de' ? '⏭️ Beenden' : '⏭️ Finish Now');\n  if (badgeEl) badgeEl.textContent = turboMode > 0 ? (turboMode + 'x⚡') : (speed + 'x');\n  rootEl.querySelectorAll('[data-sp]').forEach((b) => b.classList.toggle('on', turboMode === 0 && Number(b.dataset.sp) === speed));\n  rootEl.querySelectorAll('[data-tb]').forEach((b) => b.classList.toggle('on', Number(b.dataset.tb) === turboMode));\n}\n\nif (IS_TOP) {\n  window.addEventListener('keydown', (e) => {\n    if (!api.isActive() || !e.altKey || !e.shiftKey) return;\n    const k = e.key.toLowerCase();\n    if (k === '1') { e.preventDefault(); api.broadcast({ action: 'SET_SPEED', value: 1 }); }\n    else if (k === '2') { e.preventDefault(); api.broadcast({ action: 'SET_SPEED', value: 16 }); }\n    else if (k === '3') { e.preventDefault(); api.broadcast({ action: 'SET_TURBO', value: 50 }); }\n    else if (k === 'e') { e.preventDefault(); api.broadcast({ action: 'FINISH' }); }\n  });\n}\n\nfunction scan() {\n  if (!api.isActive()) {\n    if (rootEl) rootEl.style.display = 'none';\n    return;\n  }\n  const vids = collectVideos(document);\n  if (vids.length > 0) {\n    hasVideo = true;\n    if (speed > 1 && turboMode === 0) {\n      vids.forEach((v) => { if (Math.abs(v.playbackRate - speed) > 0.05) setRate(speed); });\n    }\n    if (IS_TOP) { ensureBar(); renderBar(); }\n    else if (!notifiedTop) { notifiedTop = true; api.broadcast({ action: 'VIDEO_FOUND' }); }\n  }\n}\n\napi.onCommand(handleCmd);\napi.onToggle(() => { pushHook(); renderBar(); });\npushHook();\nscan();\nconst scanTimer = setInterval(scan, 1400);\napi.onCleanup(() => { stopTurbo(); clearInterval(scanTimer); if (rootEl) rootEl.remove(); });"
+    },
+    {
+      "id": "yt_adshield",
+      "name_ar": "مانع وتخطي إعلانات يوتيوب",
+      "name_en": "YouTube Ad Shield",
+      "name_de": "YouTube Werbeblocker",
+      "desc_ar": "حظر طلبات إعلانات يوتيوب وإخفاء البنرات وتخطي إعلانات الفيديو تلقائياً مع عدّاد حقيقي.",
+      "desc_en": "Blocks YouTube ad requests, hides ad banners, and auto-skips video ads with a live counter.",
+      "desc_de": "Blockiert YouTube-Werbung, blendet Banner aus und überspringt Videoanzeigen automatisch.",
+      "icon": "🚫",
+      "version": "1.0.0",
+      "category": "media",
+      "enabled": true,
+      "builtin": true,
+      "matches": [
+        "youtube.com"
+      ],
+      "exclude_domains": [],
+      "settings": {
+        "autoSkip": true,
+        "fastForwardUnskippable": true,
+        "hideBanners": true
+      },
+      "net_rules": [
+        {
+          "urlFilter": "||doubleclick.net^",
+          "resourceTypes": [
+            "script",
+            "xmlhttprequest",
+            "image",
+            "sub_frame",
+            "ping"
+          ]
+        },
+        {
+          "urlFilter": "||googlesyndication.com^",
+          "resourceTypes": [
+            "script",
+            "xmlhttprequest",
+            "image",
+            "sub_frame",
+            "ping"
+          ]
+        },
+        {
+          "urlFilter": "||googleadservices.com^",
+          "resourceTypes": [
+            "script",
+            "xmlhttprequest",
+            "image",
+            "sub_frame",
+            "ping"
+          ]
+        },
+        {
+          "urlFilter": "||adservice.google.com^",
+          "resourceTypes": [
+            "script",
+            "xmlhttprequest",
+            "image",
+            "sub_frame",
+            "ping"
+          ]
+        },
+        {
+          "urlFilter": "||youtube.com/pagead/",
+          "resourceTypes": [
+            "script",
+            "xmlhttprequest",
+            "image",
+            "sub_frame",
+            "ping"
+          ]
+        },
+        {
+          "urlFilter": "||youtube.com/api/stats/ads",
+          "resourceTypes": [
+            "xmlhttprequest",
+            "ping",
+            "image"
+          ]
+        },
+        {
+          "urlFilter": "||youtube.com/get_midroll_info",
+          "resourceTypes": [
+            "xmlhttprequest",
+            "script"
+          ]
+        },
+        {
+          "urlFilter": "||youtube.com/ptracking",
+          "resourceTypes": [
+            "xmlhttprequest",
+            "ping",
+            "image"
+          ]
+        }
+      ],
+      "main_world_js": "",
+      "content_css": "/* A2G ChromeHub Module: yt_adshield */\nhtml.a2g-mod-yt_adshield ytd-ad-slot-renderer,\nhtml.a2g-mod-yt_adshield ytd-in-feed-ad-layout-renderer,\nhtml.a2g-mod-yt_adshield ytd-display-ad-renderer,\nhtml.a2g-mod-yt_adshield ytd-promoted-sparkles-web-renderer,\nhtml.a2g-mod-yt_adshield ytd-promoted-sparkles-text-search-renderer,\nhtml.a2g-mod-yt_adshield ytd-banner-promo-renderer,\nhtml.a2g-mod-yt_adshield ytd-statement-banner-renderer,\nhtml.a2g-mod-yt_adshield ytd-action-companion-ad-renderer,\nhtml.a2g-mod-yt_adshield ytd-companion-slot-renderer,\nhtml.a2g-mod-yt_adshield ytd-player-legacy-desktop-watch-ads-renderer,\nhtml.a2g-mod-yt_adshield #masthead-ad,\nhtml.a2g-mod-yt_adshield #player-ads,\nhtml.a2g-mod-yt_adshield .ytp-ad-overlay-container,\nhtml.a2g-mod-yt_adshield .ytp-ad-text-overlay,\nhtml.a2g-mod-yt_adshield .ytp-ad-image-overlay,\nhtml.a2g-mod-yt_adshield .ytd-merch-shelf-renderer,\nhtml.a2g-mod-yt_adshield ytd-enforcement-message-view-model {\n  display: none !important;\n  visibility: hidden !important;\n  opacity: 0 !important;\n  pointer-events: none !important;\n}",
+      "content_js": "/* Module Runtime: yt_adshield */\nif (!/(^|\\.)youtube\\.com$/i.test(location.hostname)) return;\nlet adWasActive = false;\nlet savedMuteBeforeAd = false;\n\nfunction slayerTick() {\n  if (!api.isActive()) return;\n  const st = api.getSettings();\n  if (st.hideBanners !== false) {\n    document.documentElement.classList.add('a2g-mod-yt_adshield');\n  } else {\n    document.documentElement.classList.remove('a2g-mod-yt_adshield');\n  }\n\n  if (st.autoSkip !== false) {\n    const skipSelectors = [\n      '.ytp-skip-ad-button',\n      '.ytp-ad-skip-button',\n      '.ytp-ad-skip-button-modern',\n      'button.ytp-ad-skip-button-modern',\n      '.ytp-ad-skip-button-slot button',\n      '.ytp-ad-overlay-close-button'\n    ];\n    for (let i = 0; i < skipSelectors.length; i++) {\n      const btn = document.querySelector(skipSelectors[i]);\n      if (btn && btn.offsetParent !== null) {\n        try {\n          btn.click();\n          api.incStat('adsSkippedCount');\n        } catch (_) {}\n      }\n    }\n  }\n\n  const enforcement = document.querySelector('ytd-enforcement-message-view-model');\n  if (enforcement) {\n    const dialog = enforcement.closest('tp-yt-paper-dialog');\n    if (dialog) dialog.remove();\n    const mainVid = document.querySelector('video.html5-main-video');\n    if (mainVid && mainVid.paused) mainVid.play().catch(() => {});\n  }\n\n  if (st.fastForwardUnskippable !== false) {\n    const player = document.querySelector('#movie_player');\n    const vid = document.querySelector('video.html5-main-video');\n    if (!player || !vid) return;\n    const isAd = player.classList.contains('ad-showing') || player.classList.contains('ad-interrupting');\n    if (isAd) {\n      if (!adWasActive) {\n        adWasActive = true;\n        savedMuteBeforeAd = vid.muted;\n        api.incStat('adsSkippedCount');\n      }\n      try {\n        vid.muted = true;\n        vid.playbackRate = 16;\n        if (Number.isFinite(vid.duration) && vid.duration > 0.3 && vid.currentTime < vid.duration - 0.15) {\n          vid.currentTime = vid.duration - 0.1;\n        }\n      } catch (_) {}\n    } else if (adWasActive) {\n      adWasActive = false;\n      try {\n        vid.muted = savedMuteBeforeAd;\n        vid.playbackRate = 1;\n      } catch (_) {}\n    }\n  }\n}\n\ndocument.documentElement.classList.add('a2g-mod-yt_adshield');\nconst timer = setInterval(slayerTick, 250);\napi.onToggle((active) => {\n  document.documentElement.classList.toggle('a2g-mod-yt_adshield', Boolean(active));\n});\napi.onCleanup(() => {\n  clearInterval(timer);\n  document.documentElement.classList.remove('a2g-mod-yt_adshield');\n});"
+    }
+  ]
+}
