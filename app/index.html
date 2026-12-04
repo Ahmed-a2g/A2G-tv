@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.14.0","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token"]} -->
+  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.15.0","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token","p045-fix-scroll-freeze-drag-select-full-row"]} -->
   <meta charset="UTF-8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1636,6 +1636,74 @@
     }
     /* Hide old p032/p033 floating return pill so zero duplicate buttons */
     #a2gCinReturnFab { display: none !important; }
+
+    /* A2G_V215_SCROLL_FIX_DRAG_ROW_SELECT_CSS */
+    #a2gCinemaView.visible {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 10px 14px 28px 14px !important;
+      box-sizing: border-box !important;
+      position: relative !important;
+      z-index: 5 !important;
+    }
+    body.a2g-tv-pro #a2gCinemaView.visible {
+      grid-area: main !important;
+      height: 100% !important;
+      overflow-y: auto !important;
+    }
+    #a2gVodControlsBar.visible {
+      margin: 6px 12px 6px 12px !important;
+    }
+    /* Smooth Auto-Mini Side Player that NEVER touches or shrinks the movie/channel grid */
+    body.a2g-v214-auto-mini .player-wrapper {
+      width: 310px !important;
+      max-width: calc(100vw - 24px) !important;
+      bottom: 62px !important;
+      left: 14px !important;
+      z-index: 965 !important;
+      pointer-events: auto !important;
+    }
+    body.a2g-v214-auto-mini .player-wrapper .multi-source-bar {
+      display: none !important;
+    }
+    /* Marquee Drag-to-Select Box (Windows Desktop style!) */
+    #a2gV215DragBox {
+      position: fixed;
+      z-index: 10250;
+      display: none;
+      pointer-events: none;
+      border: 2px solid #c084fc;
+      background: rgba(168, 85, 247, 0.22);
+      border-radius: 6px;
+      box-shadow: 0 0 14px rgba(192, 132, 252, 0.45);
+    }
+    body.a2g-v213-select-mode #a2gCinemaGridHost,
+    body.a2g-v213-select-mode #channelsContainer {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      cursor: crosshair;
+    }
+    .a2g-v215-row-btn {
+      position: absolute;
+      top: 6px;
+      left: 32px;
+      z-index: 20;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.75);
+      background: rgba(9, 14, 28, 0.9);
+      color: #7dd3fc;
+      font-size: 10px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    body.a2g-v213-select-mode .a2g-v215-row-btn { display: inline-flex; }
+    .a2g-v215-row-btn:hover { background: #0284c7; color: #fff; }
 /* @ANCHOR:CSS */
   </style>
 </head>
@@ -1914,7 +1982,7 @@
 
   <footer class="app-footer-contact">
     <div class="footer-brand-info">
-      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.14.0</span></strong>
+      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.15.0</span></strong>
       <span id="footerSubText">للدعم الفني وإضافة القنوات والاشتراكات</span>
     </div>
     <a class="wa-inline-btn" id="waContactLink" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer">
@@ -8653,12 +8721,17 @@
 
       function ensureCinemaContainer() {
         var view = document.getElementById('a2gCinemaView');
-        if (view) return view;
-        view = document.createElement('div');
-        view.id = 'a2gCinemaView';
-        var anchor = document.getElementById('a2gVodControlsBar') || document.querySelector('.video-container');
-        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(view, anchor.nextSibling);
-        else document.body.appendChild(view);
+        var pw = document.querySelector('.player-wrapper');
+        if (!view) {
+          view = document.createElement('div');
+          view.id = 'a2gCinemaView';
+        }
+        /* v2.15.0: NEVER trap #a2gCinemaView inside .player-wrapper! Keep it directly after .player-wrapper */
+        if (pw && pw.parentNode && view.parentNode !== pw.parentNode) {
+          pw.parentNode.insertBefore(view, pw.nextSibling);
+        } else if (!view.parentNode) {
+          document.body.appendChild(view);
+        }
         return view;
       }
 
@@ -15061,6 +15134,230 @@
         }, 1600);
       };
     })();
+    /* A2G_V215_RESCUE_DRAG_ROW_PATCH_JS */
+    (function() {
+      var dragActive = false;
+      var dragStartX = 0, dragStartY = 0;
+      var dragMoved = false;
+      var suppressClickUntil = 0;
+      var rafScrollScheduled = false;
+
+      /* 1. CRITICAL FIX: Always rescue #a2gCinemaView, #a2gVodControlsBar, #a2gAdultVaultView OUT of .player-wrapper! */
+      function rescueViewsOutOfPlayerWrapper() {
+        var pw = document.querySelector('.player-wrapper');
+        if (!pw || !pw.parentNode) return;
+        var insertAfter = pw;
+        ['a2gVodControlsBar', 'a2gCinemaView', 'a2gAdultVaultView'].forEach(function(id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          if (pw.contains(el)) {
+            pw.parentNode.insertBefore(el, insertAfter.nextSibling);
+          }
+          if (el.parentNode === pw.parentNode) insertAfter = el;
+        });
+      }
+
+      /* 2. Full-Row Selection Helper (finds every visible card on the same horizontal row!) */
+      function getRowCardsFor(targetCard) {
+        if (!targetCard) return [];
+        var isCin = targetCard.classList.contains('a2g-cin-card');
+        var sel = isCin ? '#a2gCinemaGridHost .a2g-cin-card' : '#channelsContainer .channel-card';
+        var tRect = targetCard.getBoundingClientRect();
+        var tMidY = tRect.top + (tRect.height / 2);
+        return Array.from(document.querySelectorAll(sel)).filter(function(c) {
+          if (c.style.display === 'none') return false;
+          var r = c.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) return false;
+          var midY = r.top + (r.height / 2);
+          return Math.abs(midY - tMidY) <= Math.max(30, tRect.height * 0.45);
+        });
+      }
+
+      function selectEntireRowByCard(card) {
+        var rowCards = getRowCardsFor(card);
+        if (!rowCards.length) return 0;
+        var allAlreadySel = rowCards.every(function(c) { return c.classList.contains('a2g-sel-on'); });
+        rowCards.forEach(function(c) {
+          var chk = c.querySelector('.a2g-v213-sel-chk');
+          var isOn = c.classList.contains('a2g-sel-on');
+          if ((allAlreadySel && isOn) || (!allAlreadySel && !isOn)) {
+            if (chk) chk.click();
+          }
+        });
+        return rowCards.length;
+      }
+
+      function injectRowButtonsOnCards() {
+        if (!document.body.classList.contains('a2g-v213-select-mode')) return;
+        var cards = document.querySelectorAll('#a2gCinemaGridHost .a2g-cin-card, #channelsContainer .channel-card');
+        for (var i = 0; i < cards.length; i++) {
+          var c = cards[i];
+          if (c.querySelector('.a2g-v215-row-btn')) continue;
+          var host = c.querySelector('.a2g-cin-poster') || c;
+          var rb = document.createElement('span');
+          rb.className = 'a2g-v215-row-btn';
+          rb.textContent = '↔️ السطر';
+          rb.title = 'تحديد أو إلغاء تحديد هذا السطر بالكامل';
+          (function(cardRef) {
+            rb.onclick = function(ev) {
+              ev.preventDefault();
+              ev.stopPropagation();
+              selectEntireRowByCard(cardRef);
+            };
+          })(c);
+          host.appendChild(rb);
+        }
+      }
+
+      /* 3. Windows-Style Drag-to-Select Marquee Box */
+      function ensureDragBox() {
+        var b = document.getElementById('a2gV215DragBox');
+        if (!b) {
+          b = document.createElement('div');
+          b.id = 'a2gV215DragBox';
+          document.body.appendChild(b);
+        }
+        return b;
+      }
+
+      function bindDragAndRowSelection() {
+        if (document.body.dataset.a2gV215Bound) return;
+        document.body.dataset.a2gV215Bound = '1';
+
+        document.addEventListener('mousedown', function(ev) {
+          if (ev.button !== 0) return;
+          if (!document.body.classList.contains('a2g-v213-select-mode')) return;
+          if (ev.target && ev.target.closest && ev.target.closest('#a2gV213AdminBar, #a2gV213FloatDock, #a2gV213CtxMenu, .player-wrapper, .top-bar, button, input, select')) return;
+          if (ev.target && ev.target.closest && ev.target.closest('.a2g-v215-row-btn')) return;
+          var inGrid = ev.target && ev.target.closest && ev.target.closest('#a2gCinemaGridHost, #channelsContainer, #a2gCinemaView');
+          if (!inGrid) return;
+
+          dragActive = true;
+          dragMoved = false;
+          dragStartX = ev.clientX;
+          dragStartY = ev.clientY;
+        }, true);
+
+        document.addEventListener('mousemove', function(ev) {
+          if (!dragActive) return;
+          var dx = ev.clientX - dragStartX;
+          var dy = ev.clientY - dragStartY;
+          if (!dragMoved && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+            dragMoved = true;
+          }
+          if (!dragMoved) return;
+          var box = ensureDragBox();
+          var left = Math.min(dragStartX, ev.clientX);
+          var top = Math.min(dragStartY, ev.clientY);
+          var width = Math.abs(dx);
+          var height = Math.abs(dy);
+          box.style.display = 'block';
+          box.style.left = left + 'px';
+          box.style.top = top + 'px';
+          box.style.width = width + 'px';
+          box.style.height = height + 'px';
+        }, true);
+
+        document.addEventListener('mouseup', function(ev) {
+          if (!dragActive) return;
+          dragActive = false;
+          var box = document.getElementById('a2gV215DragBox');
+          if (!dragMoved) {
+            if (box) box.style.display = 'none';
+            return;
+          }
+          var left = Math.min(dragStartX, ev.clientX);
+          var right = Math.max(dragStartX, ev.clientX);
+          var top = Math.min(dragStartY, ev.clientY);
+          var bottom = Math.max(dragStartY, ev.clientY);
+          if (box) box.style.display = 'none';
+
+          var view = document.getElementById('a2gCinemaView');
+          var inCin = !!(view && view.classList.contains('visible'));
+          var sel = inCin ? '#a2gCinemaGridHost .a2g-cin-card' : '#channelsContainer .channel-card';
+          var cards = document.querySelectorAll(sel);
+          var hitCount = 0;
+          for (var i = 0; i < cards.length; i++) {
+            var c = cards[i];
+            if (c.style.display === 'none') continue;
+            var r = c.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0) continue;
+            var overlaps = !(r.right < left || r.left > right || r.bottom < top || r.top > bottom);
+            if (overlaps && !c.classList.contains('a2g-sel-on')) {
+              var chk = c.querySelector('.a2g-v213-sel-chk');
+              if (chk) chk.click();
+              hitCount++;
+            }
+          }
+          suppressClickUntil = Date.now() + 260;
+        }, true);
+
+        // Suppress accidental click right after dragging
+        document.addEventListener('click', function(ev) {
+          if (Date.now() < suppressClickUntil) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            return;
+          }
+          // Alt + Click selects entire horizontal row instantly!
+          if (ev.altKey && document.body.classList.contains('a2g-v213-select-mode')) {
+            var card = ev.target && ev.target.closest ? ev.target.closest('.a2g-cin-card, .channel-card') : null;
+            if (card) {
+              ev.preventDefault();
+              ev.stopImmediatePropagation();
+              selectEntireRowByCard(card);
+            }
+          }
+        }, true);
+
+        // Add "تحديد هذا السطر بالكامل" into the right-click context menu automatically!
+        document.addEventListener('contextmenu', function(ev) {
+          var card = ev.target && ev.target.closest ? ev.target.closest('.a2g-cin-card, .channel-card') : null;
+          if (!card) return;
+          setTimeout(function() {
+            var m = document.getElementById('a2gV213CtxMenu');
+            if (!m || !m.classList.contains('open') || m.querySelector('[data-act="sel_row"]')) return;
+            var rowCnt = getRowCardsFor(card).length;
+            var rb = document.createElement('button');
+            rb.type = 'button';
+            rb.className = 'a2g-v213-ctx-item';
+            rb.dataset.act = 'sel_row';
+            rb.textContent = '↔️ تحديد هذا السطر بالكامل (' + rowCnt + ' بطاقة)';
+            rb.onclick = function(e2) {
+              e2.stopPropagation();
+              m.classList.remove('open');
+              var orgBtn = document.getElementById('a2gV213BtnAdminOrg');
+              if (!document.body.classList.contains('a2g-v213-select-mode') && orgBtn) orgBtn.click();
+              setTimeout(function() { selectEntireRowByCard(card); }, 40);
+            };
+            var firstBtn = m.querySelector('button');
+            if (firstBtn && firstBtn.nextSibling) m.insertBefore(rb, firstBtn.nextSibling);
+            else m.appendChild(rb);
+          }, 10);
+        }, false);
+
+        // Also show quick hint inside Admin Action Bar
+        var checkBar = function() {
+          rescueViewsOutOfPlayerWrapper();
+          injectRowButtonsOnCards();
+          var bar = document.getElementById('a2gV213AdminBar');
+          if (bar && !bar.querySelector('#a2gV215DragHint')) {
+            var sp = document.createElement('span');
+            sp.id = 'a2gV215DragHint';
+            sp.style.cssText = 'font-size:10.5px;color:#cbd5e1;width:100%;';
+            sp.textContent = '💡 للتحديد السريع: اسحب بالماوس لتظليل مجموعة كاملة دفعة واحدة • أو اضغط «↔️ السطر» على أي بطاقة لتحديد السطر كله!';
+            bar.appendChild(sp);
+          }
+        };
+        setInterval(checkBar, 1200);
+        checkBar();
+      }
+
+      window.initA2GV215RescueAndDragSelect = function() {
+        rescueViewsOutOfPlayerWrapper();
+        bindDragAndRowSelection();
+      };
+    })();
     /* @ANCHOR:JS_FEATURES */
 
     // تشغيل فوري للواجهة
@@ -15089,6 +15386,8 @@
       await autoDetectAndRepairCountries();
     })();
     /* @ANCHOR:JS_AFTER_BOOT */
+    /* A2G_V215_RESCUE_DRAG_ROW_BOOT */
+    if (typeof window.initA2GV215RescueAndDragSelect === 'function') window.initA2GV215RescueAndDragSelect();
     /* A2G_STAY_COUNTS_CLEAN_V212_BOOT */
     if (typeof window.initA2GStayAndCountsV212 === 'function') window.initA2GStayAndCountsV212();
     /* A2G_APP_LAYOUT_GITHUB_V211_BOOT */
