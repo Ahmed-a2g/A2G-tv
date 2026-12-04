@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.11.0","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p036-fullscreen-admin-os-smart-cloud-purge-hidden-adult","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key"]} -->
+  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.12.0","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies"]} -->
   <meta charset="UTF-8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1069,210 +1069,6 @@
       margin-top: 8px; padding: 8px 10px; border-radius: 9px; font-size: 11.5px; font-weight: 700;
       background: #020617; border: 1px solid #1e293b; color: #7dd3fc; white-space: pre-line;
     }
-    /* A2G_FULLSCREEN_ADMIN_OS_V260_CSS */
-    /* 1. Completely hide +18 button from public top bar (accessible ONLY inside Admin Settings!) */
-    body:not(.a2g-adult-public-allowed) #a2gNavAdultBtn {
-      display: none !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-    }
-
-    /* 2. Full-Screen Admin OS Overlay (Zero Clutter) */
-    body.a2g-aos-active {
-      overflow: hidden !important;
-    }
-    body.a2g-aos-active #adminWrapper {
-      position: fixed !important;
-      inset: 0 !important;
-      z-index: 9500 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      max-width: 100vw !important;
-      max-height: 100vh !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      border-radius: 0 !important;
-      border: 0 !important;
-      background: #070b14 !important;
-      overflow-y: auto !important;
-      -webkit-overflow-scrolling: touch;
-      display: block !important;
-      direction: rtl !important;
-    }
-
-    /* Hide legacy stacked cluttered bars inside #adminWrapper when Admin OS is active */
-    body.a2g-aos-active #adminWrapper > #a2gV230AdminHead,
-    body.a2g-aos-active #adminWrapper > #a2gV230HealthBox,
-    body.a2g-aos-active #adminWrapper > #a2gV231PoolBar,
-    body.a2g-aos-active #adminWrapper > #a2gV232PoolBar,
-    body.a2g-aos-active #adminWrapper > #a2gV233LangBar,
-    body.a2g-aos-active #adminWrapper > #a2gV250AdminSecCard,
-    body.a2g-aos-active #adminWrapper > .toolbar {
-      display: none !important;
-    }
-    /* When on Home or custom page, keep native panels hidden unless explicitly opened in native-host mode */
-    body.a2g-aos-active #adminWrapper:not(.aos-show-native) > .panel {
-      display: none !important;
-    }
-    body.a2g-aos-active #adminWrapper.aos-show-native > .panel.open {
-      display: block !important;
-      max-width: 980px !important;
-      margin: 12px auto 30px auto !important;
-      border-radius: 14px !important;
-      background: #0f172a !important;
-      border: 1px solid rgba(148, 163, 184, 0.25) !important;
-      padding: 14px !important;
-    }
-    body.a2g-aos-active #adminWrapper.aos-show-tools > .toolbar {
-      display: grid !important;
-      max-width: 980px !important;
-      margin: 12px auto !important;
-    }
-
-    /* Admin OS Shell Header */
-    #a2gAosRoot {
-      width: 100%;
-      min-height: 100%;
-      box-sizing: border-box;
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
-    }
-    .a2g-aos-topbar {
-      position: sticky; top: 0; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 16px;
-      background: rgba(11, 18, 32, 0.96);
-      border-bottom: 1px solid rgba(250, 204, 21, 0.3);
-    }
-    .a2g-aos-topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .a2g-aos-title { font-size: 15px; font-weight: 900; color: #fde047; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .a2g-aos-ver {
-      background: rgba(34, 197, 94, 0.2); border: 1px solid rgba(34, 197, 94, 0.5);
-      color: #86efac; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
-    }
-    .a2g-aos-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800;
-      cursor: pointer; border: 1px solid rgba(148, 163, 184, 0.35);
-      background: #1e293b; color: #f8fafc; white-space: nowrap;
-    }
-    .a2g-aos-btn:hover { border-color: #f59e0b; color: #fde047; }
-    .a2g-aos-btn.primary { background: linear-gradient(135deg, #22c55e, #16a34a); color: #052e16; border-color: #22c55e; }
-    .a2g-aos-btn.amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b1220; border-color: #fbbf24; }
-    .a2g-aos-btn.blue { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; }
-    .a2g-aos-btn.danger { background: rgba(220, 38, 38, 0.24); border-color: rgba(239, 68, 68, 0.6); color: #fca5a5; }
-    .a2g-aos-btn.sm { padding: 5px 8px; font-size: 11px; border-radius: 8px; }
-
-    /* Home Dashboard Tiles */
-    .a2g-aos-container {
-      max-width: 980px; margin: 0 auto; padding: 14px 14px 36px 14px; box-sizing: border-box;
-    }
-    .a2g-aos-hero {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      background: linear-gradient(135deg, #0f172a, #172554);
-      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px;
-      padding: 12px 14px; margin-bottom: 14px;
-    }
-    .a2g-aos-tiles {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px;
-    }
-    @media (min-width: 720px) {
-      .a2g-aos-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    }
-    .a2g-aos-tile {
-      background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 15px; padding: 15px 13px; cursor: pointer; text-align: right;
-      display: flex; flex-direction: column; gap: 7px;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
-    }
-    .a2g-aos-tile:hover { transform: translateY(-2px); border-color: #f59e0b; background: #131f38; }
-    .a2g-aos-tile.t-cloud { border-color: rgba(56, 189, 248, 0.38); }
-    .a2g-aos-tile.t-sources { border-color: rgba(34, 197, 94, 0.38); }
-    .a2g-aos-tile.t-channels { border-color: rgba(250, 204, 21, 0.38); }
-    .a2g-aos-tile.t-adult { border-color: rgba(239, 68, 68, 0.45); background: linear-gradient(145deg, #0f172a, rgba(127, 29, 29, 0.25)); }
-    .a2g-aos-tile-ico { font-size: 26px; line-height: 1; }
-    .a2g-aos-tile-name { font-size: 14px; font-weight: 900; color: #f8fafc; }
-    .a2g-aos-tile-desc { font-size: 11px; color: #94a3b8; line-height: 1.5; }
-    .a2g-aos-tile-stat {
-      margin-top: auto; align-self: flex-start;
-      background: rgba(2, 6, 23, 0.75); border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #7dd3fc; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
-    }
-
-    /* Dedicated Full-Screen Section Cards & Rows */
-    .a2g-aos-card {
-      background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 13px; padding: 13px; margin-bottom: 12px;
-    }
-    .a2g-aos-card h3 {
-      margin: 0 0 10px 0; font-size: 13.5px; font-weight: 900; color: #fde047;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    }
-    .a2g-aos-stats-row {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-bottom: 10px;
-    }
-    .a2g-aos-stat-box {
-      background: #020617; border: 1px solid #1e293b; border-radius: 10px; padding: 9px 10px;
-    }
-    .a2g-aos-stat-box .k { font-size: 10.5px; color: #94a3b8; font-weight: 700; }
-    .a2g-aos-stat-box .v { font-size: 17px; font-weight: 900; color: #f8fafc; margin-top: 2px; }
-    .a2g-aos-stat-box .s { font-size: 10px; color: #38bdf8; margin-top: 1px; }
-
-    .a2g-aos-toolbar {
-      display: flex; gap: 7px; flex-wrap: wrap; align-items: center; margin-bottom: 10px;
-    }
-    .a2g-aos-in {
-      flex: 1; min-width: 150px; background: #020617; color: #f8fafc;
-      border: 1px solid #334155; border-radius: 9px; padding: 8px 10px; font-size: 12.5px;
-    }
-    .a2g-aos-sel {
-      background: #020617; color: #f8fafc; border: 1px solid #334155;
-      border-radius: 9px; padding: 8px 9px; font-size: 12px; font-weight: 700;
-    }
-    .a2g-aos-list { display: flex; flex-direction: column; gap: 6px; }
-    .a2g-aos-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      background: #020617; border: 1px solid #1e293b; border-radius: 10px; padding: 9px 11px;
-    }
-    .a2g-aos-row.pinned { border-color: rgba(250, 204, 21, 0.55); }
-    .a2g-aos-row-info { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
-    .a2g-aos-rank {
-      min-width: 28px; text-align: center; padding: 3px 6px; border-radius: 7px;
-      background: rgba(56, 189, 248, 0.16); color: #7dd3fc; font-size: 11px; font-weight: 900;
-    }
-    .a2g-aos-row-name { font-size: 12.5px; font-weight: 800; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .a2g-aos-row-sub { font-size: 10.5px; color: #94a3b8; margin-top: 1px; }
-    .a2g-aos-row-acts { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
-
-    /* Custom WebView-Safe Confirm & Edit Modal (Never fails like native confirm()) */
-    #a2gAosModalBg {
-      position: fixed; inset: 0; z-index: 10050;
-      background: rgba(2, 6, 23, 0.88);
-      display: none; align-items: center; justify-content: center;
-      padding: 16px; direction: rtl;
-    }
-    #a2gAosModalBg.open { display: flex; }
-    .a2g-aos-modal {
-      width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto;
-      background: #0f172a; border: 1px solid rgba(250, 204, 21, 0.48);
-      border-radius: 16px; padding: 16px; color: #f8fafc;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-    }
-    .a2g-aos-modal h4 { margin: 0 0 8px 0; font-size: 15px; color: #fde047; }
-    .a2g-aos-modal p { margin: 0 0 12px 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.65; white-space: pre-line; }
-    .a2g-aos-fld { display: block; font-size: 11.5px; color: #94a3b8; font-weight: 700; margin-bottom: 9px; }
-    .a2g-aos-fld input, .a2g-aos-fld select {
-      width: 100%; box-sizing: border-box; margin-top: 4px;
-      background: #020617; color: #f8fafc; border: 1px solid #334155;
-      border-radius: 8px; padding: 8px 10px; font-size: 12.5px;
-    }
-    .a2g-aos-toast {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-      z-index: 10080; background: #0f172a; color: #f8fafc;
-      border: 1px solid #22c55e; border-radius: 12px; padding: 10px 16px;
-      font-size: 12.5px; font-weight: 800; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
-      display: none; max-width: 92vw; text-align: center;
-    }
     /* A2G_FB_AUTH_V270_CSS */
     .a2g-auth-card {
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 58, 138, 0.35));
@@ -1808,7 +1604,7 @@
 
   <footer class="app-footer-contact">
     <div class="footer-brand-info">
-      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.11.0</span></strong>
+      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.12.0</span></strong>
       <span id="footerSubText">للدعم الفني وإضافة القنوات والاشتراكات</span>
     </div>
     <a class="wa-inline-btn" id="waContactLink" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer">
@@ -2412,7 +2208,6 @@
 
       if (m.resolvedSources.length) {
         playChannelSource({ id: 'match_' + m.id, name: `${m.homeName} × ${m.awayName}`, category: m.league, logo: m.homeLogo, sources: m.resolvedSources }, 0, null, true);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
         if (subEl) subEl.textContent = `✅ تم إيجاد ${m.resolvedSources.length} مشغل لمباراة ${hAr} × ${aAr} — يمكنك التبديل بين المصادر أسفل الفيديو`;
       } else {
         statusEl.textContent = 'لم تتوفر نتائج';
@@ -2460,7 +2255,7 @@
         const bTxt = m.broadcasters.length ? m.broadcasters.slice(0, 3).join(' • ') : 'مشغل ويب / بث مباشر', sc = m.resolvedSources.length;
         card.innerHTML = `<div class="match-league"><span>🏆 ${m.league}</span><span class="match-pill ${m.isLive ? 'live' : ''}">${m.statusText}</span></div><div class="match-teams"><div class="team-box"><img class="team-logo" src="${m.homeLogo}" onerror="this.src=DEFAULT_TV_LOGO"><div class="team-name">${m.homeName}</div></div><div class="match-center"><div class="match-score">${m.isLive || m.isFinished ? `${m.homeScore} - ${m.awayScore}` : 'VS'}</div></div><div class="team-box"><img class="team-logo" src="${m.awayLogo}" onerror="this.src=DEFAULT_TV_LOGO"><div class="team-name">${m.awayName}</div></div></div><div class="match-broadcasters">📡 الناقل: ${bTxt}</div><div class="match-footer ${!sc ? 'web-hunt-ready' : ''}">${sc ? `<span>✅ ${sc} مشغل جاهز (${m.resolvedSources[0].label})</span><button class="hunt-mini-btn">🔎 مشغلات إضافية</button>` : `<span>🌐 اضغط لجلب وتشغيل أي مشغل متاح</span><button class="hunt-mini-btn">▶ تشغيل / بحث</button>`}</div>`;
         card.querySelector('.hunt-mini-btn').onclick = (e) => { e.stopPropagation(); huntLiveWebStreamsForSpecificMatch(m, card); };
-        card.onclick = () => sc ? (playChannelSource({ id: 'match_' + m.id, name: `${m.homeName} × ${m.awayName}`, category: m.league, logo: m.homeLogo, sources: m.resolvedSources }, 0, null, true), window.scrollTo({ top: 0, behavior: 'smooth' })) : huntLiveWebStreamsForSpecificMatch(m, card);
+        card.onclick = () => sc ? playChannelSource({ id: 'match_' + m.id, name: `${m.homeName} × ${m.awayName}`, category: m.league, logo: m.homeLogo, sources: m.resolvedSources }, 0, null, true) : huntLiveWebStreamsForSpecificMatch(m, card);
         g.appendChild(card);
       });
     }
@@ -5351,23 +5146,27 @@
       }
 
       function jumpAndPlayInApp(queryText, targetId) {
-        try { if (typeof switchMainView === 'function') switchMainView('channels'); } catch (e) {}
-        try { if (typeof activeCategory !== 'undefined') activeCategory = 'all'; } catch (e) {}
-        var sIn = document.getElementById('searchInput');
-        if (sIn) sIn.value = queryText || '';
-        try { if (typeof applyFilters === 'function') applyFilters(); } catch (e) {}
-        setTimeout(function() {
-          var cards = document.querySelectorAll('#channelsContainer .channel-card');
-          var pick = null;
-          if (targetId) {
-            for (var i = 0; i < cards.length; i++) {
-              if (cards[i].dataset.chId === targetId) { pick = cards[i]; break; }
-            }
+        /* v2.12.0: Play directly in sticky player WITHOUT leaving Matches tab or losing scroll position! */
+        var all = getAllAppChannelsSafe();
+        var pick = null;
+        if (targetId) {
+          for (var i = 0; i < all.length; i++) {
+            if (all[i] && all[i].id === targetId) { pick = all[i]; break; }
           }
-          if (!pick && cards.length) pick = cards[0];
-          if (pick) pick.click();
-          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
-        }, 160);
+        }
+        if (!pick && queryText) {
+          var nq = normTxt(queryText);
+          for (var j = 0; j < all.length; j++) {
+            if (all[j] && normTxt(all[j].name).indexOf(nq) > -1) { pick = all[j]; break; }
+          }
+        }
+        if (pick && typeof playChannelSource === 'function') {
+          playChannelSource(pick, 0, null, true);
+          return;
+        }
+        if (typeof statusEl !== 'undefined' && statusEl) {
+          statusEl.textContent = '⚠️ القناة غير متوفرة حالياً في القائمة';
+        }
       }
 
       function decorateMatchCard(card) {
@@ -5530,7 +5329,6 @@
         wrap.querySelector('iframe').src = url;
         wrap.querySelector('#a2gLeCloseBtn').onclick = function(ev) { ev.stopPropagation(); closeIframeOverlay(); };
         vc.appendChild(wrap);
-        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
       }
       function playDirectStream(url, title) {
         closeIframeOverlay();
@@ -5554,7 +5352,6 @@
           v.src = url;
           v.play().catch(function() {});
         }
-        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
       }
 
       function normalizeEmbedItem(raw) {
@@ -5932,7 +5729,6 @@
             v.src = src.url;
             v.play().catch(function() {});
           }
-          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
         } else {
           destroyHlsLocal();
           var vp = document.getElementById('videoPlayer');
@@ -5947,7 +5743,6 @@
           wrap.querySelector('iframe').src = src.url;
           wrap.querySelector('#a2gLeCloseBtn').onclick = function(ev) { ev.stopPropagation(); closeFrameLocal(); };
           vc.appendChild(wrap);
-          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
         }
       }
 
@@ -8468,7 +8263,6 @@
         var hudT = document.getElementById('a2gV230HudTitle') || document.getElementById('a2gHudTitle');
         if (hudT) hudT.textContent = title;
         loadSingleVodUrl(srcs[0].url, title, subtitles);
-        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
       }
 
       function loadSingleVodUrl(url, title, subtitles) {
@@ -8661,7 +8455,7 @@
 
         var grid = document.createElement('div');
         grid.className = 'a2g-cin-grid';
-        filtered.slice(0, 240).forEach(function(item) {
+        filtered.slice(0, 1200).forEach(function(item) {
           var card = document.createElement('div');
           card.className = 'a2g-cin-card';
           var posterHtml = item.logo ? ('<img src="' + esc(item.logo) + '" loading="lazy" onerror="this.style.display=\'none\'">') : ('<span class="a2g-cin-fallback">' + (cinemaMode === 'movies' ? '🎬' : '🎞️') + '</span>');
@@ -8676,7 +8470,6 @@
               openSeries = item;
               openSeasonNum = (item.seasons && item.seasons[0] && item.seasons[0].season) || 1;
               renderCinemaBody();
-              try { window.scrollTo({ top: 180, behavior: 'smooth' }); } catch (e) {}
             }
           };
           grid.appendChild(card);
@@ -11053,7 +10846,6 @@
           v.src = url;
           v.play().catch(function() {});
         }
-        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
       }
 
       /* ==================== 6. Isolated +18 Vault View ==================== */
@@ -12139,1161 +11931,6 @@
           mountCloudManagerInAdmin();
           applyGlobalCloudVisibilityToDom();
         }, 1250);
-      };
-    })();
-    /* A2G_FULLSCREEN_ADMIN_OS_V260_JS */
-    (function() {
-      var PULLED_PATH = '__a2g_pulled_channels__';
-      var VOD_PATH = '__a2g_vod_catalog__';
-      var ADULT_PATH = '__a2g_adult_vault__';
-      var ADULT_CFG_PATH = '__a2g_adult_config__';
-      var VIS_PATH = '__a2g_cloud_visibility__';
-      var ORDER_PATH = '__a2g_channel_order__';
-      var BLACKLIST_PATH = '__a2g_deleted_blacklist__';
-      var POOL_V2_PATH = '__a2g_max_pool_v2__';
-      var POOL_V1_PATH = '__a2g_max_pool_v1__';
-      var EMBEDS_PATH = '__live_match_embeds__';
-
-      var ORDER_LS = 'a2g_channel_order_v1';
-      var BL_LS = 'a2g_deleted_bl_v1';
-
-      var customOrder = {};   // normName -> integer rank (1, 2, 3...)
-      var deletedBL = {};     // normName -> 1 (prevents resurrection!)
-      var currentPage = 'home'; // 'home' | 'cloud' | 'sources' | 'channels' | 'adult' | 'updates' | 'tools'
-      var chSubTab = 'channels'; // 'channels' | 'movies' | 'series'
-      var chCatFilter = 'all';
-      var chSearch = '';
-      var chSelected = {};
-
-      var cacheSnap = {
-        loaded: false,
-        pulled: {},
-        vod: { movies: {}, series: {} },
-        adult: { channels: {}, movies: {}, series: {} },
-        adultCfg: { pin: '2026', showBtn: false },
-        vis: {},
-        customSourceKeys: [],
-        customSources: {},
-        sizesKb: {}
-      };
-
-      try { customOrder = JSON.parse(localStorage.getItem(ORDER_LS) || '{}') || {}; } catch (e) { customOrder = {}; }
-      try { deletedBL = JSON.parse(localStorage.getItem(BL_LS) || '{}') || {}; } catch (e) { deletedBL = {}; }
-
-      function getDb() {
-        if (typeof cloudDbUrl === 'string' && cloudDbUrl.indexOf('http') === 0) return cloudDbUrl.replace(/\/+$/, '');
-        return 'https://a2g-tv-default-rtdb.firebaseio.com';
-      }
-
-      function esc(s) {
-        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-
-      function normKey(s) {
-        return String(s || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, '').trim();
-      }
-
-      function byteKb(obj) {
-        try { return Math.round((new Blob([JSON.stringify(obj || {})]).size) / 102.4) / 10; } catch (e) { return 0; }
-      }
-
-      function showToast(msg, isErr) {
-        var t = document.getElementById('a2gAosToast');
-        if (!t) {
-          t = document.createElement('div');
-          t.id = 'a2gAosToast';
-          t.className = 'a2g-aos-toast';
-          document.body.appendChild(t);
-        }
-        t.style.borderColor = isErr ? '#ef4444' : '#22c55e';
-        t.textContent = msg;
-        t.style.display = 'block';
-        clearTimeout(window.__a2gAosToastTm);
-        window.__a2gAosToastTm = setTimeout(function() { t.style.display = 'none'; }, 4200);
-      }
-
-      async function fbGet(sub) {
-        var r = await fetch(getDb() + '/shared_sources/' + sub + '.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!r.ok) return null;
-        return await r.json();
-      }
-
-      async function fbGetShallowRoot() {
-        var r = await fetch(getDb() + '/shared_sources.json?shallow=true&t=' + Date.now(), { cache: 'no-store' });
-        if (!r.ok) return {};
-        return (await r.json()) || {};
-      }
-
-      async function fbPut(sub, payload) {
-        var r = await fetch(getDb() + '/shared_sources/' + sub + '.json', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!r.ok) throw new Error('Firebase HTTP ' + r.status);
-        return await r.json();
-      }
-
-      async function fbDelete(sub) {
-        var r = await fetch(getDb() + '/shared_sources/' + sub + '.json', { method: 'DELETE' });
-        if (!r.ok) throw new Error('Firebase HTTP ' + r.status);
-        return true;
-      }
-
-      /* ==================== WebView-Safe Custom Confirm & Edit Modals ==================== */
-      function ensureModalBg() {
-        var bg = document.getElementById('a2gAosModalBg');
-        if (!bg) {
-          bg = document.createElement('div');
-          bg.id = 'a2gAosModalBg';
-          document.body.appendChild(bg);
-        }
-        return bg;
-      }
-
-      function aosConfirm(title, message, dangerLabel) {
-        return new Promise(function(resolve) {
-          var bg = ensureModalBg();
-          bg.innerHTML =
-            '<div class="a2g-aos-modal">' +
-            '  <h4>' + esc(title) + '</h4>' +
-            '  <p>' + esc(message) + '</p>' +
-            '  <div style="display:flex;gap:8px;justify-content:flex-end;">' +
-            '    <button type="button" class="a2g-aos-btn" id="a2gMcCancel">إلغاء</button>' +
-            '    <button type="button" class="a2g-aos-btn danger" id="a2gMcOk">' + esc(dangerLabel || 'تأكيد الحذف النهائي') + '</button>' +
-            '  </div>' +
-            '</div>';
-          bg.classList.add('open');
-          function close(val) { bg.classList.remove('open'); bg.innerHTML = ''; resolve(val); }
-          bg.querySelector('#a2gMcCancel').onclick = function() { close(false); };
-          bg.querySelector('#a2gMcOk').onclick = function() { close(true); };
-          bg.onclick = function(ev) { if (ev.target === bg) close(false); };
-        });
-      }
-
-      /* ==================== 1. Permanent Blacklist + Custom Ordering Hook ==================== */
-      function hookBlacklistAndCustomOrder() {
-        if (typeof getActiveDataset !== 'function' || getActiveDataset.__a2gV260OrderBlWrapped) return;
-        var origDs = getActiveDataset;
-        var wrapped = function() {
-          var arr = origDs.apply(this, arguments) || [];
-          var hasBL = Object.keys(deletedBL).length > 0;
-          var filtered = hasBL ? arr.filter(function(ch) {
-            if (!ch) return false;
-            var k1 = ch.id ? String(ch.id) : '';
-            var k2 = normKey(ch.name || '');
-            return !(deletedBL[k1] || (k2 && deletedBL[k2]));
-          }) : arr.slice();
-
-          var hasOrder = Object.keys(customOrder).length > 0;
-          if (hasOrder) {
-            filtered.sort(function(a, b) {
-              var ka = normKey((a && a.name) || '');
-              var kb = normKey((b && b.name) || '');
-              var ra = (ka && customOrder[ka] != null) ? Number(customOrder[ka]) : 999999;
-              var rb = (kb && customOrder[kb] != null) ? Number(customOrder[kb]) : 999999;
-              if (ra !== rb) return ra - rb;
-              return 0;
-            });
-          }
-          return filtered;
-        };
-        wrapped.__a2gV260OrderBlWrapped = true;
-        getActiveDataset = wrapped;
-      }
-
-      async function syncOrderAndBlacklistFromCloud() {
-        try {
-          var res = await Promise.all([
-            fbGet(ORDER_PATH).catch(function() { return null; }),
-            fbGet(BLACKLIST_PATH).catch(function() { return null; }),
-            fbGet(ADULT_CFG_PATH).catch(function() { return null; })
-          ]);
-          if (res[0] && typeof res[0] === 'object') {
-            customOrder = res[0];
-            try { localStorage.setItem(ORDER_LS, JSON.stringify(customOrder)); } catch (e) {}
-          }
-          if (res[1] && typeof res[1] === 'object') {
-            deletedBL = res[1];
-            try { localStorage.setItem(BL_LS, JSON.stringify(deletedBL)); } catch (e) {}
-          }
-          if (res[2] && typeof res[2] === 'object') {
-            cacheSnap.adultCfg = {
-              pin: String(res[2].pin || '2026'),
-              showBtn: !!res[2].publicShowBtn
-            };
-            document.body.classList.toggle('a2g-adult-public-allowed', !!cacheSnap.adultCfg.showBtn);
-          }
-          if (typeof applyFilters === 'function') { try { applyFilters(); } catch (e) {} }
-        } catch (e) {}
-      }
-
-      async function saveOrderToCloud() {
-        try { localStorage.setItem(ORDER_LS, JSON.stringify(customOrder)); } catch (e) {}
-        await fbPut(ORDER_PATH, customOrder);
-        if (typeof applyFilters === 'function') { try { applyFilters(); } catch (e) {} }
-      }
-
-      async function addKeysToBlacklistCloud(normKeys) {
-        var changed = false;
-        (normKeys || []).forEach(function(k) {
-          if (k && !deletedBL[k]) { deletedBL[k] = 1; changed = true; }
-        });
-        if (!changed) return;
-        try { localStorage.setItem(BL_LS, JSON.stringify(deletedBL)); } catch (e) {}
-        await fbPut(BLACKLIST_PATH, deletedBL);
-      }
-
-      function clearLocalCachesAll() {
-        ['a2g_pulled_channels_cache_v1', 'a2g_max_pool_v2_cache', 'a2g_max_pool_cache_v1', 'a2g_vod_catalog_cache_v1'].forEach(function(k) {
-          try { localStorage.removeItem(k); } catch (e) {}
-        });
-      }
-
-      async function purgeFromCloudPools(matchFn) {
-        for (var i = 0; i < 2; i++) {
-          var pPath = i === 0 ? POOL_V2_PATH : POOL_V1_PATH;
-          try {
-            var p = await fbGet(pPath);
-            if (p && Array.isArray(p.items)) {
-              var before = p.items.length;
-              var kept = p.items.filter(function(row) {
-                return Array.isArray(row) && row.length >= 3 && !matchFn(String(row[0] || ''), String(row[2] || ''));
-              });
-              if (kept.length !== before) {
-                p.items = kept; p.totalCount = kept.length; p.updatedAt = Date.now();
-                await fbPut(pPath, p);
-              }
-            }
-          } catch (e) {}
-        }
-      }
-
-      /* ==================== 2. Load Full Admin Snapshot (Fast & Bandwidth-Smart) ==================== */
-      async function loadAdminSnapshot() {
-        var rootKeysObj = await fbGetShallowRoot().catch(function() { return {}; });
-        var customKeys = Object.keys(rootKeysObj || {}).filter(function(k) { return k && k.indexOf('__') !== 0; });
-
-        var res = await Promise.all([
-          fbGet(PULLED_PATH).catch(function() { return {}; }),
-          fbGet(VOD_PATH).catch(function() { return {}; }),
-          fbGet(ADULT_PATH).catch(function() { return {}; }),
-          fbGet(ADULT_CFG_PATH).catch(function() { return {}; }),
-          fbGet(VIS_PATH).catch(function() { return {}; }),
-          fbGet(POOL_V2_PATH).catch(function() { return {}; }),
-          fbGet(POOL_V1_PATH).catch(function() { return null; }),
-          fbGet(EMBEDS_PATH).catch(function() { return {}; })
-        ]);
-
-        cacheSnap.pulled = (res[0] && typeof res[0] === 'object') ? res[0] : {};
-        var vRaw = (res[1] && typeof res[1] === 'object') ? res[1] : {};
-        cacheSnap.vod = {
-          movies: (vRaw.movies && typeof vRaw.movies === 'object') ? vRaw.movies : {},
-          series: (vRaw.series && typeof vRaw.series === 'object') ? vRaw.series : {}
-        };
-        var aRaw = (res[2] && typeof res[2] === 'object') ? res[2] : {};
-        cacheSnap.adult = {
-          channels: (aRaw.channels && typeof aRaw.channels === 'object') ? aRaw.channels : {},
-          movies: (aRaw.movies && typeof aRaw.movies === 'object') ? aRaw.movies : {},
-          series: (aRaw.series && typeof aRaw.series === 'object') ? aRaw.series : {}
-        };
-        var acRaw = (res[3] && typeof res[3] === 'object') ? res[3] : {};
-        cacheSnap.adultCfg = { pin: String(acRaw.pin || '2026'), showBtn: !!acRaw.publicShowBtn };
-        cacheSnap.vis = (res[4] && typeof res[4] === 'object') ? res[4] : {};
-        cacheSnap.customSourceKeys = customKeys;
-
-        // Fetch custom source metadata (only small non-system keys)
-        var csMap = {};
-        await Promise.all(customKeys.slice(0, 35).map(async function(k) {
-          try {
-            var val = await fbGet(encodeURIComponent(k));
-            if (val && typeof val === 'object') csMap[k] = val;
-          } catch (e) {}
-        }));
-        cacheSnap.customSources = csMap;
-
-        cacheSnap.sizesKb = {
-          pulled: byteKb(cacheSnap.pulled),
-          vod: byteKb(cacheSnap.vod),
-          adult: byteKb(cacheSnap.adult),
-          poolV2: byteKb(res[5]),
-          poolV1: res[6] ? byteKb(res[6]) : 0,
-          embeds: byteKb(res[7]),
-          customSources: byteKb(csMap)
-        };
-        cacheSnap.loaded = true;
-      }
-
-      /* ==================== 3. Full-Screen Admin OS Shell & Router ==================== */
-      function closeFullScreenAdmin() {
-        var admin = document.getElementById('adminWrapper');
-        document.body.classList.remove('a2g-aos-active');
-        if (admin) {
-          admin.classList.remove('aos-show-native', 'aos-show-tools', 'open');
-          admin.style.display = 'none';
-          admin.querySelectorAll('.panel.open').forEach(function(p) { p.classList.remove('open'); });
-        }
-        currentPage = 'home';
-        if (typeof applyFilters === 'function') { try { applyFilters(); } catch (e) {} }
-      }
-
-      function readAppVer() {
-        var b = document.getElementById('appVersionBadge');
-        if (b && b.textContent) return b.textContent.trim();
-        return 'v2.6.0';
-      }
-
-      function ensureAosShell() {
-        var admin = document.getElementById('adminWrapper');
-        if (!admin) return null;
-        var root = document.getElementById('a2gAosRoot');
-        if (!root) {
-          root = document.createElement('div');
-          root.id = 'a2gAosRoot';
-          root.innerHTML =
-            '<div class="a2g-aos-topbar">' +
-            '  <div class="a2g-aos-topbar-left">' +
-            '    <button type="button" class="a2g-aos-btn blue" id="a2gAosBackBtn" style="display:none;">↩️ الأقسام</button>' +
-            '    <span class="a2g-aos-title" id="a2gAosHeaderTitle">⚙️ مركز إدارة A2G TV</span>' +
-            '    <span class="a2g-aos-ver" id="a2gAosVerBadge">' + esc(readAppVer()) + '</span>' +
-            '  </div>' +
-            '  <div style="display:flex;gap:6px;">' +
-            '    <button type="button" class="a2g-aos-btn sm" id="a2gAosRefreshBtn">🔄 تحديث</button>' +
-            '    <button type="button" class="a2g-aos-btn danger sm" id="a2gAosCloseBtn">✕ إغلاق</button>' +
-            '  </div>' +
-            '</div>' +
-            '<div class="a2g-aos-container" id="a2gAosBody"></div>';
-          admin.insertBefore(root, admin.firstChild);
-
-          root.querySelector('#a2gAosBackBtn').onclick = function() { navigateAos('home'); };
-          root.querySelector('#a2gAosCloseBtn').onclick = closeFullScreenAdmin;
-          root.querySelector('#a2gAosRefreshBtn').onclick = async function() {
-            showToast('⏳ جاري تحديث بيانات السحابة...');
-            await loadAdminSnapshot();
-            renderAosPage();
-            showToast('✅ تم التحديث!');
-          };
-        }
-        return root;
-      }
-
-      function navigateAos(pageId) {
-        currentPage = pageId || 'home';
-        var admin = document.getElementById('adminWrapper');
-        if (admin) {
-          admin.classList.remove('aos-show-native', 'aos-show-tools');
-          admin.querySelectorAll('.panel.open').forEach(function(p) { p.classList.remove('open'); });
-          try { admin.scrollTop = 0; } catch (e) {}
-        }
-        renderAosPage();
-      }
-
-      function renderAosPage() {
-        var root = ensureAosShell();
-        var admin = document.getElementById('adminWrapper');
-        if (!root || !admin) return;
-        var backBtn = root.querySelector('#a2gAosBackBtn');
-        var titleEl = root.querySelector('#a2gAosHeaderTitle');
-        var body = root.querySelector('#a2gAosBody');
-        var verEl = root.querySelector('#a2gAosVerBadge');
-        if (verEl) verEl.textContent = readAppVer();
-
-        backBtn.style.display = currentPage === 'home' ? 'none' : 'inline-flex';
-        var pageTitles = {
-          home: '⚙️ مركز إدارة A2G TV',
-          cloud: '☁️ السحابة والتنظيف والضغط الذكي',
-          sources: '📡 إدارة وحذف المصادر بسهولة',
-          channels: '📺 ترتيب وتعديل وحذف القنوات والأفلام',
-          adult: '🔒 قسم الكبار (+18) المخفي والأمان',
-          updates: '🚀 التحديثات والنسخ الاحتياطية',
-          tools: '🎨 المظهر والمشاهدون والأدوات الإضافية'
-        };
-        titleEl.textContent = pageTitles[currentPage] || pageTitles.home;
-
-        if (currentPage === 'home') { renderHomeHub(body); return; }
-        if (currentPage === 'cloud') { renderCloudPage(body); return; }
-        if (currentPage === 'sources') { renderSourcesPage(body); return; }
-        if (currentPage === 'channels') { renderChannelsEditorPage(body); return; }
-        if (currentPage === 'adult') { renderAdultAdminPage(body); return; }
-        if (currentPage === 'updates') { renderUpdatesWrapperPage(body, admin); return; }
-        if (currentPage === 'tools') { renderToolsWrapperPage(body, admin); return; }
-      }
-
-      /* ==================== PAGE 0: CLEAN 6-TILE HOME HUB ==================== */
-      function renderHomeHub(body) {
-        var chCnt = Object.keys(cacheSnap.pulled).length;
-        var mvCnt = Object.keys(cacheSnap.vod.movies).length;
-        var srCnt = Object.keys(cacheSnap.vod.series).length;
-        var avCnt = Object.keys(cacheSnap.adult.channels).length + Object.keys(cacheSnap.adult.movies).length + Object.keys(cacheSnap.adult.series).length;
-        var srcCnt = cacheSnap.customSourceKeys.length;
-        var totalKb = Math.round((
-          (cacheSnap.sizesKb.pulled || 0) + (cacheSnap.sizesKb.vod || 0) + (cacheSnap.sizesKb.adult || 0) +
-          (cacheSnap.sizesKb.poolV2 || 0) + (cacheSnap.sizesKb.poolV1 || 0) + (cacheSnap.sizesKb.customSources || 0)
-        ) * 10) / 10;
-
-        body.innerHTML =
-          '<div class="a2g-aos-hero">' +
-          '  <div><div style="font-size:14px;font-weight:900;color:#fde047;">مرحباً بك في لوحة التحكم المنظّمة (شاشة كاملة)</div>' +
-          '  <div style="font-size:11.5px;color:#cbd5e1;margin-top:2px;">اختر أي قسم لتفتح صفحته كاملة بوضوح وبدون زحمة • كل حذف هنا يمسح فعلياً من السحابة ويخفّف حجمها.</div></div>' +
-          '  <span class="a2g-aos-ver">حجم السحابة النشط: ' + (cacheSnap.loaded ? (totalKb + ' KB') : 'جاري الحساب...') + '</span>' +
-          '</div>' +
-          '<div class="a2g-aos-tiles">' +
-          '  <div class="a2g-aos-tile t-cloud" data-go="cloud">' +
-          '    <div class="a2g-aos-tile-ico">☁️</div>' +
-          '    <div class="a2g-aos-tile-name">السحابة والتنظيف الذكي</div>' +
-          '    <div class="a2g-aos-tile-desc">قياس حجم Firebase، مسح الأقسام الثقيلة نهائياً، ضغط السحابة، والمزامنة المباشرة.</div>' +
-          '    <div class="a2g-aos-tile-stat">' + totalKb + ' KB في السحابة</div>' +
-          '  </div>' +
-          '  <div class="a2g-aos-tile t-sources" data-go="sources">' +
-          '    <div class="a2g-aos-tile-ico">📡</div>' +
-          '    <div class="a2g-aos-tile-name">إدارة وحذف المصادر</div>' +
-          '    <div class="a2g-aos-tile-desc">حذف أي مصدر (M3U أو رابط أو مستودع GitHub) مع كل قنواته من السحابة بضغطة واحدة.</div>' +
-          '    <div class="a2g-aos-tile-stat">' + srcCnt + ' مصدر مخصّص</div>' +
-          '  </div>' +
-          '  <div class="a2g-aos-tile t-channels" data-go="channels">' +
-          '    <div class="a2g-aos-tile-ico">📺</div>' +
-          '    <div class="a2g-aos-tile-name">ترتيب وتعديل وحذف المحتوى</div>' +
-          '    <div class="a2g-aos-tile-desc">تثبيت وترتيب القنوات للأعلى/الأسفل، تعديل الاسم والقسم، وحذف القنوات والأفلام نهائياً.</div>' +
-          '    <div class="a2g-aos-tile-stat">' + chCnt + ' قناة • ' + mvCnt + ' فيلم • ' + srCnt + ' مسلسل</div>' +
-          '  </div>' +
-          '  <div class="a2g-aos-tile t-adult" data-go="adult">' +
-          '    <div class="a2g-aos-tile-ico">🔒</div>' +
-          '    <div class="a2g-aos-tile-name">قسم الكبار (+18) المخفي</div>' +
-          '    <div class="a2g-aos-tile-desc">مخفي تماماً عن الشاشة الرئيسية والجميع — الدخول والمشاهدة وتغيير الرمز والإدارة من هنا فقط.</div>' +
-          '    <div class="a2g-aos-tile-stat" style="color:#fca5a5;">' + avCnt + ' عنصر • رمز: ' + esc(cacheSnap.adultCfg.pin) + '</div>' +
-          '  </div>' +
-          '  <div class="a2g-aos-tile" data-go="updates">' +
-          '    <div class="a2g-aos-tile-ico">🚀</div>' +
-          '    <div class="a2g-aos-tile-name">التحديثات والنسخ الاحتياطية</div>' +
-          '    <div class="a2g-aos-tile-desc">تطبيق باتشات JSON، نشر التحديثات للسحابة، التراجع لنسخة سابقة، وفحص سلامة الميزات.</div>' +
-          '    <div class="a2g-aos-tile-stat">' + esc(readAppVer()) + '</div>' +
-          '  </div>' +
-          '  <div class="a2g-aos-tile" data-go="tools">' +
-          '    <div class="a2g-aos-tile-ico">🎨</div>' +
-          '    <div class="a2g-aos-tile-name">المظهر والأجهزة والأدوات</div>' +
-          '    <div class="a2g-aos-tile-desc">الثيمات، الاشتراكات والأجهزة، المشاهدون، الدول، وتصدير M3U و AppCreator24.</div>' +
-          '    <div class="a2g-aos-tile-stat">أدوات مساعدة</div>' +
-          '  </div>' +
-          '</div>';
-
-        body.querySelectorAll('.a2g-aos-tile').forEach(function(tile) {
-          tile.onclick = function() { navigateAos(tile.dataset.go); };
-        });
-      }
-
-      /* ==================== PAGE 1: CLOUD STORAGE, SMART PURGE & SYNC ==================== */
-      function renderCloudPage(body) {
-        var sz = cacheSnap.sizesKb;
-        var blCount = Object.keys(deletedBL).length;
-        var hiddenItemsCnt = Object.keys((cacheSnap.vis && cacheSnap.vis.hiddenItems) || {}).length;
-
-        body.innerHTML =
-          '<div class="a2g-aos-card">' +
-          '  <h3><span>📊 حجم بياناتك الفعلي على السحابة (Firebase)</span><button type="button" class="a2g-aos-btn primary sm" id="a2gCloudSmartOptimize">⚡ تنظيف وضغط السحابة الذكي</button></h3>' +
-          '  <div class="a2g-aos-stats-row">' +
-          '    <div class="a2g-aos-stat-box"><div class="k">📺 القنوات المسحوبة</div><div class="v">' + Object.keys(cacheSnap.pulled).length + '</div><div class="s">' + (sz.pulled || 0) + ' KB</div></div>' +
-          '    <div class="a2g-aos-stat-box"><div class="k">🎬 الأفلام والمسلسلات</div><div class="v">' + (Object.keys(cacheSnap.vod.movies).length + Object.keys(cacheSnap.vod.series).length) + '</div><div class="s">' + (sz.vod || 0) + ' KB</div></div>' +
-          '    <div class="a2g-aos-stat-box"><div class="k">📦 المجمع السحابي v2</div><div class="v">' + (sz.poolV2 || 0) + ' KB</div><div class="s">القديم v1: ' + (sz.poolV1 || 0) + ' KB</div></div>' +
-          '    <div class="a2g-aos-stat-box"><div class="k">🔞 خزنة +18</div><div class="v">' + (Object.keys(cacheSnap.adult.channels).length + Object.keys(cacheSnap.adult.movies).length + Object.keys(cacheSnap.adult.series).length) + '</div><div class="s">' + (sz.adult || 0) + ' KB</div></div>' +
-          '    <div class="a2g-aos-stat-box"><div class="k">🚫 قائمة المنع (لا تعود)</div><div class="v">' + blCount + '</div><div class="s">تمنع عودة المحذوف</div></div>' +
-          '  </div>' +
-          '  <div style="font-size:11.5px;color:#94a3b8;line-height:1.6;">💡 <b>الفرق الذكي:</b> أي حذف تنفّذه من هنا يمسح الملفات فعلياً من Firebase ويقلّل الحجم بالكيلوبايت، ويسجّل رمزاً صغيراً فقط في قائمة المنع حتى لا تعود القناة المحذوفة عند المزامنة.</div>' +
-          '</div>' +
-          '<div class="a2g-aos-card">' +
-          '  <h3>🧹 مسح أقسام كاملة نهائياً من السحابة لتخفيف الحمل</h3>' +
-          '  <div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '    <button type="button" class="a2g-aos-btn danger" data-wipe="movies">🗑️ مسح كل الأفلام من السحابة</button>' +
-          '    <button type="button" class="a2g-aos-btn danger" data-wipe="series">🗑️ مسح كل المسلسلات من السحابة</button>' +
-          '    <button type="button" class="a2g-aos-btn danger" data-wipe="pools">🗑️ مسح المجمع السحابي (v1 + v2)</button>' +
-          '    <button type="button" class="a2g-aos-btn danger" data-wipe="pulled">🗑️ مسح كل القنوات المسحوبة</button>' +
-          '    <button type="button" class="a2g-aos-btn amber" id="a2gConvertHiddenToDel">🔥 تحويل المخفي (' + hiddenItemsCnt + ') إلى حذف نهائي</button>' +
-          '    <button type="button" class="a2g-aos-btn" id="a2gClearBLBtn">♻️ تصفير قائمة المنع (' + blCount + ')</button>' +
-          '  </div>' +
-          '</div>' +
-          '<div class="a2g-aos-card">' +
-          '  <h3>☁️ المزامنة والرفع السحابي المباشر</h3>' +
-          '  <div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '    <button type="button" class="a2g-aos-btn primary" id="a2gCloudSyncNow">🔄 سحب أحدث نسخة من السحابة الآن</button>' +
-          '    <button type="button" class="a2g-aos-btn blue" id="a2gOpenNativeCloudPanel">⚙️ فتح لوحة Firebase الأصلية (الرابط والمزامنة)</button>' +
-          '  </div>' +
-          '</div>';
-
-        body.querySelector('#a2gCloudSmartOptimize').onclick = async function() {
-          var ok = await aosConfirm('⚡ تنظيف وضغط السحابة الذكي', 'سيتم حذف المجمع القديم (v1) غير المستخدم، ومسح مباريات اليوم المنتهية الصلاحية، وإزالة أي قنوات مكررة أو بروابط فارغة من السحابة لتسريع التطبيق.\nهل تريد المتابعة؟', '⚡ ابدأ الضغط والتنظيف');
-          if (!ok) return;
-          showToast('⏳ جاري تنظيف وضغط السحابة...');
-          try {
-            var freedActions = [];
-            // 1. Delete legacy obsolete pool v1
-            await fbDelete(POOL_V1_PATH).catch(function() {});
-            freedActions.push('حذف المجمع القديم v1');
-            // 2. Clean expired live match embeds
-            var em = (await fbGet(EMBEDS_PATH)) || {};
-            var now = Date.now();
-            var keptEm = {};
-            var expCnt = 0;
-            Object.keys(em).forEach(function(k) {
-              if (em[k] && (!em[k].expiresAt || Number(em[k].expiresAt) > now)) keptEm[k] = em[k];
-              else expCnt++;
-            });
-            if (expCnt > 0) {
-              await fbPut(EMBEDS_PATH, keptEm);
-              freedActions.push('مسح ' + expCnt + ' مباراة منتهية');
-            }
-            // 3. Deduplicate & drop broken/blacklisted channels in pulled
-            var pulled = (await fbGet(PULLED_PATH)) || {};
-            var cleanPulled = {};
-            var seenN = {};
-            var dropped = 0;
-            Object.keys(pulled).forEach(function(k) {
-              var ch = pulled[k];
-              var nk = normKey((ch && ch.name) || '');
-              if (!ch || !ch.url || !nk || deletedBL[nk] || seenN[nk]) { dropped++; return; }
-              seenN[nk] = true;
-              cleanPulled[k] = ch;
-            });
-            if (dropped > 0) {
-              await fbPut(PULLED_PATH, cleanPulled);
-              freedActions.push('تنظيف ' + dropped + ' قناة مكررة/تالفة');
-            }
-            clearLocalCachesAll();
-            await loadAdminSnapshot();
-            renderAosPage();
-            showToast('✅ تم ضغط السحابة: ' + freedActions.join(' • '));
-          } catch (e) {
-            showToast('❌ خطأ: ' + e.message, true);
-          }
-        };
-
-        body.querySelectorAll('[data-wipe]').forEach(function(btn) {
-          btn.onclick = async function() {
-            var w = btn.dataset.wipe;
-            var ok = await aosConfirm('🗑️ تأكيد المسح النهائي من السحابة', 'سيتم حذف هذا المحتوى نهائياً من Firebase ولن يثقل السحابة بعد الآن. هل أنت متأكد؟', '🗑️ امسح نهائياً');
-            if (!ok) return;
-            try {
-              var now = Date.now();
-              if (w === 'movies') {
-                var v = (await fbGet(VOD_PATH)) || {}; v.movies = {}; v.updatedAt = now;
-                await fbPut(VOD_PATH, v);
-              } else if (w === 'series') {
-                var v2 = (await fbGet(VOD_PATH)) || {}; v2.series = {}; v2.updatedAt = now;
-                await fbPut(VOD_PATH, v2);
-              } else if (w === 'pools') {
-                await fbDelete(POOL_V2_PATH).catch(function() {});
-                await fbDelete(POOL_V1_PATH).catch(function() {});
-              } else if (w === 'pulled') {
-                await fbPut(PULLED_PATH, {});
-                await fbDelete(POOL_V2_PATH).catch(function() {});
-                await fbDelete(POOL_V1_PATH).catch(function() {});
-              }
-              clearLocalCachesAll();
-              await loadAdminSnapshot();
-              renderAosPage();
-              showToast('✅ تم المسح النهائي وتخفيف السحابة!');
-            } catch (e) { showToast('❌ ' + e.message, true); }
-          };
-        });
-
-        body.querySelector('#a2gConvertHiddenToDel').onclick = async function() {
-          var hi = (cacheSnap.vis && cacheSnap.vis.hiddenItems) || {};
-          var keys = Object.keys(hi).filter(function(k) { return !!hi[k]; });
-          if (!keys.length) { showToast('ℹ️ لا توجد عناصر مخفية لتحويلها إلى حذف.'); return; }
-          var ok = await aosConfirm('🔥 تحويل المخفي إلى حذف نهائي', 'سيتم حذف الـ ' + keys.length + ' عنصر المخفي فعلياً من السحابة وتفريغ قائمة الإخفاء لتخفيف حجم Firebase.', '🔥 احذفها نهائياً');
-          if (!ok) return;
-          try {
-            var pulled = Object.assign({}, cacheSnap.pulled);
-            var vod = { movies: Object.assign({}, cacheSnap.vod.movies), series: Object.assign({}, cacheSnap.vod.series) };
-            var delNorms = [];
-            keys.forEach(function(hk) {
-              var parts = hk.split(':');
-              var pref = parts[0], val = parts.slice(1).join(':');
-              if (pref === 'ch') {
-                delete pulled[val];
-                delNorms.push(normKey(val));
-                Object.keys(pulled).forEach(function(pk) { if (normKey((pulled[pk] && pulled[pk].name) || '') === normKey(val)) delete pulled[pk]; });
-              } else if (pref === 'mv') {
-                delete vod.movies[val];
-                Object.keys(vod.movies).forEach(function(mk) { if (normKey((vod.movies[mk] && vod.movies[mk].title) || '') === normKey(val)) delete vod.movies[mk]; });
-              } else if (pref === 'sr') {
-                delete vod.series[val];
-                Object.keys(vod.series).forEach(function(sk) { if (normKey((vod.series[sk] && vod.series[sk].title) || '') === normKey(val)) delete vod.series[sk]; });
-              }
-            });
-            await fbPut(PULLED_PATH, pulled);
-            await fbPut(VOD_PATH, { movies: vod.movies, series: vod.series, updatedAt: Date.now() });
-            if (delNorms.length) {
-              await addKeysToBlacklistCloud(delNorms);
-              await purgeFromCloudPools(function(nm) { return delNorms.indexOf(normKey(nm)) !== -1; });
-            }
-            var newVis = Object.assign({}, cacheSnap.vis, { hiddenItems: {}, updatedAt: Date.now() });
-            await fbPut(VIS_PATH, newVis);
-            clearLocalCachesAll();
-            await loadAdminSnapshot();
-            renderAosPage();
-            showToast('✅ تم حذف كل العناصر المخفية نهائياً من السحابة!');
-          } catch (e) { showToast('❌ ' + e.message, true); }
-        };
-
-        body.querySelector('#a2gClearBLBtn').onclick = async function() {
-          var ok = await aosConfirm('♻️ تصفير قائمة المنع', 'سيسمح ذلك بعودة القنوات المدمجة التي حذفتها سابقاً إن تم سحبها مجدداً.', 'تصفير');
-          if (!ok) return;
-          deletedBL = {};
-          try { localStorage.removeItem(BL_LS); } catch (e) {}
-          await fbPut(BLACKLIST_PATH, {});
-          renderAosPage();
-          showToast('✅ تم تصفير قائمة المنع.');
-        };
-
-        body.querySelector('#a2gCloudSyncNow').onclick = async function() {
-          clearLocalCachesAll();
-          await loadAdminSnapshot();
-          if (typeof syncCloudSources === 'function') { try { syncCloudSources(); } catch (e) {} }
-          renderAosPage();
-          showToast('✅ تمت المزامنة المباشرة مع السحابة!');
-        };
-
-        body.querySelector('#a2gOpenNativeCloudPanel').onclick = function() {
-          var admin = document.getElementById('adminWrapper');
-          admin.classList.add('aos-show-native');
-          var cloudBtn = Array.from(admin.querySelectorAll('.toolbar button')).find(function(b) { return /مزامنة|رفع.*اونلاين|firebase/i.test(b.textContent || ''); });
-          if (cloudBtn) cloudBtn.click();
-        };
-      }
-
-      /* ==================== PAGE 2: EASY SOURCE MANAGER & 1-CLICK DELETE ==================== */
-      function renderSourcesPage(body) {
-        // Group pulled channels by sourceHost (GitHub repo or domain)
-        var hostGroups = {};
-        Object.keys(cacheSnap.pulled).forEach(function(k) {
-          var ch = cacheSnap.pulled[k];
-          if (!ch) return;
-          var h = String(ch.sourceHost || 'مصدر غير محدد').trim();
-          if (!hostGroups[h]) hostGroups[h] = { host: h, keys: [], norms: [] };
-          hostGroups[h].keys.push(k);
-          hostGroups[h].norms.push(normKey(ch.name || ''));
-        });
-        var hostArr = Object.values(hostGroups).sort(function(a, b) { return b.keys.length - a.keys.length; });
-
-        body.innerHTML =
-          '<div class="a2g-aos-card">' +
-          '  <h3><span>📡 المصادر السحابية المضافة (قوائم M3U وروابطك — ' + cacheSnap.customSourceKeys.length + ')</span>' +
-          '  <button type="button" class="a2g-aos-btn primary sm" id="a2gOpenAddSrcNative">+ إضافة مصدر جديد</button></h3>' +
-          '  <div class="a2g-aos-list" id="a2gAosCustomSrcList"></div>' +
-          '</div>' +
-          '<div class="a2g-aos-card">' +
-          '  <h3>🐙 مصادر القنوات المسحوبة حسب المستودع/الموقع (' + hostArr.length + ' مصدر)</h3>' +
-          '  <div style="font-size:11px;color:#94a3b8;margin-bottom:8px;">يمكنك حذف أي مستودع GitHub أو موقع مع كل القنوات التي جاءت منه بضغطة واحدة لتخفيف السحابة.</div>' +
-          '  <div class="a2g-aos-list" id="a2gAosHostSrcList"></div>' +
-          '</div>';
-
-        body.querySelector('#a2gOpenAddSrcNative').onclick = function() {
-          var admin = document.getElementById('adminWrapper');
-          admin.classList.add('aos-show-native');
-          var addBtn = Array.from(admin.querySelectorAll('.toolbar button')).find(function(b) { return /إضافة\s*المصادر|add\s*source/i.test(b.textContent || ''); });
-          if (addBtn) addBtn.click();
-        };
-
-        var csList = body.querySelector('#a2gAosCustomSrcList');
-        if (!cacheSnap.customSourceKeys.length) {
-          csList.innerHTML = '<div style="color:#94a3b8;font-size:12px;padding:10px;text-align:center;">لا توجد مصادر مخصصة حالياً في السحابة.</div>';
-        } else {
-          cacheSnap.customSourceKeys.forEach(function(key) {
-            var val = cacheSnap.customSources[key] || {};
-            var dispName = String(val.name || val.title || val.category || key);
-            var subInfo = (val.category ? ('قسم: ' + val.category + ' • ') : '') + (val.url ? String(val.url).slice(0, 55) : ('المفتاح: ' + key)) + ' • ' + byteKb(val) + ' KB';
-            var row = document.createElement('div');
-            row.className = 'a2g-aos-row';
-            row.innerHTML =
-              '<div class="a2g-aos-row-info"><div style="min-width:0;"><div class="a2g-aos-row-name">☁️ ' + esc(dispName) + '</div><div class="a2g-aos-row-sub" style="direction:ltr;text-align:right;">' + esc(subInfo) + '</div></div></div>' +
-              '<div class="a2g-aos-row-acts"><button type="button" class="a2g-aos-btn danger sm">🗑️ حذف المصدر نهائياً</button></div>';
-            row.querySelector('button').onclick = async function() {
-              var ok = await aosConfirm('🗑️ حذف المصدر من السحابة', 'هل تريد حذف المصدر «' + dispName + '» نهائياً من Firebase؟\nسيختفي من جميع الأجهزة فوراً.', '🗑️ نعم، احذف المصدر');
-              if (!ok) return;
-              try {
-                await fbDelete(encodeURIComponent(key));
-                clearLocalCachesAll();
-                await loadAdminSnapshot();
-                renderAosPage();
-                if (typeof syncCloudSources === 'function') { try { syncCloudSources(); } catch (e) {} }
-                showToast('✅ تم حذف المصدر «' + dispName + '» نهائياً من السحابة!');
-              } catch (e) { showToast('❌ فشل الحذف: ' + e.message, true); }
-            };
-            csList.appendChild(row);
-          });
-        }
-
-        var hList = body.querySelector('#a2gAosHostSrcList');
-        if (!hostArr.length) {
-          hList.innerHTML = '<div style="color:#94a3b8;font-size:12px;padding:10px;text-align:center;">لا توجد قنوات مسحوبة من مصادر خارجية حالياً.</div>';
-        } else {
-          hostArr.slice(0, 60).forEach(function(hg) {
-            var row = document.createElement('div');
-            row.className = 'a2g-aos-row';
-            row.innerHTML =
-              '<div class="a2g-aos-row-info"><div style="min-width:0;"><div class="a2g-aos-row-name" style="direction:ltr;text-align:right;">' + esc(hg.host) + '</div><div class="a2g-aos-row-sub">عدد القنوات من هذا المصدر: ' + hg.keys.length + '</div></div></div>' +
-              '<div class="a2g-aos-row-acts"><button type="button" class="a2g-aos-btn danger sm">🗑️ حذف المصدر وقنواته (' + hg.keys.length + ')</button></div>';
-            row.querySelector('button').onclick = async function() {
-              var ok = await aosConfirm('🗑️ حذف مصدر وقنواته', 'سيتم حذف ' + hg.keys.length + ' قناة قادمة من «' + hg.host + '» نهائياً من السحابة والمجمع السحابي.', '🗑️ حذف الكل');
-              if (!ok) return;
-              try {
-                var pulled = Object.assign({}, cacheSnap.pulled);
-                hg.keys.forEach(function(k) { delete pulled[k]; });
-                await fbPut(PULLED_PATH, pulled);
-                await purgeFromCloudPools(function(nm) { return hg.norms.indexOf(normKey(nm)) !== -1; });
-                await addKeysToBlacklistCloud(hg.norms);
-                clearLocalCachesAll();
-                await loadAdminSnapshot();
-                renderAosPage();
-                showToast('✅ تم حذف المصدر «' + hg.host + '» مع كل قنواته من السحابة!');
-              } catch (e) { showToast('❌ ' + e.message, true); }
-            };
-            hList.appendChild(row);
-          });
-        }
-      }
-
-      /* ==================== PAGE 3: CHANNEL / MOVIE / SERIES ORDER, EDIT & DELETE ==================== */
-      function openEditChannelModal(chObj, fbKey) {
-        var bg = ensureModalBg();
-        var srcs = Array.isArray(chObj.sources) && chObj.sources.length ? chObj.sources.slice() : (chObj.url ? [{ name: 'مصدر 1', url: chObj.url }] : []);
-        var curRank = customOrder[normKey(chObj.name || '')] || '';
-
-        bg.innerHTML =
-          '<div class="a2g-aos-modal">' +
-          '  <h4>✏️ تعديل القناة وترتيبها</h4>' +
-          '  <label class="a2g-aos-fld">اسم القناة:<input type="text" id="a2gEdName" value="' + esc(chObj.name || '') + '"></label>' +
-          '  <label class="a2g-aos-fld">القسم:<select id="a2gEdCat">' +
-          '    <option value="⚽ رياضة Sports">⚽ رياضة Sports</option>' +
-          '    <option value="🌍 قنوات عربية">🌍 قنوات عربية</option>' +
-          '    <option value="🇮🇶 العراق">🇮🇶 العراق</option>' +
-          '    <option value="🇩🇪 ألمانيا">🇩🇪 ألمانيا</option>' +
-          '    <option value="📰 أخبار عربية">📰 أخبار عربية</option>' +
-          '    <option value="🧒 أطفال Kids">🧒 أطفال Kids</option>' +
-          '    <option value="🎬 أفلام ومسلسلات">🎬 أفلام ومسلسلات</option>' +
-          '    <option value="🌍 قنوات عامة">🌍 قنوات عامة</option>' +
-          '  </select></label>' +
-          '  <label class="a2g-aos-fld">رقم الترتيب (1 = أول قناة، اتركه فارغاً للترتيب التلقائي):<input type="number" min="1" max="999" id="a2gEdRank" value="' + esc(curRank) + '"></label>' +
-          '  <label class="a2g-aos-fld">رابط الشعار (اختياري):<input type="text" id="a2gEdLogo" style="direction:ltr;" value="' + esc(chObj.logo || '') + '"></label>' +
-          '  <div style="font-size:11.5px;color:#94a3b8;font-weight:700;margin-bottom:5px;">روابط البث داخل هذه القناة (' + srcs.length + '):</div>' +
-          '  <div id="a2gEdSrcsBox" style="display:flex;flex-direction:column;gap:5px;margin-bottom:12px;"></div>' +
-          '  <div style="display:flex;gap:8px;justify-content:flex-end;">' +
-          '    <button type="button" class="a2g-aos-btn" id="a2gEdCancel">إلغاء</button>' +
-          '    <button type="button" class="a2g-aos-btn primary" id="a2gEdSave">💾 حفظ التعديلات للسحابة</button>' +
-          '  </div>' +
-          '</div>';
-
-        var catSel = bg.querySelector('#a2gEdCat');
-        if (chObj.category) {
-          var matched = Array.from(catSel.options).some(function(o) { return o.value === chObj.category; });
-          if (!matched) {
-            var co = document.createElement('option');
-            co.value = chObj.category; co.textContent = chObj.category;
-            catSel.insertBefore(co, catSel.firstChild);
-          }
-          catSel.value = chObj.category;
-        }
-
-        function renderSrcRows() {
-          var sb = bg.querySelector('#a2gEdSrcsBox');
-          sb.innerHTML = '';
-          srcs.forEach(function(s, idx) {
-            var r = document.createElement('div');
-            r.style.cssText = 'display:flex;gap:5px;align-items:center;';
-            r.innerHTML = '<input type="text" value="' + esc(s.url || '') + '" style="flex:1;background:#020617;color:#93c5fd;border:1px solid #334155;border-radius:7px;padding:5px 7px;font-size:11px;direction:ltr;">' +
-              '<button type="button" class="a2g-aos-btn danger sm">✕</button>';
-            r.querySelector('input').oninput = function() { srcs[idx].url = this.value.trim(); };
-            r.querySelector('button').onclick = function() { srcs.splice(idx, 1); renderSrcRows(); };
-            sb.appendChild(r);
-          });
-        }
-        renderSrcRows();
-        bg.classList.add('open');
-
-        bg.querySelector('#a2gEdCancel').onclick = function() { bg.classList.remove('open'); bg.innerHTML = ''; };
-        bg.querySelector('#a2gEdSave').onclick = async function() {
-          var newName = String(bg.querySelector('#a2gEdName').value || '').trim();
-          var newCat = String(catSel.value || '⚽ رياضة Sports');
-          var newLogo = String(bg.querySelector('#a2gEdLogo').value || '').trim();
-          var rankRaw = String(bg.querySelector('#a2gEdRank').value || '').trim();
-          var cleanSrcs = srcs.filter(function(s) { return s && s.url && /^https?:\/\//i.test(s.url); });
-          if (!newName || !cleanSrcs.length) { showToast('⚠️ يجب إدخال اسم ورابط بث واحد على الأقل.', true); return; }
-
-          try {
-            var pulled = Object.assign({}, cacheSnap.pulled);
-            var keyToUse = fbKey || ('pc_' + normKey(newName).slice(0, 12));
-            pulled[keyToUse] = Object.assign({}, chObj, {
-              id: keyToUse,
-              name: newName,
-              category: newCat,
-              logo: newLogo,
-              url: cleanSrcs[0].url,
-              sources: cleanSrcs.map(function(s, i) { return { name: 'مصدر ' + (i + 1), url: s.url, verified: true }; }),
-              isPulledChannel: true,
-              addedAt: Date.now()
-            });
-            await fbPut(PULLED_PATH, pulled);
-
-            var nk = normKey(newName);
-            if (rankRaw && parseInt(rankRaw, 10) > 0) customOrder[nk] = parseInt(rankRaw, 10);
-            else delete customOrder[nk];
-            await saveOrderToCloud();
-
-            clearLocalCachesAll();
-            bg.classList.remove('open'); bg.innerHTML = '';
-            await loadAdminSnapshot();
-            renderAosPage();
-            showToast('✅ تم حفظ التعديل والترتيب في السحابة!');
-          } catch (e) { showToast('❌ ' + e.message, true); }
-        };
-      }
-
-      function renderChannelsEditorPage(body) {
-        var mvCnt = Object.keys(cacheSnap.vod.movies).length;
-        var srCnt = Object.keys(cacheSnap.vod.series).length;
-        var chCnt = Object.keys(cacheSnap.pulled).length;
-
-        body.innerHTML =
-          '<div class="a2g-aos-toolbar">' +
-          '  <button type="button" class="a2g-aos-btn ' + (chSubTab === 'channels' ? 'amber' : '') + '" data-cst="channels">📺 القنوات (' + chCnt + ')</button>' +
-          '  <button type="button" class="a2g-aos-btn ' + (chSubTab === 'movies' ? 'amber' : '') + '" data-cst="movies">🎬 الأفلام (' + mvCnt + ')</button>' +
-          '  <button type="button" class="a2g-aos-btn ' + (chSubTab === 'series' ? 'amber' : '') + '" data-cst="series">🎞️ المسلسلات (' + srCnt + ')</button>' +
-          '</div>' +
-          '<div class="a2g-aos-card">' +
-          '  <div class="a2g-aos-toolbar" id="a2gChEdFilterBar"></div>' +
-          '  <div class="a2g-aos-list" id="a2gChEdList"></div>' +
-          '</div>';
-
-        body.querySelectorAll('[data-cst]').forEach(function(b) {
-          b.onclick = function() { chSubTab = b.dataset.cst; chSelected = {}; chSearch = ''; renderChannelsEditorPage(body); };
-        });
-
-        var fBar = body.querySelector('#a2gChEdFilterBar');
-        var listBox = body.querySelector('#a2gChEdList');
-
-        var sourceMap = chSubTab === 'channels' ? cacheSnap.pulled : (chSubTab === 'movies' ? cacheSnap.vod.movies : cacheSnap.vod.series);
-        var items = Object.keys(sourceMap).map(function(k) { return { key: k, obj: sourceMap[k] }; }).filter(function(x) { return x.obj && typeof x.obj === 'object'; });
-
-        if (chSubTab === 'channels') {
-          items.sort(function(a, b) {
-            var ra = customOrder[normKey(a.obj.name || '')] || 999999;
-            var rb = customOrder[normKey(b.obj.name || '')] || 999999;
-            if (ra !== rb) return ra - rb;
-            return String(a.obj.name || '').localeCompare(String(b.obj.name || ''));
-          });
-        }
-
-        var catHtml = '';
-        if (chSubTab === 'channels') {
-          var cats = {};
-          items.forEach(function(it) { if (it.obj.category) cats[it.obj.category] = true; });
-          catHtml = '<select id="a2gChCatSel" class="a2g-aos-sel"><option value="all">كل الأقسام</option>' +
-            Object.keys(cats).sort().map(function(c) { return '<option value="' + esc(c) + '"' + (chCatFilter === c ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') +
-            '</select>';
-        }
-
-        fBar.innerHTML =
-          catHtml +
-          '<input type="text" id="a2gChSearchIn" class="a2g-aos-in" value="' + esc(chSearch) + '" placeholder="بحث بالاسم...">' +
-          '<button type="button" class="a2g-aos-btn danger sm" id="a2gChDelSelected">🗑️ حذف المحدد نهائياً من السحابة</button>';
-
-        var sIn = fBar.querySelector('#a2gChSearchIn');
-        sIn.oninput = function() { chSearch = this.value; drawChList(); };
-        var cSel = fBar.querySelector('#a2gChCatSel');
-        if (cSel) cSel.onchange = function() { chCatFilter = this.value; chSelected = {}; drawChList(); };
-
-        fBar.querySelector('#a2gChDelSelected').onclick = async function() {
-          var keys = Object.keys(chSelected).filter(function(k) { return !!chSelected[k]; });
-          if (!keys.length) { showToast('⚠️ حدّد عنصراً واحداً على الأقل أولاً.', true); return; }
-          var ok = await aosConfirm('🗑️ حذف نهائي من السحابة', 'حذف ' + keys.length + ' عنصر نهائياً من Firebase؟ (سيخفّف حجم السحابة ويختفي من كل الأجهزة).', '🗑️ حذف ' + keys.length + ' عنصر');
-          if (!ok) return;
-          try {
-            if (chSubTab === 'channels') {
-              var pulled = Object.assign({}, cacheSnap.pulled);
-              var norms = [];
-              keys.forEach(function(k) { if (pulled[k]) { norms.push(normKey(pulled[k].name || '')); delete pulled[k]; } });
-              await fbPut(PULLED_PATH, pulled);
-              await purgeFromCloudPools(function(nm) { return norms.indexOf(normKey(nm)) !== -1; });
-              await addKeysToBlacklistCloud(norms);
-            } else {
-              var vod = { movies: Object.assign({}, cacheSnap.vod.movies), series: Object.assign({}, cacheSnap.vod.series), updatedAt: Date.now() };
-              keys.forEach(function(k) { delete vod[chSubTab][k]; });
-              await fbPut(VOD_PATH, vod);
-            }
-            chSelected = {};
-            clearLocalCachesAll();
-            await loadAdminSnapshot();
-            renderAosPage();
-            showToast('✅ تم حذف ' + keys.length + ' عنصر نهائياً من السحابة!');
-          } catch (e) { showToast('❌ ' + e.message, true); }
-        };
-
-        function drawChList() {
-          var q = String(chSearch || '').toLowerCase().trim();
-          var filtered = items.filter(function(it) {
-            var nm = String(it.obj.name || it.obj.title || '');
-            if (chSubTab === 'channels' && chCatFilter !== 'all' && String(it.obj.category || '') !== chCatFilter) return false;
-            if (q && nm.toLowerCase().indexOf(q) === -1) return false;
-            return true;
-          });
-
-          if (!filtered.length) {
-            listBox.innerHTML = '<div style="color:#94a3b8;text-align:center;padding:18px;font-size:12px;">لا توجد عناصر مطابقة.</div>';
-            return;
-          }
-          listBox.innerHTML = '';
-          filtered.slice(0, 120).forEach(function(it, idx) {
-            var nm = String(it.obj.name || it.obj.title || it.key);
-            var nk = normKey(nm);
-            var rank = customOrder[nk];
-            var sub = chSubTab === 'channels'
-              ? ((it.obj.category || 'عام') + ' • ' + ((it.obj.sources && it.obj.sources.length) || 1) + ' مصدر')
-              : (chSubTab === 'series' ? ((it.obj.totalEpisodes || 0) + ' حلقة') : (it.obj.langTag || ''));
-
-            var row = document.createElement('div');
-            row.className = 'a2g-aos-row' + (rank ? ' pinned' : '');
-            var left = document.createElement('label');
-            left.className = 'a2g-aos-row-info';
-            left.style.cursor = 'pointer';
-            var chk = document.createElement('input');
-            chk.type = 'checkbox';
-            chk.checked = !!chSelected[it.key];
-            chk.onchange = function() { chSelected[it.key] = chk.checked; };
-            left.appendChild(chk);
-            if (chSubTab === 'channels') {
-              var rSpan = document.createElement('span');
-              rSpan.className = 'a2g-aos-rank';
-              rSpan.textContent = rank ? ('#' + rank) : String(idx + 1);
-              left.appendChild(rSpan);
-            }
-            var metaDiv = document.createElement('div');
-            metaDiv.style.minWidth = '0';
-            metaDiv.innerHTML = '<div class="a2g-aos-row-name">' + esc(nm) + '</div><div class="a2g-aos-row-sub">' + esc(sub) + '</div>';
-            left.appendChild(metaDiv);
-
-            var acts = document.createElement('div');
-            acts.className = 'a2g-aos-row-acts';
-
-            if (chSubTab === 'channels') {
-              var pinTopBtn = document.createElement('button');
-              pinTopBtn.type = 'button';
-              pinTopBtn.className = 'a2g-aos-btn amber sm';
-              pinTopBtn.textContent = '📌 للأول';
-              pinTopBtn.title = 'تثبيت القناة في المرتبة الأولى';
-              pinTopBtn.onclick = async function() {
-                Object.keys(customOrder).forEach(function(ok) { customOrder[ok] = Number(customOrder[ok] || 1) + 1; });
-                customOrder[nk] = 1;
-                await saveOrderToCloud();
-                renderChannelsEditorPage(body);
-                showToast('📌 تم تثبيت «' + nm + '» في المرتبة #1 للجميع!');
-              };
-
-              var upBtn = document.createElement('button');
-              upBtn.type = 'button';
-              upBtn.className = 'a2g-aos-btn sm';
-              upBtn.textContent = '⬆️';
-              upBtn.onclick = async function() {
-                var cur = Number(customOrder[nk] || (idx + 1));
-                customOrder[nk] = Math.max(1, cur - 1);
-                await saveOrderToCloud();
-                renderChannelsEditorPage(body);
-              };
-
-              var dnBtn = document.createElement('button');
-              dnBtn.type = 'button';
-              dnBtn.className = 'a2g-aos-btn sm';
-              dnBtn.textContent = '⬇️';
-              dnBtn.onclick = async function() {
-                var cur = Number(customOrder[nk] || (idx + 1));
-                customOrder[nk] = cur + 1;
-                await saveOrderToCloud();
-                renderChannelsEditorPage(body);
-              };
-
-              var edBtn = document.createElement('button');
-              edBtn.type = 'button';
-              edBtn.className = 'a2g-aos-btn blue sm';
-              edBtn.textContent = '✏️ تعديل';
-              edBtn.onclick = function() { openEditChannelModal(it.obj, it.key); };
-
-              acts.appendChild(pinTopBtn);
-              acts.appendChild(upBtn);
-              acts.appendChild(dnBtn);
-              acts.appendChild(edBtn);
-            }
-
-            var delBtn = document.createElement('button');
-            delBtn.type = 'button';
-            delBtn.className = 'a2g-aos-btn danger sm';
-            delBtn.textContent = '🗑️ حذف';
-            delBtn.onclick = async function() {
-              var ok = await aosConfirm('🗑️ حذف نهائي', 'حذف «' + nm + '» نهائياً من السحابة؟', '🗑️ حذف');
-              if (!ok) return;
-              try {
-                if (chSubTab === 'channels') {
-                  var pulled = Object.assign({}, cacheSnap.pulled);
-                  delete pulled[it.key];
-                  await fbPut(PULLED_PATH, pulled);
-                  await purgeFromCloudPools(function(n) { return normKey(n) === nk; });
-                  await addKeysToBlacklistCloud([nk]);
-                } else {
-                  var vod = { movies: Object.assign({}, cacheSnap.vod.movies), series: Object.assign({}, cacheSnap.vod.series), updatedAt: Date.now() };
-                  delete vod[chSubTab][it.key];
-                  await fbPut(VOD_PATH, vod);
-                }
-                clearLocalCachesAll();
-                await loadAdminSnapshot();
-                renderAosPage();
-                showToast('✅ تم حذف «' + nm + '» نهائياً من السحابة!');
-              } catch (e) { showToast('❌ ' + e.message, true); }
-            };
-            acts.appendChild(delBtn);
-
-            row.appendChild(left);
-            row.appendChild(acts);
-            listBox.appendChild(row);
-          });
-        }
-        drawChList();
-      }
-
-      /* ==================== PAGE 4: COMPLETELY INVISIBLE +18 ADMIN VAULT ==================== */
-      function renderAdultAdminPage(body) {
-        var avCh = Object.keys(cacheSnap.adult.channels).length;
-        var avMv = Object.keys(cacheSnap.adult.movies).length;
-        var avSr = Object.keys(cacheSnap.adult.series).length;
-
-        body.innerHTML =
-          '<div class="a2g-aos-card" style="border-color:rgba(239,68,68,0.5);">' +
-          '  <h3 style="color:#fca5a5;"><span>🔞 قسم الكبار (+18) — مخفي تماماً عن الشاشة الرئيسية والجميع</span></h3>' +
-          '  <div style="font-size:12px;color:#cbd5e1;line-height:1.7;margin-bottom:12px;">' +
-          '    زر <b>+18</b> مخفي افتراضياً عن الشاشة الرئيسية فلا يراه أي مستخدم أو طفل. يمكنك الدخول ومشاهدة القسم من هنا فقط كأدمن (وبرمز سري أيضاً).' +
-          '  </div>' +
-          '  <div class="a2g-aos-stats-row">' +
-          '    <div class="a2g-aos-stat-box"><div class="k">📡 قنوات +18</div><div class="v">' + avCh + '</div></div>' +
-          '    <div class="a2g-aos-stat-box"><div class="k">🎬 أفلام +18</div><div class="v">' + avMv + '</div></div>' +
-          '    <div class="a2g-aos-stat-box"><div class="k">🎞️ مسلسلات +18</div><div class="v">' + avSr + '</div></div>' +
-          '  </div>' +
-          '  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">' +
-          '    <button type="button" class="a2g-aos-btn danger" id="a2gAosOpenAdultNow" style="background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;">🔓 فتح ومشاهدة قسم +18 الآن</button>' +
-          '  </div>' +
-          '</div>' +
-          '<div class="a2g-aos-card">' +
-          '  <h3>🔑 إعدادات الرمز السري والظهور</h3>' +
-          '  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">' +
-          '    <label style="font-size:12px;">الرمز السري الحالي: <input type="text" id="a2gAosPinIn" class="a2g-aos-in" style="width:110px;text-align:center;direction:ltr;display:inline-block;" value="' + esc(cacheSnap.adultCfg.pin) + '"></label>' +
-          '    <label style="font-size:12px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="a2gAosPublicAdultChk"' + (cacheSnap.adultCfg.showBtn ? ' checked' : '') + '> إظهار الزر على الشاشة الرئيسية (يُنصح بإبقائه مطفياً)</label>' +
-          '    <button type="button" class="a2g-aos-btn primary" id="a2gAosSaveAdultCfg">💾 حفظ الإعدادات للسحابة</button>' +
-          '  </div>' +
-          '</div>' +
-          '<div class="a2g-aos-card">' +
-          '  <h3>🗑️ مسح محتوى +18 نهائياً من السحابة</h3>' +
-          '  <div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '    <button type="button" class="a2g-aos-btn danger" data-avw="channels">🗑️ مسح قنوات +18 (' + avCh + ')</button>' +
-          '    <button type="button" class="a2g-aos-btn danger" data-avw="movies">🗑️ مسح أفلام +18 (' + avMv + ')</button>' +
-          '    <button type="button" class="a2g-aos-btn danger" data-avw="series">🗑️ مسح مسلسلات +18 (' + avSr + ')</button>' +
-          '    <button type="button" class="a2g-aos-btn danger" data-avw="all">🔥 مسح قسم +18 بالكامل</button>' +
-          '  </div>' +
-          '</div>';
-
-        body.querySelector('#a2gAosOpenAdultNow').onclick = function() {
-          closeFullScreenAdmin();
-          setTimeout(function() {
-            var hiddenBtn = document.getElementById('a2gNavAdultBtn');
-            if (hiddenBtn) hiddenBtn.click();
-            else showToast('⚠️ تأكد من تثبيت باتش p034 لتشغيل مشغّل +18.', true);
-          }, 120);
-        };
-
-        body.querySelector('#a2gAosSaveAdultCfg').onclick = async function() {
-          var np = String(body.querySelector('#a2gAosPinIn').value || '').trim();
-          if (np.length < 4) { showToast('⚠️ الرمز يجب أن يكون 4 أرقام على الأقل.', true); return; }
-          var pubShow = !!body.querySelector('#a2gAosPublicAdultChk').checked;
-          try {
-            await fbPut(ADULT_CFG_PATH, { pin: np, showBtn: pubShow, publicShowBtn: pubShow, updatedAt: Date.now() });
-            cacheSnap.adultCfg = { pin: np, showBtn: pubShow };
-            document.body.classList.toggle('a2g-adult-public-allowed', pubShow);
-            try { localStorage.setItem('a2g_adult_cfg_v1', JSON.stringify({ pin: np, showBtn: pubShow })); } catch (e) {}
-            showToast('✅ تم حفظ الرمز وإعدادات إخفاء +18 في السحابة!');
-          } catch (e) { showToast('❌ ' + e.message, true); }
-        };
-
-        body.querySelectorAll('[data-avw]').forEach(function(b) {
-          b.onclick = async function() {
-            var target = b.dataset.avw;
-            var ok = await aosConfirm('🗑️ مسح محتوى +18 من السحابة', 'هل تريد المسح النهائي من Firebase؟', '🗑️ امسح نهائياً');
-            if (!ok) return;
-            try {
-              var av = { channels: Object.assign({}, cacheSnap.adult.channels), movies: Object.assign({}, cacheSnap.adult.movies), series: Object.assign({}, cacheSnap.adult.series), updatedAt: Date.now() };
-              if (target === 'all') { av.channels = {}; av.movies = {}; av.series = {}; }
-              else av[target] = {};
-              await fbPut(ADULT_PATH, av);
-              await loadAdminSnapshot();
-              renderAosPage();
-              showToast('✅ تم مسح محتوى +18 المحدد نهائياً من السحابة!');
-            } catch (e) { showToast('❌ ' + e.message, true); }
-          };
-        });
-      }
-
-      /* ==================== PAGE 5 & 6: FULL-SCREEN WRAPPERS FOR UPDATER & NATIVE TOOLS ==================== */
-      function renderUpdatesWrapperPage(body, admin) {
-        body.innerHTML =
-          '<div class="a2g-aos-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
-          '  <span>🚀 لوحة التحديثات الفورية والنسخ الاحتياطية (تُعرض بملء الشاشة أسفل هذا الشريط)</span>' +
-          '  <button type="button" class="a2g-aos-btn blue sm" id="a2gAosHealthRun">🛡️ فحص سلامة الميزات</button>' +
-          '</div>' +
-          '<div id="a2gAosHealthOut" style="margin-bottom:10px;"></div>';
-
-        body.querySelector('#a2gAosHealthRun').onclick = function() {
-          var hb = document.getElementById('a2gV230HealthBtn');
-          if (hb) hb.click();
-          var box = document.getElementById('a2gV230HealthBox');
-          if (box) body.querySelector('#a2gAosHealthOut').innerHTML = '<div class="a2g-aos-card">' + box.innerHTML + '</div>';
-        };
-
-        admin.classList.add('aos-show-native');
-        var updPanel = document.getElementById('updaterPanel');
-        if (updPanel) updPanel.classList.add('open');
-      }
-
-      function renderToolsWrapperPage(body, admin) {
-        body.innerHTML =
-          '<div class="a2g-aos-card">' +
-          '  <h3>🎨 الأدوات الإضافية (الثيمات، الاشتراكات، المشاهدون، الدول، التصدير)</h3>' +
-          '  <div style="font-size:11.5px;color:#94a3b8;">اضغط على أي أداة بالأسفل لتفتح لك مباشرةً بوضوح وملء الشاشة:</div>' +
-          '</div>';
-        admin.classList.add('aos-show-tools', 'aos-show-native');
-      }
-
-      /* ==================== 4. Detect When Admin Panel Opens & Activate Full-Screen OS ==================== */
-      function checkAndActivateFullScreenAdmin() {
-        var admin = document.getElementById('adminWrapper');
-        if (!admin) return;
-        var cs = window.getComputedStyle ? getComputedStyle(admin) : null;
-        var isVisible = !!(cs && cs.display !== 'none' && cs.visibility !== 'hidden');
-        if (isVisible && !document.body.classList.contains('a2g-aos-active')) {
-          document.body.classList.add('a2g-aos-active');
-          currentPage = 'home';
-          ensureAosShell();
-          renderAosPage();
-          loadAdminSnapshot().then(function() {
-            if (document.body.classList.contains('a2g-aos-active')) renderAosPage();
-          }).catch(function() {});
-        } else if (!isVisible && document.body.classList.contains('a2g-aos-active')) {
-          document.body.classList.remove('a2g-aos-active');
-        }
-      }
-
-      window.initA2GFullScreenAdminOSV260 = function() {
-        hookBlacklistAndCustomOrder();
-        syncOrderAndBlacklistFromCloud();
-        checkAndActivateFullScreenAdmin();
-
-        document.body.addEventListener('click', function() {
-          setTimeout(checkAndActivateFullScreenAdmin, 90);
-          setTimeout(checkAndActivateFullScreenAdmin, 320);
-        }, true);
-        setInterval(checkAndActivateFullScreenAdmin, 1000);
       };
     })();
     /* A2G_FB_AUTH_V270_JS */
@@ -15242,6 +13879,77 @@
         fetchAppLayoutFromGitHub();
       };
     })();
+    /* A2G_STAY_COUNTS_CLEAN_V212_JS */
+    (function() {
+      var LIVE_JUNK_IN_MOVIES_RE = /(\[Not 24\/7\]|\[Geo-blocked\]|\((?:720p|1080p|576p|480p|360p)\)|pluto\s*tv|sport\s*tv|\bsports?\b|\bdazn\b|\bbellator\b|\bcctv[- ]|\bbelarus-\d|\bcricket\b|\bnews\s*tv\b|\blive\s*tv\b)/i;
+
+      function isObviousLiveTvJunk(item) {
+        if (!item) return false;
+        var title = String(item.title || '');
+        var tag = String(item.langTag || '');
+        if (/^sports$/i.test(tag.trim())) return true;
+        if (LIVE_JUNK_IN_MOVIES_RE.test(title)) return true;
+        return false;
+      }
+
+      function readCatalogCountsFromCache() {
+        try {
+          var raw = JSON.parse(localStorage.getItem('a2g_vod_catalog_cache_v1') || 'null');
+          if (!raw || typeof raw !== 'object') return { mv: 0, sr: 0 };
+          var mvArr = raw.movies ? (Array.isArray(raw.movies) ? raw.movies : Object.values(raw.movies)) : [];
+          var srArr = raw.series ? (Array.isArray(raw.series) ? raw.series : Object.values(raw.series)) : [];
+          var cleanMv = mvArr.filter(function(m) { return m && m.title && !isObviousLiveTvJunk(m); });
+          var cleanSr = srArr.filter(function(s) { return s && s.title && Array.isArray(s.seasons) && s.seasons.length; });
+          return { mv: cleanMv.length, sr: cleanSr.length, rawMv: mvArr.length };
+        } catch (e) {
+          return { mv: 0, sr: 0, rawMv: 0 };
+        }
+      }
+
+      function updateCinemaCountBadges() {
+        var c = readCatalogCountsFromCache();
+        var mBtn = document.getElementById('a2gNavMoviesBtn');
+        var sBtn = document.getElementById('a2gNavSeriesBtn');
+        if (mBtn) mBtn.textContent = c.mv > 0 ? ('🎬 أفلام (' + c.mv + ')') : '🎬 أفلام';
+        if (sBtn) sBtn.textContent = c.sr > 0 ? ('🎞️ مسلسلات (' + c.sr + ')') : '🎞️ مسلسلات';
+
+        var bar = document.querySelector('#a2gCinemaView .a2g-cin-bar');
+        var grid = document.querySelector('#a2gCinemaGridHost .a2g-cin-grid');
+        if (bar) {
+          var isMoviesActive = mBtn && mBtn.classList.contains('active');
+          var visibleCards = 0;
+          if (grid) {
+            Array.from(grid.querySelectorAll('.a2g-cin-card')).forEach(function(card) {
+              var nm = (card.querySelector('.a2g-cin-name') || {}).textContent || '';
+              var tg = (card.querySelector('.a2g-cin-lang') || {}).textContent || '';
+              if (isMoviesActive && isObviousLiveTvJunk({ title: nm, langTag: tg })) {
+                card.style.display = 'none';
+              } else if (card.style.display !== 'none') {
+                visibleCards++;
+              }
+            });
+          }
+          var pill = document.getElementById('a2gV212CinCountPill');
+          if (!pill) {
+            pill = document.createElement('span');
+            pill.id = 'a2gV212CinCountPill';
+            pill.style.cssText = 'padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(34,197,94,0.18);border:1px solid rgba(34,197,94,0.5);color:#86efac;white-space:nowrap;';
+            bar.appendChild(pill);
+          }
+          var total = isMoviesActive ? c.mv : c.sr;
+          var label = isMoviesActive ? 'فيلم' : 'مسلسل';
+          pill.textContent = '📊 الإجمالي: ' + total + ' ' + label + (visibleCards > 0 ? (' • المعروض: ' + visibleCards) : '');
+        }
+      }
+
+      window.initA2GStayAndCountsV212 = function() {
+        updateCinemaCountBadges();
+        setInterval(updateCinemaCountBadges, 1800);
+        document.body.addEventListener('click', function() {
+          setTimeout(updateCinemaCountBadges, 160);
+        }, true);
+      };
+    })();
     /* @ANCHOR:JS_FEATURES */
 
     // تشغيل فوري للواجهة
@@ -15270,6 +13978,8 @@
       await autoDetectAndRepairCountries();
     })();
     /* @ANCHOR:JS_AFTER_BOOT */
+    /* A2G_STAY_COUNTS_CLEAN_V212_BOOT */
+    if (typeof window.initA2GStayAndCountsV212 === 'function') window.initA2GStayAndCountsV212();
     /* A2G_APP_LAYOUT_GITHUB_V211_BOOT */
     if (typeof window.initA2GAppLayoutV211 === 'function') window.initA2GAppLayoutV211();
     /* A2G_POPUP_NOTICE_V210_BOOT */
@@ -15280,8 +13990,6 @@
     if (typeof window.initA2GRadicalSettingsV280 === 'function') window.initA2GRadicalSettingsV280();
     /* A2G_FB_AUTH_V270_BOOT */
     if (typeof window.initA2GFirebaseAuthV270 === 'function') window.initA2GFirebaseAuthV270();
-    /* A2G_FULLSCREEN_ADMIN_OS_V260_BOOT */
-    setTimeout(function() { if (typeof window.initA2GFullScreenAdminOSV260 === 'function') window.initA2GFullScreenAdminOSV260(); }, 800);
     /* A2G_CLOUD_MGR_V251_BOOT */
     setTimeout(function() { if (typeof window.initA2GCloudManagerV251 === 'function') window.initA2GCloudManagerV251(); }, 760);
     /* A2G_ADMIN_LOCK_ADULT_PIN_V250_BOOT */
