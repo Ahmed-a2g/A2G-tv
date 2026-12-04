@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.15.0","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token","p045-fix-scroll-freeze-drag-select-full-row"]} -->
+  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.15.1","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token","p045-fix-scroll-freeze-drag-select-full-row","p046-fix-github-put-404-token-scope-verify"]} -->
   <meta charset="UTF-8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1982,7 +1982,7 @@
 
   <footer class="app-footer-contact">
     <div class="footer-brand-info">
-      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.15.0</span></strong>
+      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.15.1</span></strong>
       <span id="footerSubText">للدعم الفني وإضافة القنوات والاشتراكات</span>
     </div>
     <a class="wa-inline-btn" id="waContactLink" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer">
@@ -14338,10 +14338,17 @@
         var tok = await hydratePersistentToken();
         if (tok && !forceAsk) return tok;
         var msg = reasonMsg || 'أدخل مفتاح GitHub Token (ghp_...) لمرة واحدة — سيُحفظ بشكل دائم في متصفحك ولن يُطلب مرة أخرى إلا إذا انتهت صلاحيته:';
-        var inp = prompt(msg, tok || '');
+        var inp = prompt(msg + '\n(تأكّد من تفعيل علامة ✅ repo عند توليد التوكن من GitHub)', tok || '');
         if (inp && inp.trim()) {
-          await savePersistentToken(inp.trim());
-          showMiniNotice('✅ تم حفظ التوكن بشكل دائم في متصفحك!');
+          var cleaned = cleanGhTokenStr(inp);
+          var vr = await verifyGitHubWriteToken(cleaned);
+          if (!vr.ok) {
+            showMiniNotice('⚠️ ' + vr.reason);
+            alert('⚠️ ' + vr.reason + '\n\nافتح هذا الرابط لتوليد توكن صحيح بصلاحية repo:\nhttps://github.com/settings/tokens/new?scopes=repo&description=A2G_TV_Admin');
+            return '';
+          }
+          await savePersistentToken(cleaned);
+          showMiniNotice('✅ تم التحقق من صلاحية [repo] وحفظ التوكن بشكل دائم في متصفحك!');
           return cachedAdminToken;
         }
         return tok;
@@ -14842,10 +14849,43 @@
         return btoa(bin);
       }
 
+      var ghCachedBranch = 'main';
+
+      function cleanGhTokenStr(raw) {
+        return String(raw || '').replace(/^Bearer\s+/i, '').replace(/^token\s+/i, '').replace(/["'\s]/g, '').trim();
+      }
+
+      async function verifyGitHubWriteToken(tok) {
+        var t = cleanGhTokenStr(tok);
+        if (!t) return { ok: false, reason: 'التوكن فارغ.' };
+        try {
+          var r = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '?t=' + Date.now(), {
+            headers: { 'Authorization': 'Bearer ' + t, 'Accept': 'application/vnd.github+json' }
+          });
+          var scopes = (r.headers && r.headers.get) ? (r.headers.get('x-oauth-scopes') || '') : '';
+          if (r.status === 401) return { ok: false, status: 401, reason: 'التوكن غير صالح أو منتهي (401).' };
+          if (!r.ok) return { ok: false, status: r.status, reason: 'تعذّر الوصول للمستودع (HTTP ' + r.status + ').' };
+          var repoInfo = await r.json();
+          if (repoInfo && repoInfo.default_branch) ghCachedBranch = repoInfo.default_branch;
+          var canPush = !!(repoInfo && repoInfo.permissions && repoInfo.permissions.push);
+          var hasRepoScope = !scopes || /\b(repo|public_repo)\b/i.test(scopes);
+          if (!canPush) {
+            return { ok: false, status: 404, reason: 'هذا التوكن لا يملك صلاحية الكتابة (repo) على المستودع ' + GH_OWNER + '/' + GH_REPO + ' — فعّل خيار [repo] عند توليد التوكن!' };
+          }
+          if (!hasRepoScope) {
+            return { ok: false, status: 404, reason: 'التوكن ينقصه خيار صلاحية [repo] (الصلاحيات الحالية: ' + (scopes || 'لا توجد') + ') — لذلك يعطي GitHub خطأ 404 عند الحفظ!' };
+          }
+          return { ok: true, branch: ghCachedBranch, scopes: scopes };
+        } catch (e) {
+          return { ok: true, branch: ghCachedBranch };
+        }
+      }
+
       async function ghGetFileJson(tok, path) {
-        var u = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + path + '?t=' + Date.now();
+        var t = cleanGhTokenStr(tok);
+        var u = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + path + '?ref=' + encodeURIComponent(ghCachedBranch) + '&t=' + Date.now();
         var r = await fetch(u, {
-          headers: { 'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json' }
+          headers: { 'Authorization': 'Bearer ' + t, 'Accept': 'application/vnd.github+json' }
         });
         if (!r.ok) {
           if (r.status === 404) return { sha: '', data: {} };
@@ -14854,33 +14894,42 @@
           throw err;
         }
         var meta = await r.json();
-        var rawUrl = meta.download_url || ('https://raw.githubusercontent.com/' + GH_OWNER + '/' + GH_REPO + '/main/' + path + '?t=' + Date.now());
+        var rawUrl = meta.download_url || ('https://raw.githubusercontent.com/' + GH_OWNER + '/' + GH_REPO + '/' + ghCachedBranch + '/' + path + '?t=' + Date.now());
         var r2 = await fetch(rawUrl, { cache: 'no-store' });
         var data = await r2.json();
         return { sha: meta.sha || '', data: data };
       }
 
       async function ghPutFileJson(tok, path, dataObj, sha, commitMsg) {
-        var u = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + path;
-        var payload = {
-          message: commitMsg || ('Admin update ' + path),
-          content: utf8ToB64(JSON.stringify(dataObj)),
-          branch: 'main'
-        };
-        if (sha) payload.sha = sha;
-        var r = await fetch(u, {
-          method: 'PUT',
-          headers: { 'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!r.ok) {
+        var t = cleanGhTokenStr(tok);
+        var curSha = sha || '';
+        for (var attempt = 0; attempt < 2; attempt++) {
+          var u = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + path;
+          var payload = {
+            message: commitMsg || ('Admin update ' + path),
+            content: utf8ToB64(JSON.stringify(dataObj)),
+            branch: ghCachedBranch || 'main'
+          };
+          if (curSha) payload.sha = curSha;
+          var r = await fetch(u, {
+            method: 'PUT',
+            headers: { 'Authorization': 'Bearer ' + t, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (r.ok) return await r.json();
+          if (r.status === 409 && attempt === 0) {
+            try {
+              var fresh = await ghGetFileJson(t, path);
+              curSha = fresh.sha || curSha;
+              continue;
+            } catch (e409) {}
+          }
           var errTxt = '';
           try { errTxt = (await r.json()).message || ''; } catch (e) {}
           var err = new Error('GitHub PUT HTTP ' + r.status + ' ' + errTxt);
           err.httpStatus = r.status;
           throw err;
         }
-        return await r.json();
       }
 
       async function executeBulkAction(action, singleOverride) {
@@ -15018,8 +15067,29 @@
             }
           }
         } catch (err) {
-          if (err && (err.httpStatus === 401 || err.httpStatus === 403)) {
-            await getOrPromptGitHubToken(true, '⚠️ انتهت صلاحية مفتاح GitHub أو يوجد خطأ فيه (HTTP ' + err.httpStatus + ') — يرجى لصق التوكن الجديد:');
+          if (err && (err.httpStatus === 401 || err.httpStatus === 403 || err.httpStatus === 404)) {
+            var chk = await verifyGitHubWriteToken(tok);
+            var why = (chk && !chk.ok && chk.reason)
+              ? chk.reason
+              : ('التوكن لا يملك صلاحية الكتابة (repo) أو انتهت صلاحيته (HTTP ' + err.httpStatus + ').');
+            showMiniNotice('⚠️ ' + why);
+            var ask = prompt(
+              '⚠️ ' + why + '\n\n' +
+              'لحل المشكلة فوراً: افتح هذا الرابط في المتصفح واضغط Generate Token (صلاحية repo مفعّلة تلقائياً):\n' +
+              'https://github.com/settings/tokens/new?scopes=repo&description=A2G_TV_Admin\n\n' +
+              'ثم الصق التوكن الجديد هنا (يبدأ بـ ghp_):',
+              ''
+            );
+            if (ask && ask.trim()) {
+              var cTok = cleanGhTokenStr(ask);
+              var chk2 = await verifyGitHubWriteToken(cTok);
+              if (chk2.ok) {
+                await savePersistentToken(cTok);
+                showMiniNotice('✅ تم التحقق من صلاحية [repo] وحفظ التوكن الدائم بنجاح — اضغط الإجراء مرة ثانية الآن!');
+              } else {
+                showMiniNotice('❌ ' + (chk2.reason || 'التوكن ما زال بدون صلاحية repo!'));
+              }
+            }
           } else {
             showMiniNotice('❌ خطأ أثناء الحفظ على GitHub: ' + (err && err.message ? err.message : err));
           }
