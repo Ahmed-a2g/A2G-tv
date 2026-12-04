@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.10.0","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p036-fullscreen-admin-os-smart-cloud-purge-hidden-adult","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation"]} -->
+  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.11.0","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p036-fullscreen-admin-os-smart-cloud-purge-hidden-adult","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key"]} -->
   <meta charset="UTF-8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1808,7 +1808,7 @@
 
   <footer class="app-footer-contact">
     <div class="footer-brand-info">
-      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.10.0</span></strong>
+      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.11.0</span></strong>
       <span id="footerSubText">للدعم الفني وإضافة القنوات والاشتراكات</span>
     </div>
     <a class="wa-inline-btn" id="waContactLink" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer">
@@ -13469,7 +13469,7 @@
           '</div>' +
           uidHtml +
           '<div class="a2g-auth-grid">' +
-          '  <input type="text" class="a2g-auth-in" data-f="apiKey" placeholder="Firebase Web API Key (AIzaSy...)" value="' + String(authState.apiKey || '').replace(/"/g, '&quot;') + '">' +
+          '  <input type="text" class="a2g-auth-in" data-f="apiKey" placeholder="Firebase Web API Key (اختياري)" value="' + String(authState.apiKey || '').replace(/"/g, '&quot;') + '">' +
           '  <input type="email" class="a2g-auth-in" data-f="email" placeholder="إيميل المدير في Firebase Auth" value="' + String(authState.email || '').replace(/"/g, '&quot;') + '">' +
           '  <input type="password" class="a2g-auth-in" data-f="pass" placeholder="كلمة مرور المدير">' +
           '</div>' +
@@ -14045,7 +14045,7 @@
       function buildInlineAuthHtml() {
         var st = readAuthState();
         var authed = isAdminAuthed();
-        var defKey = st.apiKey || 'AIzaSyDudQEYQIWM8VJsTGhOUTjMLrNHJ5k24Wk';
+        var defKey = st.apiKey || '';
         return (
           '<div class="a2g-v280-card" style="border-color:' + (authed ? 'rgba(34,197,94,0.6)' : 'rgba(56,189,248,0.5)') + ';">' +
           '  <h3 style="color:' + (authed ? '#86efac' : '#fde047') + ';">' +
@@ -15063,6 +15063,185 @@
         setTimeout(injectNoticeTileIntoAdminHome, 800);
       };
     })();
+    /* A2G_APP_LAYOUT_GITHUB_V211_JS */
+    (function() {
+      var GH_RAW = 'https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main';
+      var GH_CDN = 'https://cdn.jsdelivr.net/gh/Ahmed-a2g/A2G-tv@main';
+      var LAYOUT_LS_KEY = 'a2g_tv_app_layout_v1';
+      var layoutState = { hidden_categories: [], pinned_categories: [], renamed_categories: {}, updatedAt: 0 };
+
+      try {
+        var cached = JSON.parse(localStorage.getItem(LAYOUT_LS_KEY) || 'null');
+        if (cached && typeof cached === 'object') {
+          layoutState = Object.assign(layoutState, cached);
+        }
+      } catch (e) {}
+
+      function normCat(s) {
+        return String(s || '')
+          .toLowerCase()
+          .replace(/[\u064B-\u065F]/g, '')
+          .replace(/[أإآ]/g, 'ا')
+          .replace(/ة/g, 'ه')
+          .replace(/ى/g, 'ي')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function buildHiddenSet() {
+        var set = {};
+        var arr = Array.isArray(layoutState.hidden_categories) ? layoutState.hidden_categories : [];
+        for (var i = 0; i < arr.length; i++) {
+          var k = normCat(arr[i]);
+          if (k) set[k] = true;
+        }
+        return set;
+      }
+
+      function buildRenameMap() {
+        var map = {};
+        var obj = (layoutState.renamed_categories && typeof layoutState.renamed_categories === 'object') ? layoutState.renamed_categories : {};
+        var keys = Object.keys(obj);
+        for (var i = 0; i < keys.length; i++) {
+          var nk = normCat(keys[i]);
+          var nv = String(obj[keys[i]] || '').trim();
+          if (nk && nv) map[nk] = nv;
+        }
+        return map;
+      }
+
+      function isCategoryHidden(catName, hiddenSet) {
+        var nk = normCat(catName);
+        if (!nk) return false;
+        if (hiddenSet[nk]) return true;
+        // Also support matching without leading emoji/flag so user typing "أخبار عربية" or "ألمانيا" hides "🇩🇪 ألمانيا"
+        var stripped = normCat(String(catName || '').replace(/^[^\u0600-\u06FFa-zA-Z0-9]+/, ''));
+        if (stripped && hiddenSet[stripped]) return true;
+        return false;
+      }
+
+      function applyLayoutToCategoryTabsDom() {
+        var box = document.getElementById('categoryTabs');
+        if (!box) return;
+        var hiddenSet = buildHiddenSet();
+        var pinned = Array.isArray(layoutState.pinned_categories) ? layoutState.pinned_categories.map(normCat).filter(Boolean) : [];
+        var btns = Array.from(box.querySelectorAll('.tab-btn'));
+        if (!btns.length) return;
+
+        // 1. Hide any tab matching hidden_categories
+        btns.forEach(function(b, idx) {
+          if (idx === 0) return; // Never hide "الكل" (All)
+          var lblEl = b.querySelector('span');
+          var txt = lblEl ? lblEl.textContent : b.textContent;
+          if (isCategoryHidden(txt, hiddenSet)) {
+            b.style.display = 'none';
+          } else if (b.style.display === 'none') {
+            b.style.display = '';
+          }
+        });
+
+        // 2. Pin requested categories right after "الكل" in exact order
+        if (pinned.length && btns.length > 1) {
+          var anchor = btns[0];
+          for (var p = pinned.length - 1; p >= 0; p--) {
+            var targetNorm = pinned[p];
+            for (var j = 1; j < btns.length; j++) {
+              var lbl = btns[j].querySelector('span') ? btns[j].querySelector('span').textContent : btns[j].textContent;
+              var nLbl = normCat(lbl);
+              var sLbl = normCat(String(lbl || '').replace(/^[^\u0600-\u06FFa-zA-Z0-9]+/, ''));
+              if (nLbl === targetNorm || sLbl === targetNorm) {
+                anchor.parentNode.insertBefore(btns[j], anchor.nextSibling);
+                break;
+              }
+            }
+          }
+        }
+      }
+
+      function installLayoutHooks() {
+        if (typeof getActiveDataset === 'function' && !getActiveDataset.__a2gV211LayoutWrapped) {
+          var prevDs = getActiveDataset;
+          var wrappedDs = function() {
+            var arr = prevDs.apply(this, arguments) || [];
+            var hiddenSet = buildHiddenSet();
+            var renMap = buildRenameMap();
+            var hasHidden = Object.keys(hiddenSet).length > 0;
+            var hasRen = Object.keys(renMap).length > 0;
+            if (!hasHidden && !hasRen) return arr;
+
+            var out = [];
+            for (var i = 0; i < arr.length; i++) {
+              var ch = arr[i];
+              if (!ch) continue;
+              var origCat = ch.category || 'عام';
+              if (hasHidden && isCategoryHidden(origCat, hiddenSet)) continue;
+              if (hasRen) {
+                var nk = normCat(origCat);
+                var sk = normCat(String(origCat).replace(/^[^\u0600-\u06FFa-zA-Z0-9]+/, ''));
+                var mapped = renMap[nk] || renMap[sk];
+                if (mapped && mapped !== origCat) {
+                  ch = Object.assign({}, ch, { category: mapped });
+                }
+              }
+              out.push(ch);
+            }
+            return out;
+          };
+          wrappedDs.__a2gV211LayoutWrapped = true;
+          getActiveDataset = wrappedDs;
+        }
+
+        if (typeof renderCategoryTabs === 'function' && !renderCategoryTabs.__a2gV211LayoutWrapped) {
+          var prevTabs = renderCategoryTabs;
+          var wrappedTabs = function() {
+            var r = prevTabs.apply(this, arguments);
+            applyLayoutToCategoryTabsDom();
+            return r;
+          };
+          wrappedTabs.__a2gV211LayoutWrapped = true;
+          renderCategoryTabs = wrappedTabs;
+        }
+      }
+
+      async function fetchAppLayoutFromGitHub() {
+        var bucket = Math.floor(Date.now() / 300000);
+        var data = null;
+        try {
+          var r1 = await fetch(GH_RAW + '/data/app_layout.json?b=' + bucket, { cache: 'default' });
+          if (r1 && r1.ok) data = await r1.json();
+        } catch (e) {}
+        if (!data) {
+          try {
+            var r2 = await fetch(GH_CDN + '/data/app_layout.json?b=' + bucket, { cache: 'default' });
+            if (r2 && r2.ok) data = await r2.json();
+          } catch (e2) {}
+        }
+        if (data && typeof data === 'object') {
+          layoutState = {
+            hidden_categories: Array.isArray(data.hidden_categories) ? data.hidden_categories : [],
+            pinned_categories: Array.isArray(data.pinned_categories) ? data.pinned_categories : [],
+            renamed_categories: (data.renamed_categories && typeof data.renamed_categories === 'object') ? data.renamed_categories : {},
+            updatedAt: Number(data.updatedAt || Date.now())
+          };
+          try { localStorage.setItem(LAYOUT_LS_KEY, JSON.stringify(layoutState)); } catch (e) {}
+          installLayoutHooks();
+          if (typeof renderCategoryTabs === 'function') { try { renderCategoryTabs(); } catch (e) {} }
+          if (typeof applyFilters === 'function') { try { applyFilters(); } catch (e) {} }
+          applyLayoutToCategoryTabsDom();
+        }
+      }
+
+      window.initA2GAppLayoutV211 = function() {
+        installLayoutHooks();
+        applyLayoutToCategoryTabsDom();
+        setTimeout(function() {
+          installLayoutHooks();
+          if (typeof renderCategoryTabs === 'function') { try { renderCategoryTabs(); } catch (e) {} }
+          if (typeof applyFilters === 'function') { try { applyFilters(); } catch (e) {} }
+        }, 320);
+        fetchAppLayoutFromGitHub();
+      };
+    })();
     /* @ANCHOR:JS_FEATURES */
 
     // تشغيل فوري للواجهة
@@ -15091,6 +15270,8 @@
       await autoDetectAndRepairCountries();
     })();
     /* @ANCHOR:JS_AFTER_BOOT */
+    /* A2G_APP_LAYOUT_GITHUB_V211_BOOT */
+    if (typeof window.initA2GAppLayoutV211 === 'function') window.initA2GAppLayoutV211();
     /* A2G_POPUP_NOTICE_V210_BOOT */
     if (typeof window.initA2GPopupNoticeV210 === 'function') window.initA2GPopupNoticeV210();
     /* A2G_GITHUB_CDN_OFFLOAD_V290_BOOT */
