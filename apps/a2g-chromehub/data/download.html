@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحميل وتثبيت 🔌 مصنع إضافات كروم (A2G ChromeHub)</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    body { margin: 0; min-height: 100vh; background: #050914; color: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .card { width: 100%; max-width: 620px; background: #0e1628; border: 1px solid rgba(56,189,248,0.45); border-radius: 18px; padding: 24px 20px; box-shadow: 0 20px 55px rgba(0,0,0,0.65); }
+    .pill { display: inline-block; background: rgba(34,197,94,0.18); border: 1px solid rgba(34,197,94,0.55); color: #86efac; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+    h1 { margin: 0 0 8px; font-size: 22px; color: #fde047; }
+    p.sub { margin: 0 0 18px; font-size: 13.5px; color: #cbd5e1; line-height: 1.7; }
+    .dl-btn { display: block; width: 100%; text-align: center; text-decoration: none; padding: 14px 18px; border-radius: 13px; background: linear-gradient(135deg, #22c55e, #16a34a); color: #052e16; font-size: 15.5px; font-weight: 900; margin-bottom: 16px; }
+    .steps { background: #070d1c; border: 1px solid #253451; border-radius: 13px; padding: 14px 16px; }
+    .steps h2 { margin: 0 0 10px; font-size: 15px; color: #7dd3fc; }
+    .steps ol { margin: 0; padding-right: 20px; color: #e2e8f0; font-size: 13px; line-height: 1.9; }
+    code { background: #131f38; color: #fde047; padding: 2px 7px; border-radius: 6px; direction: ltr; display: inline-block; }
+    .ft { text-align: center; margin-top: 16px; font-size: 11.5px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="pill" id="verPill">📦 أحدث إصدار متاح الآن</span>
+    <h1>🧩 🔌 مصنع إضافات كروم (A2G ChromeHub)</h1>
+    <p class="sub" id="descTxt">حمّل أحدث نسخة رسمية مباشرةً (يتم تحديث هذا الرابط تلقائياً مع كل إصدار جديد).</p>
+    <a class="dl-btn" id="dlLink" href="https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/a2g-chromehub/data/releases/LATEST.zip" download>⬇️ تحميل أحدث إصدار الآن (.zip)</a>
+    <div class="steps">
+      <h2>🛠️ شلون تضيف الإضافة على متصفح Google Chrome (بـ 4 خطوات سهلة):</h2>
+      <ol>
+        <li>اضغط زر <b>«تحميل أحدث إصدار»</b> أعلاه ثم <b>فك الضغط</b> عن ملف الـ <code>.zip</code> داخل أي مجلد على جهازك.</li>
+        <li>افتح متصفح كروم واكتب بشريط العنوان: <code>chrome://extensions</code> ثم اضغط Enter.</li>
+        <li>فعّل خيار <b>وضع مطوّر البرامج (Developer mode)</b> من الزاوية العلوية.</li>
+        <li>اضغط زر <b>تحميل إضافة غير مضغوطة (Load unpacked)</b> واختر المجلد الذي فككت الضغط عنه — ومبروك، الإضافة شغّالة!</li>
+      </ol>
+    </div>
+    <div class="ft">تطوير: أحمد صلاح مزعل (A2G Store) • رابط التحديث التلقائي المباشر</div>
+  </div>
+  <script>
+    fetch('https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/a2g-chromehub/app/meta.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(m) {
+        if (!m) return;
+        if (m.ver) document.getElementById('verPill').textContent = '📦 الإصدار الأحدث: v' + m.ver + ' (محدّث تلقائياً)';
+        if (m.download_url) document.getElementById('dlLink').href = m.download_url;
+        if (m.notes) document.getElementById('descTxt').textContent = m.notes;
+      }).catch(function() {});
+  </script>
+</body>
+</html>
