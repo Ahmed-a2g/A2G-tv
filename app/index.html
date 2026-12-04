@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.13.0","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts"]} -->
+  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.14.0","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token"]} -->
   <meta charset="UTF-8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1565,6 +1565,77 @@
     .a2g-v213-ctx-item:hover { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
     .a2g-v213-ctx-item.danger { color: #fca5a5; }
     .a2g-v213-ctx-item.danger:hover { background: rgba(239, 68, 68, 0.24); }
+
+    /* A2G_V214_AUTO_MINI_COUNTS_CSS */
+    /* Auto-Mini Side Player when scrolling down (auto-expands back when scrolling up!) */
+    body.a2g-v214-auto-mini .player-wrapper {
+      position: fixed !important;
+      bottom: 62px !important;
+      left: 14px !important;
+      top: auto !important;
+      right: auto !important;
+      width: 320px !important;
+      max-width: calc(100vw - 28px) !important;
+      z-index: 965 !important;
+      border-radius: 14px !important;
+      overflow: hidden !important;
+      border: 2px solid rgba(56, 189, 248, 0.85) !important;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.92) !important;
+      background: #050914 !important;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    @media (max-width: 640px) {
+      body.a2g-v214-auto-mini .player-wrapper {
+        width: 215px !important;
+        bottom: 58px !important;
+        left: 8px !important;
+      }
+    }
+    body.a2g-v214-auto-mini .video-container {
+      max-height: 185px !important;
+      aspect-ratio: 16 / 9 !important;
+    }
+    body.a2g-v214-auto-mini .now-playing {
+      padding: 4px 8px !important;
+      font-size: 10.5px !important;
+    }
+    body.a2g-v214-auto-mini #cloudSyncNowBtn,
+    body.a2g-v214-auto-mini #totalStatsBadge,
+    body.a2g-v214-auto-mini #a2gCastBtn {
+      display: none !important;
+    }
+    #a2gV214PlayerSpacer {
+      display: none;
+      width: 100%;
+      pointer-events: none;
+    }
+    body.a2g-v214-auto-mini #a2gV214PlayerSpacer {
+      display: block;
+    }
+    #a2gV214MiniControls {
+      display: none;
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 90;
+      gap: 4px;
+    }
+    body.a2g-v214-auto-mini #a2gV214MiniControls,
+    body.a2g-v213-float-corner #a2gV214MiniControls {
+      display: flex;
+    }
+    .a2g-v214-mbtn {
+      background: rgba(5, 9, 20, 0.86);
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      border-radius: 7px;
+      padding: 3px 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    /* Hide old p032/p033 floating return pill so zero duplicate buttons */
+    #a2gCinReturnFab { display: none !important; }
 /* @ANCHOR:CSS */
   </style>
 </head>
@@ -1843,7 +1914,7 @@
 
   <footer class="app-footer-contact">
     <div class="footer-brand-info">
-      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.13.0</span></strong>
+      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.14.0</span></strong>
       <span id="footerSubText">للدعم الفني وإضافة القنوات والاشتراكات</span>
     </div>
     <a class="wa-inline-btn" id="waContactLink" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer">
@@ -8257,7 +8328,7 @@
 
       try {
         var rc = JSON.parse(localStorage.getItem(VOD_CACHE_KEY) || 'null');
-        if (rc && typeof rc === 'object') vodCatalog = normalizeCatalog(rc);
+        if (rc && typeof rc === 'object') { vodCatalog = normalizeCatalog(rc); window.__A2G_LIVE_VOD_CATALOG__ = vodCatalog; }
         var rr = JSON.parse(localStorage.getItem(VOD_RESUME_KEY) || 'null');
         if (rr && typeof rr === 'object') resumeMap = rr;
       } catch (e) {}
@@ -8293,6 +8364,7 @@
 
       function srtToVtt(srtText) {
         var clean = String(srtText || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        if (/Ã[¤¶¼ÄÖÜŸ]|â€/.test(clean)) { try { clean = decodeURIComponent(escape(clean)); } catch (e) {} }
         if (/^WEBVTT/i.test(clean.trim())) return clean;
         var converted = clean.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
         return 'WEBVTT\n\n' + converted;
@@ -8772,7 +8844,7 @@
           if (!r.ok) return;
           var data = await r.json();
           if (data && typeof data === 'object') {
-            vodCatalog = normalizeCatalog(data);
+            vodCatalog = normalizeCatalog(data); window.__A2G_LIVE_VOD_CATALOG__ = vodCatalog;
             try { localStorage.setItem(VOD_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
             if (cinemaMode || forceRender) renderCinemaBody();
           }
@@ -14118,24 +14190,89 @@
         fetchAppLayoutFromGitHub();
       };
     })();
-    /* A2G_V213_ADMIN_ORGANIZE_FLOAT_COUNTS_JS */
+    /* A2G_V214_AUTO_MINI_LIVE_COUNTS_PERSIST_TOKEN_JS */
     (function() {
       var GH_OWNER = 'Ahmed-a2g';
       var GH_REPO  = 'A2G-tv';
-      var GH_TOK_LS = 'a2g_admin_gh_tok_v1';
-      var FLOAT_MODE_LS = 'a2g_v213_float_mode';
+      var GH_TOK_KEY = 'a2g_admin_gh_tok_v1';
+      var AUTO_MINI_LS = 'a2g_v214_auto_mini_on';
       var HIDDEN_TITLES_LS = 'a2g_v213_hidden_vod_v1';
       var LIVE_JUNK_RE = /(\[Not 24\/7\]|\[Geo-blocked\]|\((?:720p|1080p|576p|480p|360p)\)|pluto\s*tv|sport\s*tv|\bsports?\b|\bdazn\b|\bbellator\b|\bcctv[- ]|\bbelarus-\d|\bcricket\b|\bnews\s*tv\b|\blive\s*tv\b)/i;
+      var GERMAN_DETECT_RE = /(\bdas\s+erste\b|\bzdf\b|\bard\b|\borf\b|\bdeutsch\b|\bgerman\b|ألماني|الماني|\b(?:der|die|das|ein|eine|einer|nicht|und|mit|für|von|zum|zur|aus|auf|wird|sind|haben|geht|immer|wieder|liebe|mord|todesengel|oma|schnitzel|kaffee|heimat|verkaufen|verdient|drillinge|chefsache|operation|zocker|anders|begegnen|leichtmatrosen|liebling|blöd|gelaufen)\b|[äöüß])/i;
+      var ARABIC_DETECT_RE = /([\u0600-\u06FF]|عرب|مصر|عراق|سور|شام|خليج|مترجم|مدبلج|رمضان|\barabic\b|\begypt\b|\biraq\b|\bsyria\b)/i;
 
-      var floatMode = 'off'; // 'off' | 'corner' | 'top'
-      try { floatMode = localStorage.getItem(FLOAT_MODE_LS) || 'off'; } catch (e) {}
+      var autoMiniEnabled = true;
+      try {
+        var savedAuto = localStorage.getItem(AUTO_MINI_LS);
+        if (savedAuto === '0') autoMiniEnabled = false;
+      } catch (e) {}
+
+      var manualMiniForce = false; // user can force mini even at top
+      var miniDismissed = false;
+      var isCurrentlyMini = false;
+      var cachedAdminToken = '';
       var hiddenVodSet = {};
       try { hiddenVodSet = JSON.parse(localStorage.getItem(HIDDEN_TITLES_LS) || '{}') || {}; } catch (e) {}
 
       var activeCinCat = 'all';
       var selectMode = false;
-      var selectedCards = new Map(); // key -> { scope, key, title, category, url, logo, cardEl }
+      var selectedCards = new Map();
       var lastClickedIdx = -1;
+      var scrollLockUntil = 0;
+      var scrollLockY = 0;
+
+      /* ==================== 0. PERSISTENT TOKEN STORAGE (IDB + COOKIE + LOCALSTORAGE + MEMORY) ==================== */
+      function getCookieTok(name) {
+        try {
+          var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+          return m ? decodeURIComponent(m[1]).trim() : '';
+        } catch (e) { return ''; }
+      }
+      function setCookieTok(name, val) {
+        try {
+          document.cookie = name + '=' + encodeURIComponent(val) + '; max-age=315360000; path=/; SameSite=Lax';
+        } catch (e) {}
+      }
+      async function hydratePersistentToken() {
+        if (cachedAdminToken) return cachedAdminToken;
+        // 1. IndexedDB (unlimited quota — never fails!)
+        if (typeof idbLoad === 'function') {
+          try {
+            var v1 = await idbLoad(GH_TOK_KEY, '');
+            if (v1 && String(v1).trim()) { cachedAdminToken = String(v1).trim(); return cachedAdminToken; }
+          } catch (e) {}
+        }
+        // 2. Cookie
+        var c = getCookieTok(GH_TOK_KEY);
+        if (c) { cachedAdminToken = c; return cachedAdminToken; }
+        // 3. localStorage
+        try {
+          var ls = (localStorage.getItem(GH_TOK_KEY) || '').trim();
+          if (ls) { cachedAdminToken = ls; return cachedAdminToken; }
+        } catch (e) {}
+        return '';
+      }
+      async function savePersistentToken(tok) {
+        var clean = String(tok || '').trim();
+        cachedAdminToken = clean;
+        setCookieTok(GH_TOK_KEY, clean);
+        if (typeof idbSave === 'function') {
+          try { await idbSave(GH_TOK_KEY, clean); } catch (e) {}
+        }
+        try { localStorage.setItem(GH_TOK_KEY, clean); } catch (e) {}
+      }
+      async function getOrPromptGitHubToken(forceAsk, reasonMsg) {
+        var tok = await hydratePersistentToken();
+        if (tok && !forceAsk) return tok;
+        var msg = reasonMsg || 'أدخل مفتاح GitHub Token (ghp_...) لمرة واحدة — سيُحفظ بشكل دائم في متصفحك ولن يُطلب مرة أخرى إلا إذا انتهت صلاحيته:';
+        var inp = prompt(msg, tok || '');
+        if (inp && inp.trim()) {
+          await savePersistentToken(inp.trim());
+          showMiniNotice('✅ تم حفظ التوكن بشكل دائم في متصفحك!');
+          return cachedAdminToken;
+        }
+        return tok;
+      }
 
       function isAdminAuth() {
         if (document.body && document.body.classList.contains('a2g-admin-unlocked')) return true;
@@ -14151,28 +14288,159 @@
         return String(s || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, '').trim();
       }
 
-      function readVodCacheRaw() {
-        try {
-          var raw = JSON.parse(localStorage.getItem('a2g_vod_catalog_cache_v1') || 'null');
-          if (raw && typeof raw === 'object') return raw;
-        } catch (e) {}
-        return { movies: {}, series: {} };
+      /* ==================== 1. AUTO-MINI SIDE PLAYER ON SCROLL + ZERO SCROLL-JUMP ==================== */
+      function ensurePlayerSpacerAndMiniControls() {
+        var pw = document.querySelector('.player-wrapper');
+        if (!pw) return;
+        var sp = document.getElementById('a2gV214PlayerSpacer');
+        if (!sp) {
+          sp = document.createElement('div');
+          sp.id = 'a2gV214PlayerSpacer';
+          pw.parentNode.insertBefore(sp, pw);
+        }
+        var vc = pw.querySelector('.video-container');
+        if (vc && !document.getElementById('a2gV214MiniControls')) {
+          var mc = document.createElement('div');
+          mc.id = 'a2gV214MiniControls';
+          mc.innerHTML =
+            '<button type="button" class="a2g-v214-mbtn" id="a2gV214BtnExpand" title="العودة للأعلى وتكبير المشغّل">⬆️ تكبير</button>' +
+            '<button type="button" class="a2g-v214-mbtn" id="a2gV214BtnHideMini" title="إخفاء المشغّل المصغّر مؤقتاً">✕</button>';
+          vc.appendChild(mc);
+          mc.querySelector('#a2gV214BtnExpand').onclick = function(e) {
+            e.stopPropagation();
+            manualMiniForce = false;
+            setAutoMiniState(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          };
+          mc.querySelector('#a2gV214BtnHideMini').onclick = function(e) {
+            e.stopPropagation();
+            manualMiniForce = false;
+            miniDismissed = true;
+            setAutoMiniState(false);
+          };
+        }
       }
 
-      function getVodItemsArray(mode) {
-        var raw = readVodCacheRaw();
-        var src = mode === 'series' ? raw.series : raw.movies;
-        if (!src) return [];
-        var out = [];
-        if (Array.isArray(src)) {
-          src.forEach(function(it, i) { if (it && it.title) out.push(Object.assign({ _k: it.id || String(i) }, it)); });
-        } else {
-          Object.keys(src).forEach(function(k) {
-            var it = src[k];
-            if (it && it.title) out.push(Object.assign({ _k: k }, it));
-          });
+      function setAutoMiniState(on) {
+        if (document.body.classList.contains('a2g-tv-pro') || document.body.classList.contains('a2g-tv-fs-active')) {
+          on = false;
         }
-        return out;
+        if (isCurrentlyMini === !!on) return;
+        isCurrentlyMini = !!on;
+        var pw = document.querySelector('.player-wrapper');
+        var sp = document.getElementById('a2gV214PlayerSpacer');
+        if (on && pw && sp) {
+          var h = pw.offsetHeight || 280;
+          sp.style.height = h + 'px';
+        }
+        document.body.classList.toggle('a2g-v214-auto-mini', isCurrentlyMini);
+      }
+
+      function evaluateScrollMiniPlayer() {
+        ensurePlayerSpacerAndMiniControls();
+        var sy = window.scrollY || document.documentElement.scrollTop || 0;
+        if (sy < 150) {
+          miniDismissed = false;
+          if (!manualMiniForce) setAutoMiniState(false);
+          return;
+        }
+        if (manualMiniForce) {
+          setAutoMiniState(true);
+          return;
+        }
+        if (!autoMiniEnabled || miniDismissed) {
+          setAutoMiniState(false);
+          return;
+        }
+        if (sy >= 260) {
+          setAutoMiniState(true);
+        }
+      }
+
+      function lockScrollPositionNow() {
+        var curY = window.scrollY || document.documentElement.scrollTop || 0;
+        if (curY < 60) return;
+        scrollLockY = curY;
+        scrollLockUntil = Date.now() + 950;
+        var restore = function() {
+          if (Date.now() <= scrollLockUntil) {
+            var nowY = window.scrollY || document.documentElement.scrollTop || 0;
+            if (Math.abs(nowY - scrollLockY) > 40) {
+              window.scrollTo(0, scrollLockY);
+            }
+          }
+        };
+        setTimeout(restore, 30);
+        setTimeout(restore, 110);
+        setTimeout(restore, 260);
+        setTimeout(restore, 520);
+      }
+
+      function ensureFloatDock() {
+        var dock = document.getElementById('a2gV213FloatDock');
+        if (!dock) {
+          dock = document.createElement('div');
+          dock.id = 'a2gV213FloatDock';
+          dock.innerHTML =
+            '<button type="button" class="a2g-v213-fbtn" id="a2gV214BtnAutoMini" title="تصغير المشغّل تلقائياً إلى الزاوية عند النزول وتكبيره عند الصعود"></button>' +
+            '<button type="button" class="a2g-v213-fbtn admin-tog" id="a2gV213BtnAdminOrg" style="display:none;" title="وضع تحديد ونقل وحذف العناصر للأدمن">☑️ تنظيم (أدمن)</button>';
+          document.body.appendChild(dock);
+
+          dock.querySelector('#a2gV214BtnAutoMini').onclick = function() {
+            autoMiniEnabled = !autoMiniEnabled;
+            miniDismissed = false;
+            manualMiniForce = false;
+            try { localStorage.setItem(AUTO_MINI_LS, autoMiniEnabled ? '1' : '0'); } catch (e) {}
+            updateDockButtons();
+            evaluateScrollMiniPlayer();
+          };
+          dock.querySelector('#a2gV213BtnAdminOrg').onclick = function() {
+            toggleSelectMode(!selectMode);
+          };
+        }
+        updateDockButtons();
+      }
+
+      function updateDockButtons() {
+        var bAuto = document.getElementById('a2gV214BtnAutoMini');
+        if (bAuto) {
+          bAuto.classList.toggle('active', autoMiniEnabled);
+          bAuto.textContent = autoMiniEnabled ? '📺 مصغّر تلقائي: شغّال' : '📺 مصغّر تلقائي: متوقف';
+        }
+        var orgBtn = document.getElementById('a2gV213BtnAdminOrg');
+        if (orgBtn) {
+          orgBtn.style.display = isAdminAuth() ? 'inline-flex' : 'none';
+        }
+      }
+
+      /* ==================== 2. LIVE IN-MEMORY CATALOG + SMART COMPREHENSIVE CLASSIFICATION ==================== */
+      function classifyVodItemSmart(item, mode) {
+        var rawTag = String((item && item.langTag) || '').trim();
+        var title = String((item && item.title) || '').trim();
+        var hay = title + ' ' + rawTag;
+        var isSer = (mode === 'series');
+
+        // Keep explicit rich custom categories from Hunter / Admin (except overly generic "إنجليزي / عالمي" on German titles!)
+        if (rawTag && !/^(إنجليزي\s*\/\s*عالمي|عربي\/عالمي|أخرى|movies?|vod|all|عام)$/i.test(rawTag)) {
+          return rawTag;
+        }
+        if (/netflix|نتفليكس|hbo|disney|amazon|apple\s*tv|شاهد|shahid/i.test(hay)) return isSer ? '🎬 مسلسلات نتفليكس ومنصات' : '🎬 أفلام نتفليكس ومنصات';
+        if (/anime|أنمي|انمي|كرتون|cartoon|kids|أطفال|اطفال|conan|كونان|naruto|one\s*piece/i.test(hay)) return isSer ? '🎨 مسلسلات أنمي وكرتون' : '🎨 أفلام أنمي وكرتون';
+        if (/horror|رعب|scary|zombie|ghost|conjuring|exorcist/i.test(hay)) return '👻 أفلام رعب وغموض';
+        if (/action|أكشن|اكشن|thriller|إثارة|اثارة|war|حرب|crime|جريمة/i.test(hay)) return '💥 أفلام أكشن وإثارة';
+        if (/comedy|كوميدي|كوميديا|funny|ضحك/i.test(hay)) return '😂 أفلام كوميدية';
+        if (/sci-?fi|خيال\s*علمي|fantasy|فانتازيا/i.test(hay)) return '🚀 خيال علمي وفانتازيا';
+        if (/documentary|وثائقي|وثائقية|natgeo|history/i.test(hay)) return '🌍 أفلام وثائقية';
+        if (/turkish|ترك|تركي|تركية/i.test(hay)) return isSer ? '🇹🇷 مسلسلات تركية' : '🇹🇷 أفلام تركية';
+        if (/indian|bollywood|هندي|هندية|بوليوود/i.test(hay)) return '🇮🇳 أفلام هندية وبوليوود';
+        if (/korean|kdrama|كوري|كورية|آسيوي/i.test(hay)) return isSer ? '🇰🇷 مسلسلات كورية' : '🇰🇷 أفلام كورية وآسيوية';
+        if (/عراقي|العراق|iraq/i.test(hay)) return isSer ? '🇮🇶 مسلسلات عراقية' : '🇮🇶 أفلام عراقية';
+        if (/مصري|مصرية|مصر|egypt/i.test(hay)) return isSer ? '🇪🇬 مسلسلات مصرية' : '🇪🇬 أفلام مصرية';
+        if (/سوري|سورية|شامي|syria/i.test(hay)) return isSer ? '🇸🇾 مسلسلات سورية وشامية' : '🇸🇾 أفلام سورية';
+        if (/رمضان|ramadan/i.test(hay)) return '🌙 مسلسلات رمضان';
+        if (ARABIC_DETECT_RE.test(title) || /عربي|عربية/i.test(rawTag)) return isSer ? '🇸🇦 مسلسلات عربية' : '🇸🇦 أفلام عربية ومترجمة';
+        if (GERMAN_DETECT_RE.test(hay)) return isSer ? '🇩🇪 مسلسلات ألمانية' : '🇩🇪 أفلام ألمانية';
+        return isSer ? '🎞️ مسلسلات أجنبية وعالمية' : '🎥 أفلام إنجليزية وعالمية';
       }
 
       function getCurrentCinemaMode() {
@@ -14185,52 +14453,42 @@
         return 'movies';
       }
 
-      /* ==================== 1. FLOATING MINI-PLAYER / STICKY TOP PLAYER ==================== */
-      function applyFloatMode(mode) {
-        floatMode = mode;
-        try { localStorage.setItem(FLOAT_MODE_LS, mode); } catch (e) {}
-        document.body.classList.toggle('a2g-v213-float-corner', mode === 'corner');
-        document.body.classList.toggle('a2g-v213-pin-top', mode === 'top');
-        var bC = document.getElementById('a2gV213BtnFloatCorner');
-        var bT = document.getElementById('a2gV213BtnPinTop');
-        if (bC) {
-          bC.classList.toggle('active', mode === 'corner');
-          bC.textContent = mode === 'corner' ? '📺 إغلاق العائم' : '📺 مشغّل عائم';
+      function getLiveVodItemsArray(mode) {
+        // Priority 1: Live in-memory catalog (NEVER fails due to localStorage 5MB quota!)
+        var live = window.__A2G_LIVE_VOD_CATALOG__;
+        if (live && typeof live === 'object') {
+          var arr = mode === 'series' ? live.series : live.movies;
+          if (Array.isArray(arr) && arr.length > 0) {
+            return arr.map(function(it, i) { return Object.assign({ _k: it.id || String(i) }, it); });
+          }
         }
-        if (bT) {
-          bT.classList.toggle('active', mode === 'top');
-          bT.textContent = mode === 'top' ? '📌 فك التثبيت' : '📌 تثبيت فوق';
+        // Priority 2: localStorage fallback
+        try {
+          var raw = JSON.parse(localStorage.getItem('a2g_vod_catalog_cache_v1') || 'null');
+          if (raw && typeof raw === 'object') {
+            var src = mode === 'series' ? raw.series : raw.movies;
+            if (src) {
+              var out = [];
+              if (Array.isArray(src)) src.forEach(function(it, i) { if (it && it.title) out.push(Object.assign({ _k: it.id || String(i) }, it)); });
+              else Object.keys(src).forEach(function(k) { if (src[k] && src[k].title) out.push(Object.assign({ _k: k }, src[k])); });
+              if (out.length) return out;
+            }
+          }
+        } catch (e) {}
+        // Priority 3: Read directly from rendered DOM cards so counts are NEVER 0 when cards exist!
+        var domCards = document.querySelectorAll('#a2gCinemaGridHost .a2g-cin-card');
+        if (domCards.length) {
+          return Array.from(domCards).map(function(c, i) {
+            return {
+              _k: c.dataset.a2gKey || String(i),
+              title: ((c.querySelector('.a2g-cin-name') || {}).textContent || '').trim(),
+              langTag: ((c.querySelector('.a2g-cin-lang') || {}).textContent || '').trim()
+            };
+          });
         }
+        return [];
       }
 
-      function ensureFloatDock() {
-        var dock = document.getElementById('a2gV213FloatDock');
-        if (!dock) {
-          dock = document.createElement('div');
-          dock.id = 'a2gV213FloatDock';
-          dock.innerHTML =
-            '<button type="button" class="a2g-v213-fbtn" id="a2gV213BtnFloatCorner" title="إظهار مشغّل صغير عائم أثناء التمرير">📺 مشغّل عائم</button>' +
-            '<button type="button" class="a2g-v213-fbtn" id="a2gV213BtnPinTop" title="تثبيت المشغّل أعلى الشاشة أثناء التمرير">📌 تثبيت فوق</button>' +
-            '<button type="button" class="a2g-v213-fbtn admin-tog" id="a2gV213BtnAdminOrg" style="display:none;" title="وضع تحديد ونقل وحذف العناصر للأدمن">☑️ تنظيم (أدمن)</button>';
-          document.body.appendChild(dock);
-
-          dock.querySelector('#a2gV213BtnFloatCorner').onclick = function() {
-            applyFloatMode(floatMode === 'corner' ? 'off' : 'corner');
-          };
-          dock.querySelector('#a2gV213BtnPinTop').onclick = function() {
-            applyFloatMode(floatMode === 'top' ? 'off' : 'top');
-          };
-          dock.querySelector('#a2gV213BtnAdminOrg').onclick = function() {
-            toggleSelectMode(!selectMode);
-          };
-        }
-        var orgBtn = document.getElementById('a2gV213BtnAdminOrg');
-        if (orgBtn) {
-          orgBtn.style.display = isAdminAuth() ? 'inline-flex' : 'none';
-        }
-      }
-
-      /* ==================== 2. EXACT COUNTS & CATEGORY PILLS INSIDE MOVIES/SERIES ==================== */
       function keepTopButtonsClean() {
         var mBtn = document.getElementById('a2gNavMoviesBtn');
         var sBtn = document.getElementById('a2gNavSeriesBtn');
@@ -14248,26 +14506,33 @@
         if (!bar || !gridHost) return;
 
         var adminOk = isAdminAuth();
-        var items = getVodItemsArray(mode);
+        var items = getLiveVodItemsArray(mode);
 
-        // Count by language + by exact category/langTag
         var totalVisibleItems = 0;
         var langCnt = { all: 0, ar: 0, en: 0, de: 0 };
         var catMap = {};
+        var catByNormTitle = {};
+
         items.forEach(function(it) {
           var tKey = normK(it.title);
+          if (!tKey) return;
           if (hiddenVodSet[tKey] && !adminOk) return;
+          if (!adminOk && mode === 'movies' && (/^sports?$/i.test(String(it.langTag || '')) || LIVE_JUNK_RE.test(String(it.title || '')))) return;
+
+          var smartCat = classifyVodItemSmart(it, mode);
+          catByNormTitle[tKey] = smartCat;
           totalVisibleItems++;
           langCnt.all++;
-          var hay = String(it.title || '') + ' ' + String(it.langTag || '');
-          if (/[\u0600-\u06FF]|عرب|مصر|عراق|سور|شام|مترجم|مدبلج/i.test(hay)) langCnt.ar++;
-          if (/german|deutsch|ألماني|الماني/i.test(hay)) langCnt.de++;
-          if (/english|إنجليزي|انجليزي/i.test(hay) || !/[\u0600-\u06FF]/.test(String(it.title || ''))) langCnt.en++;
-          var c = String(it.langTag || 'أخرى').trim() || 'أخرى';
-          catMap[c] = (catMap[c] || 0) + 1;
+
+          var hay = String(it.title || '') + ' ' + String(it.langTag || '') + ' ' + smartCat;
+          if (ARABIC_DETECT_RE.test(hay)) langCnt.ar++;
+          if (GERMAN_DETECT_RE.test(hay)) langCnt.de++;
+          if (/إنجليزي|انجليزي|english|hollywood|أجنبي|عالمي/i.test(hay) && !GERMAN_DETECT_RE.test(String(it.title || ''))) langCnt.en++;
+
+          catMap[smartCat] = (catMap[smartCat] || 0) + 1;
         });
 
-        // Update the existing filter pills inside a2g-cin-bar with counts!
+        // Update the existing language pills with TRUE live counts!
         var baseLabels = [
           { match: 'الكل', txt: 'الكل (' + langCnt.all + ')' },
           { match: 'عربي', txt: 'عربي / مترجم (' + langCnt.ar + ')' },
@@ -14284,7 +14549,7 @@
           }
         });
 
-        // Build or update the inside Categories Bar right under a2g-cin-bar
+        // Build or update the Comprehensive Dynamic Categories Bar right under a2g-cin-bar
         var catsBar = document.getElementById('a2gV213CinCatsBar');
         if (!catsBar) {
           catsBar = document.createElement('div');
@@ -14307,7 +14572,7 @@
               activeCinCat = id;
               catsBar.dataset.sig = '';
               renderCinemaInsideCountsAndCats();
-              applyCategoryFilterAndDecorateCards();
+              applyCategoryFilterAndDecorateCards(catByNormTitle);
             };
             catsBar.appendChild(p);
           };
@@ -14315,53 +14580,55 @@
           mkPill('all', (mode === 'movies' ? '🎬 كل الأفلام' : '🎞️ كل المسلسلات'), totalVisibleItems, false);
           sortedCats.forEach(function(c) {
             var isWarn = /^sports?$|live|news|pluto/i.test(c);
-            mkPill(c, (isWarn ? '⚠️ ' : '📂 ') + c, catMap[c], isWarn);
+            mkPill(c, (isWarn ? '⚠️ ' : '') + c, catMap[c], isWarn);
           });
         }
 
-        applyCategoryFilterAndDecorateCards();
+        applyCategoryFilterAndDecorateCards(catByNormTitle);
       }
 
-      function applyCategoryFilterAndDecorateCards() {
+      function applyCategoryFilterAndDecorateCards(catByNormTitle) {
         var adminOk = isAdminAuth();
         var mode = getCurrentCinemaMode();
 
-        // Decorate Cinema cards
         var cinCards = document.querySelectorAll('#a2gCinemaGridHost .a2g-cin-card');
         var itemLookup = {};
         if (mode) {
-          getVodItemsArray(mode).forEach(function(it) { itemLookup[normK(it.title)] = it; });
+          getLiveVodItemsArray(mode).forEach(function(it) { itemLookup[normK(it.title)] = it; });
         }
-        var shownCin = 0;
         Array.from(cinCards).forEach(function(card, idx) {
           var nm = ((card.querySelector('.a2g-cin-name') || {}).textContent || '').trim();
-          var tg = ((card.querySelector('.a2g-cin-lang') || {}).textContent || '').trim();
+          var tgEl = card.querySelector('.a2g-cin-lang');
+          var tg = (tgEl ? tgEl.textContent : '').trim();
           var nk = normK(nm);
           var meta = itemLookup[nk] || null;
+          var smartCat = (catByNormTitle && catByNormTitle[nk]) || classifyVodItemSmart(meta || { title: nm, langTag: tg }, mode || 'movies');
+
+          // Update misclassified card badges (e.g. German movies labeled "إنجليزي / عالمي")!
+          if (tgEl && /^(إنجليزي\s*\/\s*عالمي|عربي\/عالمي)$/.test(tg) && smartCat !== tg) {
+            tgEl.textContent = smartCat;
+          }
 
           card.dataset.a2gScope = mode || 'movies';
           card.dataset.a2gKey = (meta && meta._k) ? meta._k : nk;
           card.dataset.a2gTitle = nm;
-          card.dataset.a2gCat = tg || 'أخرى';
+          card.dataset.a2gCat = smartCat;
           card.dataset.a2gUrl = (meta && (meta.url || (meta.sources && meta.sources[0] && meta.sources[0].url))) || '';
           card.dataset.a2gLogo = (meta && meta.logo) || '';
           card.dataset.a2gIdx = String(idx);
 
           var hideByUser = !!(hiddenVodSet[nk] && !adminOk);
-          var hideByCat = (activeCinCat !== 'all' && card.dataset.a2gCat !== activeCinCat);
-          // Hide obvious sports junk for regular viewers, but ALWAYS show to Admin so Admin can select & move/delete!
+          var hideByCat = (activeCinCat !== 'all' && smartCat !== activeCinCat);
           var hideJunkForViewer = (!adminOk && mode === 'movies' && (/^sports?$/i.test(tg) || LIVE_JUNK_RE.test(nm)));
 
           if (hideByUser || hideByCat || hideJunkForViewer) {
             card.style.display = 'none';
           } else {
             card.style.display = '';
-            shownCin++;
           }
           ensureSelectCheckboxOnCard(card);
         });
 
-        // Also decorate Live TV channel cards for Admin right-click & bulk-select
         var chCards = document.querySelectorAll('#channelsContainer .channel-card');
         Array.from(chCards).forEach(function(card, idx) {
           var nm = ((card.querySelector('.channel-name') || {}).textContent || '').trim();
@@ -14373,10 +14640,6 @@
           card.dataset.a2gIdx = String(idx);
           ensureSelectCheckboxOnCard(card);
         });
-
-        // Remove old v2.12 pill if present and replace with accurate visible count inside bar
-        var oldP = document.getElementById('a2gV212CinCountPill');
-        if (oldP) oldP.remove();
       }
 
       function ensureSelectCheckboxOnCard(card) {
@@ -14402,12 +14665,8 @@
           btn.classList.toggle('active', selectMode);
           btn.textContent = selectMode ? '✕ إنهاء التنظيم' : '☑️ تنظيم (أدمن)';
         }
-        if (!selectMode) {
-          clearSelection();
-        } else {
-          applyCategoryFilterAndDecorateCards();
-          updateAdminActionBar();
-        }
+        if (!selectMode) clearSelection();
+        else { applyCategoryFilterAndDecorateCards(); updateAdminActionBar(); }
       }
 
       function cardToItemObj(card) {
@@ -14426,13 +14685,8 @@
         var obj = cardToItemObj(card);
         var uKey = obj.scope + '::' + obj.key;
         var next = (forceState !== undefined) ? !!forceState : !selectedCards.has(uKey);
-        if (next) {
-          selectedCards.set(uKey, obj);
-          card.classList.add('a2g-sel-on');
-        } else {
-          selectedCards.delete(uKey);
-          card.classList.remove('a2g-sel-on');
-        }
+        if (next) { selectedCards.set(uKey, obj); card.classList.add('a2g-sel-on'); }
+        else { selectedCards.delete(uKey); card.classList.remove('a2g-sel-on'); }
         updateAdminActionBar();
       }
 
@@ -14465,7 +14719,7 @@
             '<button type="button" class="a2g-v213-abtn mv" id="a2gV213ActMoveCat">🏷️ تغيير القسم</button>' +
             '<button type="button" class="a2g-v213-abtn hd" id="a2gV213ActHide">🚫 إخفاء</button>' +
             '<button type="button" class="a2g-v213-abtn dl" id="a2gV213ActDel">🗑️ حذف نهائياً</button>' +
-            '<button type="button" class="a2g-v213-abtn" id="a2gV213ActTok" title="إدخال/تعديل مفتاح GitHub في متصفحك فقط">🔑 Token</button>' +
+            '<button type="button" class="a2g-v213-abtn" id="a2gV213ActTok" title="تحديث مفتاح GitHub (محفوظ دائماً)">🔑 Token</button>' +
           '</div>';
         document.body.appendChild(bar);
 
@@ -14477,21 +14731,18 @@
         bar.querySelector('#a2gV213ActMoveCat').onclick = function() { executeBulkAction('change_category'); };
         bar.querySelector('#a2gV213ActHide').onclick = function() { executeBulkAction('hide'); };
         bar.querySelector('#a2gV213ActDel').onclick = function() { executeBulkAction('delete'); };
-        bar.querySelector('#a2gV213ActTok').onclick = function() { promptGitHubToken(true); };
+        bar.querySelector('#a2gV213ActTok').onclick = function() { getOrPromptGitHubToken(true); };
         return bar;
       }
 
       function updateAdminActionBar() {
         var bar = ensureAdminActionBar();
         var cnt = selectedCards.size;
-        var show = isAdminAuth() && (selectMode || cnt > 0);
-        bar.classList.toggle('show', show);
+        bar.classList.toggle('show', isAdminAuth() && (selectMode || cnt > 0));
         var lbl = document.getElementById('a2gV213SelCnt');
         if (lbl) lbl.textContent = '☑️ محدد: ' + cnt;
         var mvChBtn = document.getElementById('a2gV213ActMoveCh');
-        if (mvChBtn) {
-          mvChBtn.style.display = getCurrentCinemaMode() ? 'inline-flex' : 'none';
-        }
+        if (mvChBtn) mvChBtn.style.display = getCurrentCinemaMode() ? 'inline-flex' : 'none';
       }
 
       function showMiniNotice(msg) {
@@ -14507,20 +14758,6 @@
         t.style.display = 'block';
         clearTimeout(t._tm);
         t._tm = setTimeout(function() { t.style.display = 'none'; }, 4200);
-      }
-
-      function promptGitHubToken(forceAsk) {
-        var tok = '';
-        try { tok = (localStorage.getItem(GH_TOK_LS) || '').trim(); } catch (e) {}
-        if (tok && !forceAsk) return tok;
-        var inp = prompt('أدخل مفتاح GitHub Token (ghp_...) لمرة واحدة (يُحفظ في متصفحك أنت فقط ولا يظهر للمستخدمين) لتنفيذ الحذف والنقل مباشرة على GitHub:', tok || '');
-        if (inp && inp.trim()) {
-          tok = inp.trim();
-          try { localStorage.setItem(GH_TOK_LS, tok); } catch (e) {}
-          showMiniNotice('✅ تم حفظ مفتاح GitHub في متصفحك للأدمن!');
-          return tok;
-        }
-        return tok;
       }
 
       function utf8ToB64(str) {
@@ -14539,7 +14776,9 @@
         });
         if (!r.ok) {
           if (r.status === 404) return { sha: '', data: {} };
-          throw new Error('GitHub HTTP ' + r.status);
+          var err = new Error('GitHub HTTP ' + r.status);
+          err.httpStatus = r.status;
+          throw err;
         }
         var meta = await r.json();
         var rawUrl = meta.download_url || ('https://raw.githubusercontent.com/' + GH_OWNER + '/' + GH_REPO + '/main/' + path + '?t=' + Date.now());
@@ -14564,7 +14803,9 @@
         if (!r.ok) {
           var errTxt = '';
           try { errTxt = (await r.json()).message || ''; } catch (e) {}
-          throw new Error('GitHub PUT HTTP ' + r.status + ' ' + errTxt);
+          var err = new Error('GitHub PUT HTTP ' + r.status + ' ' + errTxt);
+          err.httpStatus = r.status;
+          throw err;
         }
         return await r.json();
       }
@@ -14586,18 +14827,18 @@
 
         var targetCat = '';
         if (action === 'move_to_channels') {
-          targetCat = prompt('إلى أي قسم في «📺 القنوات المباشرة» تريد نقل الـ ' + list.length + ' عنصر؟\n(مثال: ⚽ رياضة Sports أو 🇮🇶 العراق أو أطفال Kids أو قنوات عامة):', '⚽ رياضة Sports');
+          targetCat = prompt('إلى أي قسم في «📺 القنوات المباشرة» تريد نقل الـ ' + list.length + ' عنصر؟\n(مثال: ⚽ رياضة Sports أو 🇮🇶 العراق أو أطفال Kids):', '⚽ رياضة Sports');
           if (!targetCat || !targetCat.trim()) return;
           targetCat = targetCat.trim();
         } else if (action === 'change_category') {
-          targetCat = prompt('اكتب اسم القسم/التصنيف الجديد للـ ' + list.length + ' عنصر:', list[0].category || '🎬 فيلم عربي');
+          targetCat = prompt('اكتب اسم القسم/التصنيف الجديد للـ ' + list.length + ' عنصر:', list[0].category || '🇸🇦 أفلام عربية ومترجمة');
           if (!targetCat || !targetCat.trim()) return;
           targetCat = targetCat.trim();
         } else if (action === 'delete') {
           if (!confirm('حذف ' + list.length + ' عنصر نهائياً من GitHub ومن التطبيق لجميع المستخدمين؟')) return;
         }
 
-        var tok = promptGitHubToken(false);
+        var tok = await getOrPromptGitHubToken(false);
         if (!tok) return showMiniNotice('⚠️ يلزم إدخال مفتاح GitHub Token لحفظ التعديل على GitHub.');
 
         showMiniNotice('⏳ جاري تنفيذ التعديل وحفظه مباشرةً على GitHub...');
@@ -14624,28 +14865,21 @@
               }
               if (!foundKey) return;
               var rec = bucket[foundKey];
-              if (action === 'delete') {
-                delete bucket[foundKey];
-                changed++;
-              } else if (action === 'change_category') {
-                rec.langTag = targetCat;
-                bucket[foundKey] = rec;
-                changed++;
-              } else if (action === 'move_to_channels') {
-                movedToCh.push(rec);
-                delete bucket[foundKey];
-                changed++;
-              }
+              if (action === 'delete') { delete bucket[foundKey]; changed++; }
+              else if (action === 'change_category') { rec.langTag = targetCat; bucket[foundKey] = rec; changed++; }
+              else if (action === 'move_to_channels') { movedToCh.push(rec); delete bucket[foundKey]; changed++; }
             });
 
-            if (changed === 0) {
-              return showMiniNotice('⚠️ لم يُعثر على العناصر في ملف GitHub (قد تكون حُذفت سابقاً — حدّث القائمة).');
-            }
+            if (changed === 0) return showMiniNotice('⚠️ لم يُعثر على العناصر في ملف GitHub.');
 
             vodData[vodSub] = bucket;
             vodData.updatedAt = Date.now();
             await ghPutFileJson(tok, 'data/vod_catalog.json', vodData, vodRes.sha, 'Admin UI: ' + action + ' ' + changed + ' items');
-            try { localStorage.setItem('a2g_vod_catalog_cache_v1', JSON.stringify(vodData)); } catch (e) {}
+
+            // Update live in-memory catalog immediately!
+            if (window.__A2G_LIVE_VOD_CATALOG__) {
+              window.__A2G_LIVE_VOD_CATALOG__[vodSub] = Object.keys(bucket).map(function(k) { return Object.assign({ id: k }, bucket[k]); });
+            }
 
             if (action === 'move_to_channels' && movedToCh.length) {
               var chRes = await ghGetFileJson(tok, 'data/pulled_channels.json');
@@ -14655,18 +14889,9 @@
                 var u = rec.url || (rec.sources && rec.sources[0] && rec.sources[0].url) || '';
                 if (!u) return;
                 var nk = 'gh_' + (normK(rec.title).slice(0, 38) || ('mv_' + nowMs + '_' + idx));
-                chData[nk] = {
-                  id: nk,
-                  name: rec.title || 'قناة',
-                  category: targetCat,
-                  logo: rec.logo || '',
-                  url: u,
-                  sources: [{ name: 'مصدر 1', url: u, verified: true }],
-                  isPulledChannel: true,
-                  addedAt: nowMs
-                };
+                chData[nk] = { id: nk, name: rec.title || 'قناة', category: targetCat, logo: rec.logo || '', url: u, sources: [{ name: 'مصدر 1', url: u, verified: true }], isPulledChannel: true, addedAt: nowMs };
               });
-              await ghPutFileJson(tok, 'data/pulled_channels.json', chData, chRes.sha, 'Admin UI: moved ' + movedToCh.length + ' items to Live TV (' + targetCat + ')');
+              await ghPutFileJson(tok, 'data/pulled_channels.json', chData, chRes.sha, 'Admin UI: moved ' + movedToCh.length + ' items to Live TV');
             }
 
             list.forEach(function(it) {
@@ -14684,10 +14909,9 @@
             if (catsBar) catsBar.dataset.sig = '';
             renderCinemaInsideCountsAndCats();
             showMiniNotice(action === 'move_to_channels'
-              ? ('✅ تم نقل ' + changed + ' عنصر إلى قسم «' + targetCat + '» في القنوات المباشرة على GitHub!')
-              : (action === 'change_category' ? ('✅ تم نقل ' + changed + ' عنصر إلى تصنيف «' + targetCat + '»!') : ('🗑️ تم حذف ' + changed + ' عنصر نهائياً من GitHub!')));
+              ? ('✅ تم نقل ' + changed + ' عنصر إلى قسم «' + targetCat + '» في القنوات المباشرة!')
+              : (action === 'change_category' ? ('✅ تم تغيير القسم لـ ' + changed + ' عنصر!') : ('🗑️ تم حذف ' + changed + ' عنصر نهائياً من GitHub!')));
           } else {
-            // Live Channels Scope -> data/pulled_channels.json
             var pRes = await ghGetFileJson(tok, 'data/pulled_channels.json');
             var pData = (pRes.data && typeof pRes.data === 'object') ? pRes.data : {};
             var cChanged = 0;
@@ -14717,11 +14941,15 @@
               if (!singleOverride) clearSelection();
               showMiniNotice('✅ تم تحديث ' + cChanged + ' قناة مباشرة على GitHub!');
             } else {
-              showMiniNotice('ℹ️ هذه القناة من القنوات المدمجة (وليس من ملف GitHub) — يمكنك إخفاء قسمها من لوحة التحكم.');
+              showMiniNotice('ℹ️ هذه القناة من القنوات المدمجة — يمكنك إخفاء قسمها من لوحة التحكم.');
             }
           }
         } catch (err) {
-          showMiniNotice('❌ خطأ أثناء الحفظ على GitHub: ' + (err && err.message ? err.message : err));
+          if (err && (err.httpStatus === 401 || err.httpStatus === 403)) {
+            await getOrPromptGitHubToken(true, '⚠️ انتهت صلاحية مفتاح GitHub أو يوجد خطأ فيه (HTTP ' + err.httpStatus + ') — يرجى لصق التوكن الجديد:');
+          } else {
+            showMiniNotice('❌ خطأ أثناء الحفظ على GitHub: ' + (err && err.message ? err.message : err));
+          }
         }
       }
 
@@ -14777,36 +15005,42 @@
         m.classList.add('open');
       }
 
-      function bindGlobalAdminEvents() {
-        if (document.body.dataset.a2gV213Bound) return;
-        document.body.dataset.a2gV213Bound = '1';
+      function bindGlobalEvents() {
+        if (document.body.dataset.a2gV214Bound) return;
+        document.body.dataset.a2gV214Bound = '1';
 
-        // Right-click on any card for Admin
+        window.addEventListener('scroll', evaluateScrollMiniPlayer, { passive: true });
+
         document.body.addEventListener('contextmenu', function(ev) {
           if (!isAdminAuth()) return;
           var card = ev.target && ev.target.closest ? ev.target.closest('.a2g-cin-card, .channel-card') : null;
           if (card) openCardContextMenu(ev, card);
         }, true);
 
-        // Capture clicks in Select Mode (supports Shift+Click range selection!)
         document.body.addEventListener('click', function(ev) {
-          var card = ev.target && ev.target.closest ? ev.target.closest('.a2g-cin-card, .channel-card') : null;
-          if (card && isAdminAuth() && (selectMode || (ev.target && ev.target.closest && ev.target.closest('.a2g-v213-sel-chk')))) {
-            ev.preventDefault();
-            ev.stopImmediatePropagation();
-            var vis = getVisibleCardsInActiveView();
-            var curIdx = vis.indexOf(card);
-            if (ev.shiftKey && lastClickedIdx >= 0 && curIdx >= 0) {
-              var lo = Math.min(lastClickedIdx, curIdx);
-              var hi = Math.max(lastClickedIdx, curIdx);
-              for (var k = lo; k <= hi; k++) toggleCardSelection(vis[k], true);
-            } else {
-              toggleCardSelection(card);
+          var card = ev.target && ev.target.closest ? ev.target.closest('.a2g-cin-card, .channel-card, .match-card, .a2g-ep-btn') : null;
+          if (card) {
+            if (isAdminAuth() && (selectMode || (ev.target && ev.target.closest && ev.target.closest('.a2g-v213-sel-chk'))) && (card.classList.contains('a2g-cin-card') || card.classList.contains('channel-card'))) {
+              ev.preventDefault();
+              ev.stopImmediatePropagation();
+              var vis = getVisibleCardsInActiveView();
+              var curIdx = vis.indexOf(card);
+              if (ev.shiftKey && lastClickedIdx >= 0 && curIdx >= 0) {
+                var lo = Math.min(lastClickedIdx, curIdx);
+                var hi = Math.max(lastClickedIdx, curIdx);
+                for (var k = lo; k <= hi; k++) toggleCardSelection(vis[k], true);
+              } else {
+                toggleCardSelection(card);
+              }
+              lastClickedIdx = curIdx;
+              return;
             }
-            lastClickedIdx = curIdx;
-            return;
+            // Normal click to play/select: NEVER jump to top! Keep user at exact scroll position!
+            miniDismissed = false;
+            lockScrollPositionNow();
+            setTimeout(evaluateScrollMiniPlayer, 90);
           }
-          // Reset category filter when switching between Movies and Series tabs
+
           if (ev.target && ev.target.closest && (ev.target.closest('#a2gNavMoviesBtn') || ev.target.closest('#a2gNavSeriesBtn'))) {
             activeCinCat = 'all';
             setTimeout(renderCinemaInsideCountsAndCats, 180);
@@ -14815,9 +15049,11 @@
       }
 
       window.initA2GStayAndCountsV212 = function() {
+        hydratePersistentToken();
+        ensurePlayerSpacerAndMiniControls();
         ensureFloatDock();
-        applyFloatMode(floatMode);
-        bindGlobalAdminEvents();
+        bindGlobalEvents();
+        evaluateScrollMiniPlayer();
         renderCinemaInsideCountsAndCats();
         setInterval(function() {
           ensureFloatDock();
