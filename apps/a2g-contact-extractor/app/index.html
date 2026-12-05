@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<!-- A2G-META: {"appId":"a2g-contact-extractor","appName":"A2G Contact Extractor","currentVersion":"1.8.0","appliedPatches":["p001-live-extraction-engine","p002-export-viewer-engine","p003-cloud-sync-maker-checker","p004-progressive-plz-grid-crawler","p005-mobile-luxury-cloud-i18n","p006-display-controls-export-levels","p007-fix-overflow-and-inline-columns","p008-fix-hot-reload-boot-flags","p009-shared-sharded-cloud-pool"]} -->
+<!-- A2G-META: {"appId":"a2g-contact-extractor","appName":"A2G Contact Extractor","currentVersion":"1.9.0","appliedPatches":["p001-live-extraction-engine","p002-export-viewer-engine","p003-cloud-sync-maker-checker","p004-progressive-plz-grid-crawler","p005-mobile-luxury-cloud-i18n","p006-display-controls-export-levels","p007-fix-overflow-and-inline-columns","p008-fix-hot-reload-boot-flags","p009-shared-sharded-cloud-pool","p010-auto-push-and-full-scope-cloud-index"]} -->
 <title>A2G Contact Extractor</title>
 <style>
 /* ===== 1. SEVEN DISTINCT THEMES (CSS VARIABLES) ===== */
@@ -1983,6 +1983,32 @@ html, body, .main-wrap {
   }
 }
 
+/* P010_AUTO_SYNC_CSS */
+.p010-live-progress {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+  display: none;
+  margin-top: 2px;
+}
+.p010-live-progress.active { display: block; }
+.p010-live-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ok), var(--accent));
+  transition: width 0.25s ease;
+}
+.p009-pool-badge.syncing {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.p009-pool-badge.err {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
 /* @ANCHOR:CSS */
 </style>
 </head>
@@ -2001,7 +2027,7 @@ html, body, .main-wrap {
       <div class="brand-text">
         <div class="brand-name-row">
           <span class="brand-title" id="lblAppTitle">A2G Contact Extractor</span>
-          <span class="ver-pill ltr-mono" id="a2gTopVer">v1.8.0</span>
+          <span class="ver-pill ltr-mono" id="a2gTopVer">v1.9.0</span>
         </div>
         <span class="brand-sub" id="lblBrandSub">A2G Store</span>
       </div>
@@ -2115,7 +2141,7 @@ html, body, .main-wrap {
 </main>
 
 <footer class="app-footer">
-  <span>&#128081; &copy; Ahmed Salah Mezaal | A2G Store</span> &mdash; <span class="ltr-mono" id="a2gAppVer">v1.8.0</span>
+  <span>&#128081; &copy; Ahmed Salah Mezaal | A2G Store</span> &mdash; <span class="ltr-mono" id="a2gAppVer">v1.9.0</span>
 </footer>
 
 <!-- Floating WhatsApp Direct Contact -->
@@ -6072,7 +6098,7 @@ if (STATE.scopeMode !== 'EU' && STATE.scopeMode !== 'DE' && typeof it._distKm ==
     if (grid) grid.innerHTML = '';
 
     /* Strip dynamically created UI nodes so they don't duplicate on next boot */
-    /* P009_DYN_IDS */ var dynIds = ['p001CustomSrcBox', 'btnP002Viewer', 'p003SyncStatus', 'p004CrawlBar', 'btnP005ToggleDisplay', 'p005PatchTools', 'p005CloudCenter', 'p005PatchFileInp', 'p006CtrlBar', 'btnP006ExpBar', 'p007LayoutRow', 'p009PoolStrip', 'p009AdminPoolBox'];
+    /* P010_DYN_IDS */ var dynIds = ['p001CustomSrcBox', 'btnP002Viewer', 'p003SyncStatus', 'p004CrawlBar', 'btnP005ToggleDisplay', 'p005PatchTools', 'p005CloudCenter', 'p005PatchFileInp', 'p006CtrlBar', 'btnP006ExpBar', 'p007LayoutRow', 'p009PoolStrip', 'p009AdminPoolBox', 'p010LiveProgress'];
     for (var j = 0; j < dynIds.length; j++) {
       var el = clone.querySelector('#' + dynIds[j]);
       if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -8092,6 +8118,602 @@ if (STATE.scopeMode !== 'EU' && STATE.scopeMode !== 'DE' && typeof it._distKm ==
   };
 })();
 
+/* P010_AUTO_FULL_SCOPE_POOL */
+(function initP010Module() {
+  if (window.__P010_LOADED__) return;
+  window.__P010_LOADED__ = true;
+
+  var P010_I18N = {
+    ar: {
+      pushing: '\u062c\u0627\u0631\u064a \u0627\u0644\u0631\u0641\u0639 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a \u0644\u0644\u0633\u062d\u0627\u0628\u0629:',
+      pulling: '\u062c\u0627\u0631\u064a \u062c\u0644\u0628 \u0627\u0644\u0645\u062d\u0641\u0648\u0638 \u0644\u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645:',
+      cloudTotalLbl: '\u0628\u0627\u0644\u0633\u062d\u0627\u0628\u0629:',
+      syncedLbl: '\u0645\u0631\u0641\u0648\u0639:',
+      pendingLbl: '\u0642\u064a\u062f \u0627\u0644\u0631\u0641\u0639:',
+      zonesLbl: '\u0645\u0646\u0627\u0637\u0642:',
+      permErr: '\u062a\u0639\u0630\u0631 \u0627\u0644\u0631\u0641\u0639 \u2014 \u062a\u0623\u0643\u062f \u0645\u0646 \u0642\u0648\u0627\u0639\u062f Firebase (HTTP ',
+      pushDone: '\u0627\u0643\u062a\u0645\u0644 \u0627\u0644\u0631\u0641\u0639 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a \u0644\u0644\u0633\u062d\u0627\u0628\u0629: ',
+      pullDone: '\u062a\u0645 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u0634\u062a\u0631\u0643\u0629: ',
+      upToDate: '\u062c\u0645\u064a\u0639 \u0645\u0646\u0627\u0637\u0642 \u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645 \u0645\u062d\u062f\u0651\u062b\u0629 \u0639\u0644\u0649 \u062c\u0647\u0627\u0632\u0643.',
+      allShared: '\u062c\u0645\u064a\u0639 \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0645\u0631\u0641\u0648\u0639\u0629 \u0639\u0644\u0649 \u0627\u0644\u0633\u062d\u0627\u0628\u0629 \u0628\u0627\u0644\u0643\u0627\u0645\u0644.'
+    },
+    de: {
+      pushing: 'Automatischer Upload l\u00e4uft:',
+      pulling: 'Lade geteilte Daten f\u00fcr diese Branche:',
+      cloudTotalLbl: 'Online:',
+      syncedLbl: 'Hochgeladen:',
+      pendingLbl: 'Wartend:',
+      zonesLbl: 'Zonen:',
+      permErr: 'Upload blockiert \u2014 Firebase-Regeln pr\u00fcfen (HTTP ',
+      pushDone: 'Automatisch hochgeladen: ',
+      pullDone: 'Geteilte Eintr\u00e4ge geladen: ',
+      upToDate: 'Alle Zonen dieser Branche sind aktuell.',
+      allShared: 'Alle Eintr\u00e4ge sind vollst\u00e4ndig online gespeichert.'
+    },
+    en: {
+      pushing: 'Auto-uploading to cloud:',
+      pulling: 'Loading shared sector data:',
+      cloudTotalLbl: 'Cloud:',
+      syncedLbl: 'Uploaded:',
+      pendingLbl: 'Queued:',
+      zonesLbl: 'Zones:',
+      permErr: 'Upload blocked \u2014 check Firebase Rules (HTTP ',
+      pushDone: 'Auto-uploaded to cloud: ',
+      pullDone: 'Loaded shared records: ',
+      upToDate: 'All zones for this sector are up to date.',
+      allShared: 'All records are fully uploaded to the cloud.'
+    }
+  };
+
+  function p10t() { return P010_I18N[STATE.lang] || P010_I18N.ar; }
+
+  var CFG_KEY = 'a2g_ce_p009_cfg_v1';
+  var TS_PREFIX = 'a2g_ce_p010_ts_';
+  var pushInFlight = false;
+  var pullInFlight = false;
+  var pushQueuedAgain = false;
+  var lastHttpErr = 0;
+  var cloudIndexCache = { totalZones: 0, totalKnown: 0 };
+  var autoPushTimer = null;
+
+  function getPoolCfg() {
+    var cfg = { enabled: true, pushMode: 'all' };
+    try {
+      var raw = lsGet(CFG_KEY, '');
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (typeof o.enabled === 'boolean') cfg.enabled = o.enabled;
+        if (o.pushMode === 'admin' || o.pushMode === 'all') cfg.pushMode = o.pushMode;
+      }
+    } catch (e) {}
+    return cfg;
+  }
+
+  function canAutoPush() {
+    var cfg = getPoolCfg();
+    if (!cfg.enabled) return false;
+    if (cfg.pushMode === 'admin') return !!(STATE.isSuperAdmin || STATE.isAdminUnlocked);
+    return true;
+  }
+
+  function fbRoot() {
+    return String(STATE.fbUrl || DEFAULT_FB).trim().replace(/\/+$/, '');
+  }
+
+  function safeKey(raw) {
+    return String(raw || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, '_')
+      .replace(/^_+|_+$/g, '')
+      .slice(0, 48) || ('k_' + Math.floor(Math.random() * 999999));
+  }
+
+  function getShardZone(it) {
+    var z = String((it && it.plz) || '').replace(/\D+/g, '');
+    if (z.length >= 2) return 'z' + z.slice(0, 2);
+    if (it && it.lat && it.lon) return 'g' + Math.floor(Number(it.lat)) + '_' + Math.floor(Number(it.lon));
+    return 'misc';
+  }
+
+  function packItem(it) {
+    var o = { n: String(it.name || '').slice(0, 95) };
+    if (it.address) o.a = String(it.address).slice(0, 80);
+    if (it.plz) o.z = String(it.plz).slice(0, 10);
+    if (it.city) o.c = String(it.city).slice(0, 45);
+    if (it.phone) o.p = String(it.phone).slice(0, 32);
+    if (it.email) o.e = String(it.email).slice(0, 75);
+    if (it.website) o.w = String(it.website).slice(0, 110);
+    if (it.hours) o.h = String(it.hours).slice(0, 75);
+    if (it.lat) o.la = Number(Number(it.lat).toFixed(4));
+    if (it.lon) o.lo = Number(Number(it.lon).toFixed(4));
+    if (it.matchedQueries) o.q = String(it.matchedQueries).slice(0, 60);
+    return o;
+  }
+
+  function unpackItem(cat, obj) {
+    if (!obj || !obj.n) return null;
+    return {
+      name: obj.n,
+      category: cat,
+      address: obj.a || '',
+      plz: obj.z || '',
+      city: obj.c || '',
+      phone: obj.p || '',
+      email: obj.e || '',
+      website: obj.w || '',
+      hours: obj.h || '',
+      lat: obj.la || STATE.centerLat,
+      lon: obj.lo || STATE.centerLon,
+      matchedQueries: obj.q || ''
+    };
+  }
+
+  function setPoolProgress(active, pct, text, statusType) {
+    var bar = $('p010LiveProgress');
+    var fill = $('p010LiveFill');
+    var txt = $('p009PoolTxt');
+    var badge = $('p009PoolBadge');
+    if (bar) bar.classList.toggle('active', !!active);
+    if (fill && typeof pct === 'number') fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    if (txt && text) txt.textContent = text;
+    if (badge) {
+      badge.classList.remove('syncing', 'err');
+      if (statusType === 'syncing') badge.classList.add('syncing');
+      else if (statusType === 'err') badge.classList.add('err');
+    }
+  }
+
+  function countLocalSync() {
+    var synced = 0, pending = 0;
+    for (var i = 0; i < STATE.items.length; i++) {
+      var it = STATE.items[i];
+      if (!it || !it.name) continue;
+      if (it._cp === 1) synced++;
+      else if (it.phone || it.email || it.website || it.address || it.plz || it.city) pending++;
+    }
+    return { synced: synced, pending: pending };
+  }
+
+  function refreshPoolBarSummary() {
+    var d = p10t();
+    var st = countLocalSync();
+    if (lastHttpErr) {
+      setPoolProgress(false, 0, d.permErr + lastHttpErr + ')', 'err');
+      return;
+    }
+    var summary = d.syncedLbl + ' ' + st.synced + ' | ' + d.pendingLbl + ' ' + st.pending;
+    if (cloudIndexCache.totalZones > 0) {
+      summary += ' | ' + d.zonesLbl + ' ' + cloudIndexCache.totalZones;
+    }
+    setPoolProgress(false, 0, summary, '');
+    if ($('btnP009Push')) {
+      $('btnP009Push').style.display = canAutoPush() ? 'inline-flex' : 'none';
+    }
+  }
+
+  /* ===== 1. FULL AUTOMATIC DELTA UPLOADER (SHARDED + LIGHTWEIGHT _index UPDATE) ===== */
+  async function autoPushAllUnshared(manual) {
+    if (!canAutoPush()) return 0;
+    if (pushInFlight) {
+      pushQueuedAgain = true;
+      return 0;
+    }
+    var fb = fbRoot();
+    if (!fb) return 0;
+
+    var byShard = {};
+    var totalPending = 0;
+    for (var i = 0; i < STATE.items.length; i++) {
+      var it = STATE.items[i];
+      if (!it || !it.name || it._cp === 1) continue;
+      if (!it.phone && !it.email && !it.website && !it.address && !it.plz && !it.city) continue;
+      var cat = safeKey(it.category || 'company');
+      var zone = getShardZone(it);
+      var sid = cat + '/' + zone;
+      if (!byShard[sid]) byShard[sid] = { cat: cat, zone: zone, entries: [] };
+      byShard[sid].entries.push({ key: safeKey(it._key || (it.name + '_' + (it.plz || ''))), item: it });
+      totalPending++;
+    }
+
+    if (!totalPending) {
+      if (manual) showToast(p10t().allShared);
+      refreshPoolBarSummary();
+      return 0;
+    }
+
+    pushInFlight = true;
+    pushQueuedAgain = false;
+    lastHttpErr = 0;
+
+    var shardList = Object.keys(byShard).map(function (k) { return byShard[k]; });
+    var pushedNow = 0;
+    var indexUpdatesByCat = {};
+
+    setPoolProgress(true, 6, p10t().pushing + ' 0 / ' + totalPending, 'syncing');
+
+    /* Process 3 shards concurrently for high speed without overwhelming Firebase */
+    for (var s = 0; s < shardList.length; s += 3) {
+      var group = shardList.slice(s, s + 3);
+      var jobs = group.map(async function (sh) {
+        var entries = sh.entries;
+        var shPushed = 0;
+        for (var c = 0; c < entries.length; c += 120) {
+          var chunk = entries.slice(c, c + 120);
+          var map = {};
+          for (var j = 0; j < chunk.length; j++) map[chunk[j].key] = packItem(chunk[j].item);
+          try {
+            var r = await fetch(fb + '/shared_pool/' + encodeURIComponent(sh.cat) + '/' + encodeURIComponent(sh.zone) + '/items.json', {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(map)
+            });
+            if (r.ok) {
+              for (var k = 0; k < chunk.length; k++) chunk[k].item._cp = 1;
+              shPushed += chunk.length;
+              pushedNow += chunk.length;
+              var pct = Math.min(98, Math.round((pushedNow / totalPending) * 100));
+              setPoolProgress(true, pct, p10t().pushing + ' ' + pushedNow + ' / ' + totalPending + ' (' + sh.cat + '/' + sh.zone + ')', 'syncing');
+            } else {
+              lastHttpErr = r.status;
+            }
+          } catch (e) {}
+        }
+
+        if (shPushed > 0) {
+          var nowTs = Date.now();
+          if (!indexUpdatesByCat[sh.cat]) indexUpdatesByCat[sh.cat] = {};
+          indexUpdatesByCat[sh.cat][sh.zone] = { t: nowTs, b: shPushed };
+          lsSet(TS_PREFIX + sh.cat + '_' + sh.zone, String(nowTs));
+          try {
+            await fetch(fb + '/shared_pool/' + encodeURIComponent(sh.cat) + '/' + encodeURIComponent(sh.zone) + '/meta.json', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ updatedAt: nowTs, lastBatch: shPushed })
+            });
+          } catch (e) {}
+        }
+      });
+
+      await Promise.allSettled(jobs);
+      /* Periodically persist _cp=1 marks to IndexedDB so progress survives crashes */
+      if (pushedNow > 0 && (s % 9 === 0)) {
+        await saveItemsLocal();
+      }
+    }
+
+    /* Update compact per-category zone index (/shared_pool/_index/<cat>.json) in 1 tiny PATCH per category */
+    var idxCats = Object.keys(indexUpdatesByCat);
+    for (var ic = 0; ic < idxCats.length; ic++) {
+      var cName = idxCats[ic];
+      try {
+        await fetch(fb + '/shared_pool/_index/' + encodeURIComponent(cName) + '.json', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(indexUpdatesByCat[cName])
+        });
+      } catch (e) {}
+    }
+
+    /* Also sync progressive scan cursor */
+    try {
+      var curRaw = lsGet('a2g_ce_p004_cursor_v1', '');
+      if (curRaw) {
+        var cur = JSON.parse(curRaw);
+        if (cur && cur.signature && cur.nextIndex) {
+          await fetch(fb + '/shared_cursors/' + encodeURIComponent(safeKey(cur.signature)) + '.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              signature: cur.signature,
+              nextIndex: cur.nextIndex,
+              totalSectors: cur.totalSectors || 0,
+              currentLabel: cur.currentLabel || '',
+              updatedAt: Date.now()
+            })
+          });
+        }
+      }
+    } catch (e) {}
+
+    if (pushedNow > 0) {
+      await saveItemsLocal();
+    }
+
+    pushInFlight = false;
+    refreshPoolBarSummary();
+
+    if (lastHttpErr) {
+      showToast(p10t().permErr + lastHttpErr + ')');
+    } else if (manual && pushedNow > 0) {
+      showToast(p10t().pushDone + pushedNow);
+    }
+
+    if (pushQueuedAgain) {
+      pushQueuedAgain = false;
+      setTimeout(function () { autoPushAllUnshared(false); }, 1500);
+    }
+    return pushedNow;
+  }
+
+  function scheduleSilentAutoPush(delayMs) {
+    if (!canAutoPush()) return;
+    if (autoPushTimer) clearTimeout(autoPushTimer);
+    autoPushTimer = setTimeout(function () {
+      autoPushAllUnshared(false);
+    }, delayMs || 2500);
+  }
+
+  /* ===== 2. TRUE SCOPE-AWARE ZERO-BLOAT PULL (ALL GERMANY / ALL EUROPE / RADIUS) ===== */
+  function isZoneRelevantForScope(zone) {
+    if (STATE.scopeMode === 'DE' || STATE.scopeMode === 'EU') return true;
+    var rKm = Number(STATE.radiusKm) || 50;
+    if (rKm >= 350) return true;
+    var zStr = String(STATE.centerPlz || '').replace(/\D+/g, '');
+    if (/^z\d{2}$/.test(zone) && zStr.length >= 2) {
+      var base = parseInt(zStr.slice(0, 2), 10);
+      var target = parseInt(zone.slice(1), 10);
+      var span = rKm <= 25 ? 1 : (rKm <= 100 ? 3 : 8);
+      return Math.abs(target - base) <= span;
+    }
+    if (/^g-?\d+_-?\d+$/.test(zone) && STATE.centerLat && STATE.centerLon) {
+      var parts = zone.slice(1).split('_');
+      var gLat = parseInt(parts[0], 10), gLon = parseInt(parts[1], 10);
+      var dDeg = Math.ceil(rKm / 95);
+      return Math.abs(gLat - Math.floor(STATE.centerLat)) <= dDeg && Math.abs(gLon - Math.floor(STATE.centerLon)) <= dDeg;
+    }
+    return zone === 'misc';
+  }
+
+  async function discoverCloudCategories(fb) {
+    var selCat = $('selCategory') ? $('selCategory').value : STATE.category;
+    if (selCat && selCat !== 'all') return [selCat];
+    /* Discover all actual categories stored in Firebase using 1 tiny shallow call (~150B) */
+    try {
+      var r = await fetch(fb + '/shared_pool.json?shallow=true', { cache: 'no-store' });
+      if (r.ok) {
+        var obj = await r.json();
+        if (obj && typeof obj === 'object') {
+          var keys = Object.keys(obj).filter(function (k) { return k && k.charAt(0) !== '_'; });
+          if (keys.length) return keys;
+        }
+      }
+    } catch (e) {}
+    return ['dentist', 'doctors', 'pharmacy', 'restaurant', 'company', 'insurance', 'fitness', 'supermarket', 'hotel', 'lawyer', 'car_repair'];
+  }
+
+  async function discoverZonesForCategory(fb, cat) {
+    /* 1. Try ultra-lightweight /shared_pool/_index/<cat>.json (contains { zone: { t: updatedAt } }) */
+    var zoneMap = {};
+    try {
+      var ri = await fetch(fb + '/shared_pool/_index/' + encodeURIComponent(cat) + '.json', { cache: 'no-store' });
+      if (ri.ok) {
+        var idxObj = await ri.json();
+        if (idxObj && typeof idxObj === 'object') {
+          var ik = Object.keys(idxObj);
+          for (var i = 0; i < ik.length; i++) {
+            var v = idxObj[ik[i]];
+            zoneMap[ik[i]] = (v && v.t) ? Number(v.t) : Date.now();
+          }
+        }
+      }
+    } catch (e) {}
+
+    /* 2. Also run lightweight ?shallow=true on /shared_pool/<cat>.json to catch any pre-p010 shards! */
+    try {
+      var rs = await fetch(fb + '/shared_pool/' + encodeURIComponent(cat) + '.json?shallow=true', { cache: 'no-store' });
+      if (rs.ok) {
+        var shObj = await rs.json();
+        if (shObj && typeof shObj === 'object') {
+          var sk = Object.keys(shObj);
+          for (var j = 0; j < sk.length; j++) {
+            if (!zoneMap[sk[j]]) zoneMap[sk[j]] = 1; /* Unknown timestamp -> will check/pull */
+          }
+        }
+      }
+    } catch (e) {}
+
+    return zoneMap;
+  }
+
+  async function pullSmartFullScope(forceRefresh, silent) {
+    var cfg = getPoolCfg();
+    if (!cfg.enabled || pullInFlight) return 0;
+    var fb = fbRoot();
+    if (!fb) return 0;
+
+    pullInFlight = true;
+    setPoolProgress(true, 8, p10t().pulling + '...', 'syncing');
+
+    var totalLoaded = 0;
+    try {
+      var cats = await discoverCloudCategories(fb);
+      var neededShards = [];
+      var discoveredZonesCount = 0;
+
+      /* Discover existing zones per category in parallel (tiny ~200B calls) */
+      var discJobs = cats.map(async function (cat) {
+        var zMap = await discoverZonesForCategory(fb, cat);
+        var zKeys = Object.keys(zMap);
+        for (var i = 0; i < zKeys.length; i++) {
+          var z = zKeys[i];
+          if (!isZoneRelevantForScope(z)) continue;
+          discoveredZonesCount++;
+          var tsKey = TS_PREFIX + cat + '_' + z;
+          var localTs = Number(lsGet(tsKey, '0')) || 0;
+          var remTs = Number(zMap[z]) || 1;
+          /* Download ONLY if forceRefresh OR remote is newer OR shard has never been pulled locally */
+          if (forceRefresh || localTs === 0 || (remTs > 1 && remTs > localTs)) {
+            neededShards.push({ cat: cat, zone: z, remTs: remTs, tsKey: tsKey });
+          }
+        }
+      });
+      await Promise.allSettled(discJobs);
+      cloudIndexCache.totalZones = discoveredZonesCount;
+
+      if (!neededShards.length) {
+        pullInFlight = false;
+        refreshPoolBarSummary();
+        if (!silent) showToast(p10t().upToDate);
+        return 0;
+      }
+
+      /* Stream shards in parallel waves of 6 so UI updates immediately as data arrives! */
+      var doneShards = 0;
+      for (var w = 0; w < neededShards.length; w += 6) {
+        var wave = neededShards.slice(w, w + 6);
+        var waveJobs = wave.map(async function (sh) {
+          try {
+            var r = await fetch(fb + '/shared_pool/' + encodeURIComponent(sh.cat) + '/' + encodeURIComponent(sh.zone) + '/items.json', { cache: 'no-store' });
+            if (!r.ok) return 0;
+            var obj = await r.json();
+            if (!obj || typeof obj !== 'object') return 0;
+
+            var keys = Object.keys(obj);
+            var unpacked = [];
+            for (var k = 0; k < keys.length; k++) {
+              var it = unpackItem(sh.cat, obj[keys[k]]);
+              if (it) unpacked.push(it);
+            }
+            if (unpacked.length) {
+              if (typeof A2G_CE.mergeRealItems === 'function') {
+                A2G_CE.mergeRealItems(unpacked, '');
+              }
+              /* Mark these merged items as already synced (_cp = 1) */
+              var nameSet = {};
+              for (var u = 0; u < unpacked.length; u++) nameSet[String(unpacked[u].name || '').toLowerCase()] = 1;
+              for (var si = STATE.items.length - 1; si >= 0; si--) {
+                var cur = STATE.items[si];
+                if (cur && cur.category === sh.cat && nameSet[String(cur.name || '').toLowerCase()]) {
+                  cur._cp = 1;
+                }
+              }
+              lsSet(sh.tsKey, String(sh.remTs > 1 ? sh.remTs : Date.now()));
+              return unpacked.length;
+            }
+          } catch (e) {}
+          return 0;
+        });
+
+        var waveRes = await Promise.allSettled(waveJobs);
+        var waveAdded = 0;
+        for (var wr = 0; wr < waveRes.length; wr++) {
+          if (waveRes[wr].status === 'fulfilled' && waveRes[wr].value) waveAdded += waveRes[wr].value;
+        }
+        totalLoaded += waveAdded;
+        doneShards += wave.length;
+        var pct = Math.min(98, Math.round((doneShards / neededShards.length) * 100));
+        setPoolProgress(true, pct, p10t().pulling + ' ' + doneShards + '/' + neededShards.length + ' (' + totalLoaded + ')', 'syncing');
+
+        if (waveAdded > 0) {
+          if (typeof A2G_CE.dedupClean === 'function') A2G_CE.dedupClean();
+          A2G_CE.renderResults(true);
+        }
+      }
+
+      if (totalLoaded > 0) {
+        await saveItemsLocal();
+        A2G_CE.renderResults(true);
+        if (!silent) showToast(p10t().pullDone + totalLoaded);
+      } else if (!silent) {
+        showToast(p10t().upToDate);
+      }
+    } catch (e) {}
+
+    pullInFlight = false;
+    refreshPoolBarSummary();
+    return totalLoaded;
+  }
+
+  /* ===== 3. HOOK INTO ALL EXTRACTION, STOP & FILTER LIFECYCLES AUTOMATICALLY ===== */
+  A2G_CE.pullSharedPool = pullSmartFullScope;
+  A2G_CE.pushDeltaToSharedPool = autoPushAllUnshared;
+
+  /* Hook mergeRealItems so EVERY extraction batch triggers automatic background upload even mid-sweep! */
+  if (typeof A2G_CE.mergeRealItems === 'function') {
+    var prevMerge10 = A2G_CE.mergeRealItems;
+    A2G_CE.mergeRealItems = function (list, qTag) {
+      var res = prevMerge10(list, qTag);
+      if (res > 0) {
+        refreshPoolBarSummary();
+        scheduleSilentAutoPush(4000);
+      }
+      return res;
+    };
+  }
+
+  /* Hook stopExtract so pressing Pause/Stop at 4000 immediately flushes everything to cloud! */
+  var prevStop10 = A2G_CE.stopExtract;
+  A2G_CE.stopExtract = function () {
+    prevStop10();
+    scheduleSilentAutoPush(500);
+  };
+
+  /* Hook startExtract to pull full scope first, then flush on finish */
+  var prevStart10 = A2G_CE.startExtract;
+  A2G_CE.startExtract = async function (isDeep) {
+    if (getPoolCfg().enabled) {
+      await pullSmartFullScope(false, true);
+    }
+    await prevStart10(isDeep);
+    if (canAutoPush()) {
+      await autoPushAllUnshared(false);
+    }
+  };
+
+  var prevFilter10 = A2G_CE.onFilterChange;
+  A2G_CE.onFilterChange = function () {
+    prevFilter10();
+    if (getPoolCfg().enabled) pullSmartFullScope(false, true);
+  };
+
+  var prevToggleCat10 = A2G_CE.toggleCategoryChip;
+  A2G_CE.toggleCategoryChip = function (catId) {
+    prevToggleCat10(catId);
+    if (getPoolCfg().enabled) pullSmartFullScope(false, true);
+  };
+
+  var prevScope10 = A2G_CE.setScope;
+  A2G_CE.setScope = function (sc) {
+    prevScope10(sc);
+    if (getPoolCfg().enabled) pullSmartFullScope(false, true);
+  };
+
+  var prevLang10 = A2G_CE.setLang;
+  A2G_CE.setLang = function (code) {
+    prevLang10(code);
+    refreshPoolBarSummary();
+  };
+
+  window.__p010InitUI = function () {
+    /* Mount live upload/download mini progress bar inside #p009PoolStrip */
+    var strip = $('p009PoolStrip');
+    if (strip && !$('p010LiveProgress')) {
+      var pr = document.createElement('div');
+      pr.id = 'p010LiveProgress';
+      pr.className = 'p010-live-progress';
+      pr.innerHTML = '<div class="p010-live-fill" id="p010LiveFill"></div>';
+      strip.appendChild(pr);
+    }
+    if ($('btnP009Pull')) $('btnP009Pull').onclick = function () { pullSmartFullScope(true, false); };
+    if ($('btnP009Push')) $('btnP009Push').onclick = function () { autoPushAllUnshared(true); };
+
+    refreshPoolBarSummary();
+
+    /* AUTOMATIC BOOT SYNC:
+       1. Immediately auto-push any local unshared records (e.g. your 4,000 items from before p009!)
+       2. Then pull any newer cloud shards for the current category & scope! */
+    setTimeout(async function () {
+      var st = countLocalSync();
+      if (st.pending > 0 && canAutoPush()) {
+        await autoPushAllUnshared(false);
+      }
+      if (getPoolCfg().enabled) {
+        await pullSmartFullScope(false, true);
+      }
+    }, 1500);
+  };
+})();
+
 /* @ANCHOR:JS_FEATURES */
 
   /* ===== 11. CENTRALIZED IDEMPOTENT BOOTLOADER ===== */
@@ -8143,6 +8765,8 @@ if (STATE.scopeMode !== 'EU' && STATE.scopeMode !== 'DE' && typeof it._distKm ==
 (function(){ if(!window.__p007Booted){ window.__p007Booted=true; if(typeof window.__p007InitUI==='function'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', window.__p007InitUI); else window.__p007InitUI(); } } })();
 /* P009_SHARED_POOL_BOOT */
 (function(){ if(!window.__p009Booted){ window.__p009Booted=true; if(typeof window.__p009InitUI==='function'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', window.__p009InitUI); else window.__p009InitUI(); } } })();
+/* P010_AUTO_SYNC_BOOT */
+(function(){ if(!window.__p010Booted){ window.__p010Booted=true; if(typeof window.__p010InitUI==='function'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', window.__p010InitUI); else window.__p010InitUI(); } } })();
 /* @ANCHOR:JS_AFTER_BOOT */
 })();
 </script>
