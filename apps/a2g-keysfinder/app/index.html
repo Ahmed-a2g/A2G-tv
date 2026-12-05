@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Keysfinder | A2G Store</title>
-  <!-- A2G-META: {"appId":"keysfinder","appName":"Keysfinder","currentVersion":"1.1.0","appliedPatches":["p001"]} -->
+  <title>Keysfinder & GitHub Simplifier | A2G Store</title>
+  <!-- A2G-META: {"appId":"a2g-keysfinder","appName":"Keysfinder","currentVersion":"3.0.0","appliedPatches":[]} -->
   <style>
     :root {
-      --bg-main: #0b1320;
-      --bg-card: #131f33;
-      --bg-elev: #1b2a44;
-      --border: #2c3e5e;
+      --bg-main: #09111e;
+      --bg-card: #121f36;
+      --bg-elev: #1a2c4a;
+      --border: #2a3f63;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #8d99ae;
       --ok: #22c55e;
       --warn: #f59e0b;
-      --danger: #ef4444;
       --radius: 14px;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -32,19 +31,16 @@
       overflow-wrap: break-word;
     }
     [dir="rtl"] * { letter-spacing: 0 !important; text-transform: none !important; }
-    .container {
-      width: 100%; max-width: 1120px; margin: 0 auto;
-      padding: 14px; min-width: 0; overflow: hidden;
-    }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 14px; min-width: 0; overflow: hidden; }
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; flex-wrap: wrap;
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 12px 16px; margin-bottom: 14px;
+      border-radius: var(--radius); padding: 12px 16px; margin-bottom: 12px;
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
-      width: 38px; height: 38px; border-radius: 10px;
+      width: 40px; height: 40px; border-radius: 11px;
       background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
       display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
     }
@@ -52,78 +48,92 @@
     .badge {
       display: inline-block; padding: 3px 8px; border-radius: 999px;
       background: var(--bg-elev); border: 1px solid var(--border);
-      color: var(--accent); font-size: 12px; font-weight: 600;
+      color: var(--accent); font-size: 12px; font-weight: 700;
     }
     .controls-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     select, input, button { font-family: inherit; font-size: 14px; }
-    .lang-select {
-      background: var(--bg-elev); color: var(--text-main);
-      border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px;
-      cursor: pointer;
-    }
-    .btn {
+    .lang-select, .btn {
       background: var(--bg-elev); color: var(--text-main);
       border: 1px solid var(--border); border-radius: 10px;
-      padding: 8px 13px; cursor: pointer; font-weight: 600;
+      padding: 8px 12px; cursor: pointer; font-weight: 600;
       display: inline-flex; align-items: center; gap: 6px;
-      transition: background .15s, border-color .15s;
     }
     .btn:hover { border-color: var(--accent); }
-    .btn-primary {
-      background: #1d4ed8; border-color: #2563eb; color: #fff;
-    }
+    .btn-primary { background: #1d4ed8; border-color: #2563eb; color: #fff; }
     .btn-primary:hover { background: #2563eb; }
+    .btn-ok { background: #15803d; border-color: #22c55e; color: #fff; text-decoration: none; }
+    .btn-ok:hover { background: #16a34a; }
+
+    /* التبويب الرئيسي بين القسمين */
+    .main-nav {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+      margin-bottom: 14px;
+    }
+    .nav-tab {
+      background: var(--bg-card); color: var(--text-muted);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 14px; cursor: pointer; font-size: 15px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all .15s;
+    }
+    .nav-tab.active {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #fff; border-color: var(--accent);
+    }
+
+    .live-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+      background: linear-gradient(90deg, rgba(29,78,216,0.22), rgba(14,165,233,0.12));
+      border: 1px solid rgba(56,189,248,0.4);
+      border-radius: var(--radius); padding: 10px 14px; margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .pulse-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--ok);
+      display: inline-block; margin-inline-end: 6px;
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.22);
+    }
+    .program-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: thin; }
+    .prog-chip {
+      flex-shrink: 0; background: var(--bg-card); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 14px; cursor: pointer; font-size: 13px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .prog-chip.active { background: #1d4ed8; border-color: #38bdf8; color: #fff; }
+    .prog-count { background: rgba(255,255,255,0.14); padding: 1px 7px; border-radius: 999px; font-size: 11px; }
+
     .search-panel {
       background: var(--bg-card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 14px; margin-bottom: 14px;
     }
-    .search-box {
-      display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch;
-    }
+    .search-box { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
     .search-input {
-      flex: 1 1 240px; min-width: 0;
+      flex: 1 1 260px; min-width: 0;
       background: var(--bg-main); color: var(--text-main);
       border: 1px solid var(--border); border-radius: 10px;
       padding: 11px 14px; outline: none;
     }
     .search-input:focus { border-color: var(--accent); }
-    .suggestion-bar {
-      margin-top: 10px; padding: 9px 12px; border-radius: 10px;
-      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35);
-      display: none; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px;
-    }
-    .suggestion-chip {
-      background: var(--bg-elev); color: var(--accent);
-      border: 1px solid var(--accent); border-radius: 999px;
-      padding: 4px 10px; cursor: pointer; font-weight: 600;
-    }
-    .filters-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; margin-top: 12px;
-    }
+    .filters-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .tab {
       background: var(--bg-main); color: var(--text-muted);
       border: 1px solid var(--border); border-radius: 999px;
       padding: 6px 12px; cursor: pointer; font-size: 13px; font-weight: 600;
     }
-    .tab.active { background: #1d4ed8; color: #fff; border-color: #2563eb; }
-    .meta-strip {
-      display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted);
-    }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 12px; min-width: 0;
-    }
+    .tab.active { background: #0ea5e9; color: #06121f; border-color: #38bdf8; }
+    .meta-strip { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; min-width: 0; }
     .card {
       background: var(--bg-card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 14px;
       display: flex; flex-direction: column; gap: 10px;
       min-width: 0; max-width: 100%; overflow: hidden;
     }
-    .card-head {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
-    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .card-title {
       margin: 0; font-size: 15px; font-weight: 700; line-height: 1.35;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -139,11 +149,11 @@
       margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.5;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .codes-box { display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; padding-inline-end: 4px; }
-    .codes-header { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+    .codes-header { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--accent); font-weight: 700; }
+    .codes-box { display: flex; flex-direction: column; gap: 6px; max-height: 250px; overflow-y: auto; padding-inline-end: 4px; }
     .code-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #070d17; border: 1px solid var(--border); border-radius: 9px;
+      background: #060b14; border: 1px solid var(--border); border-radius: 9px;
       padding: 7px 10px; min-width: 0;
     }
     .code-val {
@@ -160,21 +170,32 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
       font-size: 12px; color: var(--text-muted);
     }
-    .source-link {
-      color: var(--accent); text-decoration: none; font-weight: 600;
-      direction: ltr; unicode-bidi: isolate;
-    }
+    .source-link { color: var(--accent); text-decoration: none; font-weight: 600; direction: ltr; unicode-bidi: isolate; }
     .source-link:hover { text-decoration: underline; }
     .empty-state {
       grid-column: 1 / -1; text-align: center; padding: 36px 16px;
       background: var(--bg-card); border: 1px dashed var(--border); border-radius: var(--radius);
       color: var(--text-muted);
     }
-    .footer {
-      margin-top: 22px; padding: 14px; text-align: center;
-      font-size: 13px; color: var(--text-muted);
-      border-top: 1px solid var(--border);
+
+    /* قسم مبسّط مشاريع GitHub */
+    .step-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
     }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%; background: #1d4ed8; color: #fff;
+      font-weight: 800; font-size: 14px; margin-inline-end: 8px; flex-shrink: 0;
+    }
+    .dl-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .dl-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--bg-main); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    }
+    .history-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .hidden { display: none !important; }
+    .footer { margin-top: 22px; padding: 14px; text-align: center; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); }
     #toastBox {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
       z-index: 9999; display: flex; flex-direction: column; gap: 8px;
@@ -197,10 +218,7 @@
       border: 1px solid var(--border); border-radius: var(--radius);
       padding: 16px; margin-top: 8px;
     }
-    .modal-head {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 10px; margin-bottom: 12px;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     /* @ANCHOR:CSS */
   </style>
 </head>
@@ -212,7 +230,7 @@
       <div class="brand">
         <div class="brand-icon">🔑</div>
         <div>
-          <h1>Keysfinder <span id="a2gTopVer" class="badge" dir="ltr">v1.0.0</span></h1>
+          <h1>Keysfinder <span id="a2gTopVer" class="badge" dir="ltr">v3.0.0</span></h1>
           <div id="subTitle" style="font-size:12px;color:var(--text-muted);"></div>
         </div>
       </div>
@@ -227,37 +245,66 @@
       </div>
     </header>
 
-    <section class="search-panel">
-      <div class="search-box">
-        <input id="searchInput" class="search-input" type="search" autocomplete="off" />
-        <button id="liveSearchBtn" class="btn btn-primary" type="button">🌐 <span data-i18n="liveSearch"></span></button>
-      </div>
-      <div id="suggestionBar" class="suggestion-bar"></div>
-      <div class="filters-bar">
-        <div class="tabs" id="catTabs">
-          <button class="tab active" data-cat="all" type="button" data-i18n="catAll"></button>
-          <button class="tab" data-cat="key" type="button" data-i18n="catKey"></button>
-          <button class="tab" data-cat="script" type="button" data-i18n="catScript"></button>
-          <button class="tab" data-cat="guide" type="button" data-i18n="catGuide"></button>
-        </div>
+    <!-- شريط التبديل بين القسمين -->
+    <div class="main-nav">
+      <button id="navKeysBtn" class="nav-tab active" type="button">🔑 <span data-i18n="tabKeys"></span></button>
+      <button id="navGhBtn" class="nav-tab" type="button">🧭 <span data-i18n="tabGh"></span></button>
+    </div>
+
+    <!-- ================= القسم 1: الباحث والزاحف عن الأكواد ================= -->
+    <section id="sectionKeys">
+      <div class="live-banner">
+        <div><span class="pulse-dot"></span><strong id="liveStatusText"></strong></div>
         <div class="meta-strip">
-          <span id="statCount"></span>
+          <span id="statCodes"></span>
           <span id="statUpdated"></span>
         </div>
       </div>
+
+      <nav id="programBar" class="program-bar" aria-label="Programs"></nav>
+
+      <div class="search-panel">
+        <div class="search-box">
+          <input id="searchInput" class="search-input" type="search" autocomplete="off" />
+          <button id="liveSearchBtn" class="btn btn-primary" type="button">🌐 <span data-i18n="liveSearch"></span></button>
+        </div>
+        <div class="filters-bar">
+          <div class="tabs" id="catTabs">
+            <button class="tab active" data-cat="all" type="button" data-i18n="catAll"></button>
+            <button class="tab" data-cat="key" type="button" data-i18n="catKey"></button>
+            <button class="tab" data-cat="script" type="button" data-i18n="catScript"></button>
+            <button class="tab" data-cat="guide" type="button" data-i18n="catGuide"></button>
+          </div>
+          <div class="meta-strip"><span id="statCount"></span></div>
+        </div>
+      </div>
+
+      <main id="resultsGrid" class="grid"></main>
+      <div id="scrollSentinel" style="height:24px;"></div>
     </section>
 
-    <main id="resultsGrid" class="grid"></main>
-    <div id="scrollSentinel" style="height:24px;"></div>
+    <!-- ================= القسم 2: مبسّط مشاريع GitHub للمبتدئين ================= -->
+    <section id="sectionGh" class="hidden">
+      <div class="search-panel">
+        <h2 style="margin:0 0 6px 0;font-size:17px;" data-i18n="ghHeading"></h2>
+        <p style="margin:0 0 12px 0;font-size:13px;color:var(--text-muted);" data-i18n="ghSub"></p>
+        <div class="search-box">
+          <input id="ghUrlInput" class="search-input" dir="ltr" type="url" autocomplete="off" />
+          <button id="ghAnalyzeBtn" class="btn btn-primary" type="button">✨ <span data-i18n="ghAnalyze"></span></button>
+        </div>
+        <div id="ghHistoryBox" class="history-chips"></div>
+      </div>
+
+      <div id="ghResultArea"></div>
+    </section>
 
     <!-- @ANCHOR:HTML_MAIN -->
 
     <footer class="footer">
-      👑 © Ahmed Salah Mezaal | A2G Store — <span id="a2gAppVer" dir="ltr">v1.0.0</span>
+      👑 © Ahmed Salah Mezaal | A2G Store — <span id="a2gAppVer" dir="ltr">v3.0.0</span>
     </footer>
   </div>
 
-  <!-- نافذة المعلومات (تفتح بأعلى الشاشة دائماً) -->
   <div id="aboutModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
@@ -266,7 +313,7 @@
       </div>
       <p id="aboutBody" style="font-size:14px;line-height:1.6;color:var(--text-muted);margin:0 0 12px 0;"></p>
       <div style="font-size:12px;color:var(--text-muted);" dir="ltr">
-        Data Source: https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/keysfinder/data/data.json
+        Cloud JSON: https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/a2g-keysfinder/data/data.json
       </div>
     </div>
   </div>
@@ -277,185 +324,200 @@
     (function () {
       "use strict";
 
-      const APP_ID = "keysfinder";
+      const APP_ID = "a2g-keysfinder";
       const STORAGE_PREFIX = APP_ID + "_";
-      const DATA_URL = "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/a2g-keysfinder/data/data.json";
+      const DATA_URLS = [
+        "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/a2g-keysfinder/data/data.json",
+        "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/keysfinder/data/data.json"
+      ];
 
-      // قراءة A2G-META ومزامنة الإصدار تلقائياً
       function parseA2GMeta() {
-        const htmlText = document.documentElement.innerHTML;
-        const m = htmlText.match(/A2G-META:\s*(\{[\s\S]*?\})/);
-        if (m) {
-          try { return JSON.parse(m[1]); } catch (_) {}
-        }
-        return { appId: APP_ID, appName: "Keysfinder", currentVersion: "1.0.0", appliedPatches: [] };
+        const m = document.documentElement.innerHTML.match(/A2G-META:\s*(\{[\s\S]*?\})/);
+        if (m) { try { return JSON.parse(m[1]); } catch (_) {} }
+        return { appId: APP_ID, appName: "Keysfinder", currentVersion: "3.0.0", appliedPatches: [] };
       }
       const A2G_META = parseA2GMeta();
-      const verLabel = "v" + (A2G_META.currentVersion || "1.0.0");
-      const topVerEl = document.getElementById("a2gTopVer");
-      const appVerEl = document.getElementById("a2gAppVer");
-      if (topVerEl) topVerEl.textContent = verLabel;
-      if (appVerEl) appVerEl.textContent = verLabel;
+      const verLabel = "v" + (A2G_META.currentVersion || "3.0.0");
+      document.getElementById("a2gTopVer").textContent = verLabel;
+      document.getElementById("a2gAppVer").textContent = verLabel;
 
-      // خزنة تخزين معزولة (localStorage + Cookie + IndexedDB)
-      function cleanStoredStr(val) {
-        return typeof val === "string" ? val.trim() : "";
-      }
-      function saveCleanString(key, val) {
-        const fullKey = STORAGE_PREFIX + key;
-        const clean = cleanStoredStr(String(val || ""));
-        try { localStorage.setItem(fullKey, clean); } catch (_) {}
-        try {
-          document.cookie = encodeURIComponent(fullKey) + "=" + encodeURIComponent(clean) + "; path=/; max-age=31536000; SameSite=Lax";
-        } catch (_) {}
-      }
-      function readCleanString(key, fallback) {
-        const fullKey = STORAGE_PREFIX + key;
-        try {
-          const v = localStorage.getItem(fullKey);
-          if (v !== null) return cleanStoredStr(v);
-        } catch (_) {}
-        try {
-          const parts = document.cookie.split(";").map(s => s.trim());
-          const prefix = encodeURIComponent(fullKey) + "=";
-          for (const p of parts) {
-            if (p.startsWith(prefix)) return cleanStoredStr(decodeURIComponent(p.slice(prefix.length)));
-          }
-        } catch (_) {}
-        return fallback || "";
-      }
+      function saveStr(k, v) { try { localStorage.setItem(STORAGE_PREFIX + k, String(v || "").trim()); } catch (_) {} }
+      function readStr(k, fb) { try { const v = localStorage.getItem(STORAGE_PREFIX + k); return v !== null ? v.trim() : (fb || ""); } catch (_) { return fb || ""; } }
 
-      // مترجم مركزي نقي 100% (AR / EN / DE)
       const I18N = {
         ar: {
           dir: "rtl",
-          subTitle: "الباحث الذكي عن الأكواد ومصادر التفعيل الحقيقية",
-          searchPlaceholder: "اكتب اسم البرنامج بأي لغة (مثلاً: فوتوشوب، win11، offce)...",
-          liveSearch: "بحث حي بالإنترنت",
+          subTitle: "زاحف الأكواد التلقائي + مبسّط مشاريع GitHub للمبتدئين",
+          tabKeys: "الباحث عن الأكواد",
+          tabGh: "مبسّط مشاريع GitHub",
+          searchPlaceholder: "اكتب اسم أي برنامج أو أداة وسنزحف ونجلب الأكواد تلقائياً...",
+          liveSearch: "زحف وبحث حي",
           refresh: "تحديث السحابة",
           about: "حول",
-          catAll: "الكل",
+          allPrograms: "الكل",
+          catAll: "كل الأنواع",
           catKey: "مفاتيح",
           catScript: "سكربتات",
-          catGuide: "مصادر وطرق",
-          didYouMean: "هل تقصد:",
+          catGuide: "طرق ومصادر",
           copy: "نسخ",
           copyAll: "نسخ الكل",
-          copied: "تم نسخ الكود بنجاح",
-          copyFail: "تعذر النسخ التلقائي",
+          copied: "تم النسخ بنجاح",
           openSource: "فتح المصدر ↗",
-          itemsCount: "النتائج: {n}",
-          lastSync: "آخر تحديث: {t}",
-          loadingCloud: "جاري جلب قاعدة البيانات السحابية...",
-          cloudLoaded: "تم تحميل {n} نتيجة حقيقية",
-          cloudEmpty: "لا توجد بيانات سحابية بعد، يمكنك استخدام البحث الحي الآن.",
-          liveSearching: "جاري البحث الحي في المصادر المفتوحة...",
-          liveDone: "تم العثور على {n} نتيجة حية جديدة",
-          liveEmpty: "لم يتم العثور على نتائج حية لهذا الاستعلام",
-          enterQueryFirst: "اكتب اسم البرنامج أولاً للبحث الحي",
-          noResults: "لا توجد نتائج مطابقة. جرّب البحث الحي بالإنترنت.",
-          aboutTitle: "حول أداة Keysfinder",
-          aboutBody: "أداة هجينة متوافقة مع منظومة A2G Control Center v4.0.0. تقرأ البيانات المفحوصة تلقائياً من GitHub وتوفر بحثاً حياً مباشراً مع تصحيح إملائي متعدد اللغات بدون أي بيانات وهمية.",
+          itemsCount: "المعروض: {n}",
+          codesCount: "إجمالي الأكواد: {c}",
+          lastSync: "آخر مزامنة: {t}",
+          statusScanning: "جاري الفحص والزحف التلقائي لجلب الأكواد...",
+          statusReady: "جاهز: {n} مصدر حقيقي و {c} كود مستخرج",
+          liveSearching: "جاري الزحف الحي عن: {q}...",
+          liveDone: "تم استخراج {n} نتيجة حية جديدة",
+          liveEmpty: "لم يتم العثور على نتائج جديدة لهذا الاستعلام",
+          enterQuery: "اكتب اسم البرنامج أولاً",
+          noResults: "لا توجد نتائج مطابقة حالياً. جاري الزحف الحي تلقائياً...",
+          aboutTitle: "حول Keysfinder v3.0.0",
+          aboutBody: "منصة مزدوجة: (1) زاحف تلقائي للأكواد ومصادر التفعيل يعمل مع إضافة البايثون بالخلفية والبحث الحي، و(2) مبسّط مشاريع GitHub الذي يحوّل أي رابط مستودع معقد إلى خطوات 1-2-3 وروابط تحميل مباشرة بضغطة زر.",
           sourceLabel: "المصدر:",
-          checkedLabel: "الفحص:"
+          ghHeading: "🧭 مبسّط مشاريع GitHub (للمستخدم العادي بدون أي خبرة برمجية)",
+          ghSub: "ضع أي رابط مشروع من GitHub هنا، وسنقرأه تلقائياً ونشرحه لك ببساطة مع أزرار تحميل مباشرة بضغطة زر.",
+          ghPlaceholder: "https://github.com/owner/repo",
+          ghAnalyze: "تحليل وتبسيط الآن",
+          ghInvalid: "الرجاء إدخال رابط GitHub صحيح (مثل: https://github.com/owner/repo)",
+          ghLoading: "⏳ جاري قراءة المشروع وجلب روابط التحميل المباشرة...",
+          ghFail: "تعذر قراءة المشروع. تأكد أن الرابط عام وصحيح.",
+          ghStep1Title: "ما هو هذا المشروع؟",
+          ghStep2Title: "الخطوة 1: التحميل المباشر (بضغطة زر واحدة)",
+          ghStep3Title: "الخطوة 2: أوامر التشغيل السريع (انسخ والصق)",
+          ghStep4Title: "الخطوة 3: ملخص مبسّط لطريقة الاستخدام",
+          ghDirectZip: "تحميل المشروع كامل (ملف ZIP مباشر)",
+          ghDownloadBtn: "⬇️ تحميل مباشر",
+          ghNoRelease: "هذا المشروع لا يحتوي على ملف تنفيذي جاهز في Releases، يمكنك تحميله كملف ZIP مباشر أو استخدام أوامر التشغيل بالأسفل.",
+          ghNoCmd: "لا توجد أوامر تشغيل سطرية مطلوبة — يكفي تحميل الملف من الخطوة 1 وتشغيله مباشرة.",
+          ghOpenOrig: "فتح الصفحة الأصلية على GitHub ↗",
+          ghStars: "النجوم:",
+          ghUpdated: "آخر تحديث:",
+          ghLang: "النوع:"
         },
         en: {
           dir: "ltr",
-          subTitle: "Smart Finder for Real Activation Codes & Sources",
-          searchPlaceholder: "Type software name in any language (e.g. Photoshop, win11, offce)...",
-          liveSearch: "Live Web Search",
+          subTitle: "Auto Code Crawler + Beginner-Friendly GitHub Project Simplifier",
+          tabKeys: "Keys Finder",
+          tabGh: "GitHub Simplifier",
+          searchPlaceholder: "Type any software or tool name to crawl & extract codes...",
+          liveSearch: "Live Crawl",
           refresh: "Sync Cloud",
           about: "About",
-          catAll: "All",
+          allPrograms: "All",
+          catAll: "All Types",
           catKey: "Keys",
           catScript: "Scripts",
-          catGuide: "Guides & Sources",
-          didYouMean: "Did you mean:",
+          catGuide: "Guides",
           copy: "Copy",
           copyAll: "Copy All",
-          copied: "Code copied to clipboard",
-          copyFail: "Automatic copy failed",
+          copied: "Copied to clipboard",
           openSource: "Open Source ↗",
-          itemsCount: "Results: {n}",
+          itemsCount: "Showing: {n}",
+          codesCount: "Total Codes: {c}",
           lastSync: "Updated: {t}",
-          loadingCloud: "Loading cloud database...",
-          cloudLoaded: "Loaded {n} real items",
-          cloudEmpty: "No cloud data yet. You can run a Live Web Search now.",
-          liveSearching: "Searching open sources live...",
-          liveDone: "Found {n} new live results",
-          liveEmpty: "No live results found for this query",
-          enterQueryFirst: "Enter a software name first for live search",
-          noResults: "No matching results. Try Live Web Search.",
-          aboutTitle: "About Keysfinder",
-          aboutBody: "Hybrid tool built for A2G Control Center v4.0.0. Reads verified cloud data from GitHub and supports live open-source search with multilingual fuzzy matching and 100% real data.",
+          statusScanning: "Auto-crawling latest codes...",
+          statusReady: "Ready: {n} real sources & {c} extracted codes",
+          liveSearching: "Live crawling for: {q}...",
+          liveDone: "Extracted {n} new live results",
+          liveEmpty: "No new live results found",
+          enterQuery: "Enter a software name first",
+          noResults: "No matching results yet. Triggering live crawl...",
+          aboutTitle: "About Keysfinder v3.0.0",
+          aboutBody: "Dual-purpose platform: (1) Autonomous code crawler with Python background daemon & live search, and (2) GitHub Simplifier that turns any complex GitHub repository into simple 1-2-3 steps with direct one-click download buttons.",
           sourceLabel: "Source:",
-          checkedLabel: "Checked:"
+          ghHeading: "🧭 GitHub Project Simplifier (No Coding Experience Needed)",
+          ghSub: "Paste any GitHub repository link below. We automatically explain what it does and give you direct one-click download buttons.",
+          ghPlaceholder: "https://github.com/owner/repo",
+          ghAnalyze: "Analyze & Simplify",
+          ghInvalid: "Please enter a valid GitHub repository URL (e.g. https://github.com/owner/repo)",
+          ghLoading: "⏳ Reading repository & fetching direct download links...",
+          ghFail: "Could not read repository. Make sure it is public and valid.",
+          ghStep1Title: "What is this project?",
+          ghStep2Title: "Step 1: One-Click Direct Download",
+          ghStep3Title: "Step 2: Quick Run Commands (Copy & Paste)",
+          ghStep4Title: "Step 3: Simple Usage Highlights",
+          ghDirectZip: "Download Full Project (Direct ZIP)",
+          ghDownloadBtn: "⬇️ Direct Download",
+          ghNoRelease: "No pre-built executable found in Releases. You can download the direct ZIP or use the quick commands below.",
+          ghNoCmd: "No terminal commands needed — just download the file in Step 1 and run it.",
+          ghOpenOrig: "Open Original GitHub Page ↗",
+          ghStars: "Stars:",
+          ghUpdated: "Updated:",
+          ghLang: "Type:"
         },
         de: {
           dir: "ltr",
-          subTitle: "Smarte Suche nach echten Aktivierungscodes & Quellen",
-          searchPlaceholder: "Programmname in beliebiger Sprache eingeben (z. B. Photoshop, win11, offce)...",
-          liveSearch: "Live-Websuche",
+          subTitle: "Auto Code-Crawler + Einfacher GitHub-Projekt-Erklärer",
+          tabKeys: "Code-Finder",
+          tabGh: "GitHub-Erklärer",
+          searchPlaceholder: "Programmnamen eingeben für automatischen Crawl...",
+          liveSearch: "Live-Crawl",
           refresh: "Cloud laden",
           about: "Info",
-          catAll: "Alle",
+          allPrograms: "Alle",
+          catAll: "Alle Typen",
           catKey: "Schlüssel",
           catScript: "Skripte",
           catGuide: "Anleitungen",
-          didYouMean: "Meintest du:",
           copy: "Kopieren",
           copyAll: "Alle kopieren",
-          copied: "Code in die Zwischenablage kopiert",
-          copyFail: "Kopieren fehlgeschlagen",
+          copied: "In Zwischenablage kopiert",
           openSource: "Quelle öffnen ↗",
-          itemsCount: "Treffer: {n}",
+          itemsCount: "Angezeigt: {n}",
+          codesCount: "Codes gesamt: {c}",
           lastSync: "Aktualisiert: {t}",
-          loadingCloud: "Cloud-Datenbank wird geladen...",
-          cloudLoaded: "{n} echte Einträge geladen",
-          cloudEmpty: "Noch keine Cloud-Daten vorhanden. Nutze die Live-Websuche.",
-          liveSearching: "Offene Quellen werden live durchsucht...",
-          liveDone: "{n} neue Live-Treffer gefunden",
-          liveEmpty: "Keine Live-Treffer für diese Anfrage gefunden",
-          enterQueryFirst: "Bitte zuerst einen Programmnamen eingeben",
-          noResults: "Keine passenden Treffer. Probiere die Live-Websuche.",
-          aboutTitle: "Über Keysfinder",
-          aboutBody: "Hybrides Werkzeug für A2G Control Center v4.0.0. Liest geprüfte Cloud-Daten von GitHub und bietet eine Live-Suche mit mehrsprachiger Tippfehlerkorrektur.",
+          statusScanning: "Automatischer Crawl läuft...",
+          statusReady: "Bereit: {n} Quellen & {c} Codes",
+          liveSearching: "Live-Suche für: {q}...",
+          liveDone: "{n} neue Live-Treffer extrahiert",
+          liveEmpty: "Keine neuen Treffer gefunden",
+          enterQuery: "Bitte zuerst einen Namen eingeben",
+          noResults: "Keine Treffer. Live-Suche startet...",
+          aboutTitle: "Über Keysfinder v3.0.0",
+          aboutBody: "Doppel-Plattform: (1) Automatischer Code-Crawler mit Python-Hintergrunddienst und (2) GitHub-Erklärer mit 1-2-3 Schritten und Direkt-Downloads.",
           sourceLabel: "Quelle:",
-          checkedLabel: "Geprüft:"
+          ghHeading: "🧭 GitHub-Projekt-Erklärer (Für Einsteiger ohne Programmierkenntnisse)",
+          ghSub: "Füge einen beliebigen GitHub-Link ein — wir erklären das Projekt einfach und zeigen direkte Download-Buttons.",
+          ghPlaceholder: "https://github.com/owner/repo",
+          ghAnalyze: "Analysieren",
+          ghInvalid: "Bitte eine gültige GitHub-URL eingeben (z. B. https://github.com/owner/repo)",
+          ghLoading: "⏳ Projekt wird gelesen und Download-Links werden geladen...",
+          ghFail: "Projekt konnte nicht geladen werden.",
+          ghStep1Title: "Worum geht es in diesem Projekt?",
+          ghStep2Title: "Schritt 1: Direkter Download (1 Klick)",
+          ghStep3Title: "Schritt 2: Schnellstart-Befehle (Kopieren & Einfügen)",
+          ghStep4Title: "Schritt 3: Einfache Kurzanleitung",
+          ghDirectZip: "Komplettes Projekt als ZIP herunterladen",
+          ghDownloadBtn: "⬇️ Direkt laden",
+          ghNoRelease: "Keine fertige Datei in Releases gefunden. Nutze den ZIP-Download oder die Befehle unten.",
+          ghNoCmd: "Keine Terminal-Befehle nötig — einfach die Datei aus Schritt 1 starten.",
+          ghOpenOrig: "Original auf GitHub öffnen ↗",
+          ghStars: "Sterne:",
+          ghUpdated: "Aktualisiert:",
+          ghLang: "Typ:"
         }
       };
-
-      // قاموس المرادفات والتصحيح الإملائي متعدد اللغات
-      const SYNONYMS = [
-        { name: "Windows 11", aliases: ["ويندوز 11", "ويندوز", "win11", "window 11", "windows"] },
-        { name: "Windows 10", aliases: ["ويندوز 10", "win10", "win 10", "windows 10"] },
-        { name: "Microsoft Office", aliases: ["اوفيس", "أوفيس", "مايكروسوفت اوفيس", "office", "offce", "office 365", "office 2021", "office 2024"] },
-        { name: "Adobe Photoshop", aliases: ["فوتوشوب", "ادوبي فوتوشوب", "photoshop", "fotoshop", "ps"] },
-        { name: "IDM", aliases: ["داونلود مانجر", "انترنت داونلود مانجر", "internet download manager", "idm"] },
-        { name: "WinRAR", aliases: ["وينرار", "ونرار", "winrar", "rar"] },
-        { name: "JetBrains", aliases: ["جيت برينز", "jetbrains", "intellij", "pycharm", "webstorm"] },
-        { name: "VMware Workstation", aliases: ["في ام وير", "vmware", "vm ware"] },
-        { name: "Visual Studio", aliases: ["فيجوال ستوديو", "visual studio", "vs"] },
-        { name: "ESET NOD32", aliases: ["ايست", "نود32", "eset", "nod32"] },
-        { name: "CCleaner", aliases: ["سي كلينر", "ccleaner", "cleaner"] },
-        { name: "Malwarebytes", aliases: ["مالوير بايتس", "malwarebytes", "mbam"] }
-      ];
 
       const KEY_REGEXES = [
         /\b[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}\b/g,
         /\b[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}\b/g,
-        /\birm\s+https?:\/\/[^\s|]+(?:\s*\|\s*iex)?\b/gi,
-        /\bslmgr(?:\.vbs)?\s+\/(?:ipk|skms|ato)\s+[^\n\r;]+/gi
+        /\birm\s+https?:\/\/[^\s|`'"]+(?:\s*\|\s*iex)?/gi,
+        /\bslmgr(?:\.vbs)?\s+\/(?:ipk|skms|ato)\s+[^\n\r;`]+/gi,
+        /RAR registration data[\s\S]{15,300}/gi
       ];
 
       const state = {
-        lang: readCleanString("lang", "ar"),
+        lang: readStr("lang", "ar"),
+        activeSection: "keys",
         items: [],
         filtered: [],
+        activeProgram: "ALL",
         activeCat: "all",
         query: "",
         updatedAt: "",
-        renderLimit: 24
+        renderLimit: 30
       };
       if (!I18N[state.lang]) state.lang = "ar";
 
@@ -463,13 +525,9 @@
 
       function t(key, params) {
         const dict = I18N[state.lang] || I18N.ar;
-        let str = dict[key] || I18N.en[key] || key;
-        if (params) {
-          Object.keys(params).forEach(k => {
-            str = str.replace("{" + k + "}", String(params[k]));
-          });
-        }
-        return str;
+        let s = dict[key] || I18N.en[key] || key;
+        if (params) Object.keys(params).forEach(k => { s = s.replace("{" + k + "}", String(params[k])); });
+        return s;
       }
 
       function toast(msg) {
@@ -479,234 +537,150 @@
         el.className = "toast";
         el.textContent = msg;
         box.appendChild(el);
-        setTimeout(() => { el.remove(); }, 2800);
-      }
-
-      function applyLanguage() {
-        const dict = I18N[state.lang] || I18N.ar;
-        document.documentElement.lang = state.lang;
-        document.documentElement.dir = dict.dir;
-        document.getElementById("langSelect").value = state.lang;
-        document.getElementById("subTitle").textContent = t("subTitle");
-        document.getElementById("searchInput").placeholder = t("searchPlaceholder");
-        document.getElementById("aboutBody").textContent = t("aboutBody");
-        document.querySelectorAll("[data-i18n]").forEach(el => {
-          el.textContent = t(el.getAttribute("data-i18n"));
-        });
-        updateStats();
-        renderList(true);
-      }
-
-      function levenshtein(a, b) {
-        const m = a.length, n = b.length;
-        if (!m) return n;
-        if (!n) return m;
-        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
-        for (let i = 0; i <= m; i++) dp[i][0] = i;
-        for (let j = 0; j <= n; j++) dp[0][j] = j;
-        for (let i = 1; i <= m; i++) {
-          for (let j = 1; j <= n; j++) {
-            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
-          }
-        }
-        return dp[m][n];
-      }
-
-      function findSuggestions(q) {
-        const clean = q.trim().toLowerCase();
-        if (clean.length < 2) return [];
-        const scored = [];
-        for (const entry of SYNONYMS) {
-          let best = levenshtein(clean, entry.name.toLowerCase());
-          let exact = entry.name.toLowerCase().includes(clean);
-          for (const al of entry.aliases) {
-            const alLow = al.toLowerCase();
-            if (alLow.includes(clean) || clean.includes(alLow)) exact = true;
-            const d = levenshtein(clean, alLow);
-            if (d < best) best = d;
-          }
-          if (exact || best <= Math.max(2, Math.floor(clean.length * 0.4))) {
-            scored.push({ name: entry.name, score: exact ? 0 : best });
-          }
-        }
-        scored.sort((a, b) => a.score - b.score);
-        return scored.slice(0, 4).map(s => s.name);
-      }
-
-      function expandQueryTerms(q) {
-        const clean = q.trim().toLowerCase();
-        if (!clean) return [];
-        const terms = new Set([clean]);
-        for (const entry of SYNONYMS) {
-          const hit = entry.name.toLowerCase().includes(clean) ||
-            entry.aliases.some(a => a.toLowerCase().includes(clean) || clean.includes(a.toLowerCase()));
-          if (hit) {
-            terms.add(entry.name.toLowerCase());
-            entry.aliases.forEach(a => terms.add(a.toLowerCase()));
-          }
-        }
-        return Array.from(terms);
-      }
-
-      function filterItems() {
-        const q = state.query.trim();
-        const terms = expandQueryTerms(q);
-        const sugBar = document.getElementById("suggestionBar");
-
-        if (q.length >= 2) {
-          const sugs = findSuggestions(q);
-          if (sugs.length) {
-            sugBar.innerHTML = "";
-            const lbl = document.createElement("span");
-            lbl.textContent = t("didYouMean");
-            sugBar.appendChild(lbl);
-            sugs.forEach(name => {
-              const btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = "suggestion-chip";
-              btn.textContent = name;
-              btn.onclick = () => {
-                document.getElementById("searchInput").value = name;
-                state.query = name;
-                filterItems();
-              };
-              sugBar.appendChild(btn);
-            });
-            sugBar.style.display = "flex";
-          } else {
-            sugBar.style.display = "none";
-          }
-        } else {
-          sugBar.style.display = "none";
-        }
-
-        state.filtered = state.items.filter(item => {
-          if (state.activeCat !== "all" && item.category !== state.activeCat) return false;
-          if (!terms.length) return true;
-          const hay = [
-            item.program || "",
-            item.title || "",
-            item.snippet || "",
-            (item.aliases || []).join(" "),
-            (item.extractedCodes || []).join(" ")
-          ].join(" ").toLowerCase();
-          return terms.some(term => hay.includes(term));
-        });
-
-        state.renderLimit = 24;
-        updateStats();
-        renderList(true);
-      }
-
-      function updateStats() {
-        document.getElementById("statCount").textContent = t("itemsCount", { n: state.filtered.length });
-        const upd = state.updatedAt ? state.updatedAt.replace("T", " ").replace("Z", " UTC") : "—";
-        document.getElementById("statUpdated").textContent = t("lastSync", { t: upd });
+        setTimeout(() => el.remove(), 2800);
       }
 
       function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => toast(t("copied"))).catch(() => fallbackCopy(text));
-        } else {
-          fallbackCopy(text);
-        }
+        } else { fallbackCopy(text); }
       }
       function fallbackCopy(text) {
         try {
           const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          ta.remove();
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
           toast(t("copied"));
-        } catch (_) {
-          toast(t("copyFail"));
-        }
+        } catch (_) {}
+      }
+
+      function setLiveStatus(msg) {
+        const el = document.getElementById("liveStatusText");
+        if (el) el.textContent = msg;
+      }
+
+      function saveLocalCache() {
+        try { localStorage.setItem(STORAGE_PREFIX + "cache_v3", JSON.stringify({ updatedAt: state.updatedAt, items: state.items.slice(0, 300) })); } catch (_) {}
+      }
+      function loadLocalCache() {
+        try {
+          const raw = localStorage.getItem(STORAGE_PREFIX + "cache_v3");
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (p && Array.isArray(p.items)) { state.items = p.items; state.updatedAt = p.updatedAt || ""; }
+        } catch (_) {}
+      }
+
+      function mergeItems(newList) {
+        const byUrl = new Map();
+        state.items.forEach(i => { if (i && i.url) byUrl.set(i.url, i); });
+        let added = 0;
+        (newList || []).forEach(i => {
+          if (!i || !i.url) return;
+          if (!byUrl.has(i.url)) added++;
+          byUrl.set(i.url, i);
+        });
+        state.items = Array.from(byUrl.values()).sort((a, b) => {
+          const ca = (a.extractedCodes || []).length;
+          const cb = (b.extractedCodes || []).length;
+          if (cb !== ca) return cb - ca;
+          return (b.stars || 0) - (a.stars || 0);
+        });
+        saveLocalCache();
+        return added;
+      }
+
+      function buildProgramBar() {
+        const bar = document.getElementById("programBar");
+        if (!bar) return;
+        const counts = new Map();
+        state.items.forEach(it => {
+          const p = (it.program || "General Tools").trim();
+          counts.set(p, (counts.get(p) || 0) + 1);
+        });
+        const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+        bar.innerHTML = "";
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "prog-chip" + (state.activeProgram === "ALL" ? " active" : "");
+        allBtn.innerHTML = `${t("allPrograms")} <span class="prog-count">${state.items.length}</span>`;
+        allBtn.onclick = () => { state.activeProgram = "ALL"; buildProgramBar(); filterItems(); };
+        bar.appendChild(allBtn);
+        sorted.forEach(([prog, cnt]) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "prog-chip" + (state.activeProgram === prog ? " active" : "");
+          const lbl = document.createElement("span"); lbl.textContent = prog;
+          const c = document.createElement("span"); c.className = "prog-count"; c.textContent = cnt;
+          btn.appendChild(lbl); btn.appendChild(c);
+          btn.onclick = () => { state.activeProgram = prog; buildProgramBar(); filterItems(); };
+          bar.appendChild(btn);
+        });
+      }
+
+      function updateStats() {
+        const totalCodes = state.items.reduce((acc, it) => acc + ((it.extractedCodes || []).length), 0);
+        document.getElementById("statCount").textContent = t("itemsCount", { n: state.filtered.length });
+        document.getElementById("statCodes").textContent = t("codesCount", { c: totalCodes });
+        const upd = state.updatedAt ? state.updatedAt.replace("T", " ").replace("Z", " UTC") : "—";
+        document.getElementById("statUpdated").textContent = t("lastSync", { t: upd });
+        setLiveStatus(t("statusReady", { n: state.items.length, c: totalCodes }));
+      }
+
+      function filterItems() {
+        const q = state.query.trim().toLowerCase();
+        state.filtered = state.items.filter(item => {
+          if (state.activeProgram !== "ALL" && (item.program || "General Tools") !== state.activeProgram) return false;
+          if (state.activeCat !== "all" && item.category !== state.activeCat) return false;
+          if (!q) return true;
+          const hay = [item.program || "", item.title || "", item.snippet || "", (item.aliases || []).join(" "), (item.extractedCodes || []).join(" ")].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+        state.renderLimit = 30;
+        updateStats();
+        renderList(true);
       }
 
       function buildCard(item) {
         const card = document.createElement("article");
         card.className = "card";
-
-        const head = document.createElement("div");
-        head.className = "card-head";
-
-        const h3 = document.createElement("h3");
-        h3.className = "card-title";
-        h3.textContent = item.title || item.program || "Item";
-
+        const head = document.createElement("div"); head.className = "card-head";
+        const h3 = document.createElement("h3"); h3.className = "card-title"; h3.textContent = item.title || item.program || "Item";
         const pill = document.createElement("span");
         const cat = item.category || "guide";
         pill.className = "pill pill-" + cat;
-        pill.textContent = cat === "key" ? t("catKey") : (cat === "script" ? t("catScript") : t("catGuide"));
-
-        head.appendChild(h3);
-        head.appendChild(pill);
-        card.appendChild(head);
+        pill.textContent = item.program || cat;
+        head.appendChild(h3); head.appendChild(pill); card.appendChild(head);
 
         if (item.snippet) {
-          const p = document.createElement("p");
-          p.className = "snippet";
-          p.textContent = item.snippet;
-          card.appendChild(p);
+          const p = document.createElement("p"); p.className = "snippet"; p.textContent = item.snippet; card.appendChild(p);
         }
-
         const codes = Array.isArray(item.extractedCodes) ? item.extractedCodes : [];
         if (codes.length) {
-          const cHead = document.createElement("div");
-          cHead.className = "codes-header";
-          const cCnt = document.createElement("span");
-          cCnt.textContent = "🔑 " + codes.length;
+          const cHead = document.createElement("div"); cHead.className = "codes-header";
+          const cCnt = document.createElement("span"); cCnt.textContent = "🔑 " + codes.length;
           cHead.appendChild(cCnt);
           if (codes.length > 1) {
             const allBtn = document.createElement("button");
-            allBtn.type = "button";
-            allBtn.className = "copy-btn";
-            allBtn.textContent = t("copyAll");
+            allBtn.type = "button"; allBtn.className = "copy-btn"; allBtn.textContent = t("copyAll");
             allBtn.onclick = () => copyText(codes.join("\n"));
             cHead.appendChild(allBtn);
           }
           card.appendChild(cHead);
-          const box = document.createElement("div");
-          box.className = "codes-box";
+          const box = document.createElement("div"); box.className = "codes-box";
           codes.forEach(code => {
-            const row = document.createElement("div");
-            row.className = "code-row";
-            const span = document.createElement("span");
-            span.className = "code-val";
-            span.textContent = code;
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "copy-btn";
-            btn.textContent = t("copy");
+            const row = document.createElement("div"); row.className = "code-row";
+            const span = document.createElement("span"); span.className = "code-val"; span.textContent = code;
+            const btn = document.createElement("button"); btn.type = "button"; btn.className = "copy-btn"; btn.textContent = t("copy");
             btn.onclick = () => copyText(code);
-            row.appendChild(span);
-            row.appendChild(btn);
-            box.appendChild(row);
+            row.appendChild(span); row.appendChild(btn); box.appendChild(row);
           });
           card.appendChild(box);
         }
-
-        const foot = document.createElement("div");
-        foot.className = "card-foot";
-        const metaSpan = document.createElement("span");
-        const dt = (item.checkedAt || "").slice(0, 10);
-        metaSpan.textContent = `${t("sourceLabel")} ${item.source || "Web"} • ${dt}`;
-
-        const link = document.createElement("a");
-        link.className = "source-link";
-        link.href = item.url || "#";
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = t("openSource");
-
-        foot.appendChild(metaSpan);
-        foot.appendChild(link);
-        card.appendChild(foot);
+        const foot = document.createElement("div"); foot.className = "card-foot";
+        const meta = document.createElement("span"); meta.textContent = `${t("sourceLabel")} ${item.source || "Web"} • ${(item.checkedAt || "").slice(0, 10)}`;
+        const link = document.createElement("a"); link.className = "source-link"; link.href = item.url || "#"; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = t("openSource");
+        foot.appendChild(meta); foot.appendChild(link); card.appendChild(foot);
         return card;
       }
 
@@ -715,68 +689,64 @@
         if (reset) grid.innerHTML = "";
         if (!state.filtered.length) {
           grid.innerHTML = "";
-          const empty = document.createElement("div");
-          empty.className = "empty-state";
-          empty.textContent = t("noResults");
+          const empty = document.createElement("div"); empty.className = "empty-state"; empty.textContent = t("noResults");
           grid.appendChild(empty);
           return;
         }
-        const currentCount = grid.children.length;
-        const slice = state.filtered.slice(currentCount, state.renderLimit);
+        const cur = grid.children.length;
+        const slice = state.filtered.slice(cur, state.renderLimit);
         const frag = document.createDocumentFragment();
-        slice.forEach(item => frag.appendChild(buildCard(item)));
+        slice.forEach(it => frag.appendChild(buildCard(it)));
         grid.appendChild(frag);
-      }
-
-      async function loadCloudData() {
-        toast(t("loadingCloud"));
-        try {
-          const res = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const data = await res.json();
-          if (data && Array.isArray(data.items)) {
-            state.items = data.items;
-            state.updatedAt = data.updatedAt || "";
-            filterItems();
-            toast(t("cloudLoaded", { n: state.items.length }));
-            return;
-          }
-          toast(t("cloudEmpty"));
-        } catch (_) {
-          toast(t("cloudEmpty"));
-        }
       }
 
       function extractCodesJS(text) {
         if (!text) return [];
-        const out = [];
-        const seen = new Set();
+        const out = []; const seen = new Set();
         for (const rx of KEY_REGEXES) {
           const matches = text.match(rx) || [];
           for (const m of matches) {
             const v = m.trim();
-            if (!seen.has(v.toLowerCase())) {
-              seen.add(v.toLowerCase());
-              out.push(v);
-            }
+            if (v.length >= 12 && !seen.has(v.toLowerCase())) { seen.add(v.toLowerCase()); out.push(v); }
           }
         }
         return out.slice(0, 60);
       }
 
-      async function runLiveSearch() {
-        const raw = state.query.trim();
-        if (!raw) {
-          toast(t("enterQueryFirst"));
-          return;
+      async function loadCloudData() {
+        setLiveStatus(t("statusScanning"));
+        let loaded = false;
+        for (const url of DATA_URLS) {
+          try {
+            const res = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+            if (res.ok) {
+              const data = await res.json();
+              if (data && Array.isArray(data.items) && data.items.length) {
+                state.updatedAt = data.updatedAt || new Date().toISOString();
+                mergeItems(data.items);
+                loaded = true;
+                break;
+              }
+            }
+          } catch (_) {}
         }
-        const sugs = findSuggestions(raw);
-        const searchTerm = sugs.length ? sugs[0] : raw;
-        toast(t("liveSearching"));
+        buildProgramBar();
+        filterItems();
+        // إذا كانت السحابة فارغة تماماً، يبدأ زحف حي تلقائي فوري حتى لا تبقى الصفحة فارغة أبداً
+        if (!loaded && state.items.length === 0) {
+          await runLiveSearch("Windows Office activation scripts", true);
+        }
+      }
+
+      async function runLiveSearch(customQuery, silent) {
+        const raw = (customQuery !== undefined ? customQuery : state.query).trim();
+        if (!raw) { if (!silent) toast(t("enterQuery")); return; }
+        if (!silent) toast(t("liveSearching", { q: raw }));
+        setLiveStatus(t("liveSearching", { q: raw }));
 
         const now = new Date().toISOString();
         const liveItems = [];
-        const ghUrl = "https://api.github.com/search/repositories?q=" + encodeURIComponent(searchTerm + " activation key") + "&sort=stars&per_page=8";
+        const ghUrl = "https://api.github.com/search/repositories?q=" + encodeURIComponent(raw + " activation OR key OR license") + "&sort=stars&per_page=8";
         try {
           const r = await fetch(ghUrl, { headers: { Accept: "application/vnd.github+json" } });
           if (r.ok) {
@@ -789,19 +759,19 @@
               let readme = "";
               try {
                 const rr = await fetch(`https://raw.githubusercontent.com/${title}/${br}/README.md`);
-                if (rr.ok) readme = (await rr.text()).slice(0, 40000);
+                if (rr.ok) readme = (await rr.text()).slice(0, 45000);
               } catch (_) {}
               const codes = extractCodesJS(title + "\n" + desc + "\n" + readme);
-              if (!codes.length && !/script|kms|mas|powershell/i.test(title + desc)) return;
+              const cat = codes.length ? "key" : (/script|kms|mas|powershell|cmd/i.test(title + desc) ? "script" : "guide");
               liveItems.push({
                 id: "live_gh_" + repo.id,
-                program: searchTerm,
-                aliases: [raw],
-                category: codes.length ? "key" : "script",
+                program: raw.slice(0, 24),
+                aliases: [raw.toLowerCase()],
+                category: cat,
                 title,
                 extractedCodes: codes,
                 snippet: desc || title,
-                source: "GitHub (Live README)",
+                source: "GitHub (Live)",
                 url: repo.html_url,
                 stars: repo.stargazers_count || 0,
                 checkedAt: now
@@ -811,56 +781,258 @@
         } catch (_) {}
 
         if (liveItems.length) {
-          const existingIds = new Set(state.items.map(i => i.url));
-          const uniqueNew = liveItems.filter(i => !existingIds.has(i.url));
-          state.items = uniqueNew.concat(state.items);
+          const added = mergeItems(liveItems);
+          buildProgramBar();
           filterItems();
-          toast(t("liveDone", { n: uniqueNew.length || liveItems.length }));
-        } else {
+          if (!silent) toast(t("liveDone", { n: added || liveItems.length }));
+        } else if (!silent) {
           toast(t("liveEmpty"));
+          updateStats();
         }
       }
 
-      // إدارة النوافذ المنبثقة (أعلى الشاشة + ESC + زر الرجوع)
+      // ================= محرك القسم 2: مبسّط مشاريع GitHub =================
+      function parseGitHubRepo(input) {
+        const clean = (input || "").trim().replace(/\/+$/, "");
+        const m = clean.match(/(?:https?:\/\/)?(?:www\.)?github\.com\/([^\/\s]+)\/([^\/\s#?]+)/i);
+        if (m) return { owner: m[1], repo: m[2].replace(/\.git$/i, "") };
+        const simple = clean.match(/^([a-zA-Z0-9_.-]+)\/([a-zA-Z0-9_.-]+)$/);
+        if (simple) return { owner: simple[1], repo: simple[2] };
+        return null;
+      }
+
+      function formatBytes(b) {
+        if (!b || isNaN(b)) return "";
+        if (b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
+        return (b / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
+      function extractQuickCommands(readme) {
+        if (!readme) return [];
+        const cmds = [];
+        const seen = new Set();
+        const patterns = [
+          /^(?:\$\s*)?(?:irm\s+https?:\/\/[^\n\r]+|iwr\s+[^\n\r]+|winget\s+install[^\n\r]+|choco\s+install[^\n\r]+|pip3?\s+install[^\n\r]+|npm\s+install[^\n\r]+|npx\s+[^\n\r]+|curl\s+[^\n\r]+|docker\s+run[^\n\r]+)/gim
+        ];
+        for (const rx of patterns) {
+          const ms = readme.match(rx) || [];
+          for (const m of ms) {
+            const v = m.replace(/^\$\s*/, "").trim();
+            if (v.length >= 10 && v.length <= 180 && !seen.has(v)) { seen.add(v); cmds.push(v); }
+          }
+        }
+        return cmds.slice(0, 6);
+      }
+
+      function extractSimpleReadmeLines(readme) {
+        if (!readme) return [];
+        const lines = readme.split(/\r?\n/)
+          .map(l => l.replace(/!\[.*?\]\(.*?\)/g, "").replace(/\[([^\]]+)\]\([^\)]+\)/g, "$1").replace(/[#*`>_]/g, "").trim())
+          .filter(l => l.length > 24 && !l.startsWith("http") && !l.startsWith("<"));
+        return lines.slice(0, 6);
+      }
+
+      function saveGhHistory(slug) {
+        try {
+          const list = JSON.parse(localStorage.getItem(STORAGE_PREFIX + "gh_hist") || "[]");
+          const next = [slug, ...list.filter(x => x !== slug)].slice(0, 6);
+          localStorage.setItem(STORAGE_PREFIX + "gh_hist", JSON.stringify(next));
+          renderGhHistory();
+        } catch (_) {}
+      }
+
+      function renderGhHistory() {
+        const box = document.getElementById("ghHistoryBox");
+        if (!box) return;
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem(STORAGE_PREFIX + "gh_hist") || "[]"); } catch (_) {}
+        box.innerHTML = "";
+        list.forEach(slug => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "tab"; b.dir = "ltr"; b.textContent = slug;
+          b.onclick = () => { document.getElementById("ghUrlInput").value = "https://github.com/" + slug; analyzeGitHubProject(); };
+          box.appendChild(b);
+        });
+      }
+
+      async function analyzeGitHubProject() {
+        const raw = document.getElementById("ghUrlInput").value;
+        const parsed = parseGitHubRepo(raw);
+        const area = document.getElementById("ghResultArea");
+        if (!parsed) { toast(t("ghInvalid")); return; }
+
+        area.innerHTML = `<div class="step-card">${t("ghLoading")}</div>`;
+        const slug = `${parsed.owner}/${parsed.repo}`;
+
+        try {
+          const [repoRes, relRes] = await Promise.all([
+            fetch(`https://api.github.com/repos/${slug}`, { headers: { Accept: "application/vnd.github+json" } }),
+            fetch(`https://api.github.com/repos/${slug}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
+          ]);
+          if (!repoRes.ok) throw new Error("Repo not found");
+          const repo = await repoRes.json();
+          const release = relRes.ok ? await relRes.json() : null;
+
+          let readme = "";
+          try {
+            const br = repo.default_branch || "main";
+            const rr = await fetch(`https://raw.githubusercontent.com/${slug}/${br}/README.md`);
+            if (rr.ok) readme = (await rr.text()).slice(0, 50000);
+          } catch (_) {}
+
+          saveGhHistory(slug);
+          const cmds = extractQuickCommands(readme);
+          const highlights = extractSimpleReadmeLines(readme);
+          const assets = (release && Array.isArray(release.assets)) ? release.assets : [];
+          const zipUrl = `https://github.com/${slug}/archive/refs/heads/${repo.default_branch || "main"}.zip`;
+
+          area.innerHTML = "";
+
+          // بطاقة 1: ما هو هذا المشروع؟
+          const s1 = document.createElement("div"); s1.className = "step-card";
+          s1.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <h3 style="margin:0;display:flex;align-items:center;"><span class="step-num">i</span>${t("ghStep1Title")}</h3>
+              <a class="source-link" href="${repo.html_url}" target="_blank" rel="noopener noreferrer">${t("ghOpenOrig")}</a>
+            </div>
+            <h4 style="margin:10px 0 4px 0;color:var(--accent);" dir="ltr">${repo.full_name}</h4>
+            <p style="margin:0 0 10px 0;font-size:14px;line-height:1.6;">${repo.description || "—"}</p>
+            <div class="meta-strip">
+              <span>⭐ ${t("ghStars")} ${repo.stargazers_count || 0}</span>
+              <span>💻 ${t("ghLang")} ${repo.language || "General"}</span>
+              <span>📅 ${t("ghUpdated")} ${(repo.updated_at || "").slice(0, 10)}</span>
+            </div>
+          `;
+          area.appendChild(s1);
+
+          // بطاقة 2: الخطوة 1 — التحميل المباشر بضغطة زر
+          const s2 = document.createElement("div"); s2.className = "step-card";
+          const s2Head = document.createElement("h3");
+          s2Head.style.cssText = "margin:0 0 8px 0;display:flex;align-items:center;";
+          s2Head.innerHTML = `<span class="step-num">1</span>${t("ghStep2Title")}`;
+          s2.appendChild(s2Head);
+
+          const dlList = document.createElement("div"); dlList.className = "dl-list";
+          if (assets.length) {
+            assets.slice(0, 8).forEach(a => {
+              const row = document.createElement("div"); row.className = "dl-item";
+              const info = document.createElement("div");
+              info.innerHTML = `<strong dir="ltr">${a.name}</strong> <span style="font-size:12px;color:var(--text-muted);">(${formatBytes(a.size)})</span>`;
+              const btn = document.createElement("a");
+              btn.className = "btn btn-ok";
+              btn.href = a.browser_download_url;
+              btn.target = "_blank"; btn.rel = "noopener noreferrer";
+              btn.textContent = t("ghDownloadBtn");
+              row.appendChild(info); row.appendChild(btn); dlList.appendChild(row);
+            });
+          } else {
+            const p = document.createElement("p"); p.style.cssText = "margin:0 0 8px 0;font-size:13px;color:var(--text-muted);";
+            p.textContent = t("ghNoRelease");
+            s2.appendChild(p);
+          }
+          const zipRow = document.createElement("div"); zipRow.className = "dl-item";
+          zipRow.innerHTML = `<strong>📦 ${t("ghDirectZip")}</strong>`;
+          const zipBtn = document.createElement("a");
+          zipBtn.className = "btn btn-primary"; zipBtn.href = zipUrl; zipBtn.target = "_blank"; zipBtn.rel = "noopener noreferrer";
+          zipBtn.textContent = t("ghDownloadBtn");
+          zipRow.appendChild(zipBtn); dlList.appendChild(zipRow);
+          s2.appendChild(dlList);
+          area.appendChild(s2);
+
+          // بطاقة 3: الخطوة 2 — أوامر التشغيل السريع
+          const s3 = document.createElement("div"); s3.className = "step-card";
+          const s3Head = document.createElement("h3");
+          s3Head.style.cssText = "margin:0 0 8px 0;display:flex;align-items:center;";
+          s3Head.innerHTML = `<span class="step-num">2</span>${t("ghStep3Title")}`;
+          s3.appendChild(s3Head);
+          if (cmds.length) {
+            const box = document.createElement("div"); box.className = "codes-box";
+            cmds.forEach(c => {
+              const row = document.createElement("div"); row.className = "code-row";
+              const sp = document.createElement("span"); sp.className = "code-val"; sp.textContent = c;
+              const cb = document.createElement("button"); cb.type = "button"; cb.className = "copy-btn"; cb.textContent = t("copy");
+              cb.onclick = () => copyText(c);
+              row.appendChild(sp); row.appendChild(cb); box.appendChild(row);
+            });
+            s3.appendChild(box);
+          } else {
+            const p = document.createElement("p"); p.style.cssText = "margin:0;font-size:13px;color:var(--text-muted);";
+            p.textContent = t("ghNoCmd"); s3.appendChild(p);
+          }
+          area.appendChild(s3);
+
+          // بطاقة 4: الخطوة 3 — ملخص مبسط
+          if (highlights.length) {
+            const s4 = document.createElement("div"); s4.className = "step-card";
+            const s4Head = document.createElement("h3");
+            s4Head.style.cssText = "margin:0 0 8px 0;display:flex;align-items:center;";
+            s4Head.innerHTML = `<span class="step-num">3</span>${t("ghStep4Title")}`;
+            s4.appendChild(s4Head);
+            const ul = document.createElement("ul"); ul.style.cssText = "margin:0;padding-inline-start:20px;font-size:13px;line-height:1.7;color:var(--text-muted);";
+            highlights.forEach(line => { const li = document.createElement("li"); li.textContent = line; ul.appendChild(li); });
+            s4.appendChild(ul);
+            area.appendChild(s4);
+          }
+        } catch (_) {
+          area.innerHTML = `<div class="step-card" style="color:#f87171;">❌ ${t("ghFail")}</div>`;
+        }
+      }
+
+      function switchSection(sec) {
+        state.activeSection = sec;
+        document.getElementById("sectionKeys").classList.toggle("hidden", sec !== "keys");
+        document.getElementById("sectionGh").classList.toggle("hidden", sec !== "gh");
+        document.getElementById("navKeysBtn").classList.toggle("active", sec === "keys");
+        document.getElementById("navGhBtn").classList.toggle("active", sec === "gh");
+      }
+
+      function applyLanguage() {
+        const dict = I18N[state.lang] || I18N.ar;
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = dict.dir;
+        document.getElementById("langSelect").value = state.lang;
+        document.getElementById("subTitle").textContent = t("subTitle");
+        document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+        document.getElementById("ghUrlInput").placeholder = t("ghPlaceholder");
+        document.getElementById("aboutBody").textContent = t("aboutBody");
+        document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.getAttribute("data-i18n")); });
+        buildProgramBar();
+        filterItems();
+      }
+
       function openModal(id) {
         const el = document.getElementById(id);
         if (!el) return;
-        el.classList.add("open");
-        el.scrollTop = 0;
-        window.scrollTo({ top: 0, behavior: "instant" });
+        el.classList.add("open"); el.scrollTop = 0; window.scrollTo({ top: 0, behavior: "instant" });
         try { history.pushState({ modal: id }, ""); } catch (_) {}
       }
-      function closeModals() {
-        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
-      }
+      function closeModals() { document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open")); }
 
       /* @ANCHOR:JS_FEATURES */
 
-      // ربط الأحداث
+      document.getElementById("navKeysBtn").addEventListener("click", () => switchSection("keys"));
+      document.getElementById("navGhBtn").addEventListener("click", () => switchSection("gh"));
+      document.getElementById("ghAnalyzeBtn").addEventListener("click", analyzeGitHubProject);
+      document.getElementById("ghUrlInput").addEventListener("keydown", e => { if (e.key === "Enter") analyzeGitHubProject(); });
+
       document.getElementById("langSelect").addEventListener("change", e => {
-        state.lang = e.target.value;
-        saveCleanString("lang", state.lang);
-        applyLanguage();
+        state.lang = e.target.value; saveStr("lang", state.lang); applyLanguage();
       });
+
       let autoSearchTimer = null;
       document.getElementById("searchInput").addEventListener("input", e => {
-        state.query = e.target.value;
-        filterItems();
+        state.query = e.target.value; filterItems();
         clearTimeout(autoSearchTimer);
         if (state.query.trim().length >= 3 && state.filtered.length === 0) {
-          autoSearchTimer = setTimeout(() => runLiveSearch(), 900);
+          autoSearchTimer = setTimeout(() => runLiveSearch(state.query, false), 850);
         }
       });
-      document.getElementById("searchInput").addEventListener("keydown", e => {
-        if (e.key === "Enter") runLiveSearch();
-      });
-      document.getElementById("liveSearchBtn").addEventListener("click", runLiveSearch);
+      document.getElementById("searchInput").addEventListener("keydown", e => { if (e.key === "Enter") runLiveSearch(); });
+      document.getElementById("liveSearchBtn").addEventListener("click", () => runLiveSearch());
       document.getElementById("refreshCloudBtn").addEventListener("click", loadCloudData);
       document.getElementById("aboutBtn").addEventListener("click", () => openModal("aboutModal"));
       document.getElementById("closeAboutBtn").addEventListener("click", closeModals);
-      document.getElementById("aboutModal").addEventListener("click", e => {
-        if (e.target.id === "aboutModal") closeModals();
-      });
+      document.getElementById("aboutModal").addEventListener("click", e => { if (e.target.id === "aboutModal") closeModals(); });
       document.addEventListener("keydown", e => { if (e.key === "Escape") closeModals(); });
       window.addEventListener("popstate", closeModals);
 
@@ -873,18 +1045,17 @@
         filterItems();
       });
 
-      // تمرير لانهائي عبر IntersectionObserver
       if ("IntersectionObserver" in window) {
         const obs = new IntersectionObserver(entries => {
           if (entries.some(e => e.isIntersecting) && state.renderLimit < state.filtered.length) {
-            state.renderLimit += 24;
-            renderList(false);
+            state.renderLimit += 30; renderList(false);
           }
         }, { rootMargin: "160px" });
         obs.observe(document.getElementById("scrollSentinel"));
       }
 
-      // الإقلاع
+      loadLocalCache();
+      renderGhHistory();
       applyLanguage();
       loadCloudData();
 
