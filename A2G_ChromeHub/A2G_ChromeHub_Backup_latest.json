@@ -1,10 +1,10 @@
 {
   "a2g_chromehub_backup": true,
-  "exported_at": "2026-12-04T15:34:39",
+  "exported_at": "2026-12-04T16:15:30",
   "config": {
     "extName": "A2G ChromeHub Pro",
     "extSlug": "A2G_ChromeHub_Ext",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "defaultLang": "ar",
     "popupLayout": "grid-2",
     "popupTheme": "a2g-navy",
