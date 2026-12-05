@@ -1,0 +1,3542 @@
+{
+  "schemaVersion": "4.0.0",
+  "appId": "a2g-keysfinder",
+  "updatedAt": "2026-12-05T16:28:58Z",
+  "crawlCycle": 1,
+  "frontierQueueSize": 19,
+  "sourcesScanned": [
+    "Microsoft Docs (GVLK)",
+    "GitHub (Deep Tree & README)",
+    "GitHub (Code Files)",
+    "Web Crawl"
+  ],
+  "totalItems": 15,
+  "totalCodes": 629,
+  "programs": [
+    "IDM",
+    "Microsoft Office",
+    "Microsoft Scripts Mas Irm",
+    "Windows"
+  ],
+  "items": [
+    {
+      "id": "kf_b819f71de97c",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "alvolalex/ms_office_gvlk",
+      "extractedCodes": [
+        "VYBBJ-TRJPB-QFQRF-QFT4D-H3GVB",
+        "VYBBJ-TRJPB-QFQRF-QFT4D",
+        "V7QKV-4XVVR-XYV4D-F7DFM-8R6BM",
+        "V7QKV-4XVVR-XYV4D-F7DFM",
+        "D6QFG-VBYP2-XQHM7-J97RH-VVRCK",
+        "D6QFG-VBYP2-XQHM7-J97RH",
+        "YGX6F-PGV49-PGW3J-9BTGG-VHKC6",
+        "YGX6F-PGV49-PGW3J-9BTGG",
+        "4HP3K-88W3F-W2K3D-6677X-F9PGB",
+        "4HP3K-88W3F-W2K3D-6677X",
+        "D9DWC-HPYVV-JGF4P-BTWQB-WX8BJ",
+        "D9DWC-HPYVV-JGF4P-BTWQB",
+        "7MCW8-VRQVK-G677T-PDJCM-Q8TCP",
+        "7MCW8-VRQVK-G677T-PDJCM",
+        "767HD-QGMWX-8QTDB-9G3R2-KHFGJ",
+        "767HD-QGMWX-8QTDB-9G3R2",
+        "V7Y44-9T38C-R2VJK-666HK-T7DDX",
+        "V7Y44-9T38C-R2VJK-666HK",
+        "H62QG-HXVKF-PP4HP-66KMR-CW9BM",
+        "H62QG-HXVKF-PP4HP-66KMR",
+        "K96W8-67RPQ-62T9Y-J8FQJ-BT37T",
+        "K96W8-67RPQ-62T9Y-J8FQJ",
+        "Q4Y4M-RHWJM-PY37F-MTKWH-D3XHX",
+        "Q4Y4M-RHWJM-PY37F-MTKWH",
+        "7YDC2-CWM8M-RRTJC-8MDVC-X3DWQ",
+        "7YDC2-CWM8M-RRTJC-8MDVC",
+        "RC8FX-88JRY-3PF7C-X8P67-P4VTT",
+        "RC8FX-88JRY-3PF7C-X8P67",
+        "BFK7F-9MYHM-V68C7-DRQ66-83YTP",
+        "BFK7F-9MYHM-V68C7-DRQ66",
+        "QYYW6-QP4CB-MBV6G-HYMCJ-4T3J4",
+        "QYYW6-QP4CB-MBV6G-HYMCJ",
+        "YBJTT-JG6MD-V9Q7P-DBKXJ-38W9R",
+        "YBJTT-JG6MD-V9Q7P-DBKXJ",
+        "7TC2V-WXF6P-TD7RT-BQRXR-B8K32",
+        "7TC2V-WXF6P-TD7RT-BQRXR",
+        "HVHB3-C6FV7-KQX9W-YQG79-CRY7T",
+        "HVHB3-C6FV7-KQX9W-YQG79",
+        "YC7DK-G2NP3-2QQC3-J6H88-GVGXT",
+        "YC7DK-G2NP3-2QQC3-J6H88",
+        "KBKQT-2NMXY-JJWGP-M62JB-92CD4",
+        "KBKQT-2NMXY-JJWGP-M62JB",
+        "FN8TT-7WMH6-2D4X9-M337T-2342K",
+        "FN8TT-7WMH6-2D4X9-M337T",
+        "6NTH3-CW976-3G3Y2-JK3TX-8QHTT",
+        "6NTH3-CW976-3G3Y2-JK3TX",
+        "C2FG9-N6J68-H8BTJ-BW3QX-RM3B3",
+        "C2FG9-N6J68-H8BTJ-BW3QX",
+        "J484Y-4NKBF-W2HMG-DBMJC-PGWR7",
+        "J484Y-4NKBF-W2HMG-DBMJC",
+        "NG2JY-H4JBT-HQXYP-78QH9-4JM2D",
+        "NG2JY-H4JBT-HQXYP-78QH9",
+        "VGPNG-Y7HQW-9RHP7-TKPV3-BG7GB",
+        "VGPNG-Y7HQW-9RHP7-TKPV3",
+        "DKT8B-N7VXH-D963P-Q4PHY-F8894",
+        "DKT8B-N7VXH-D963P-Q4PHY",
+        "2MG3G-3BNTT-3MFW9-KDQW3-TCK7R",
+        "2MG3G-3BNTT-3MFW9-KDQW3",
+        "42QTK-RN8M7-J3C4G-BBGYM-88CYV",
+        "42QTK-RN8M7-J3C4G-BBGYM",
+        "H7R7V-WPNXQ-WCYYC-76BGV-VT7GH",
+        "H7R7V-WPNXQ-WCYYC-76BGV",
+        "TGN6P-8MMBC-37P2F-XHXXK-P34VW",
+        "TGN6P-8MMBC-37P2F-XHXXK",
+        "QPN8Q-BJBTJ-334K3-93TGY-2PMBT",
+        "QPN8Q-BJBTJ-334K3-93TGY",
+        "4NT99-8RJFH-Q2VDH-KYG2C-4RD4F",
+        "4NT99-8RJFH-Q2VDH-KYG2C",
+        "PN2WF-29XG2-T9HJ7-JQPJR-FCXK4",
+        "PN2WF-29XG2-T9HJ7-JQPJR",
+        "6Q7VD-NX8JD-WJ2VH-88V73-4GBJ7",
+        "6Q7VD-NX8JD-WJ2VH-88V73",
+        "XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99",
+        "XQNVK-8JYDB-WJ9W3-YJ8YR",
+        "JNRGM-WHDWX-FJJG3-K47QV-DRTFM",
+        "JNRGM-WHDWX-FJJG3-K47QV",
+        "YG9NW-3K39V-2T3HJ-93F3Q-G83KT",
+        "YG9NW-3K39V-2T3HJ-93F3Q",
+        "WGT24-HCNMF-FQ7XH-6M8K7-DRTW9",
+        "WGT24-HCNMF-FQ7XH-6M8K7",
+        "GNFHQ-F6YQM-KQDGJ-327XX-KQBVC",
+        "GNFHQ-F6YQM-KQDGJ-327XX",
+        "D8NRQ-JTYM3-7J2DX-646CT-6836M",
+        "D8NRQ-JTYM3-7J2DX-646CT",
+        "PD3PC-RHNGV-FXJ29-8JK7D-RJRJK",
+        "PD3PC-RHNGV-FXJ29-8JK7D",
+        "69WXN-MBYV6-22PQG-3WGHK-RM6XC",
+        "69WXN-MBYV6-22PQG-3WGHK",
+        "7WHWN-4T7MP-G96JF-G33KR-W8GF4",
+        "7WHWN-4T7MP-G96JF-G33KR",
+        "NY48V-PPYYH-3F4PX-XJRKJ-W4423",
+        "NY48V-PPYYH-3F4PX-XJRKJ",
+        "GNH9Y-D2J4T-FJHGG-QRVH7-QPFDW",
+        "GNH9Y-D2J4T-FJHGG-QRVH7",
+        "9C2PK-NWTVB-JMPW8-BFT28-7FTBF",
+        "9C2PK-NWTVB-JMPW8-BFT28",
+        "HFTND-W9MK4-8B7MJ-B6C4G-XQBR2",
+        "HFTND-W9MK4-8B7MJ-B6C4G",
+        "DR92N-9HTF2-97XKM-XW2WJ-XW3J6",
+        "DR92N-9HTF2-97XKM-XW2WJ",
+        "R69KK-NTPKF-7M3Q4-QYBHW-6MT9B",
+        "R69KK-NTPKF-7M3Q4-QYBHW",
+        "J7MQP-HNJ4Y-WJ7YM-PFYGF-BY6C6",
+        "J7MQP-HNJ4Y-WJ7YM-PFYGF",
+        "F47MM-N3XJP-TQXJ9-BP99D-8K837",
+        "F47MM-N3XJP-TQXJ9-BP99D",
+        "869NQ-FJ69K-466HW-QYCP2-DDBV6",
+        "869NQ-FJ69K-466HW-QYCP2",
+        "WXY84-JN2Q9-RBCCQ-3Q3J3-3PFJ6",
+        "WXY84-JN2Q9-RBCCQ-3Q3J3",
+        "NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP",
+        "NMMKJ-6RK4F-KMJVX-8D9MJ",
+        "VQ9DP-NVHPH-T9HJC-J9PDT-KTQRG",
+        "VQ9DP-NVHPH-T9HJC-J9PDT",
+        "6NWWJ-YQWMR-QKGCB-6TMB3-9D9HK",
+        "6NWWJ-YQWMR-QKGCB-6TMB3",
+        "B4NPR-3FKK7-T2MBV-FRQ4W-PKD2B",
+        "B4NPR-3FKK7-T2MBV-FRQ4W",
+        "XM2V9-DN9HH-QB449-XDGKC-W2RMW",
+        "XM2V9-DN9HH-QB449-XDGKC",
+        "C4F7P-NCP8C-6CQPT-MQHV9-JXD2M",
+        "C4F7P-NCP8C-6CQPT-MQHV9",
+        "9BGNQ-K37YR-RQHF2-38RQ3-7VCBB",
+        "9BGNQ-K37YR-RQHF2-38RQ3",
+        "N2CG9-YD3YK-936X4-3WR82-Q3X4H",
+        "N2CG9-YD3YK-936X4-3WR82",
+        "7TQNQ-K3YQQ-3PFH7-CCPPM-X4VQ2",
+        "7TQNQ-K3YQQ-3PFH7-CCPPM",
+        "9N9PT-27V4Y-VJ2PD-YXFMF-YTFQT",
+        "9N9PT-27V4Y-VJ2PD-YXFMF",
+        "TMJWT-YYNMB-3BKTF-644FC-RVXBD",
+        "TMJWT-YYNMB-3BKTF-644FC",
+        "7HD7K-N4PVK-BHBCQ-YWQRW-XW4VK",
+        "7HD7K-N4PVK-BHBCQ-YWQRW",
+        "RRNCX-C64HY-W2MM7-MCH9G-TJHMQ",
+        "RRNCX-C64HY-W2MM7-MCH9G",
+        "G2KWX-3NW6P-PY93R-JXK2T-C9Y9V",
+        "G2KWX-3NW6P-PY93R-JXK2T",
+        "NCJ33-JHBBY-HTK98-MYCV8-HMKHJ",
+        "NCJ33-JHBBY-HTK98-MYCV8",
+        "PBX3G-NWMT6-Q7XBW-PYJGG-WXD33",
+        "PBX3G-NWMT6-Q7XBW-PYJGG",
+        "FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH",
+        "FXYTK-NJJ8C-GB6DW-3DYQT",
+        "KDX7X-BNVR8-TXXGX-4Q7Y8-78VT3",
+        "KDX7X-BNVR8-TXXGX-4Q7Y8",
+        "FTNWT-C6WBT-8HMGF-K9PRX-QV9H8",
+        "FTNWT-C6WBT-8HMGF-K9PRX",
+        "J2JDC-NJCYY-9RGQ4-YXWMH-T3D4T",
+        "J2JDC-NJCYY-9RGQ4-YXWMH",
+        "KNH8D-FGHT4-T8RK3-CTDYJ-K2HT4",
+        "KNH8D-FGHT4-T8RK3-CTDYJ",
+        "MJVNY-BYWPY-CWV6J-2RKRT-4M8QG",
+        "MJVNY-BYWPY-CWV6J-2RKRT",
+        "WM8YG-YNGDD-4JHDC-PG3F4-FC4T4",
+        "WM8YG-YNGDD-4JHDC-PG3F4",
+        "NWG3X-87C9K-TC7YY-BC2G7-G6RVC",
+        "NWG3X-87C9K-TC7YY-BC2G7",
+        "C9FM6-3N72F-HFJXB-TM3V9-T86R9",
+        "C9FM6-3N72F-HFJXB-TM3V9",
+        "TY7XF-NFRBR-KJ44C-G83KF-GX27K",
+        "TY7XF-NFRBR-KJ44C-G83KF",
+        "2MW9D-N4BXM-9VBPG-Q7W6M-KFBGQ",
+        "2MW9D-N4BXM-9VBPG-Q7W6M",
+        "HWCXN-K3WBT-WJBKY-R8BD9-XK29P",
+        "HWCXN-K3WBT-WJBKY-R8BD9",
+        "TN8H9-M34D3-Y64V9-TR72V-X79KV",
+        "TN8H9-M34D3-Y64V9-TR72V",
+        "XJ2XN-FW8RK-P4HMP-DKDBV-GCVGB",
+        "XJ2XN-FW8RK-P4HMP-DKDBV",
+        "V28N4-JG22K-W66P8-VTMGK-H6HGR",
+        "V28N4-JG22K-W66P8-VTMGK",
+        "FQQ23-N4YCY-73HQ3-FM9WC-76HF4",
+        "FQQ23-N4YCY-73HQ3-FM9WC",
+        "PD3TT-NTHQQ-VC7CY-MFXK3-G87F8",
+        "PD3TT-NTHQQ-VC7CY-MFXK3",
+        "B7TN8-FJ8V3-7QYCP-HQPMV-YY89G",
+        "B7TN8-FJ8V3-7QYCP-HQPMV",
+        "JMMVY-XFNQC-KK4HK-9H7R3-WQQTV",
+        "JMMVY-XFNQC-KK4HK-9H7R3"
+      ],
+      "labeledCodes": [
+        {
+          "label": "",
+          "code": "VYBBJ-TRJPB-QFQRF-QFT4D-H3GVB"
+        },
+        {
+          "label": "H3GVB",
+          "code": "VYBBJ-TRJPB-QFQRF-QFT4D"
+        },
+        {
+          "label": "",
+          "code": "V7QKV-4XVVR-XYV4D-F7DFM-8R6BM"
+        },
+        {
+          "label": "8R6BM",
+          "code": "V7QKV-4XVVR-XYV4D-F7DFM"
+        },
+        {
+          "label": "",
+          "code": "D6QFG-VBYP2-XQHM7-J97RH-VVRCK"
+        },
+        {
+          "label": "VVRCK",
+          "code": "D6QFG-VBYP2-XQHM7-J97RH"
+        },
+        {
+          "label": "",
+          "code": "YGX6F-PGV49-PGW3J-9BTGG-VHKC6"
+        },
+        {
+          "label": "VHKC6",
+          "code": "YGX6F-PGV49-PGW3J-9BTGG"
+        },
+        {
+          "label": "",
+          "code": "4HP3K-88W3F-W2K3D-6677X-F9PGB"
+        },
+        {
+          "label": "F9PGB",
+          "code": "4HP3K-88W3F-W2K3D-6677X"
+        },
+        {
+          "label": "",
+          "code": "D9DWC-HPYVV-JGF4P-BTWQB-WX8BJ"
+        },
+        {
+          "label": "WX8BJ",
+          "code": "D9DWC-HPYVV-JGF4P-BTWQB"
+        },
+        {
+          "label": "",
+          "code": "7MCW8-VRQVK-G677T-PDJCM-Q8TCP"
+        },
+        {
+          "label": "Q8TCP",
+          "code": "7MCW8-VRQVK-G677T-PDJCM"
+        },
+        {
+          "label": "",
+          "code": "767HD-QGMWX-8QTDB-9G3R2-KHFGJ"
+        },
+        {
+          "label": "KHFGJ",
+          "code": "767HD-QGMWX-8QTDB-9G3R2"
+        },
+        {
+          "label": "",
+          "code": "V7Y44-9T38C-R2VJK-666HK-T7DDX"
+        },
+        {
+          "label": "T7DDX",
+          "code": "V7Y44-9T38C-R2VJK-666HK"
+        },
+        {
+          "label": "",
+          "code": "H62QG-HXVKF-PP4HP-66KMR-CW9BM"
+        },
+        {
+          "label": "CW9BM",
+          "code": "H62QG-HXVKF-PP4HP-66KMR"
+        },
+        {
+          "label": "",
+          "code": "K96W8-67RPQ-62T9Y-J8FQJ-BT37T"
+        },
+        {
+          "label": "BT37T",
+          "code": "K96W8-67RPQ-62T9Y-J8FQJ"
+        },
+        {
+          "label": "",
+          "code": "Q4Y4M-RHWJM-PY37F-MTKWH-D3XHX"
+        },
+        {
+          "label": "D3XHX",
+          "code": "Q4Y4M-RHWJM-PY37F-MTKWH"
+        },
+        {
+          "label": "",
+          "code": "7YDC2-CWM8M-RRTJC-8MDVC-X3DWQ"
+        },
+        {
+          "label": "X3DWQ",
+          "code": "7YDC2-CWM8M-RRTJC-8MDVC"
+        },
+        {
+          "label": "",
+          "code": "RC8FX-88JRY-3PF7C-X8P67-P4VTT"
+        },
+        {
+          "label": "P4VTT",
+          "code": "RC8FX-88JRY-3PF7C-X8P67"
+        },
+        {
+          "label": "",
+          "code": "BFK7F-9MYHM-V68C7-DRQ66-83YTP"
+        },
+        {
+          "label": "83YTP",
+          "code": "BFK7F-9MYHM-V68C7-DRQ66"
+        },
+        {
+          "label": "",
+          "code": "QYYW6-QP4CB-MBV6G-HYMCJ-4T3J4"
+        },
+        {
+          "label": "4T3J4",
+          "code": "QYYW6-QP4CB-MBV6G-HYMCJ"
+        },
+        {
+          "label": "",
+          "code": "YBJTT-JG6MD-V9Q7P-DBKXJ-38W9R"
+        },
+        {
+          "label": "38W9R",
+          "code": "YBJTT-JG6MD-V9Q7P-DBKXJ"
+        },
+        {
+          "label": "",
+          "code": "7TC2V-WXF6P-TD7RT-BQRXR-B8K32"
+        },
+        {
+          "label": "B8K32",
+          "code": "7TC2V-WXF6P-TD7RT-BQRXR"
+        },
+        {
+          "label": "",
+          "code": "HVHB3-C6FV7-KQX9W-YQG79-CRY7T"
+        },
+        {
+          "label": "CRY7T",
+          "code": "HVHB3-C6FV7-KQX9W-YQG79"
+        },
+        {
+          "label": "",
+          "code": "YC7DK-G2NP3-2QQC3-J6H88-GVGXT"
+        },
+        {
+          "label": "GVGXT",
+          "code": "YC7DK-G2NP3-2QQC3-J6H88"
+        },
+        {
+          "label": "",
+          "code": "KBKQT-2NMXY-JJWGP-M62JB-92CD4"
+        },
+        {
+          "label": "92CD4",
+          "code": "KBKQT-2NMXY-JJWGP-M62JB"
+        },
+        {
+          "label": "",
+          "code": "FN8TT-7WMH6-2D4X9-M337T-2342K"
+        },
+        {
+          "label": "2342K",
+          "code": "FN8TT-7WMH6-2D4X9-M337T"
+        },
+        {
+          "label": "",
+          "code": "6NTH3-CW976-3G3Y2-JK3TX-8QHTT"
+        },
+        {
+          "label": "8QHTT",
+          "code": "6NTH3-CW976-3G3Y2-JK3TX"
+        },
+        {
+          "label": "",
+          "code": "C2FG9-N6J68-H8BTJ-BW3QX-RM3B3"
+        },
+        {
+          "label": "RM3B3",
+          "code": "C2FG9-N6J68-H8BTJ-BW3QX"
+        },
+        {
+          "label": "",
+          "code": "J484Y-4NKBF-W2HMG-DBMJC-PGWR7"
+        },
+        {
+          "label": "PGWR7",
+          "code": "J484Y-4NKBF-W2HMG-DBMJC"
+        },
+        {
+          "label": "",
+          "code": "NG2JY-H4JBT-HQXYP-78QH9-4JM2D"
+        },
+        {
+          "label": "4JM2D",
+          "code": "NG2JY-H4JBT-HQXYP-78QH9"
+        },
+        {
+          "label": "",
+          "code": "VGPNG-Y7HQW-9RHP7-TKPV3-BG7GB"
+        },
+        {
+          "label": "BG7GB",
+          "code": "VGPNG-Y7HQW-9RHP7-TKPV3"
+        },
+        {
+          "label": "",
+          "code": "DKT8B-N7VXH-D963P-Q4PHY-F8894"
+        },
+        {
+          "label": "F8894",
+          "code": "DKT8B-N7VXH-D963P-Q4PHY"
+        },
+        {
+          "label": "",
+          "code": "2MG3G-3BNTT-3MFW9-KDQW3-TCK7R"
+        },
+        {
+          "label": "TCK7R",
+          "code": "2MG3G-3BNTT-3MFW9-KDQW3"
+        },
+        {
+          "label": "",
+          "code": "42QTK-RN8M7-J3C4G-BBGYM-88CYV"
+        },
+        {
+          "label": "88CYV",
+          "code": "42QTK-RN8M7-J3C4G-BBGYM"
+        },
+        {
+          "label": "",
+          "code": "H7R7V-WPNXQ-WCYYC-76BGV-VT7GH"
+        },
+        {
+          "label": "VT7GH",
+          "code": "H7R7V-WPNXQ-WCYYC-76BGV"
+        },
+        {
+          "label": "",
+          "code": "TGN6P-8MMBC-37P2F-XHXXK-P34VW"
+        },
+        {
+          "label": "P34VW",
+          "code": "TGN6P-8MMBC-37P2F-XHXXK"
+        },
+        {
+          "label": "",
+          "code": "QPN8Q-BJBTJ-334K3-93TGY-2PMBT"
+        },
+        {
+          "label": "2PMBT",
+          "code": "QPN8Q-BJBTJ-334K3-93TGY"
+        },
+        {
+          "label": "",
+          "code": "4NT99-8RJFH-Q2VDH-KYG2C-4RD4F"
+        },
+        {
+          "label": "4RD4F",
+          "code": "4NT99-8RJFH-Q2VDH-KYG2C"
+        },
+        {
+          "label": "",
+          "code": "PN2WF-29XG2-T9HJ7-JQPJR-FCXK4"
+        },
+        {
+          "label": "FCXK4",
+          "code": "PN2WF-29XG2-T9HJ7-JQPJR"
+        },
+        {
+          "label": "",
+          "code": "6Q7VD-NX8JD-WJ2VH-88V73-4GBJ7"
+        },
+        {
+          "label": "4GBJ7",
+          "code": "6Q7VD-NX8JD-WJ2VH-88V73"
+        },
+        {
+          "label": "",
+          "code": "XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99"
+        },
+        {
+          "label": "WFG99",
+          "code": "XQNVK-8JYDB-WJ9W3-YJ8YR"
+        },
+        {
+          "label": "",
+          "code": "JNRGM-WHDWX-FJJG3-K47QV-DRTFM"
+        },
+        {
+          "label": "DRTFM",
+          "code": "JNRGM-WHDWX-FJJG3-K47QV"
+        },
+        {
+          "label": "",
+          "code": "YG9NW-3K39V-2T3HJ-93F3Q-G83KT"
+        },
+        {
+          "label": "G83KT",
+          "code": "YG9NW-3K39V-2T3HJ-93F3Q"
+        },
+        {
+          "label": "",
+          "code": "WGT24-HCNMF-FQ7XH-6M8K7-DRTW9"
+        },
+        {
+          "label": "DRTW9",
+          "code": "WGT24-HCNMF-FQ7XH-6M8K7"
+        },
+        {
+          "label": "",
+          "code": "GNFHQ-F6YQM-KQDGJ-327XX-KQBVC"
+        },
+        {
+          "label": "KQBVC",
+          "code": "GNFHQ-F6YQM-KQDGJ-327XX"
+        },
+        {
+          "label": "",
+          "code": "D8NRQ-JTYM3-7J2DX-646CT-6836M"
+        },
+        {
+          "label": "6836M",
+          "code": "D8NRQ-JTYM3-7J2DX-646CT"
+        },
+        {
+          "label": "",
+          "code": "PD3PC-RHNGV-FXJ29-8JK7D-RJRJK"
+        },
+        {
+          "label": "RJRJK",
+          "code": "PD3PC-RHNGV-FXJ29-8JK7D"
+        },
+        {
+          "label": "",
+          "code": "69WXN-MBYV6-22PQG-3WGHK-RM6XC"
+        },
+        {
+          "label": "RM6XC",
+          "code": "69WXN-MBYV6-22PQG-3WGHK"
+        },
+        {
+          "label": "",
+          "code": "7WHWN-4T7MP-G96JF-G33KR-W8GF4"
+        },
+        {
+          "label": "W8GF4",
+          "code": "7WHWN-4T7MP-G96JF-G33KR"
+        },
+        {
+          "label": "",
+          "code": "NY48V-PPYYH-3F4PX-XJRKJ-W4423"
+        },
+        {
+          "label": "W4423",
+          "code": "NY48V-PPYYH-3F4PX-XJRKJ"
+        },
+        {
+          "label": "",
+          "code": "GNH9Y-D2J4T-FJHGG-QRVH7-QPFDW"
+        },
+        {
+          "label": "QPFDW",
+          "code": "GNH9Y-D2J4T-FJHGG-QRVH7"
+        },
+        {
+          "label": "",
+          "code": "9C2PK-NWTVB-JMPW8-BFT28-7FTBF"
+        },
+        {
+          "label": "7FTBF",
+          "code": "9C2PK-NWTVB-JMPW8-BFT28"
+        },
+        {
+          "label": "",
+          "code": "HFTND-W9MK4-8B7MJ-B6C4G-XQBR2"
+        },
+        {
+          "label": "XQBR2",
+          "code": "HFTND-W9MK4-8B7MJ-B6C4G"
+        },
+        {
+          "label": "",
+          "code": "DR92N-9HTF2-97XKM-XW2WJ-XW3J6"
+        },
+        {
+          "label": "XW3J6",
+          "code": "DR92N-9HTF2-97XKM-XW2WJ"
+        },
+        {
+          "label": "",
+          "code": "R69KK-NTPKF-7M3Q4-QYBHW-6MT9B"
+        },
+        {
+          "label": "6MT9B",
+          "code": "R69KK-NTPKF-7M3Q4-QYBHW"
+        },
+        {
+          "label": "",
+          "code": "J7MQP-HNJ4Y-WJ7YM-PFYGF-BY6C6"
+        },
+        {
+          "label": "BY6C6",
+          "code": "J7MQP-HNJ4Y-WJ7YM-PFYGF"
+        },
+        {
+          "label": "",
+          "code": "F47MM-N3XJP-TQXJ9-BP99D-8K837"
+        },
+        {
+          "label": "8K837",
+          "code": "F47MM-N3XJP-TQXJ9-BP99D"
+        },
+        {
+          "label": "",
+          "code": "869NQ-FJ69K-466HW-QYCP2-DDBV6"
+        },
+        {
+          "label": "DDBV6",
+          "code": "869NQ-FJ69K-466HW-QYCP2"
+        },
+        {
+          "label": "",
+          "code": "WXY84-JN2Q9-RBCCQ-3Q3J3-3PFJ6"
+        },
+        {
+          "label": "3PFJ6",
+          "code": "WXY84-JN2Q9-RBCCQ-3Q3J3"
+        },
+        {
+          "label": "",
+          "code": "NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP"
+        },
+        {
+          "label": "6MWKP",
+          "code": "NMMKJ-6RK4F-KMJVX-8D9MJ"
+        },
+        {
+          "label": "",
+          "code": "VQ9DP-NVHPH-T9HJC-J9PDT-KTQRG"
+        },
+        {
+          "label": "KTQRG",
+          "code": "VQ9DP-NVHPH-T9HJC-J9PDT"
+        },
+        {
+          "label": "",
+          "code": "6NWWJ-YQWMR-QKGCB-6TMB3-9D9HK"
+        },
+        {
+          "label": "9D9HK",
+          "code": "6NWWJ-YQWMR-QKGCB-6TMB3"
+        },
+        {
+          "label": "",
+          "code": "B4NPR-3FKK7-T2MBV-FRQ4W-PKD2B"
+        },
+        {
+          "label": "PKD2B",
+          "code": "B4NPR-3FKK7-T2MBV-FRQ4W"
+        },
+        {
+          "label": "",
+          "code": "XM2V9-DN9HH-QB449-XDGKC-W2RMW"
+        },
+        {
+          "label": "W2RMW",
+          "code": "XM2V9-DN9HH-QB449-XDGKC"
+        },
+        {
+          "label": "",
+          "code": "C4F7P-NCP8C-6CQPT-MQHV9-JXD2M"
+        },
+        {
+          "label": "JXD2M",
+          "code": "C4F7P-NCP8C-6CQPT-MQHV9"
+        },
+        {
+          "label": "",
+          "code": "9BGNQ-K37YR-RQHF2-38RQ3-7VCBB"
+        },
+        {
+          "label": "7VCBB",
+          "code": "9BGNQ-K37YR-RQHF2-38RQ3"
+        },
+        {
+          "label": "",
+          "code": "N2CG9-YD3YK-936X4-3WR82-Q3X4H"
+        },
+        {
+          "label": "Q3X4H",
+          "code": "N2CG9-YD3YK-936X4-3WR82"
+        },
+        {
+          "label": "",
+          "code": "7TQNQ-K3YQQ-3PFH7-CCPPM-X4VQ2"
+        },
+        {
+          "label": "X4VQ2",
+          "code": "7TQNQ-K3YQQ-3PFH7-CCPPM"
+        },
+        {
+          "label": "",
+          "code": "9N9PT-27V4Y-VJ2PD-YXFMF-YTFQT"
+        },
+        {
+          "label": "YTFQT",
+          "code": "9N9PT-27V4Y-VJ2PD-YXFMF"
+        },
+        {
+          "label": "",
+          "code": "TMJWT-YYNMB-3BKTF-644FC-RVXBD"
+        },
+        {
+          "label": "RVXBD",
+          "code": "TMJWT-YYNMB-3BKTF-644FC"
+        },
+        {
+          "label": "",
+          "code": "7HD7K-N4PVK-BHBCQ-YWQRW-XW4VK"
+        },
+        {
+          "label": "XW4VK",
+          "code": "7HD7K-N4PVK-BHBCQ-YWQRW"
+        },
+        {
+          "label": "",
+          "code": "RRNCX-C64HY-W2MM7-MCH9G-TJHMQ"
+        },
+        {
+          "label": "TJHMQ",
+          "code": "RRNCX-C64HY-W2MM7-MCH9G"
+        },
+        {
+          "label": "",
+          "code": "G2KWX-3NW6P-PY93R-JXK2T-C9Y9V"
+        },
+        {
+          "label": "C9Y9V",
+          "code": "G2KWX-3NW6P-PY93R-JXK2T"
+        },
+        {
+          "label": "",
+          "code": "NCJ33-JHBBY-HTK98-MYCV8-HMKHJ"
+        },
+        {
+          "label": "HMKHJ",
+          "code": "NCJ33-JHBBY-HTK98-MYCV8"
+        },
+        {
+          "label": "",
+          "code": "PBX3G-NWMT6-Q7XBW-PYJGG-WXD33"
+        },
+        {
+          "label": "WXD33",
+          "code": "PBX3G-NWMT6-Q7XBW-PYJGG"
+        },
+        {
+          "label": "",
+          "code": "FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH"
+        },
+        {
+          "label": "6F7TH",
+          "code": "FXYTK-NJJ8C-GB6DW-3DYQT"
+        },
+        {
+          "label": "",
+          "code": "KDX7X-BNVR8-TXXGX-4Q7Y8-78VT3"
+        },
+        {
+          "label": "78VT3",
+          "code": "KDX7X-BNVR8-TXXGX-4Q7Y8"
+        },
+        {
+          "label": "",
+          "code": "FTNWT-C6WBT-8HMGF-K9PRX-QV9H8"
+        },
+        {
+          "label": "QV9H8",
+          "code": "FTNWT-C6WBT-8HMGF-K9PRX"
+        },
+        {
+          "label": "",
+          "code": "J2JDC-NJCYY-9RGQ4-YXWMH-T3D4T"
+        },
+        {
+          "label": "T3D4T",
+          "code": "J2JDC-NJCYY-9RGQ4-YXWMH"
+        },
+        {
+          "label": "",
+          "code": "KNH8D-FGHT4-T8RK3-CTDYJ-K2HT4"
+        },
+        {
+          "label": "K2HT4",
+          "code": "KNH8D-FGHT4-T8RK3-CTDYJ"
+        },
+        {
+          "label": "",
+          "code": "MJVNY-BYWPY-CWV6J-2RKRT-4M8QG"
+        },
+        {
+          "label": "4M8QG",
+          "code": "MJVNY-BYWPY-CWV6J-2RKRT"
+        },
+        {
+          "label": "",
+          "code": "WM8YG-YNGDD-4JHDC-PG3F4-FC4T4"
+        },
+        {
+          "label": "FC4T4",
+          "code": "WM8YG-YNGDD-4JHDC-PG3F4"
+        },
+        {
+          "label": "",
+          "code": "NWG3X-87C9K-TC7YY-BC2G7-G6RVC"
+        },
+        {
+          "label": "G6RVC",
+          "code": "NWG3X-87C9K-TC7YY-BC2G7"
+        },
+        {
+          "label": "",
+          "code": "C9FM6-3N72F-HFJXB-TM3V9-T86R9"
+        },
+        {
+          "label": "T86R9",
+          "code": "C9FM6-3N72F-HFJXB-TM3V9"
+        },
+        {
+          "label": "",
+          "code": "TY7XF-NFRBR-KJ44C-G83KF-GX27K"
+        },
+        {
+          "label": "GX27K",
+          "code": "TY7XF-NFRBR-KJ44C-G83KF"
+        },
+        {
+          "label": "",
+          "code": "2MW9D-N4BXM-9VBPG-Q7W6M-KFBGQ"
+        },
+        {
+          "label": "KFBGQ",
+          "code": "2MW9D-N4BXM-9VBPG-Q7W6M"
+        },
+        {
+          "label": "",
+          "code": "HWCXN-K3WBT-WJBKY-R8BD9-XK29P"
+        },
+        {
+          "label": "XK29P",
+          "code": "HWCXN-K3WBT-WJBKY-R8BD9"
+        },
+        {
+          "label": "",
+          "code": "TN8H9-M34D3-Y64V9-TR72V-X79KV"
+        },
+        {
+          "label": "X79KV",
+          "code": "TN8H9-M34D3-Y64V9-TR72V"
+        },
+        {
+          "label": "",
+          "code": "XJ2XN-FW8RK-P4HMP-DKDBV-GCVGB"
+        },
+        {
+          "label": "GCVGB",
+          "code": "XJ2XN-FW8RK-P4HMP-DKDBV"
+        },
+        {
+          "label": "",
+          "code": "V28N4-JG22K-W66P8-VTMGK-H6HGR"
+        },
+        {
+          "label": "H6HGR",
+          "code": "V28N4-JG22K-W66P8-VTMGK"
+        },
+        {
+          "label": "",
+          "code": "FQQ23-N4YCY-73HQ3-FM9WC-76HF4"
+        },
+        {
+          "label": "76HF4",
+          "code": "FQQ23-N4YCY-73HQ3-FM9WC"
+        },
+        {
+          "label": "",
+          "code": "PD3TT-NTHQQ-VC7CY-MFXK3-G87F8"
+        },
+        {
+          "label": "G87F8",
+          "code": "PD3TT-NTHQQ-VC7CY-MFXK3"
+        },
+        {
+          "label": "",
+          "code": "B7TN8-FJ8V3-7QYCP-HQPMV-YY89G"
+        },
+        {
+          "label": "YY89G",
+          "code": "B7TN8-FJ8V3-7QYCP-HQPMV"
+        },
+        {
+          "label": "",
+          "code": "JMMVY-XFNQC-KK4HK-9H7R3-WQQTV"
+        },
+        {
+          "label": "WQQTV",
+          "code": "JMMVY-XFNQC-KK4HK-9H7R3"
+        }
+      ],
+      "snippet": "Microsoft Office 2010, 2013, 2016, 2019, 2021, 2024, LTSC GVLK keys for activation via KMS server",
+      "source": "GitHub (Deep +1)",
+      "url": "https://github.com/alvolalex/ms_office_gvlk",
+      "stars": 102,
+      "checkedAt": "2026-12-05T16:28:33Z"
+    },
+    {
+      "id": "kf_3ec35c42c404",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "noxkeys/microsoft-office-2024-2021-2019-product-keys",
+      "extractedCodes": [
+        "XJ2XN-FW8RK-P4HMP-DKDBV-GCVGB",
+        "XJ2XN-FW8RK-P4HMP-DKDBV",
+        "V28N4-JG22K-W66P8-VTMGK-H6HGR",
+        "V28N4-JG22K-W66P8-VTMGK",
+        "FQQ23-N4YCY-73HQ3-FM9WC-76HF4",
+        "FQQ23-N4YCY-73HQ3-FM9WC",
+        "PD3TT-NTHQQ-VC7CY-MFXK3-G87F8",
+        "PD3TT-NTHQQ-VC7CY-MFXK3",
+        "B7TN8-FJ8V3-7QYCP-HQPMV-YY89G",
+        "B7TN8-FJ8V3-7QYCP-HQPMV",
+        "JMMVY-XFNQC-KK4HK-9H7R3-WQQTV",
+        "JMMVY-XFNQC-KK4HK-9H7R3",
+        "82FTR-NCHR7-W3944-MGRHM-JMCWD",
+        "82FTR-NCHR7-W3944-MGRHM",
+        "F4DYN-89BP2-WQTWJ-GR8YC-CKGJG",
+        "F4DYN-89BP2-WQTWJ-GR8YC",
+        "D2F8D-N3Q3B-J28PV-X27HD-RJWB9",
+        "D2F8D-N3Q3B-J28PV-X27HD",
+        "CW94N-K6GJH-9CTXY-MG2VC-FYCWP",
+        "CW94N-K6GJH-9CTXY-MG2VC",
+        "4NKHF-9HBQF-Q3B6C-7YV34-F64P3",
+        "4NKHF-9HBQF-Q3B6C-7YV34",
+        "MQ84N-7VYDM-FXV7C-6K7CC-VFW9J",
+        "MQ84N-7VYDM-FXV7C-6K7CC",
+        "FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH",
+        "FXYTK-NJJ8C-GB6DW-3DYQT",
+        "KDX7X-BNVR8-TXXGX-4Q7Y8-78VT3",
+        "KDX7X-BNVR8-TXXGX-4Q7Y8",
+        "FTNWT-C6WBT-8HMGF-K9PRX-QV9H8",
+        "FTNWT-C6WBT-8HMGF-K9PRX",
+        "J2JDC-NJCYY-9RGQ4-YXWMH-T3D4T",
+        "J2JDC-NJCYY-9RGQ4-YXWMH",
+        "KNH8D-FGHT4-T8RK3-CTDYJ-K2HT4",
+        "KNH8D-FGHT4-T8RK3-CTDYJ",
+        "MJVNY-BYWPY-CWV6J-2RKRT-4M8QG",
+        "MJVNY-BYWPY-CWV6J-2RKRT",
+        "WM8YG-YNGDD-4JHDC-PG3F4-FC4T4",
+        "WM8YG-YNGDD-4JHDC-PG3F4",
+        "NWG3X-87C9K-TC7YY-BC2G7-G6RVC",
+        "NWG3X-87C9K-TC7YY-BC2G7",
+        "C9FM6-3N72F-HFJXB-TM3V9-T86R9",
+        "C9FM6-3N72F-HFJXB-TM3V9",
+        "TY7XF-NFRBR-KJ44C-G83KF-GX27K",
+        "TY7XF-NFRBR-KJ44C-G83KF",
+        "2MW9D-N4BXM-9VBPG-Q7W6M-KFBGQ",
+        "2MW9D-N4BXM-9VBPG-Q7W6M",
+        "HWCXN-K3WBT-WJBKY-R8BD9-XK29P",
+        "HWCXN-K3WBT-WJBKY-R8BD9",
+        "TN8H9-M34D3-Y64V9-TR72V-X79KV",
+        "TN8H9-M34D3-Y64V9-TR72V",
+        "NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP",
+        "NMMKJ-6RK4F-KMJVX-8D9MJ",
+        "6NWWJ-YQWMR-QKGCB-6TMB3-9D9HK",
+        "6NWWJ-YQWMR-QKGCB-6TMB3",
+        "B4NPR-3FKK7-T2MBV-FRQ4W-PKD2B",
+        "B4NPR-3FKK7-T2MBV-FRQ4W",
+        "C4F7P-NCP8C-6CQPT-MQHV9-JXD2M",
+        "C4F7P-NCP8C-6CQPT-MQHV9",
+        "9BGNQ-K37YR-RQHF2-38RQ3-7VCBB",
+        "9BGNQ-K37YR-RQHF2-38RQ3",
+        "7TQNQ-K3YQQ-3PFH7-CCPPM-X4VQ2",
+        "7TQNQ-K3YQQ-3PFH7-CCPPM",
+        "9N9PT-27V4Y-VJ2PD-YXFMF-YTFQT",
+        "9N9PT-27V4Y-VJ2PD-YXFMF",
+        "TMJWT-YYNMB-3BKTF-644FC-RVXBD",
+        "TMJWT-YYNMB-3BKTF-644FC",
+        "7HD7K-N4PVK-BHBCQ-YWQRW-XW4VK",
+        "7HD7K-N4PVK-BHBCQ-YWQRW",
+        "RRNCX-C64HY-W2MM7-MCH9G-TJHMQ",
+        "RRNCX-C64HY-W2MM7-MCH9G",
+        "G2KWX-3NW6P-PY93R-JXK2T-C9Y9V",
+        "G2KWX-3NW6P-PY93R-JXK2T",
+        "NCJ33-JHBBY-HTK98-MYCV8-HMKHJ",
+        "NCJ33-JHBBY-HTK98-MYCV8",
+        "PBX3G-NWMT6-Q7XBW-PYJGG-WXD33",
+        "PBX3G-NWMT6-Q7XBW-PYJGG",
+        "XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99",
+        "XQNVK-8JYDB-WJ9W3-YJ8YR",
+        "JNRGM-WHDWX-FJJG3-K47QV-DRTFM",
+        "JNRGM-WHDWX-FJJG3-K47QV",
+        "YG9NW-3K39V-2T3HJ-93F3Q-G83KT",
+        "YG9NW-3K39V-2T3HJ-93F3Q",
+        "GNFHQ-F6YQM-KQDGJ-327XX-KQBVC",
+        "GNFHQ-F6YQM-KQDGJ-327XX",
+        "PD3PC-RHNGV-FXJ29-8JK7D-RJRJK",
+        "PD3PC-RHNGV-FXJ29-8JK7D",
+        "7WHWN-4T7MP-G96JF-G33KR-W8GF4",
+        "7WHWN-4T7MP-G96JF-G33KR",
+        "GNH9Y-D2J4T-FJHGG-QRVH7-QPFDW",
+        "GNH9Y-D2J4T-FJHGG-QRVH7",
+        "9C2PK-NWTVB-JMPW8-BFT28-7FTBF",
+        "9C2PK-NWTVB-JMPW8-BFT28",
+        "DR92N-9HTF2-97XKM-XW2WJ-XW3J6",
+        "DR92N-9HTF2-97XKM-XW2WJ",
+        "R69KK-NTPKF-7M3Q4-QYBHW-6MT9B",
+        "R69KK-NTPKF-7M3Q4-QYBHW",
+        "J7MQP-HNJ4Y-WJ7YM-PFYGF-BY6C6",
+        "J7MQP-HNJ4Y-WJ7YM-PFYGF",
+        "F47MM-N3XJP-TQXJ9-BP99D-8K837",
+        "F47MM-N3XJP-TQXJ9-BP99D",
+        "869NQ-FJ69K-466HW-QYCP2-DDBV6",
+        "869NQ-FJ69K-466HW-QYCP2",
+        "WXY84-JN2Q9-RBCCQ-3Q3J3-3PFJ6",
+        "WXY84-JN2Q9-RBCCQ-3Q3J3",
+        "cscript ospp.vbs /dstatus",
+        "cscript ospp.vbs /act"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Office LTSC Professional Plus 2024 |",
+          "code": "XJ2XN-FW8RK-P4HMP-DKDBV-GCVGB"
+        },
+        {
+          "label": "Office LTSC Professional Plus 2024 | -GCVGB",
+          "code": "XJ2XN-FW8RK-P4HMP-DKDBV"
+        },
+        {
+          "label": "Office LTSC Standard 2024 |",
+          "code": "V28N4-JG22K-W66P8-VTMGK-H6HGR"
+        },
+        {
+          "label": "Office LTSC Standard 2024 | -H6HGR",
+          "code": "V28N4-JG22K-W66P8-VTMGK"
+        },
+        {
+          "label": "Project Professional 2024 |",
+          "code": "FQQ23-N4YCY-73HQ3-FM9WC-76HF4"
+        },
+        {
+          "label": "Project Professional 2024 | -76HF4",
+          "code": "FQQ23-N4YCY-73HQ3-FM9WC"
+        },
+        {
+          "label": "Project Standard 2024 |",
+          "code": "PD3TT-NTHQQ-VC7CY-MFXK3-G87F8"
+        },
+        {
+          "label": "Project Standard 2024 | -G87F8",
+          "code": "PD3TT-NTHQQ-VC7CY-MFXK3"
+        },
+        {
+          "label": "Visio LTSC Professional 2024 |",
+          "code": "B7TN8-FJ8V3-7QYCP-HQPMV-YY89G"
+        },
+        {
+          "label": "Visio LTSC Professional 2024 | -YY89G",
+          "code": "B7TN8-FJ8V3-7QYCP-HQPMV"
+        },
+        {
+          "label": "Visio LTSC Standard 2024 |",
+          "code": "JMMVY-XFNQC-KK4HK-9H7R3-WQQTV"
+        },
+        {
+          "label": "Visio LTSC Standard 2024 | -WQQTV",
+          "code": "JMMVY-XFNQC-KK4HK-9H7R3"
+        },
+        {
+          "label": "Access LTSC 2024 |",
+          "code": "82FTR-NCHR7-W3944-MGRHM-JMCWD"
+        },
+        {
+          "label": "Access LTSC 2024 | -JMCWD",
+          "code": "82FTR-NCHR7-W3944-MGRHM"
+        },
+        {
+          "label": "Excel LTSC 2024 |",
+          "code": "F4DYN-89BP2-WQTWJ-GR8YC-CKGJG"
+        },
+        {
+          "label": "Excel LTSC 2024 | -CKGJG",
+          "code": "F4DYN-89BP2-WQTWJ-GR8YC"
+        },
+        {
+          "label": "Outlook LTSC 2024 |",
+          "code": "D2F8D-N3Q3B-J28PV-X27HD-RJWB9"
+        },
+        {
+          "label": "Outlook LTSC 2024 | -RJWB9",
+          "code": "D2F8D-N3Q3B-J28PV-X27HD"
+        },
+        {
+          "label": "PowerPoint LTSC 2024 |",
+          "code": "CW94N-K6GJH-9CTXY-MG2VC-FYCWP"
+        },
+        {
+          "label": "PowerPoint LTSC 2024 | -FYCWP",
+          "code": "CW94N-K6GJH-9CTXY-MG2VC"
+        },
+        {
+          "label": "Skype for Business LTSC 2024 |",
+          "code": "4NKHF-9HBQF-Q3B6C-7YV34-F64P3"
+        },
+        {
+          "label": "Skype for Business LTSC 2024 | -F64P3",
+          "code": "4NKHF-9HBQF-Q3B6C-7YV34"
+        },
+        {
+          "label": "Word LTSC 2024 |",
+          "code": "MQ84N-7VYDM-FXV7C-6K7CC-VFW9J"
+        },
+        {
+          "label": "Word LTSC 2024 | -VFW9J",
+          "code": "MQ84N-7VYDM-FXV7C-6K7CC"
+        },
+        {
+          "label": "Office LTSC Professional Plus 2021 |",
+          "code": "FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH"
+        },
+        {
+          "label": "Office LTSC Professional Plus 2021 | -6F7TH",
+          "code": "FXYTK-NJJ8C-GB6DW-3DYQT"
+        },
+        {
+          "label": "Office LTSC Standard 2021 |",
+          "code": "KDX7X-BNVR8-TXXGX-4Q7Y8-78VT3"
+        },
+        {
+          "label": "Office LTSC Standard 2021 | -78VT3",
+          "code": "KDX7X-BNVR8-TXXGX-4Q7Y8"
+        },
+        {
+          "label": "Project Professional 2021 |",
+          "code": "FTNWT-C6WBT-8HMGF-K9PRX-QV9H8"
+        },
+        {
+          "label": "Project Professional 2021 | -QV9H8",
+          "code": "FTNWT-C6WBT-8HMGF-K9PRX"
+        },
+        {
+          "label": "Project Standard 2021 |",
+          "code": "J2JDC-NJCYY-9RGQ4-YXWMH-T3D4T"
+        },
+        {
+          "label": "Project Standard 2021 | -T3D4T",
+          "code": "J2JDC-NJCYY-9RGQ4-YXWMH"
+        },
+        {
+          "label": "Visio LTSC Professional 2021 |",
+          "code": "KNH8D-FGHT4-T8RK3-CTDYJ-K2HT4"
+        },
+        {
+          "label": "Visio LTSC Professional 2021 | -K2HT4",
+          "code": "KNH8D-FGHT4-T8RK3-CTDYJ"
+        },
+        {
+          "label": "Visio LTSC Standard 2021 |",
+          "code": "MJVNY-BYWPY-CWV6J-2RKRT-4M8QG"
+        },
+        {
+          "label": "Visio LTSC Standard 2021 | -4M8QG",
+          "code": "MJVNY-BYWPY-CWV6J-2RKRT"
+        },
+        {
+          "label": "Access LTSC 2021 |",
+          "code": "WM8YG-YNGDD-4JHDC-PG3F4-FC4T4"
+        },
+        {
+          "label": "Access LTSC 2021 | -FC4T4",
+          "code": "WM8YG-YNGDD-4JHDC-PG3F4"
+        },
+        {
+          "label": "Excel LTSC 2021 |",
+          "code": "NWG3X-87C9K-TC7YY-BC2G7-G6RVC"
+        },
+        {
+          "label": "Excel LTSC 2021 | -G6RVC",
+          "code": "NWG3X-87C9K-TC7YY-BC2G7"
+        },
+        {
+          "label": "Outlook LTSC 2021 |",
+          "code": "C9FM6-3N72F-HFJXB-TM3V9-T86R9"
+        },
+        {
+          "label": "Outlook LTSC 2021 | -T86R9",
+          "code": "C9FM6-3N72F-HFJXB-TM3V9"
+        },
+        {
+          "label": "PowerPoint LTSC 2021 |",
+          "code": "TY7XF-NFRBR-KJ44C-G83KF-GX27K"
+        },
+        {
+          "label": "PowerPoint LTSC 2021 | -GX27K",
+          "code": "TY7XF-NFRBR-KJ44C-G83KF"
+        },
+        {
+          "label": "Publisher LTSC 2021 |",
+          "code": "2MW9D-N4BXM-9VBPG-Q7W6M-KFBGQ"
+        },
+        {
+          "label": "Publisher LTSC 2021 | -KFBGQ",
+          "code": "2MW9D-N4BXM-9VBPG-Q7W6M"
+        },
+        {
+          "label": "Skype for Business LTSC 2021 |",
+          "code": "HWCXN-K3WBT-WJBKY-R8BD9-XK29P"
+        },
+        {
+          "label": "Skype for Business LTSC 2021 | -XK29P",
+          "code": "HWCXN-K3WBT-WJBKY-R8BD9"
+        },
+        {
+          "label": "Word LTSC 2021 |",
+          "code": "TN8H9-M34D3-Y64V9-TR72V-X79KV"
+        },
+        {
+          "label": "Word LTSC 2021 | -X79KV",
+          "code": "TN8H9-M34D3-Y64V9-TR72V"
+        },
+        {
+          "label": "Office Professional Plus 2019 |",
+          "code": "NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP"
+        },
+        {
+          "label": "Office Professional Plus 2019 | -6MWKP",
+          "code": "NMMKJ-6RK4F-KMJVX-8D9MJ"
+        },
+        {
+          "label": "Office Standard 2019 |",
+          "code": "6NWWJ-YQWMR-QKGCB-6TMB3-9D9HK"
+        },
+        {
+          "label": "Office Standard 2019 | -9D9HK",
+          "code": "6NWWJ-YQWMR-QKGCB-6TMB3"
+        },
+        {
+          "label": "Project Professional 2019 |",
+          "code": "B4NPR-3FKK7-T2MBV-FRQ4W-PKD2B"
+        },
+        {
+          "label": "Project Professional 2019 | -PKD2B",
+          "code": "B4NPR-3FKK7-T2MBV-FRQ4W"
+        },
+        {
+          "label": "Project Standard 2019 |",
+          "code": "C4F7P-NCP8C-6CQPT-MQHV9-JXD2M"
+        },
+        {
+          "label": "Project Standard 2019 | -JXD2M",
+          "code": "C4F7P-NCP8C-6CQPT-MQHV9"
+        },
+        {
+          "label": "Visio Professional 2019 |",
+          "code": "9BGNQ-K37YR-RQHF2-38RQ3-7VCBB"
+        },
+        {
+          "label": "Visio Professional 2019 | -7VCBB",
+          "code": "9BGNQ-K37YR-RQHF2-38RQ3"
+        },
+        {
+          "label": "Visio Standard 2019 |",
+          "code": "7TQNQ-K3YQQ-3PFH7-CCPPM-X4VQ2"
+        },
+        {
+          "label": "Visio Standard 2019 | -X4VQ2",
+          "code": "7TQNQ-K3YQQ-3PFH7-CCPPM"
+        },
+        {
+          "label": "Access 2019 |",
+          "code": "9N9PT-27V4Y-VJ2PD-YXFMF-YTFQT"
+        },
+        {
+          "label": "Access 2019 | -YTFQT",
+          "code": "9N9PT-27V4Y-VJ2PD-YXFMF"
+        },
+        {
+          "label": "Excel 2019 |",
+          "code": "TMJWT-YYNMB-3BKTF-644FC-RVXBD"
+        },
+        {
+          "label": "Excel 2019 | -RVXBD",
+          "code": "TMJWT-YYNMB-3BKTF-644FC"
+        },
+        {
+          "label": "Outlook 2019 |",
+          "code": "7HD7K-N4PVK-BHBCQ-YWQRW-XW4VK"
+        },
+        {
+          "label": "Outlook 2019 | -XW4VK",
+          "code": "7HD7K-N4PVK-BHBCQ-YWQRW"
+        },
+        {
+          "label": "PowerPoint 2019 |",
+          "code": "RRNCX-C64HY-W2MM7-MCH9G-TJHMQ"
+        },
+        {
+          "label": "PowerPoint 2019 | -TJHMQ",
+          "code": "RRNCX-C64HY-W2MM7-MCH9G"
+        },
+        {
+          "label": "Publisher 2019 |",
+          "code": "G2KWX-3NW6P-PY93R-JXK2T-C9Y9V"
+        },
+        {
+          "label": "Publisher 2019 | -C9Y9V",
+          "code": "G2KWX-3NW6P-PY93R-JXK2T"
+        },
+        {
+          "label": "Skype for Business 2019 |",
+          "code": "NCJ33-JHBBY-HTK98-MYCV8-HMKHJ"
+        },
+        {
+          "label": "Skype for Business 2019 | -HMKHJ",
+          "code": "NCJ33-JHBBY-HTK98-MYCV8"
+        },
+        {
+          "label": "Word 2019 |",
+          "code": "PBX3G-NWMT6-Q7XBW-PYJGG-WXD33"
+        },
+        {
+          "label": "Word 2019 | -WXD33",
+          "code": "PBX3G-NWMT6-Q7XBW-PYJGG"
+        },
+        {
+          "label": "Office Professional Plus 2016 |",
+          "code": "XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99"
+        },
+        {
+          "label": "Office Professional Plus 2016 | -WFG99",
+          "code": "XQNVK-8JYDB-WJ9W3-YJ8YR"
+        },
+        {
+          "label": "Office Standard 2016 |",
+          "code": "JNRGM-WHDWX-FJJG3-K47QV-DRTFM"
+        },
+        {
+          "label": "Office Standard 2016 | -DRTFM",
+          "code": "JNRGM-WHDWX-FJJG3-K47QV"
+        },
+        {
+          "label": "Project Professional 2016 |",
+          "code": "YG9NW-3K39V-2T3HJ-93F3Q-G83KT"
+        },
+        {
+          "label": "Project Professional 2016 | -G83KT",
+          "code": "YG9NW-3K39V-2T3HJ-93F3Q"
+        },
+        {
+          "label": "Project Standard 2016 |",
+          "code": "GNFHQ-F6YQM-KQDGJ-327XX-KQBVC"
+        },
+        {
+          "label": "Project Standard 2016 | -KQBVC",
+          "code": "GNFHQ-F6YQM-KQDGJ-327XX"
+        },
+        {
+          "label": "Visio Professional 2016 |",
+          "code": "PD3PC-RHNGV-FXJ29-8JK7D-RJRJK"
+        },
+        {
+          "label": "Visio Professional 2016 | -RJRJK",
+          "code": "PD3PC-RHNGV-FXJ29-8JK7D"
+        },
+        {
+          "label": "Visio Standard 2016 |",
+          "code": "7WHWN-4T7MP-G96JF-G33KR-W8GF4"
+        },
+        {
+          "label": "Visio Standard 2016 | -W8GF4",
+          "code": "7WHWN-4T7MP-G96JF-G33KR"
+        },
+        {
+          "label": "Access 2016 |",
+          "code": "GNH9Y-D2J4T-FJHGG-QRVH7-QPFDW"
+        },
+        {
+          "label": "Access 2016 | -QPFDW",
+          "code": "GNH9Y-D2J4T-FJHGG-QRVH7"
+        },
+        {
+          "label": "Excel 2016 |",
+          "code": "9C2PK-NWTVB-JMPW8-BFT28-7FTBF"
+        },
+        {
+          "label": "Excel 2016 | -7FTBF",
+          "code": "9C2PK-NWTVB-JMPW8-BFT28"
+        },
+        {
+          "label": "OneNote 2016 |",
+          "code": "DR92N-9HTF2-97XKM-XW2WJ-XW3J6"
+        },
+        {
+          "label": "OneNote 2016 | -XW3J6",
+          "code": "DR92N-9HTF2-97XKM-XW2WJ"
+        },
+        {
+          "label": "Outlook 2016 |",
+          "code": "R69KK-NTPKF-7M3Q4-QYBHW-6MT9B"
+        },
+        {
+          "label": "Outlook 2016 | -6MT9B",
+          "code": "R69KK-NTPKF-7M3Q4-QYBHW"
+        },
+        {
+          "label": "PowerPoint 2016 |",
+          "code": "J7MQP-HNJ4Y-WJ7YM-PFYGF-BY6C6"
+        },
+        {
+          "label": "PowerPoint 2016 | -BY6C6",
+          "code": "J7MQP-HNJ4Y-WJ7YM-PFYGF"
+        },
+        {
+          "label": "Publisher 2016 |",
+          "code": "F47MM-N3XJP-TQXJ9-BP99D-8K837"
+        },
+        {
+          "label": "Publisher 2016 | -8K837",
+          "code": "F47MM-N3XJP-TQXJ9-BP99D"
+        },
+        {
+          "label": "Skype for Business 2016 |",
+          "code": "869NQ-FJ69K-466HW-QYCP2-DDBV6"
+        },
+        {
+          "label": "Skype for Business 2016 | -DDBV6",
+          "code": "869NQ-FJ69K-466HW-QYCP2"
+        },
+        {
+          "label": "Word 2016 |",
+          "code": "WXY84-JN2Q9-RBCCQ-3Q3J3-3PFJ6"
+        },
+        {
+          "label": "Word 2016 | -3PFJ6",
+          "code": "WXY84-JN2Q9-RBCCQ-3Q3J3"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /dstatus"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /act"
+        }
+      ],
+      "snippet": "Microsoft Office LTSC 2024, 2021, 2019 & 2016 KMS client keys (GVLK), ospp.vbs commands, activation error fixes and version comparison.",
+      "source": "GitHub (README)",
+      "url": "https://github.com/noxkeys/microsoft-office-2024-2021-2019-product-keys",
+      "stars": 4,
+      "checkedAt": "2026-12-05T16:28:33Z"
+    },
+    {
+      "id": "kf_995e6599f52c",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "noxkeys/windows-11-10-product-keys",
+      "extractedCodes": [
+        "YTMG3-N6DKC-DKB77-7M9GH-8HVX7",
+        "YTMG3-N6DKC-DKB77-7M9GH",
+        "4CPRK-NM3K3-X6XXQ-RXX86-WXCHW",
+        "4CPRK-NM3K3-X6XXQ-RXX86",
+        "BT79Q-G7N6G-PGBYW-4YWX6-6F4BT",
+        "BT79Q-G7N6G-PGBYW-4YWX6",
+        "VK7JG-NPHTM-C97JM-9MPGT-3V66T",
+        "VK7JG-NPHTM-C97JM-9MPGT",
+        "2B87N-8KFHP-DKV6R-Y2C8J-PKCKT",
+        "2B87N-8KFHP-DKV6R-Y2C8J",
+        "DXG7C-N36C4-C4HTG-X4T3X-2YV77",
+        "DXG7C-N36C4-C4HTG-X4T3X",
+        "WYPNQ-8C467-V2W6J-TX4WX-WT2RQ",
+        "WYPNQ-8C467-V2W6J-TX4WX",
+        "8PTT6-RNW4C-6V7J2-C2D3X-MHBPB",
+        "8PTT6-RNW4C-6V7J2-C2D3X",
+        "GJTYN-HDMQY-FRR76-HVGC7-QPF8P",
+        "GJTYN-HDMQY-FRR76-HVGC7",
+        "YNMGQ-8RYV3-4PGQ3-C8XTP-7CFBY",
+        "YNMGQ-8RYV3-4PGQ3-C8XTP",
+        "84NGF-MHBT6-FXBX8-QWJK7-DRR8H",
+        "84NGF-MHBT6-FXBX8-QWJK7",
+        "XGVPP-NMH47-7TTHJ-W3FW7-8HV2C",
+        "XGVPP-NMH47-7TTHJ-W3FW7",
+        "WGGHN-J84D6-QYCPR-T7PJ7-X766F",
+        "WGGHN-J84D6-QYCPR-T7PJ7",
+        "W269N-WFGWX-YVC9B-4J6C9-T83GX",
+        "W269N-WFGWX-YVC9B-4J6C9",
+        "MH37W-N47XK-V7XM9-C7227-GCQG9",
+        "MH37W-N47XK-V7XM9-C7227",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF",
+        "9FNHH-K3HBT-3W4TD-6383H-6XYWF",
+        "9FNHH-K3HBT-3W4TD-6383H",
+        "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y",
+        "6TP4R-GNPTD-KYYHQ-7B7DP",
+        "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC",
+        "YVWGF-BXNMC-HTQYQ-CPQ99",
+        "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2",
+        "NW6C2-QMPVW-D7KKK-3GKT6",
+        "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ",
+        "2WH4N-8QGBV-H22JP-CT43Q",
+        "NPPR9-FWDCX-D2C8J-H872K-2YT43",
+        "NPPR9-FWDCX-D2C8J-H872K",
+        "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4",
+        "DPH2V-TTNVB-4X9Q3-TJR4H",
+        "YYVX9-NTFWV-6MDM3-9PT4T-4M68B",
+        "YYVX9-NTFWV-6MDM3-9PT4T",
+        "44RPN-FTY23-9VTTB-MP9BX-T84FV",
+        "44RPN-FTY23-9VTTB-MP9BX",
+        "M7XTQ-FN8P6-TTKYV-9D4CC-J462D",
+        "M7XTQ-FN8P6-TTKYV-9D4CC",
+        "92NFX-8DJQP-P6BBQ-THF9C-7CG2H",
+        "92NFX-8DJQP-P6BBQ-THF9C",
+        "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ",
+        "DCPHK-NFMTC-H88MJ-PFHPY",
+        "QFFDN-GRT3P-VKWWX-X7T3R-8B639",
+        "QFFDN-GRT3P-VKWWX-X7T3R",
+        "WNMTR-4C88C-JK8YV-HQ7T2-76DF9",
+        "WNMTR-4C88C-JK8YV-HQ7T2",
+        "2F77B-TNFGY-69QQF-B8YKP-D69TJ",
+        "2F77B-TNFGY-69QQF-B8YKP",
+        "TVRH6-WHNXV-R9WG3-9XRFY-MY832",
+        "TVRH6-WHNXV-R9WG3-9XRFY",
+        "D764K-2NDRG-47T6Q-P8T8W-YP6DF",
+        "D764K-2NDRG-47T6Q-P8T8W",
+        "XGN3F-F394H-FD2MY-PP6FD-8MCRC",
+        "XGN3F-F394H-FD2MY-PP6FD",
+        "VDYBN-27WPP-V4HQT-9VMD4-VMK7H",
+        "VDYBN-27WPP-V4HQT-9VMD4",
+        "WX4NM-KYWYW-QJJR4-XV3QB-6VM33",
+        "WX4NM-KYWYW-QJJR4-XV3QB",
+        "N69G4-B89J2-4G8F4-WWYCC-J464C",
+        "N69G4-B89J2-4G8F4-WWYCC",
+        "WMDGN-G9PQG-XVVXX-R3X43-63DFG",
+        "WMDGN-G9PQG-XVVXX-R3X43",
+        "WVDHN-86M7X-466P6-VHXV7-YY726",
+        "WVDHN-86M7X-466P6-VHXV7",
+        "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY",
+        "WC2BQ-8NRM3-FDDYY-2BFGV",
+        "CB7KF-BWN84-R7R2Y-793K2-8XDDG",
+        "CB7KF-BWN84-R7R2Y-793K2",
+        "JCKRF-N37P4-C2D82-9YXRT-4M63B",
+        "JCKRF-N37P4-C2D82-9YXRT",
+        "slmgr /ato :: Show licence details (channel: Retail / OEM / Volume)"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Home |",
+          "code": "YTMG3-N6DKC-DKB77-7M9GH-8HVX7"
+        },
+        {
+          "label": "Home | -8HVX7",
+          "code": "YTMG3-N6DKC-DKB77-7M9GH"
+        },
+        {
+          "label": "Home N |",
+          "code": "4CPRK-NM3K3-X6XXQ-RXX86-WXCHW"
+        },
+        {
+          "label": "Home N | -WXCHW",
+          "code": "4CPRK-NM3K3-X6XXQ-RXX86"
+        },
+        {
+          "label": "Home Single Language |",
+          "code": "BT79Q-G7N6G-PGBYW-4YWX6-6F4BT"
+        },
+        {
+          "label": "Home Single Language | -6F4BT",
+          "code": "BT79Q-G7N6G-PGBYW-4YWX6"
+        },
+        {
+          "label": "Pro |",
+          "code": "VK7JG-NPHTM-C97JM-9MPGT-3V66T"
+        },
+        {
+          "label": "Pro | -3V66T",
+          "code": "VK7JG-NPHTM-C97JM-9MPGT"
+        },
+        {
+          "label": "Pro N |",
+          "code": "2B87N-8KFHP-DKV6R-Y2C8J-PKCKT"
+        },
+        {
+          "label": "Pro N | -PKCKT",
+          "code": "2B87N-8KFHP-DKV6R-Y2C8J"
+        },
+        {
+          "label": "Pro for Workstations |",
+          "code": "DXG7C-N36C4-C4HTG-X4T3X-2YV77"
+        },
+        {
+          "label": "Pro for Workstations | -2YV77",
+          "code": "DXG7C-N36C4-C4HTG-X4T3X"
+        },
+        {
+          "label": "Pro for Workstations N |",
+          "code": "WYPNQ-8C467-V2W6J-TX4WX-WT2RQ"
+        },
+        {
+          "label": "Pro for Workstations N | -WT2RQ",
+          "code": "WYPNQ-8C467-V2W6J-TX4WX"
+        },
+        {
+          "label": "Pro Education |",
+          "code": "8PTT6-RNW4C-6V7J2-C2D3X-MHBPB"
+        },
+        {
+          "label": "Pro Education | -MHBPB",
+          "code": "8PTT6-RNW4C-6V7J2-C2D3X"
+        },
+        {
+          "label": "Pro Education N |",
+          "code": "GJTYN-HDMQY-FRR76-HVGC7-QPF8P"
+        },
+        {
+          "label": "Pro Education N | -QPF8P",
+          "code": "GJTYN-HDMQY-FRR76-HVGC7"
+        },
+        {
+          "label": "Education |",
+          "code": "YNMGQ-8RYV3-4PGQ3-C8XTP-7CFBY"
+        },
+        {
+          "label": "Education | -7CFBY",
+          "code": "YNMGQ-8RYV3-4PGQ3-C8XTP"
+        },
+        {
+          "label": "Education N |",
+          "code": "84NGF-MHBT6-FXBX8-QWJK7-DRR8H"
+        },
+        {
+          "label": "Education N | -DRR8H",
+          "code": "84NGF-MHBT6-FXBX8-QWJK7"
+        },
+        {
+          "label": "Enterprise |",
+          "code": "XGVPP-NMH47-7TTHJ-W3FW7-8HV2C"
+        },
+        {
+          "label": "Enterprise | -8HV2C",
+          "code": "XGVPP-NMH47-7TTHJ-W3FW7"
+        },
+        {
+          "label": "Enterprise N |",
+          "code": "WGGHN-J84D6-QYCPR-T7PJ7-X766F"
+        },
+        {
+          "label": "Enterprise N | -X766F",
+          "code": "WGGHN-J84D6-QYCPR-T7PJ7"
+        },
+        {
+          "label": "Pro |",
+          "code": "W269N-WFGWX-YVC9B-4J6C9-T83GX"
+        },
+        {
+          "label": "Pro | -T83GX",
+          "code": "W269N-WFGWX-YVC9B-4J6C9"
+        },
+        {
+          "label": "Pro N |",
+          "code": "MH37W-N47XK-V7XM9-C7227-GCQG9"
+        },
+        {
+          "label": "Pro N | -GCQG9",
+          "code": "MH37W-N47XK-V7XM9-C7227"
+        },
+        {
+          "label": "Pro for Workstations |",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J"
+        },
+        {
+          "label": "Pro for Workstations | -6Q84J",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF"
+        },
+        {
+          "label": "Pro for Workstations N |",
+          "code": "9FNHH-K3HBT-3W4TD-6383H-6XYWF"
+        },
+        {
+          "label": "Pro for Workstations N | -6XYWF",
+          "code": "9FNHH-K3HBT-3W4TD-6383H"
+        },
+        {
+          "label": "Pro Education |",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y"
+        },
+        {
+          "label": "Pro Education | -J447Y",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP"
+        },
+        {
+          "label": "Pro Education N |",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC"
+        },
+        {
+          "label": "Pro Education N | -66QFC",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99"
+        },
+        {
+          "label": "Education |",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2"
+        },
+        {
+          "label": "Education | -VCFB2",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6"
+        },
+        {
+          "label": "Education N |",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ"
+        },
+        {
+          "label": "Education N | -MDWWJ",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q"
+        },
+        {
+          "label": "Enterprise |",
+          "code": "NPPR9-FWDCX-D2C8J-H872K-2YT43"
+        },
+        {
+          "label": "Enterprise | -2YT43",
+          "code": "NPPR9-FWDCX-D2C8J-H872K"
+        },
+        {
+          "label": "Enterprise N |",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4"
+        },
+        {
+          "label": "Enterprise N | -KHJW4",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H"
+        },
+        {
+          "label": "Enterprise G |",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T-4M68B"
+        },
+        {
+          "label": "Enterprise G | -4M68B",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T"
+        },
+        {
+          "label": "Enterprise G N |",
+          "code": "44RPN-FTY23-9VTTB-MP9BX-T84FV"
+        },
+        {
+          "label": "Enterprise G N | -T84FV",
+          "code": "44RPN-FTY23-9VTTB-MP9BX"
+        },
+        {
+          "label": "Enterprise LTSC 2019 / 2021 / 2024 |",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC-J462D"
+        },
+        {
+          "label": "Enterprise LTSC 2019 / 2021 / 2024 | -J462D",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC"
+        },
+        {
+          "label": "Enterprise N LTSC 2019 / 2021 / 2024 |",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C-7CG2H"
+        },
+        {
+          "label": "Enterprise N LTSC 2019 / 2021 / 2024 | -7CG2H",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C"
+        },
+        {
+          "label": "Enterprise LTSB 2016 |",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ"
+        },
+        {
+          "label": "Enterprise LTSB 2016 | -QJ4BJ",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY"
+        },
+        {
+          "label": "Enterprise N LTSB 2016 |",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R-8B639"
+        },
+        {
+          "label": "Enterprise N LTSB 2016 | -8B639",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R"
+        },
+        {
+          "label": "Enterprise 2015 LTSB |",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2-76DF9"
+        },
+        {
+          "label": "Enterprise 2015 LTSB | -76DF9",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2"
+        },
+        {
+          "label": "Enterprise 2015 LTSB N |",
+          "code": "2F77B-TNFGY-69QQF-B8YKP-D69TJ"
+        },
+        {
+          "label": "Enterprise 2015 LTSB N | -D69TJ",
+          "code": "2F77B-TNFGY-69QQF-B8YKP"
+        },
+        {
+          "label": "Windows Server 2025 Standard |",
+          "code": "TVRH6-WHNXV-R9WG3-9XRFY-MY832"
+        },
+        {
+          "label": "Windows Server 2025 Standard | -MY832",
+          "code": "TVRH6-WHNXV-R9WG3-9XRFY"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter |",
+          "code": "D764K-2NDRG-47T6Q-P8T8W-YP6DF"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter | -YP6DF",
+          "code": "D764K-2NDRG-47T6Q-P8T8W"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter: Azure |",
+          "code": "XGN3F-F394H-FD2MY-PP6FD-8MCRC"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter: Azure | -8MCRC",
+          "code": "XGN3F-F394H-FD2MY-PP6FD"
+        },
+        {
+          "label": "Windows Server 2022 Standard |",
+          "code": "VDYBN-27WPP-V4HQT-9VMD4-VMK7H"
+        },
+        {
+          "label": "Windows Server 2022 Standard | -VMK7H",
+          "code": "VDYBN-27WPP-V4HQT-9VMD4"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter |",
+          "code": "WX4NM-KYWYW-QJJR4-XV3QB-6VM33"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter | -6VM33",
+          "code": "WX4NM-KYWYW-QJJR4-XV3QB"
+        },
+        {
+          "label": "Windows Server 2019 Standard |",
+          "code": "N69G4-B89J2-4G8F4-WWYCC-J464C"
+        },
+        {
+          "label": "Windows Server 2019 Standard | -J464C",
+          "code": "N69G4-B89J2-4G8F4-WWYCC"
+        },
+        {
+          "label": "Windows Server 2019 Datacenter |",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43-63DFG"
+        },
+        {
+          "label": "Windows Server 2019 Datacenter | -63DFG",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43"
+        },
+        {
+          "label": "Windows Server 2019 Essentials |",
+          "code": "WVDHN-86M7X-466P6-VHXV7-YY726"
+        },
+        {
+          "label": "Windows Server 2019 Essentials | -YY726",
+          "code": "WVDHN-86M7X-466P6-VHXV7"
+        },
+        {
+          "label": "Windows Server 2016 Standard |",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY"
+        },
+        {
+          "label": "Windows Server 2016 Standard | -KHKQY",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV"
+        },
+        {
+          "label": "Windows Server 2016 Datacenter |",
+          "code": "CB7KF-BWN84-R7R2Y-793K2-8XDDG"
+        },
+        {
+          "label": "Windows Server 2016 Datacenter | -8XDDG",
+          "code": "CB7KF-BWN84-R7R2Y-793K2"
+        },
+        {
+          "label": "Windows Server 2016 Essentials |",
+          "code": "JCKRF-N37P4-C2D82-9YXRT-4M63B"
+        },
+        {
+          "label": "Windows Server 2016 Essentials | -4M63B",
+          "code": "JCKRF-N37P4-C2D82-9YXRT"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ato :: Show licence details (channel: Retail / OEM / Volume)"
+        }
+      ],
+      "snippet": "Windows 11 & 10 generic and KMS client product keys, Windows Server GVLKs, slmgr commands and activation error fixes.",
+      "source": "GitHub (README)",
+      "url": "https://github.com/noxkeys/windows-11-10-product-keys",
+      "stars": 6,
+      "checkedAt": "2026-12-05T16:28:28Z"
+    },
+    {
+      "id": "kf_eeb224594cde",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "key",
+      "title": "Windows 11 / 10 / Server — Official KMS Client Keys (GVLK)",
+      "extractedCodes": [
+        "W269N-WFGWX-YVC9B-4J6C9-T83GX",
+        "MH37W-N47XK-V7XM9-C7227-GCQG9",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J",
+        "9FNHH-K3HBT-3W4TD-6383H-6XYWF",
+        "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y",
+        "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC",
+        "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2",
+        "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ",
+        "NPPR9-FWDCX-D2C8J-H872K-2YT43",
+        "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4",
+        "YYVX9-NTFWV-6MDM3-9PT4T-4M68B",
+        "44RPN-FTY23-9VTTB-MP9BX-T84FV",
+        "M7XTQ-FN8P6-TTKYV-9D4CC-J462D",
+        "92NFX-8DJQP-P6BBQ-THF9C-7CG2H",
+        "KBN8V-HFGQ4-MGXVD-347P6-PDQGT",
+        "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ",
+        "QFFDN-GRT3P-VKWWX-X7T3R-8B639",
+        "WNMTR-4C88C-JK8YV-HQ7T2-76DF9",
+        "2F77B-TNFGY-69QQF-B8YKP-D69TJ",
+        "GCRJD-8NW9H-F2CDX-CCM8D-9D6T9",
+        "HMCNV-VVBFX-7HMBH-CTY9B-B4FXY",
+        "MHF9N-XY6XB-WVXMC-BTDCT-MKKG7",
+        "TT4HM-HN7YT-62K67-RGRQJ-JFFXW",
+        "NG4HW-VH26C-733KW-K6F98-J8CK4",
+        "XCVCF-2NXM9-723PB-MHCB7-2RYQQ",
+        "32JNW-9KQ84-P47T8-D8GGY-CWCK7",
+        "JMNMF-RHW7P-DMY6X-RF3DR-X2BQT",
+        "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4",
+        "MRPKT-YTG23-K7D7T-X2JMM-QY7MG",
+        "W82YF-2Q76Y-63HXB-FGJG9-GF7QX",
+        "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH",
+        "YDRBP-3D83W-TY26F-D46B2-XCKRJ",
+        "C29WB-22CC8-VJ326-GHFJW-H9DH4",
+        "YFKBB-PQJJV-G996G-VWGXY-2V3X8",
+        "HMBQG-8H2RH-C77VX-27R82-VMQBT",
+        "VKK3X-68KWM-X2YGT-QR4M6-4BWMV",
+        "VTC42-BM838-43QHV-84HX6-XJXKV",
+        "TVRH6-WHNXV-R9WG3-9XRFY-MY832",
+        "D764K-2NDRG-47T6Q-P8T8W-YP6DF",
+        "XGN3F-F394H-FD2MY-PP6FD-8MCRC",
+        "VDYBN-27WPP-V4HQT-9VMD4-VMK7H",
+        "WX4NM-KYWYW-QJJR4-XV3QB-6VM33",
+        "NTBV8-9K7Q8-V27C6-M2BTV-KHMXV",
+        "N69G4-B89J2-4G8F4-WWYCC-J464C",
+        "WMDGN-G9PQG-XVVXX-R3X43-63DFG",
+        "WVDHN-86M7X-466P6-VHXV7-YY726",
+        "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY",
+        "CB7KF-BWN84-R7R2Y-793K2-8XDDG",
+        "JCKRF-N37P4-C2D82-9YXRT-4M63B",
+        "N2KJX-J94YW-TQVFB-DG9YT-724CC",
+        "6NMRW-2C8FM-D24W7-TQWMY-CWH2D",
+        "PTXN8-JFHJM-4WC78-MPCBR-9W4KR",
+        "2HXDN-KRXHB-GPYC7-YCKFJ-7FVDG",
+        "DPCNP-XQFKJ-BJF7R-FRC8D-GF6G4",
+        "6Y6KB-N82V8-D8CQV-23MJW-BWTG6",
+        "D2N9P-3P6X9-2R39C-7RTCD-MDVJX",
+        "W3GGN-FT8W3-Y4M27-J84CP-Q3VJ9",
+        "KNC87-3J2TX-XB4WP-VCPJV-M4FWM",
+        "BN3D2-R7TKB-3YPBD-8DRP2-27GG4",
+        "8N2M2-HWPGY-7PGT9-HGDD8-GVGGY",
+        "2WN2H-YGCQR-KFX6K-CD6TF-84YXQ",
+        "4K36P-JN4VD-GDC6V-KDT89-DYFKP",
+        "XC9B7-NBPP2-83J2H-RHMBY-92BT4",
+        "HM7DN-YVMH3-46JC3-XYTG7-CYQJJ",
+        "XNH6W-2V9GX-RGJ4K-Y8X6F-QGJ2G",
+        "48HP8-DN98B-MYWDG-T2DCC-8W83P",
+        "HTDQM-NBMMG-KGYDT-2DTKT-J2MPV",
+        "6TPJF-RBVHG-WBW2R-86QPH-6RTM4",
+        "TT8MH-CG224-D3D7Q-498W2-9QCTX",
+        "YC6KT-GKW9T-YTKYR-T4X34-R7VHC",
+        "489J6-VHDMP-X63PK-3K798-CPX3Y",
+        "74YFP-3QFB3-KQT8W-PMXWJ-7M648",
+        "GT63C-RJFQ3-4GMB6-BRFB9-CB83V",
+        "WYR28-R7TFJ-3X2YQ-YCY4H-M249D",
+        "TM24T-X9RMF-VWXK6-X8JC9-BFGM2",
+        "W7VD6-7JFBR-RX26B-YKQ3Y-6FFFJ",
+        "YQGMW-MPWTJ-34KDK-48M3W-X4Q6V",
+        "39BXF-X8Q23-P2WWT-38T2F-G3FPG",
+        "RCTX3-KWVHP-BR6TB-RB6DM-6X7HP",
+        "7M67G-PC374-GR742-YH8V4-TCBY3",
+        "22XQ2-VRXRG-P8D42-K34TD-G3QQC",
+        "4DWFP-JF3DJ-B7DTH-78FJB-PDRHK",
+        "slmgr /ipk &lt",
+        "slmgr /ipk WX4NM-KYWYW-QJJR4-XV3QB-6VM33"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Windows 11 Pro Windows 10 Pro",
+          "code": "W269N-WFGWX-YVC9B-4J6C9-T83GX"
+        },
+        {
+          "label": "Windows 11 Pro N Windows 10 Pro N",
+          "code": "MH37W-N47XK-V7XM9-C7227-GCQG9"
+        },
+        {
+          "label": "Windows 11 Pro for Workstations Windows 10 Pro for Workstations",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J"
+        },
+        {
+          "label": "Windows 11 Pro for Workstations N Windows 10 Pro for Workstations N",
+          "code": "9FNHH-K3HBT-3W4TD-6383H-6XYWF"
+        },
+        {
+          "label": "Windows 11 Pro Education Windows 10 Pro Education",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y"
+        },
+        {
+          "label": "Windows 11 Pro Education N Windows 10 Pro Education N",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC"
+        },
+        {
+          "label": "Windows 11 Education Windows 10 Education",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2"
+        },
+        {
+          "label": "Windows 11 Education N Windows 10 Education N",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ"
+        },
+        {
+          "label": "Windows 11 Enterprise Windows 10 Enterprise",
+          "code": "NPPR9-FWDCX-D2C8J-H872K-2YT43"
+        },
+        {
+          "label": "Windows 11 Enterprise N Windows 10 Enterprise N",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4"
+        },
+        {
+          "label": "Windows 11 Enterprise G Windows 10 Enterprise G",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T-4M68B"
+        },
+        {
+          "label": "Windows 11 Enterprise G N Windows 10 Enterprise G N",
+          "code": "44RPN-FTY23-9VTTB-MP9BX-T84FV"
+        },
+        {
+          "label": "Windows 11 Enterprise LTSC 2024 Windows 10 Enterprise LTSC 2021 Windows 10 Enterprise LTSC",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC-J462D"
+        },
+        {
+          "label": "Windows 11 Enterprise N LTSC 2024 Windows 10 Enterprise N LTSC 2021 Windows 10 Enterprise",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C-7CG2H"
+        },
+        {
+          "label": "Windows IoT Enterprise LTSC 2024 Windows IoT Enterprise LTSC 2021",
+          "code": "KBN8V-HFGQ4-MGXVD-347P6-PDQGT"
+        },
+        {
+          "label": "Windows 10 Enterprise LTSB 2016",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ"
+        },
+        {
+          "label": "Windows 10 Enterprise N LTSB 2016",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R-8B639"
+        },
+        {
+          "label": "Windows 10 Enterprise LTSB 2015",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2-76DF9"
+        },
+        {
+          "label": "Windows 10 Enterprise N LTSB 2015",
+          "code": "2F77B-TNFGY-69QQF-B8YKP-D69TJ"
+        },
+        {
+          "label": "Windows 8.1 Pro",
+          "code": "GCRJD-8NW9H-F2CDX-CCM8D-9D6T9"
+        },
+        {
+          "label": "Windows 8.1 Pro N",
+          "code": "HMCNV-VVBFX-7HMBH-CTY9B-B4FXY"
+        },
+        {
+          "label": "Windows 8.1 Enterprise",
+          "code": "MHF9N-XY6XB-WVXMC-BTDCT-MKKG7"
+        },
+        {
+          "label": "Windows 8.1 Enterprise N",
+          "code": "TT4HM-HN7YT-62K67-RGRQJ-JFFXW"
+        },
+        {
+          "label": "Windows 8 Pro",
+          "code": "NG4HW-VH26C-733KW-K6F98-J8CK4"
+        },
+        {
+          "label": "Windows 8 Pro N",
+          "code": "XCVCF-2NXM9-723PB-MHCB7-2RYQQ"
+        },
+        {
+          "label": "Windows 8 Enterprise",
+          "code": "32JNW-9KQ84-P47T8-D8GGY-CWCK7"
+        },
+        {
+          "label": "Windows 8 Enterprise N",
+          "code": "JMNMF-RHW7P-DMY6X-RF3DR-X2BQT"
+        },
+        {
+          "label": "Windows 7 Professional",
+          "code": "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4"
+        },
+        {
+          "label": "Windows 7 Professional N",
+          "code": "MRPKT-YTG23-K7D7T-X2JMM-QY7MG"
+        },
+        {
+          "label": "Windows 7 Professional E",
+          "code": "W82YF-2Q76Y-63HXB-FGJG9-GF7QX"
+        },
+        {
+          "label": "Windows 7 Enterprise",
+          "code": "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH"
+        },
+        {
+          "label": "Windows 7 Enterprise N",
+          "code": "YDRBP-3D83W-TY26F-D46B2-XCKRJ"
+        },
+        {
+          "label": "Windows 7 Enterprise E",
+          "code": "C29WB-22CC8-VJ326-GHFJW-H9DH4"
+        },
+        {
+          "label": "Windows Vista Business",
+          "code": "YFKBB-PQJJV-G996G-VWGXY-2V3X8"
+        },
+        {
+          "label": "Windows Vista Business N",
+          "code": "HMBQG-8H2RH-C77VX-27R82-VMQBT"
+        },
+        {
+          "label": "Windows Vista Enterprise",
+          "code": "VKK3X-68KWM-X2YGT-QR4M6-4BWMV"
+        },
+        {
+          "label": "Windows Vista Enterprise N",
+          "code": "VTC42-BM838-43QHV-84HX6-XJXKV"
+        },
+        {
+          "label": "Windows Server 2025 Standard",
+          "code": "TVRH6-WHNXV-R9WG3-9XRFY-MY832"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter",
+          "code": "D764K-2NDRG-47T6Q-P8T8W-YP6DF"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter: Azure Edition",
+          "code": "XGN3F-F394H-FD2MY-PP6FD-8MCRC"
+        },
+        {
+          "label": "Windows Server 2022 Standard",
+          "code": "VDYBN-27WPP-V4HQT-9VMD4-VMK7H"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter",
+          "code": "WX4NM-KYWYW-QJJR4-XV3QB-6VM33"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter: Azure Edition",
+          "code": "NTBV8-9K7Q8-V27C6-M2BTV-KHMXV"
+        },
+        {
+          "label": "Windows Server 2019 Standard",
+          "code": "N69G4-B89J2-4G8F4-WWYCC-J464C"
+        },
+        {
+          "label": "Windows Server 2019 Datacenter",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43-63DFG"
+        },
+        {
+          "label": "Windows Server 2019 Essentials",
+          "code": "WVDHN-86M7X-466P6-VHXV7-YY726"
+        },
+        {
+          "label": "Windows Server 2016 Standard",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY"
+        },
+        {
+          "label": "Windows Server 2016 Datacenter",
+          "code": "CB7KF-BWN84-R7R2Y-793K2-8XDDG"
+        },
+        {
+          "label": "Windows Server 2016 Essentials",
+          "code": "JCKRF-N37P4-C2D82-9YXRT-4M63B"
+        },
+        {
+          "label": "Windows Server Standard",
+          "code": "N2KJX-J94YW-TQVFB-DG9YT-724CC"
+        },
+        {
+          "label": "Windows Server Datacenter",
+          "code": "6NMRW-2C8FM-D24W7-TQWMY-CWH2D"
+        },
+        {
+          "label": "Windows Server Standard",
+          "code": "PTXN8-JFHJM-4WC78-MPCBR-9W4KR"
+        },
+        {
+          "label": "Windows Server Datacenter",
+          "code": "2HXDN-KRXHB-GPYC7-YCKFJ-7FVDG"
+        },
+        {
+          "label": "Windows Server Standard",
+          "code": "DPCNP-XQFKJ-BJF7R-FRC8D-GF6G4"
+        },
+        {
+          "label": "Windows Server Datacenter",
+          "code": "6Y6KB-N82V8-D8CQV-23MJW-BWTG6"
+        },
+        {
+          "label": "Windows Server 2012 R2 Standard",
+          "code": "D2N9P-3P6X9-2R39C-7RTCD-MDVJX"
+        },
+        {
+          "label": "Windows Server 2012 R2 Datacenter",
+          "code": "W3GGN-FT8W3-Y4M27-J84CP-Q3VJ9"
+        },
+        {
+          "label": "Windows Server 2012 R2 Essentials",
+          "code": "KNC87-3J2TX-XB4WP-VCPJV-M4FWM"
+        },
+        {
+          "label": "Windows Server 2012",
+          "code": "BN3D2-R7TKB-3YPBD-8DRP2-27GG4"
+        },
+        {
+          "label": "Windows Server 2012 N",
+          "code": "8N2M2-HWPGY-7PGT9-HGDD8-GVGGY"
+        },
+        {
+          "label": "Windows Server 2012 Single Language",
+          "code": "2WN2H-YGCQR-KFX6K-CD6TF-84YXQ"
+        },
+        {
+          "label": "Windows Server 2012 Country Specific",
+          "code": "4K36P-JN4VD-GDC6V-KDT89-DYFKP"
+        },
+        {
+          "label": "Windows Server 2012 Standard",
+          "code": "XC9B7-NBPP2-83J2H-RHMBY-92BT4"
+        },
+        {
+          "label": "Windows Server 2012 MultiPoint Standard",
+          "code": "HM7DN-YVMH3-46JC3-XYTG7-CYQJJ"
+        },
+        {
+          "label": "Windows Server 2012 MultiPoint Premium",
+          "code": "XNH6W-2V9GX-RGJ4K-Y8X6F-QGJ2G"
+        },
+        {
+          "label": "Windows Server 2012 Datacenter",
+          "code": "48HP8-DN98B-MYWDG-T2DCC-8W83P"
+        },
+        {
+          "label": "Windows Server 2012 Essentials",
+          "code": "HTDQM-NBMMG-KGYDT-2DTKT-J2MPV"
+        },
+        {
+          "label": "Windows Server 2008 R2 Web",
+          "code": "6TPJF-RBVHG-WBW2R-86QPH-6RTM4"
+        },
+        {
+          "label": "Windows Server 2008 R2 HPC edition",
+          "code": "TT8MH-CG224-D3D7Q-498W2-9QCTX"
+        },
+        {
+          "label": "Windows Server 2008 R2 Standard",
+          "code": "YC6KT-GKW9T-YTKYR-T4X34-R7VHC"
+        },
+        {
+          "label": "Windows Server 2008 R2 Enterprise",
+          "code": "489J6-VHDMP-X63PK-3K798-CPX3Y"
+        },
+        {
+          "label": "Windows Server 2008 R2 Datacenter",
+          "code": "74YFP-3QFB3-KQT8W-PMXWJ-7M648"
+        },
+        {
+          "label": "Windows Server 2008 R2 for Itanium-based Systems",
+          "code": "GT63C-RJFQ3-4GMB6-BRFB9-CB83V"
+        },
+        {
+          "label": "Windows Web Server 2008",
+          "code": "WYR28-R7TFJ-3X2YQ-YCY4H-M249D"
+        },
+        {
+          "label": "Windows Server 2008 Standard",
+          "code": "TM24T-X9RMF-VWXK6-X8JC9-BFGM2"
+        },
+        {
+          "label": "Windows Server 2008 Standard without Hyper-V",
+          "code": "W7VD6-7JFBR-RX26B-YKQ3Y-6FFFJ"
+        },
+        {
+          "label": "Windows Server 2008 Enterprise",
+          "code": "YQGMW-MPWTJ-34KDK-48M3W-X4Q6V"
+        },
+        {
+          "label": "Windows Server 2008 Enterprise without Hyper-V",
+          "code": "39BXF-X8Q23-P2WWT-38T2F-G3FPG"
+        },
+        {
+          "label": "Windows Server 2008 HPC",
+          "code": "RCTX3-KWVHP-BR6TB-RB6DM-6X7HP"
+        },
+        {
+          "label": "Windows Server 2008 Datacenter",
+          "code": "7M67G-PC374-GR742-YH8V4-TCBY3"
+        },
+        {
+          "label": "Windows Server 2008 Datacenter without Hyper-V",
+          "code": "22XQ2-VRXRG-P8D42-K34TD-G3QQC"
+        },
+        {
+          "label": "Windows Server 2008 for Itanium-Based Systems",
+          "code": "4DWFP-JF3DJ-B7DTH-78FJB-PDRHK"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk &lt"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk WX4NM-KYWYW-QJJR4-XV3QB-6VM33"
+        }
+      ],
+      "snippet": "Extracted 84 official labeled KMS keys directly from Microsoft Learn tables.",
+      "source": "Microsoft Docs",
+      "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
+      "stars": 99999,
+      "checkedAt": "2026-12-05T16:28:27Z"
+    },
+    {
+      "id": "kf_47acb77dedab",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "Key Management Services (KMS) client activation and product keys",
+      "extractedCodes": [
+        "W269N-WFGWX-YVC9B-4J6C9-T83GX",
+        "MH37W-N47XK-V7XM9-C7227-GCQG9",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J",
+        "9FNHH-K3HBT-3W4TD-6383H-6XYWF",
+        "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y",
+        "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC",
+        "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2",
+        "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ",
+        "NPPR9-FWDCX-D2C8J-H872K-2YT43",
+        "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4",
+        "YYVX9-NTFWV-6MDM3-9PT4T-4M68B",
+        "44RPN-FTY23-9VTTB-MP9BX-T84FV",
+        "M7XTQ-FN8P6-TTKYV-9D4CC-J462D",
+        "92NFX-8DJQP-P6BBQ-THF9C-7CG2H",
+        "KBN8V-HFGQ4-MGXVD-347P6-PDQGT",
+        "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ",
+        "QFFDN-GRT3P-VKWWX-X7T3R-8B639",
+        "WNMTR-4C88C-JK8YV-HQ7T2-76DF9",
+        "2F77B-TNFGY-69QQF-B8YKP-D69TJ",
+        "GCRJD-8NW9H-F2CDX-CCM8D-9D6T9",
+        "HMCNV-VVBFX-7HMBH-CTY9B-B4FXY",
+        "MHF9N-XY6XB-WVXMC-BTDCT-MKKG7",
+        "TT4HM-HN7YT-62K67-RGRQJ-JFFXW",
+        "NG4HW-VH26C-733KW-K6F98-J8CK4",
+        "XCVCF-2NXM9-723PB-MHCB7-2RYQQ",
+        "32JNW-9KQ84-P47T8-D8GGY-CWCK7",
+        "JMNMF-RHW7P-DMY6X-RF3DR-X2BQT",
+        "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4",
+        "MRPKT-YTG23-K7D7T-X2JMM-QY7MG",
+        "W82YF-2Q76Y-63HXB-FGJG9-GF7QX",
+        "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH",
+        "YDRBP-3D83W-TY26F-D46B2-XCKRJ",
+        "C29WB-22CC8-VJ326-GHFJW-H9DH4",
+        "YFKBB-PQJJV-G996G-VWGXY-2V3X8",
+        "HMBQG-8H2RH-C77VX-27R82-VMQBT",
+        "VKK3X-68KWM-X2YGT-QR4M6-4BWMV",
+        "VTC42-BM838-43QHV-84HX6-XJXKV",
+        "TVRH6-WHNXV-R9WG3-9XRFY-MY832",
+        "D764K-2NDRG-47T6Q-P8T8W-YP6DF",
+        "XGN3F-F394H-FD2MY-PP6FD-8MCRC",
+        "VDYBN-27WPP-V4HQT-9VMD4-VMK7H",
+        "WX4NM-KYWYW-QJJR4-XV3QB-6VM33",
+        "NTBV8-9K7Q8-V27C6-M2BTV-KHMXV",
+        "N69G4-B89J2-4G8F4-WWYCC-J464C",
+        "WMDGN-G9PQG-XVVXX-R3X43-63DFG",
+        "WVDHN-86M7X-466P6-VHXV7-YY726",
+        "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY",
+        "CB7KF-BWN84-R7R2Y-793K2-8XDDG",
+        "JCKRF-N37P4-C2D82-9YXRT-4M63B",
+        "N2KJX-J94YW-TQVFB-DG9YT-724CC",
+        "6NMRW-2C8FM-D24W7-TQWMY-CWH2D",
+        "PTXN8-JFHJM-4WC78-MPCBR-9W4KR",
+        "2HXDN-KRXHB-GPYC7-YCKFJ-7FVDG",
+        "DPCNP-XQFKJ-BJF7R-FRC8D-GF6G4",
+        "6Y6KB-N82V8-D8CQV-23MJW-BWTG6",
+        "D2N9P-3P6X9-2R39C-7RTCD-MDVJX",
+        "W3GGN-FT8W3-Y4M27-J84CP-Q3VJ9",
+        "KNC87-3J2TX-XB4WP-VCPJV-M4FWM",
+        "BN3D2-R7TKB-3YPBD-8DRP2-27GG4",
+        "8N2M2-HWPGY-7PGT9-HGDD8-GVGGY",
+        "2WN2H-YGCQR-KFX6K-CD6TF-84YXQ",
+        "4K36P-JN4VD-GDC6V-KDT89-DYFKP",
+        "XC9B7-NBPP2-83J2H-RHMBY-92BT4",
+        "HM7DN-YVMH3-46JC3-XYTG7-CYQJJ",
+        "XNH6W-2V9GX-RGJ4K-Y8X6F-QGJ2G",
+        "48HP8-DN98B-MYWDG-T2DCC-8W83P",
+        "HTDQM-NBMMG-KGYDT-2DTKT-J2MPV",
+        "6TPJF-RBVHG-WBW2R-86QPH-6RTM4",
+        "TT8MH-CG224-D3D7Q-498W2-9QCTX",
+        "YC6KT-GKW9T-YTKYR-T4X34-R7VHC",
+        "489J6-VHDMP-X63PK-3K798-CPX3Y",
+        "74YFP-3QFB3-KQT8W-PMXWJ-7M648",
+        "GT63C-RJFQ3-4GMB6-BRFB9-CB83V",
+        "WYR28-R7TFJ-3X2YQ-YCY4H-M249D",
+        "TM24T-X9RMF-VWXK6-X8JC9-BFGM2",
+        "W7VD6-7JFBR-RX26B-YKQ3Y-6FFFJ",
+        "YQGMW-MPWTJ-34KDK-48M3W-X4Q6V",
+        "39BXF-X8Q23-P2WWT-38T2F-G3FPG",
+        "RCTX3-KWVHP-BR6TB-RB6DM-6X7HP",
+        "7M67G-PC374-GR742-YH8V4-TCBY3",
+        "22XQ2-VRXRG-P8D42-K34TD-G3QQC",
+        "4DWFP-JF3DJ-B7DTH-78FJB-PDRHK",
+        "slmgr /ipk &lt",
+        "slmgr /ipk WX4NM-KYWYW-QJJR4-XV3QB-6VM33"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Windows 11 Pro Windows 10 Pro",
+          "code": "W269N-WFGWX-YVC9B-4J6C9-T83GX"
+        },
+        {
+          "label": "Windows 11 Pro N Windows 10 Pro N",
+          "code": "MH37W-N47XK-V7XM9-C7227-GCQG9"
+        },
+        {
+          "label": "Windows 11 Pro for Workstations Windows 10 Pro for Workstations",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J"
+        },
+        {
+          "label": "Windows 11 Pro for Workstations N Windows 10 Pro for Workstations N",
+          "code": "9FNHH-K3HBT-3W4TD-6383H-6XYWF"
+        },
+        {
+          "label": "Windows 11 Pro Education Windows 10 Pro Education",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y"
+        },
+        {
+          "label": "Windows 11 Pro Education N Windows 10 Pro Education N",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC"
+        },
+        {
+          "label": "Windows 11 Education Windows 10 Education",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2"
+        },
+        {
+          "label": "Windows 11 Education N Windows 10 Education N",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ"
+        },
+        {
+          "label": "Windows 11 Enterprise Windows 10 Enterprise",
+          "code": "NPPR9-FWDCX-D2C8J-H872K-2YT43"
+        },
+        {
+          "label": "Windows 11 Enterprise N Windows 10 Enterprise N",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4"
+        },
+        {
+          "label": "Windows 11 Enterprise G Windows 10 Enterprise G",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T-4M68B"
+        },
+        {
+          "label": "Windows 11 Enterprise G N Windows 10 Enterprise G N",
+          "code": "44RPN-FTY23-9VTTB-MP9BX-T84FV"
+        },
+        {
+          "label": "Windows 11 Enterprise LTSC 2024 Windows 10 Enterprise LTSC 2021 Windows 10 Enterprise LTSC",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC-J462D"
+        },
+        {
+          "label": "Windows 11 Enterprise N LTSC 2024 Windows 10 Enterprise N LTSC 2021 Windows 10 Enterprise",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C-7CG2H"
+        },
+        {
+          "label": "Windows IoT Enterprise LTSC 2024 Windows IoT Enterprise LTSC 2021",
+          "code": "KBN8V-HFGQ4-MGXVD-347P6-PDQGT"
+        },
+        {
+          "label": "Windows 10 Enterprise LTSB 2016",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ"
+        },
+        {
+          "label": "Windows 10 Enterprise N LTSB 2016",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R-8B639"
+        },
+        {
+          "label": "Windows 10 Enterprise LTSB 2015",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2-76DF9"
+        },
+        {
+          "label": "Windows 10 Enterprise N LTSB 2015",
+          "code": "2F77B-TNFGY-69QQF-B8YKP-D69TJ"
+        },
+        {
+          "label": "Windows 8.1 Pro",
+          "code": "GCRJD-8NW9H-F2CDX-CCM8D-9D6T9"
+        },
+        {
+          "label": "Windows 8.1 Pro N",
+          "code": "HMCNV-VVBFX-7HMBH-CTY9B-B4FXY"
+        },
+        {
+          "label": "Windows 8.1 Enterprise",
+          "code": "MHF9N-XY6XB-WVXMC-BTDCT-MKKG7"
+        },
+        {
+          "label": "Windows 8.1 Enterprise N",
+          "code": "TT4HM-HN7YT-62K67-RGRQJ-JFFXW"
+        },
+        {
+          "label": "Windows 8 Pro",
+          "code": "NG4HW-VH26C-733KW-K6F98-J8CK4"
+        },
+        {
+          "label": "Windows 8 Pro N",
+          "code": "XCVCF-2NXM9-723PB-MHCB7-2RYQQ"
+        },
+        {
+          "label": "Windows 8 Enterprise",
+          "code": "32JNW-9KQ84-P47T8-D8GGY-CWCK7"
+        },
+        {
+          "label": "Windows 8 Enterprise N",
+          "code": "JMNMF-RHW7P-DMY6X-RF3DR-X2BQT"
+        },
+        {
+          "label": "Windows 7 Professional",
+          "code": "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4"
+        },
+        {
+          "label": "Windows 7 Professional N",
+          "code": "MRPKT-YTG23-K7D7T-X2JMM-QY7MG"
+        },
+        {
+          "label": "Windows 7 Professional E",
+          "code": "W82YF-2Q76Y-63HXB-FGJG9-GF7QX"
+        },
+        {
+          "label": "Windows 7 Enterprise",
+          "code": "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH"
+        },
+        {
+          "label": "Windows 7 Enterprise N",
+          "code": "YDRBP-3D83W-TY26F-D46B2-XCKRJ"
+        },
+        {
+          "label": "Windows 7 Enterprise E",
+          "code": "C29WB-22CC8-VJ326-GHFJW-H9DH4"
+        },
+        {
+          "label": "Windows Vista Business",
+          "code": "YFKBB-PQJJV-G996G-VWGXY-2V3X8"
+        },
+        {
+          "label": "Windows Vista Business N",
+          "code": "HMBQG-8H2RH-C77VX-27R82-VMQBT"
+        },
+        {
+          "label": "Windows Vista Enterprise",
+          "code": "VKK3X-68KWM-X2YGT-QR4M6-4BWMV"
+        },
+        {
+          "label": "Windows Vista Enterprise N",
+          "code": "VTC42-BM838-43QHV-84HX6-XJXKV"
+        },
+        {
+          "label": "Windows Server 2025 Standard",
+          "code": "TVRH6-WHNXV-R9WG3-9XRFY-MY832"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter",
+          "code": "D764K-2NDRG-47T6Q-P8T8W-YP6DF"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter: Azure Edition",
+          "code": "XGN3F-F394H-FD2MY-PP6FD-8MCRC"
+        },
+        {
+          "label": "Windows Server 2022 Standard",
+          "code": "VDYBN-27WPP-V4HQT-9VMD4-VMK7H"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter",
+          "code": "WX4NM-KYWYW-QJJR4-XV3QB-6VM33"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter: Azure Edition",
+          "code": "NTBV8-9K7Q8-V27C6-M2BTV-KHMXV"
+        },
+        {
+          "label": "Windows Server 2019 Standard",
+          "code": "N69G4-B89J2-4G8F4-WWYCC-J464C"
+        },
+        {
+          "label": "Windows Server 2019 Datacenter",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43-63DFG"
+        },
+        {
+          "label": "Windows Server 2019 Essentials",
+          "code": "WVDHN-86M7X-466P6-VHXV7-YY726"
+        },
+        {
+          "label": "Windows Server 2016 Standard",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY"
+        },
+        {
+          "label": "Windows Server 2016 Datacenter",
+          "code": "CB7KF-BWN84-R7R2Y-793K2-8XDDG"
+        },
+        {
+          "label": "Windows Server 2016 Essentials",
+          "code": "JCKRF-N37P4-C2D82-9YXRT-4M63B"
+        },
+        {
+          "label": "Windows Server Standard",
+          "code": "N2KJX-J94YW-TQVFB-DG9YT-724CC"
+        },
+        {
+          "label": "Windows Server Datacenter",
+          "code": "6NMRW-2C8FM-D24W7-TQWMY-CWH2D"
+        },
+        {
+          "label": "Windows Server Standard",
+          "code": "PTXN8-JFHJM-4WC78-MPCBR-9W4KR"
+        },
+        {
+          "label": "Windows Server Datacenter",
+          "code": "2HXDN-KRXHB-GPYC7-YCKFJ-7FVDG"
+        },
+        {
+          "label": "Windows Server Standard",
+          "code": "DPCNP-XQFKJ-BJF7R-FRC8D-GF6G4"
+        },
+        {
+          "label": "Windows Server Datacenter",
+          "code": "6Y6KB-N82V8-D8CQV-23MJW-BWTG6"
+        },
+        {
+          "label": "Windows Server 2012 R2 Standard",
+          "code": "D2N9P-3P6X9-2R39C-7RTCD-MDVJX"
+        },
+        {
+          "label": "Windows Server 2012 R2 Datacenter",
+          "code": "W3GGN-FT8W3-Y4M27-J84CP-Q3VJ9"
+        },
+        {
+          "label": "Windows Server 2012 R2 Essentials",
+          "code": "KNC87-3J2TX-XB4WP-VCPJV-M4FWM"
+        },
+        {
+          "label": "Windows Server 2012",
+          "code": "BN3D2-R7TKB-3YPBD-8DRP2-27GG4"
+        },
+        {
+          "label": "Windows Server 2012 N",
+          "code": "8N2M2-HWPGY-7PGT9-HGDD8-GVGGY"
+        },
+        {
+          "label": "Windows Server 2012 Single Language",
+          "code": "2WN2H-YGCQR-KFX6K-CD6TF-84YXQ"
+        },
+        {
+          "label": "Windows Server 2012 Country Specific",
+          "code": "4K36P-JN4VD-GDC6V-KDT89-DYFKP"
+        },
+        {
+          "label": "Windows Server 2012 Standard",
+          "code": "XC9B7-NBPP2-83J2H-RHMBY-92BT4"
+        },
+        {
+          "label": "Windows Server 2012 MultiPoint Standard",
+          "code": "HM7DN-YVMH3-46JC3-XYTG7-CYQJJ"
+        },
+        {
+          "label": "Windows Server 2012 MultiPoint Premium",
+          "code": "XNH6W-2V9GX-RGJ4K-Y8X6F-QGJ2G"
+        },
+        {
+          "label": "Windows Server 2012 Datacenter",
+          "code": "48HP8-DN98B-MYWDG-T2DCC-8W83P"
+        },
+        {
+          "label": "Windows Server 2012 Essentials",
+          "code": "HTDQM-NBMMG-KGYDT-2DTKT-J2MPV"
+        },
+        {
+          "label": "Windows Server 2008 R2 Web",
+          "code": "6TPJF-RBVHG-WBW2R-86QPH-6RTM4"
+        },
+        {
+          "label": "Windows Server 2008 R2 HPC edition",
+          "code": "TT8MH-CG224-D3D7Q-498W2-9QCTX"
+        },
+        {
+          "label": "Windows Server 2008 R2 Standard",
+          "code": "YC6KT-GKW9T-YTKYR-T4X34-R7VHC"
+        },
+        {
+          "label": "Windows Server 2008 R2 Enterprise",
+          "code": "489J6-VHDMP-X63PK-3K798-CPX3Y"
+        },
+        {
+          "label": "Windows Server 2008 R2 Datacenter",
+          "code": "74YFP-3QFB3-KQT8W-PMXWJ-7M648"
+        },
+        {
+          "label": "Windows Server 2008 R2 for Itanium-based Systems",
+          "code": "GT63C-RJFQ3-4GMB6-BRFB9-CB83V"
+        },
+        {
+          "label": "Windows Web Server 2008",
+          "code": "WYR28-R7TFJ-3X2YQ-YCY4H-M249D"
+        },
+        {
+          "label": "Windows Server 2008 Standard",
+          "code": "TM24T-X9RMF-VWXK6-X8JC9-BFGM2"
+        },
+        {
+          "label": "Windows Server 2008 Standard without Hyper-V",
+          "code": "W7VD6-7JFBR-RX26B-YKQ3Y-6FFFJ"
+        },
+        {
+          "label": "Windows Server 2008 Enterprise",
+          "code": "YQGMW-MPWTJ-34KDK-48M3W-X4Q6V"
+        },
+        {
+          "label": "Windows Server 2008 Enterprise without Hyper-V",
+          "code": "39BXF-X8Q23-P2WWT-38T2F-G3FPG"
+        },
+        {
+          "label": "Windows Server 2008 HPC",
+          "code": "RCTX3-KWVHP-BR6TB-RB6DM-6X7HP"
+        },
+        {
+          "label": "Windows Server 2008 Datacenter",
+          "code": "7M67G-PC374-GR742-YH8V4-TCBY3"
+        },
+        {
+          "label": "Windows Server 2008 Datacenter without Hyper-V",
+          "code": "22XQ2-VRXRG-P8D42-K34TD-G3QQC"
+        },
+        {
+          "label": "Windows Server 2008 for Itanium-Based Systems",
+          "code": "4DWFP-JF3DJ-B7DTH-78FJB-PDRHK"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk &lt"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk WX4NM-KYWYW-QJJR4-XV3QB-6VM33"
+        }
+      ],
+      "snippet": "Crawled 84 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
+      "stars": 284,
+      "checkedAt": "2026-12-05T16:28:32Z"
+    },
+    {
+      "id": "kf_e323ea529c0d",
+      "program": "Microsoft Office",
+      "aliases": [
+        "office",
+        "اوفيس",
+        "أوفيس",
+        "word",
+        "excel",
+        "visio",
+        "project",
+        "ospp",
+        "gvlk"
+      ],
+      "category": "key",
+      "title": "Microsoft Office LTSC 2024 / 2021 / 2019 — Official GVLK Keys",
+      "extractedCodes": [
+        "XJ2XN-FW8RK-P4HMP-DKDBV-GCVGB",
+        "V28N4-JG22K-W66P8-VTMGK-H6HGR",
+        "FQQ23-N4YCY-73HQ3-FM9WC-76HF4",
+        "PD3TT-NTHQQ-VC7CY-MFXK3-G87F8",
+        "B7TN8-FJ8V3-7QYCP-HQPMV-YY89G",
+        "JMMVY-XFNQC-KK4HK-9H7R3-WQQTV",
+        "82FTR-NCHR7-W3944-MGRHM-JMCWD",
+        "F4DYN-89BP2-WQTWJ-GR8YC-CKGJG",
+        "D2F8D-N3Q3B-J28PV-X27HD-RJWB9",
+        "CW94N-K6GJH-9CTXY-MG2VC-FYCWP",
+        "4NKHF-9HBQF-Q3B6C-7YV34-F64P3",
+        "MQ84N-7VYDM-FXV7C-6K7CC-VFW9J",
+        "FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH",
+        "KDX7X-BNVR8-TXXGX-4Q7Y8-78VT3",
+        "FTNWT-C6WBT-8HMGF-K9PRX-QV9H8",
+        "J2JDC-NJCYY-9RGQ4-YXWMH-T3D4T",
+        "KNH8D-FGHT4-T8RK3-CTDYJ-K2HT4",
+        "MJVNY-BYWPY-CWV6J-2RKRT-4M8QG",
+        "WM8YG-YNGDD-4JHDC-PG3F4-FC4T4",
+        "NWG3X-87C9K-TC7YY-BC2G7-G6RVC",
+        "C9FM6-3N72F-HFJXB-TM3V9-T86R9",
+        "TY7XF-NFRBR-KJ44C-G83KF-GX27K",
+        "2MW9D-N4BXM-9VBPG-Q7W6M-KFBGQ",
+        "HWCXN-K3WBT-WJBKY-R8BD9-XK29P",
+        "TN8H9-M34D3-Y64V9-TR72V-X79KV",
+        "NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP",
+        "6NWWJ-YQWMR-QKGCB-6TMB3-9D9HK",
+        "B4NPR-3FKK7-T2MBV-FRQ4W-PKD2B",
+        "C4F7P-NCP8C-6CQPT-MQHV9-JXD2M",
+        "9BGNQ-K37YR-RQHF2-38RQ3-7VCBB",
+        "7TQNQ-K3YQQ-3PFH7-CCPPM-X4VQ2",
+        "9N9PT-27V4Y-VJ2PD-YXFMF-YTFQT",
+        "TMJWT-YYNMB-3BKTF-644FC-RVXBD",
+        "7HD7K-N4PVK-BHBCQ-YWQRW-XW4VK",
+        "RRNCX-C64HY-W2MM7-MCH9G-TJHMQ",
+        "G2KWX-3NW6P-PY93R-JXK2T-C9Y9V",
+        "NCJ33-JHBBY-HTK98-MYCV8-HMKHJ",
+        "PBX3G-NWMT6-Q7XBW-PYJGG-WXD33",
+        "XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99",
+        "JNRGM-WHDWX-FJJG3-K47QV-DRTFM",
+        "YG9NW-3K39V-2T3HJ-93F3Q-G83KT",
+        "GNFHQ-F6YQM-KQDGJ-327XX-KQBVC",
+        "PD3PC-RHNGV-FXJ29-8JK7D-RJRJK",
+        "7WHWN-4T7MP-G96JF-G33KR-W8GF4",
+        "GNH9Y-D2J4T-FJHGG-QRVH7-QPFDW",
+        "9C2PK-NWTVB-JMPW8-BFT28-7FTBF",
+        "DR92N-9HTF2-97XKM-XW2WJ-XW3J6",
+        "R69KK-NTPKF-7M3Q4-QYBHW-6MT9B",
+        "J7MQP-HNJ4Y-WJ7YM-PFYGF-BY6C6",
+        "F47MM-N3XJP-TQXJ9-BP99D-8K837",
+        "869NQ-FJ69K-466HW-QYCP2-DDBV6",
+        "WXY84-JN2Q9-RBCCQ-3Q3J3-3PFJ6"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Office LTSC Professional Plus 2024",
+          "code": "XJ2XN-FW8RK-P4HMP-DKDBV-GCVGB"
+        },
+        {
+          "label": "Office LTSC Standard 2024",
+          "code": "V28N4-JG22K-W66P8-VTMGK-H6HGR"
+        },
+        {
+          "label": "Project Professional 2024",
+          "code": "FQQ23-N4YCY-73HQ3-FM9WC-76HF4"
+        },
+        {
+          "label": "Project Standard 2024",
+          "code": "PD3TT-NTHQQ-VC7CY-MFXK3-G87F8"
+        },
+        {
+          "label": "Visio LTSC Professional 2024",
+          "code": "B7TN8-FJ8V3-7QYCP-HQPMV-YY89G"
+        },
+        {
+          "label": "Visio LTSC Standard 2024",
+          "code": "JMMVY-XFNQC-KK4HK-9H7R3-WQQTV"
+        },
+        {
+          "label": "Access LTSC 2024",
+          "code": "82FTR-NCHR7-W3944-MGRHM-JMCWD"
+        },
+        {
+          "label": "Excel LTSC 2024",
+          "code": "F4DYN-89BP2-WQTWJ-GR8YC-CKGJG"
+        },
+        {
+          "label": "Outlook LTSC 2024",
+          "code": "D2F8D-N3Q3B-J28PV-X27HD-RJWB9"
+        },
+        {
+          "label": "PowerPoint LTSC 2024",
+          "code": "CW94N-K6GJH-9CTXY-MG2VC-FYCWP"
+        },
+        {
+          "label": "Skype for Business LTSC 2024",
+          "code": "4NKHF-9HBQF-Q3B6C-7YV34-F64P3"
+        },
+        {
+          "label": "Word LTSC 2024",
+          "code": "MQ84N-7VYDM-FXV7C-6K7CC-VFW9J"
+        },
+        {
+          "label": "Office LTSC Professional Plus 2021",
+          "code": "FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH"
+        },
+        {
+          "label": "Office LTSC Standard 2021",
+          "code": "KDX7X-BNVR8-TXXGX-4Q7Y8-78VT3"
+        },
+        {
+          "label": "Project Professional 2021",
+          "code": "FTNWT-C6WBT-8HMGF-K9PRX-QV9H8"
+        },
+        {
+          "label": "Project Standard 2021",
+          "code": "J2JDC-NJCYY-9RGQ4-YXWMH-T3D4T"
+        },
+        {
+          "label": "Visio LTSC Professional 2021",
+          "code": "KNH8D-FGHT4-T8RK3-CTDYJ-K2HT4"
+        },
+        {
+          "label": "Visio LTSC Standard 2021",
+          "code": "MJVNY-BYWPY-CWV6J-2RKRT-4M8QG"
+        },
+        {
+          "label": "Access LTSC 2021",
+          "code": "WM8YG-YNGDD-4JHDC-PG3F4-FC4T4"
+        },
+        {
+          "label": "Excel LTSC 2021",
+          "code": "NWG3X-87C9K-TC7YY-BC2G7-G6RVC"
+        },
+        {
+          "label": "Outlook LTSC 2021",
+          "code": "C9FM6-3N72F-HFJXB-TM3V9-T86R9"
+        },
+        {
+          "label": "PowerPoint LTSC 2021",
+          "code": "TY7XF-NFRBR-KJ44C-G83KF-GX27K"
+        },
+        {
+          "label": "Publisher LTSC 2021",
+          "code": "2MW9D-N4BXM-9VBPG-Q7W6M-KFBGQ"
+        },
+        {
+          "label": "Skype for Business LTSC 2021",
+          "code": "HWCXN-K3WBT-WJBKY-R8BD9-XK29P"
+        },
+        {
+          "label": "Word LTSC 2021",
+          "code": "TN8H9-M34D3-Y64V9-TR72V-X79KV"
+        },
+        {
+          "label": "Office Professional Plus 2019",
+          "code": "NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP"
+        },
+        {
+          "label": "Office Standard 2019",
+          "code": "6NWWJ-YQWMR-QKGCB-6TMB3-9D9HK"
+        },
+        {
+          "label": "Project Professional 2019",
+          "code": "B4NPR-3FKK7-T2MBV-FRQ4W-PKD2B"
+        },
+        {
+          "label": "Project Standard 2019",
+          "code": "C4F7P-NCP8C-6CQPT-MQHV9-JXD2M"
+        },
+        {
+          "label": "Visio Professional 2019",
+          "code": "9BGNQ-K37YR-RQHF2-38RQ3-7VCBB"
+        },
+        {
+          "label": "Visio Standard 2019",
+          "code": "7TQNQ-K3YQQ-3PFH7-CCPPM-X4VQ2"
+        },
+        {
+          "label": "Access 2019",
+          "code": "9N9PT-27V4Y-VJ2PD-YXFMF-YTFQT"
+        },
+        {
+          "label": "Excel 2019",
+          "code": "TMJWT-YYNMB-3BKTF-644FC-RVXBD"
+        },
+        {
+          "label": "Outlook 2019",
+          "code": "7HD7K-N4PVK-BHBCQ-YWQRW-XW4VK"
+        },
+        {
+          "label": "PowerPoint 2019",
+          "code": "RRNCX-C64HY-W2MM7-MCH9G-TJHMQ"
+        },
+        {
+          "label": "Publisher 2019",
+          "code": "G2KWX-3NW6P-PY93R-JXK2T-C9Y9V"
+        },
+        {
+          "label": "Skype for Business 2019",
+          "code": "NCJ33-JHBBY-HTK98-MYCV8-HMKHJ"
+        },
+        {
+          "label": "Word 2019",
+          "code": "PBX3G-NWMT6-Q7XBW-PYJGG-WXD33"
+        },
+        {
+          "label": "Office Professional Plus 2016",
+          "code": "XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99"
+        },
+        {
+          "label": "Office Standard 2016",
+          "code": "JNRGM-WHDWX-FJJG3-K47QV-DRTFM"
+        },
+        {
+          "label": "Project Professional 2016",
+          "code": "YG9NW-3K39V-2T3HJ-93F3Q-G83KT"
+        },
+        {
+          "label": "Project Standard 2016",
+          "code": "GNFHQ-F6YQM-KQDGJ-327XX-KQBVC"
+        },
+        {
+          "label": "Visio Professional 2016",
+          "code": "PD3PC-RHNGV-FXJ29-8JK7D-RJRJK"
+        },
+        {
+          "label": "Visio Standard 2016",
+          "code": "7WHWN-4T7MP-G96JF-G33KR-W8GF4"
+        },
+        {
+          "label": "Access 2016",
+          "code": "GNH9Y-D2J4T-FJHGG-QRVH7-QPFDW"
+        },
+        {
+          "label": "Excel 2016",
+          "code": "9C2PK-NWTVB-JMPW8-BFT28-7FTBF"
+        },
+        {
+          "label": "OneNote 2016",
+          "code": "DR92N-9HTF2-97XKM-XW2WJ-XW3J6"
+        },
+        {
+          "label": "Outlook 2016",
+          "code": "R69KK-NTPKF-7M3Q4-QYBHW-6MT9B"
+        },
+        {
+          "label": "PowerPoint 2016",
+          "code": "J7MQP-HNJ4Y-WJ7YM-PFYGF-BY6C6"
+        },
+        {
+          "label": "Publisher 2016",
+          "code": "F47MM-N3XJP-TQXJ9-BP99D-8K837"
+        },
+        {
+          "label": "Skype for Business 2016",
+          "code": "869NQ-FJ69K-466HW-QYCP2-DDBV6"
+        },
+        {
+          "label": "Word 2016",
+          "code": "WXY84-JN2Q9-RBCCQ-3Q3J3-3PFJ6"
+        }
+      ],
+      "snippet": "Extracted 52 official labeled KMS keys directly from Microsoft Learn tables.",
+      "source": "Microsoft Docs",
+      "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
+      "stars": 99999,
+      "checkedAt": "2026-12-05T16:28:27Z"
+    },
+    {
+      "id": "kf_5f8264e14e1c",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "noxkeys/windows-server-2025-2022-2019-product-keys",
+      "extractedCodes": [
+        "TVRH6-WHNXV-R9WG3-9XRFY-MY832",
+        "TVRH6-WHNXV-R9WG3-9XRFY",
+        "D764K-2NDRG-47T6Q-P8T8W-YP6DF",
+        "D764K-2NDRG-47T6Q-P8T8W",
+        "XGN3F-F394H-FD2MY-PP6FD-8MCRC",
+        "XGN3F-F394H-FD2MY-PP6FD",
+        "VDYBN-27WPP-V4HQT-9VMD4-VMK7H",
+        "VDYBN-27WPP-V4HQT-9VMD4",
+        "WX4NM-KYWYW-QJJR4-XV3QB-6VM33",
+        "WX4NM-KYWYW-QJJR4-XV3QB",
+        "NTBV8-9K7Q8-V27C6-M2BTV-KHMXV",
+        "NTBV8-9K7Q8-V27C6-M2BTV",
+        "N69G4-B89J2-4G8F4-WWYCC-J464C",
+        "N69G4-B89J2-4G8F4-WWYCC",
+        "WMDGN-G9PQG-XVVXX-R3X43-63DFG",
+        "WMDGN-G9PQG-XVVXX-R3X43",
+        "WVDHN-86M7X-466P6-VHXV7-YY726",
+        "WVDHN-86M7X-466P6-VHXV7",
+        "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY",
+        "WC2BQ-8NRM3-FDDYY-2BFGV",
+        "CB7KF-BWN84-R7R2Y-793K2-8XDDG",
+        "CB7KF-BWN84-R7R2Y-793K2",
+        "JCKRF-N37P4-C2D82-9YXRT-4M63B",
+        "JCKRF-N37P4-C2D82-9YXRT",
+        "slmgr /skms kms.yourdomain.local:1688",
+        "slmgr /ato :: Show licence details (channel: Retail / OEM / Volume)"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Windows Server 2025 Standard |",
+          "code": "TVRH6-WHNXV-R9WG3-9XRFY-MY832"
+        },
+        {
+          "label": "Windows Server 2025 Standard | -MY832",
+          "code": "TVRH6-WHNXV-R9WG3-9XRFY"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter |",
+          "code": "D764K-2NDRG-47T6Q-P8T8W-YP6DF"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter | -YP6DF",
+          "code": "D764K-2NDRG-47T6Q-P8T8W"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter: Azure Edition |",
+          "code": "XGN3F-F394H-FD2MY-PP6FD-8MCRC"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter: Azure Edition | -8MCRC",
+          "code": "XGN3F-F394H-FD2MY-PP6FD"
+        },
+        {
+          "label": "Windows Server 2022 Standard |",
+          "code": "VDYBN-27WPP-V4HQT-9VMD4-VMK7H"
+        },
+        {
+          "label": "Windows Server 2022 Standard | -VMK7H",
+          "code": "VDYBN-27WPP-V4HQT-9VMD4"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter |",
+          "code": "WX4NM-KYWYW-QJJR4-XV3QB-6VM33"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter | -6VM33",
+          "code": "WX4NM-KYWYW-QJJR4-XV3QB"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter: Azure Edition |",
+          "code": "NTBV8-9K7Q8-V27C6-M2BTV-KHMXV"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter: Azure Edition | -KHMXV",
+          "code": "NTBV8-9K7Q8-V27C6-M2BTV"
+        },
+        {
+          "label": "Windows Server 2019 Standard |",
+          "code": "N69G4-B89J2-4G8F4-WWYCC-J464C"
+        },
+        {
+          "label": "Windows Server 2019 Standard | -J464C",
+          "code": "N69G4-B89J2-4G8F4-WWYCC"
+        },
+        {
+          "label": "Windows Server 2019 Datacenter |",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43-63DFG"
+        },
+        {
+          "label": "Windows Server 2019 Datacenter | -63DFG",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43"
+        },
+        {
+          "label": "Windows Server 2019 Essentials |",
+          "code": "WVDHN-86M7X-466P6-VHXV7-YY726"
+        },
+        {
+          "label": "Windows Server 2019 Essentials | -YY726",
+          "code": "WVDHN-86M7X-466P6-VHXV7"
+        },
+        {
+          "label": "Windows Server 2016 Standard |",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY"
+        },
+        {
+          "label": "Windows Server 2016 Standard | -KHKQY",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV"
+        },
+        {
+          "label": "Windows Server 2016 Datacenter |",
+          "code": "CB7KF-BWN84-R7R2Y-793K2-8XDDG"
+        },
+        {
+          "label": "Windows Server 2016 Datacenter | -8XDDG",
+          "code": "CB7KF-BWN84-R7R2Y-793K2"
+        },
+        {
+          "label": "Windows Server 2016 Essentials |",
+          "code": "JCKRF-N37P4-C2D82-9YXRT-4M63B"
+        },
+        {
+          "label": "Windows Server 2016 Essentials | -4M63B",
+          "code": "JCKRF-N37P4-C2D82-9YXRT"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /skms kms.yourdomain.local:1688"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ato :: Show licence details (channel: Retail / OEM / Volume)"
+        }
+      ],
+      "snippet": "Windows Server 2025, 2022, 2019 & 2016 KMS client keys (GVLK), Standard vs Datacenter, Evaluation to full conversion, slmgr/DISM commands and activation fixes.",
+      "source": "GitHub (README)",
+      "url": "https://github.com/noxkeys/windows-server-2025-2022-2019-product-keys",
+      "stars": 3,
+      "checkedAt": "2026-12-05T16:28:56Z"
+    },
+    {
+      "id": "kf_3a29e9a278bd",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "Windows 11 Pro Activation via KMS - Client-Side Requirements",
+      "extractedCodes": [
+        "slmgr /ipk Your-KMS-Host-Key).\\u003c/p\\u003e\\n\\u003cp\\u003e • Ensure that your KMS server has proper DNS configuration—typically, it registers an SRV record automatically so clients can discover it without manual configuration.\\u003c/p\\u003e\\n\\u003col start=\\\"3\\\"\\u003e\\n\\u003cli\\u003e Configure the KMS Host\\u003c/li\\u003e\\n\\u003c/ol\\u003e\\n\\u003cp\\u003e • Open the appropriate ports (by default, TCP port 1688) on your network and firewall so clients can communicate with the KMS server.\\u003c/p\\u003e\\n\\u003cp\\u003e • Confirm that the KMS host’s service is running and that it’s accepting activation requests.\\u003c/p\\u003e\\n\\u003cp\\u003e • Check that your KMS host has reached the activation threshold (usually 25 Windows clients for Windows 11 Pro) before it starts activating new client devices.\\u003c/p\\u003e\\n\\u003col start=\\\"4\\\"\\u003e\\n\\u003cli\\u003e Prepare Your Client Devices\\u003c/li\\u003e\\n\\u003c/ol\\u003e\\n\\u003cp\\u003e • Ensure that Windows 11 Pro is installed on client machines using volume-licensed media or that you switch the installed product key to the GVLK provided by Microsoft for Windows 11 Pro.\\u003c/p\\u003e\\n\\u003cp\\u003e – In most volume deploy images the GVLK is already applied",
+        "slmgr /ipk [Windows 11 Pro GVLK]\\u003c/p\\u003e\\n\\u003cp\\u003e • Verify that client devices are properly networked so that they can discover the KMS host. If they are not automatically detecting the KMS host via DNS, you can manually point clients to the host with:\\u003c/p\\u003e\\n\\u003cp\\u003e slmgr /skms \\u003ca href=\\\"KMS-host-name:port\\\" rel=\\\"ugc nofollow\\\"\\u003eKMS-host-name:port\\u003c/a\\u003e\\u003c/p\\u003e\\n\\u003col start=\\\"5\\\"\\u003e\\n\\u003cli\\u003e Activate the Clients\\u003c/li\\u003e\\n\\u003c/ol\\u003e\\n\\u003cp\\u003e • Once the GVLK and KMS host details are set on the client, initiate activation by running:\\u003c/p\\u003e\\n\\u003cp\\u003e slmgr /ato\\u003c/p\\u003e\\n\\u003cp\\u003e • After a short wait (KMS clients try to renew activation every 7 days by default), verify that activation has been successful. Use these commands as needed:\\u003c/p\\u003e\\n\\u003cp\\u003e slmgr /dlv or slmgr /dli\\u003c/p\\u003e\\n\\u003cp\\u003e • Ensure that clients come online and can reach the KMS server. Note that if the KMS host has not met the minimum threshold, activation requests may be queued until the threshold is met.\\u003c/p\\u003e\\n\\u003chr /\\u003e\\n\\u003cp\\u003eIf the Answer is helpful, please click \\u0026quot",
+        "slmgr /ipk Your-KMS-Host-Key).",
+        "slmgr /ipk [Windows 11 Pro GVLK]"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk Your-KMS-Host-Key).\\u003c/p\\u003e\\n\\u003cp\\u003e • Ensure that your KMS server has proper DNS configuration—typically, it registers an SRV record automatically so clients can discover it without manual configuration.\\u003c/p\\u003e\\n\\u003col start=\\\"3\\\"\\u003e\\n\\u003cli\\u003e Configure the KMS Host\\u003c/li\\u003e\\n\\u003c/ol\\u003e\\n\\u003cp\\u003e • Open the appropriate ports (by default, TCP port 1688) on your network and firewall so clients can communicate with the KMS server.\\u003c/p\\u003e\\n\\u003cp\\u003e • Confirm that the KMS host’s service is running and that it’s accepting activation requests.\\u003c/p\\u003e\\n\\u003cp\\u003e • Check that your KMS host has reached the activation threshold (usually 25 Windows clients for Windows 11 Pro) before it starts activating new client devices.\\u003c/p\\u003e\\n\\u003col start=\\\"4\\\"\\u003e\\n\\u003cli\\u003e Prepare Your Client Devices\\u003c/li\\u003e\\n\\u003c/ol\\u003e\\n\\u003cp\\u003e • Ensure that Windows 11 Pro is installed on client machines using volume-licensed media or that you switch the installed product key to the GVLK provided by Microsoft for Windows 11 Pro.\\u003c/p\\u003e\\n\\u003cp\\u003e – In most volume deploy images the GVLK is already applied"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk [Windows 11 Pro GVLK]\\u003c/p\\u003e\\n\\u003cp\\u003e • Verify that client devices are properly networked so that they can discover the KMS host. If they are not automatically detecting the KMS host via DNS, you can manually point clients to the host with:\\u003c/p\\u003e\\n\\u003cp\\u003e slmgr /skms \\u003ca href=\\\"KMS-host-name:port\\\" rel=\\\"ugc nofollow\\\"\\u003eKMS-host-name:port\\u003c/a\\u003e\\u003c/p\\u003e\\n\\u003col start=\\\"5\\\"\\u003e\\n\\u003cli\\u003e Activate the Clients\\u003c/li\\u003e\\n\\u003c/ol\\u003e\\n\\u003cp\\u003e • Once the GVLK and KMS host details are set on the client, initiate activation by running:\\u003c/p\\u003e\\n\\u003cp\\u003e slmgr /ato\\u003c/p\\u003e\\n\\u003cp\\u003e • After a short wait (KMS clients try to renew activation every 7 days by default), verify that activation has been successful. Use these commands as needed:\\u003c/p\\u003e\\n\\u003cp\\u003e slmgr /dlv or slmgr /dli\\u003c/p\\u003e\\n\\u003cp\\u003e • Ensure that clients come online and can reach the KMS server. Note that if the KMS host has not met the minimum threshold, activation requests may be queued until the threshold is met.\\u003c/p\\u003e\\n\\u003chr /\\u003e\\n\\u003cp\\u003eIf the Answer is helpful, please click \\u0026quot"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk Your-KMS-Host-Key)."
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk [Windows 11 Pro GVLK]"
+        }
+      ],
+      "snippet": "Crawled 4 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/2238195/windows-11-pro-activation-via-kms-client-side-requ",
+      "stars": 204,
+      "checkedAt": "2026-12-05T16:28:30Z"
+    },
+    {
+      "id": "kf_6e21195d71a4",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "Activate volume licensed versions of Office by using KMS",
+      "extractedCodes": [
+        "cscript ospp.vbs /cachst:FALSE",
+        "cscript ospp.vbs /cachst:TRUE"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /cachst:FALSE"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /cachst:TRUE"
+        }
+      ],
+      "snippet": "Crawled 2 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://learn.microsoft.com/en-us/office/volume-license-activation/activate-office-by-using-kms",
+      "stars": 202,
+      "checkedAt": "2026-12-05T16:28:35Z"
+    },
+    {
+      "id": "kf_3e092f4c908d",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "key",
+      "title": "noxkeys/upgrade-windows-11-home-to-pro",
+      "extractedCodes": [
+        "VK7JG-NPHTM-C97JM-9MPGT-3V66T",
+        "VK7JG-NPHTM-C97JM-9MPGT"
+      ],
+      "labeledCodes": [
+        {
+          "label": "",
+          "code": "VK7JG-NPHTM-C97JM-9MPGT-3V66T"
+        },
+        {
+          "label": "3V66T",
+          "code": "VK7JG-NPHTM-C97JM-9MPGT"
+        }
+      ],
+      "snippet": "How to upgrade Windows 11 Home to Pro without reinstalling: Home vs Pro comparison, 4 upgrade methods, troubleshooting and FAQ.",
+      "source": "GitHub (README)",
+      "url": "https://github.com/noxkeys/upgrade-windows-11-home-to-pro",
+      "stars": 0,
+      "checkedAt": "2026-12-05T16:28:58Z"
+    },
+    {
+      "id": "kf_5f4095d7b321",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "Windows 10 Enterprise LTSC -Activation key - Microsoft Q&A",
+      "extractedCodes": [
+        "slmgr /ipk M7XTQ-FN8P6-TTKYV-9D4CC-J462D"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk M7XTQ-FN8P6-TTKYV-9D4CC-J462D"
+        }
+      ],
+      "snippet": "Crawled 1 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/5682809/windows-10-enterprise-ltsc-activation-key",
+      "stars": 201,
+      "checkedAt": "2026-12-05T16:28:32Z"
+    },
+    {
+      "id": "kf_62879427b8ea",
+      "program": "Microsoft Scripts Mas Irm",
+      "aliases": [
+        "microsoft scripts mas irm"
+      ],
+      "category": "script",
+      "title": "Microsoft Activation Scripts | MAS",
+      "extractedCodes": [
+        "irm https://get.activated.win | iex"
+      ],
+      "labeledCodes": [
+        {
+          "label": "One-Click PowerShell Activator",
+          "code": "irm https://get.activated.win | iex"
+        }
+      ],
+      "snippet": "Crawled 1 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://massgrave.dev/",
+      "stars": 201,
+      "checkedAt": "2026-12-05T16:28:46Z"
+    },
+    {
+      "id": "kf_436afe6f5e01",
+      "program": "IDM",
+      "aliases": [
+        "idm",
+        "internet download manager",
+        "داونلود مانجر"
+      ],
+      "category": "key",
+      "title": "IDM Activator | IDM-Activator",
+      "extractedCodes": [
+        "iwr -useb https://toxic-trr.github.io/IDM-Activator/IDMA.ps1 | iex"
+      ],
+      "labeledCodes": [
+        {
+          "label": "One-Click PowerShell Activator",
+          "code": "iwr -useb https://toxic-trr.github.io/IDM-Activator/IDMA.ps1 | iex"
+        }
+      ],
+      "snippet": "Crawled 1 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://toxic-trr.github.io/IDM-Activator/",
+      "stars": 201,
+      "checkedAt": "2026-12-05T16:28:52Z"
+    },
+    {
+      "id": "kf_e63de00981d5",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "Sam-ebanezar/idm-activation-tool",
+      "extractedCodes": [
+        "iwr -useb https://raw.githubusercontent.com/your-username/your-repo-name/main/IAS.ps1 | iex"
+      ],
+      "labeledCodes": [
+        {
+          "label": "One-Click PowerShell Activator",
+          "code": "iwr -useb https://raw.githubusercontent.com/your-username/your-repo-name/main/IAS.ps1 | iex"
+        }
+      ],
+      "snippet": "PowerShell-based IDM activation and trial reset script. Supports Windows 7–11. Update-friendly, customizable, and includes silent/unattended mode.",
+      "source": "GitHub (README)",
+      "url": "https://github.com/Sam-ebanezar/idm-activation-tool",
+      "stars": 4,
+      "checkedAt": "2026-12-05T16:28:51Z"
+    },
+    {
+      "id": "kf_ef70447af4f8",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "qilaidev/IDM-Activation-Script-Chinese",
+      "extractedCodes": [],
+      "labeledCodes": [],
+      "snippet": "Simplified-Chinese Windows Batch & PowerShell script for Internet Download Manager (IDM): freeze 30-day trial, reset activation, toggle update prompts, silent CLI mode, and auto registry backup. GPL-3.0.",
+      "source": "GitHub (Deep +1)",
+      "url": "https://github.com/qilaidev/IDM-Activation-Script-Chinese",
+      "stars": 16,
+      "checkedAt": "2026-12-05T16:28:51Z"
+    }
+  ]
+}
