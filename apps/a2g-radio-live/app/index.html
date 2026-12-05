@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0b1020">
-  <!-- A2G-META: {"appId":"a2g-radio-live","appName":"A2G Radio Live","currentVersion":"1.4.0","appliedPatches":["p001-luxury-i18n-ads-autosync","p002-pro-hub-geo-security","p003-flags-i18n-ad-studio-cinema","p004-hotfix-freeze-and-autoupdate","p005-ads-visibility-and-strips"]} -->
+  <!-- A2G-META: {"appId":"a2g-radio-live","appName":"A2G Radio Live","currentVersion":"1.6.0","appliedPatches":["p001-luxury-i18n-ads-autosync","p002-pro-hub-geo-security","p003-flags-i18n-ad-studio-cinema","p004-hotfix-freeze-and-autoupdate","p005-ads-visibility-and-strips","p006-crisp-fonts-designs-i18n-memory","p007-mobile-clean-cards-admin-export"]} -->
   <title>A2G Radio Live</title>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js" defer></script>
   <style>
@@ -451,6 +451,113 @@ body.a2g-tv-pro .stations-grid.tpl-glass .st-card,body.a2g-tv-pro .st-card,body.
 .p005-vis-status.is-off{color:var(--err);border-color:rgba(239,68,68,.4);}
 .p005-legacy-hide{display:none !important;}
 
+/* P006_CRISP_DESIGNS_CSS_V1 */
+:root{--app-font:'Cairo','Plus Jakarta Sans','Segoe UI',-apple-system,BlinkMacSystemFont,Tahoma,Arial,sans-serif;}
+html,body,button,input,select,textarea{font-family:var(--app-font) !important;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-synthesis:none;}
+.modal-card,.p002-geo-item,.p002-hub-card,.st-card{backface-visibility:hidden;}
+.modal-head{font-weight:700 !important;font-size:15px !important;}
+.p002-hub-ttl,.p002-geo-name,.st-name,.box-title{font-weight:700 !important;}
+.p002-hub-ttl{font-size:13.5px !important;line-height:1.35;}
+.p002-hub-sub,.muted,.p002-geo-cnt{font-weight:500 !important;font-size:11.5px !important;line-height:1.45;}
+.p002-geo-name{font-size:13px !important;line-height:1.3;}
+.p002-geo-item,.p002-hub-card{transform:none !important;}
+@media (hover:hover) and (pointer:fine){.p002-geo-item:hover,.p002-hub-card:hover{transform:none !important;border-color:var(--accent) !important;background:var(--card2) !important;}}
+.p006-flag-xs{width:22px;height:16px;border-radius:4px;object-fit:cover;flex:0 0 auto;border:1px solid rgba(255,255,255,.24);box-shadow:0 1px 4px rgba(0,0,0,.3);background:var(--bg2);}
+.p006-reg-badge{position:relative;width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;font-size:17px;line-height:1;background:linear-gradient(145deg,var(--card2),var(--bg2));border:1px solid var(--border);}
+.p006-reg-cc{position:absolute;bottom:-3px;inset-inline-end:-4px;width:15px;height:11px;border-radius:2px;border:1px solid var(--bg2);object-fit:cover;}
+.p006-iso-pill{display:inline-block;padding:1px 5px;border-radius:5px;background:rgba(148,163,184,.14);border:1px solid var(--border);font-size:10px;font-weight:700;margin-inline-end:4px;color:var(--accent);}
+/* 8 New Curated Luxury Color Themes (Total 18) */
+[data-theme="crystal-ice"]{--bg:#06111d;--bg2:#0b1c2e;--card:#102740;--card2:#173657;--border:rgba(186,230,253,.24);--text:#f0f9ff;--muted:#93c5fd;--accent:#38bdf8;--accent2:#a5f3fc;--glow:rgba(56,189,248,.34);}
+[data-theme="arabesque-gold"]{--bg:#0e0b06;--bg2:#1a140a;--card:#241b0e;--card2:#332613;--border:rgba(245,198,84,.28);--text:#fef3c7;--muted:#d6b97b;--accent:#f59e0b;--accent2:#fde68a;--glow:rgba(245,158,11,.34);}
+[data-theme="aurora-teal"]{--bg:#041214;--bg2:#082024;--card:#0c2e33;--card2:#124047;--border:rgba(94,234,212,.22);--text:#ecfeff;--muted:#99d5d0;--accent:#2dd4bf;--accent2:#38bdf8;--glow:rgba(45,212,191,.32);}
+[data-theme="velvet-rose"]{--bg:#160812;--bg2:#240d1e;--card:#32132a;--card2:#451b3a;--border:rgba(249,168,212,.22);--text:#fdf2f8;--muted:#d8a4c2;--accent:#f472b6;--accent2:#fb7185;--glow:rgba(244,114,182,.32);}
+[data-theme="sapphire-luxe"]{--bg:#050b1c;--bg2:#0a1533;--card:#10204a;--card2:#172d66;--border:rgba(147,197,253,.22);--text:#eff6ff;--muted:#9fb6e0;--accent:#60a5fa;--accent2:#a78bfa;--glow:rgba(96,165,250,.32);}
+[data-theme="desert-amber"]{--bg:#140d08;--bg2:#21160e;--card:#2f1f14;--card2:#402b1b;--border:rgba(251,146,60,.25);--text:#fff7ed;--muted:#d6b092;--accent:#fb923c;--accent2:#facc15;--glow:rgba(251,146,60,.3);}
+[data-theme="carbon-pro"]{--bg:#090a0d;--bg2:#12141a;--card:#191c24;--card2:#232733;--border:rgba(226,232,240,.16);--text:#f8fafc;--muted:#9ca3af;--accent:#22d3ee;--accent2:#e2e8f0;--glow:rgba(34,211,238,.26);}
+[data-theme="pearl-ivory"]{--bg:#f5f3ef;--bg2:#ffffff;--card:#ffffff;--card2:#ebe7df;--border:rgba(30,41,59,.13);--text:#1e293b;--muted:#64748b;--accent:#b45309;--accent2:#0369a1;--glow:rgba(180,83,9,.18);}
+/* 6 Full-App Luxury Design Skins (data-design) */
+[data-design="crystal"] body:not(.a2g-tv-pro){background-image:radial-gradient(circle at 18% 8%,rgba(165,243,252,.18),transparent 42%),radial-gradient(circle at 82% 18%,rgba(56,189,248,.16),transparent 44%),linear-gradient(160deg,var(--bg),var(--bg2));}
+[data-design="crystal"] .st-card,[data-design="crystal"] .modal-card,[data-design="crystal"] .stage-wrap,[data-design="crystal"] .p002-hub-card,[data-design="crystal"] .p002-geo-item{background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.03)) !important;border:1px solid rgba(255,255,255,.26) !important;border-radius:18px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 10px 28px rgba(0,0,0,.28);}
+[data-design="arabesque"] body:not(.a2g-tv-pro){background-image:radial-gradient(circle at 50% 0%,rgba(245,158,11,.15),transparent 48%),repeating-linear-gradient(45deg,rgba(245,158,11,.03) 0px,rgba(245,158,11,.03) 1px,transparent 1px,transparent 18px),repeating-linear-gradient(-45deg,rgba(245,158,11,.03) 0px,rgba(245,158,11,.03) 1px,transparent 1px,transparent 18px);}
+[data-design="arabesque"] .stage-wrap,[data-design="arabesque"] .modal-card,[data-design="arabesque"] .st-card,[data-design="arabesque"] .p002-hub-card{border:1px solid rgba(251,191,36,.38) !important;box-shadow:inset 0 0 0 2px rgba(251,191,36,.08),0 8px 24px rgba(0,0,0,.32);border-radius:16px !important;}
+[data-design="arabesque"] .topbar{border-bottom:2px solid rgba(251,191,36,.35) !important;}
+[data-design="minimal"] .st-card,[data-design="minimal"] .modal-card,[data-design="minimal"] .stage-wrap,[data-design="minimal"] .p002-hub-card,[data-design="minimal"] .p002-geo-item{background:var(--card) !important;box-shadow:none !important;border-radius:10px !important;border:1px solid var(--border) !important;}
+[data-design="neon"] .stage-wrap,[data-design="neon"] .modal-card{border:1px solid var(--accent) !important;box-shadow:0 0 26px var(--glow),inset 0 0 14px var(--glow) !important;}
+[data-design="neon"] .st-card{border:1px solid rgba(56,189,248,.34) !important;box-shadow:0 0 14px rgba(0,0,0,.35);}
+[data-design="velvet"] .st-card,[data-design="velvet"] .modal-card,[data-design="velvet"] .stage-wrap{background:linear-gradient(155deg,var(--card2),var(--bg2)) !important;border:1px solid rgba(251,191,36,.28) !important;border-top:2px solid var(--accent) !important;border-radius:18px !important;}
+/* 3 New Pro Station Card Templates */
+.stations-grid.tpl-crystal .st-card{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.24);}
+.stations-grid.tpl-arabesque .st-card{background:linear-gradient(145deg,var(--card2),var(--bg2));border:1px solid rgba(251,191,36,.42);border-inline-start:4px solid #f59e0b;border-radius:16px;padding:12px;box-shadow:inset 0 0 0 2px rgba(251,191,36,.07);}
+.stations-grid.tpl-vinyl .st-card{flex-direction:column;text-align:center;padding:14px 10px 12px;gap:8px;border-radius:20px;background:radial-gradient(circle at 50% 20%,var(--card2),var(--card));border:1px solid var(--border);}
+.stations-grid.tpl-vinyl .st-logo{width:66px;height:66px;border-radius:50%;border:3px solid var(--accent);padding:2px;background:var(--bg);}
+.stations-grid.tpl-vinyl .st-card.playing .st-logo{animation:p006Spin 7s linear infinite;}
+.stations-grid.tpl-vinyl .st-info{width:100%;}
+.stations-grid.tpl-vinyl .st-meta{justify-content:center;}
+.stations-grid.tpl-vinyl .st-acts{position:absolute;top:8px;inset-inline-end:8px;}
+@keyframes p006Spin{to{transform:rotate(360deg);}}
+/* Design Skin & Font Picker Grids */
+.p006-design-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+@media (max-width:560px){.p006-design-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.p006-design-btn{padding:9px 8px;border-radius:11px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:11.5px;font-weight:700;cursor:pointer;text-align:center;}
+.p006-design-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101c;border-color:transparent;}
+.p006-mem-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:var(--ok);font-size:11px;font-weight:600;}
+
+/* P007_MOBILE_CLEAN_CSS_V1 */
+body:not(.p007-show-tech) .st-card .st-meta .tag.ltr-mono{display:none !important;}
+.st-card{overflow:hidden !important;}
+.st-card .st-info{flex:1 1 0% !important;min-width:0 !important;overflow:hidden !important;}
+.st-card .st-acts{flex:0 0 auto !important;z-index:3 !important;}
+.st-card .ico-btn{width:26px !important;height:26px !important;border-radius:50% !important;background:rgba(8,13,26,.68);border:1px solid var(--border);font-size:13px;line-height:1;}
+[data-theme="light"] .st-card .ico-btn,[data-theme="pearl-ivory"] .st-card .ico-btn{background:rgba(241,245,249,.92);}
+.stations-grid.tpl-broadcast .st-card,.stations-grid.tpl-vinyl .st-card{padding-top:34px !important;}
+.stations-grid.tpl-broadcast .st-acts,.stations-grid.tpl-vinyl .st-acts{position:absolute !important;top:7px !important;inset-inline-end:7px !important;flex-direction:row !important;margin:0 !important;}
+.stage-wrap.fullscreen #vizCanvas{flex:1 1 auto !important;height:auto !important;min-height:200px;}
+@media (max-width:720px){
+  .topbar{flex-wrap:wrap !important;overflow:visible !important;row-gap:6px !important;column-gap:5px !important;padding:7px 8px !important;}
+  .topbar .brand{order:1;margin-inline-end:auto;font-size:13.5px !important;}
+  .topbar .ver-pill{display:none !important;}
+  .topbar .p001-lang-bar{order:2;}
+  .topbar .p001-lang-bar button{padding:4px 6px !important;font-size:10.5px !important;}
+  .topbar #btnFavFilter{order:3;height:30px !important;padding:0 8px !important;}
+  .topbar #btnPinQuick{order:4;height:30px !important;padding:0 8px !important;}
+  .topbar #btnSettings{order:5;height:30px !important;padding:0 9px !important;font-size:11px !important;}
+  .topbar .search-wrap{order:6;flex:1 1 100% !important;min-width:100% !important;}
+  .topbar .search-wrap input{height:33px !important;font-size:12.5px !important;}
+  .topbar #p002BtnCountry{order:7;flex:1 1 30% !important;max-width:none !important;height:31px !important;justify-content:center;font-size:11px !important;padding:0 6px !important;}
+  .topbar #p002BtnRegion{order:8;flex:1 1 30% !important;max-width:none !important;height:31px !important;justify-content:center;font-size:11px !important;padding:0 6px !important;}
+  .topbar #genreSelect{order:9;flex:1 1 30% !important;max-width:none !important;height:31px !important;font-size:11px !important;padding:0 6px !important;}
+  .quick-bar{padding:5px 8px !important;gap:5px !important;}
+  .geo-badge,.live-badge{font-size:10.5px !important;padding:3px 7px !important;}
+  #btnCheckAlive{height:28px !important;padding:0 8px !important;font-size:11px !important;}
+  #deviceTag{display:none !important;}
+  .stage-wrap{margin:8px !important;}
+  .stage-top{position:static !important;flex-direction:column !important;align-items:stretch !important;gap:6px !important;padding:8px 8px 6px !important;background:rgba(8,13,26,.46);border-bottom:1px solid var(--border);}
+  [data-theme="light"] .stage-top,[data-theme="pearl-ivory"] .stage-top{background:rgba(241,245,249,.85);}
+  .now-chip{max-width:100% !important;width:100% !important;padding:5px 8px !important;}
+  .viz-tools{width:100% !important;justify-content:space-between !important;gap:4px !important;}
+  .viz-btn{flex:1 1 auto;text-align:center;padding:0 4px !important;height:27px !important;font-size:10.5px !important;}
+  #vizCanvas{height:138px !important;}
+  .player-dock{padding:6px 8px !important;gap:5px !important;}
+  .p-grp{gap:4px !important;}
+  .p-btn{width:32px !important;height:32px !important;font-size:13px !important;border-radius:9px !important;}
+  .p-btn.play{width:38px !important;height:34px !important;}
+  .vol-range{width:56px !important;}
+  .status-pill{font-size:10px !important;padding:3px 6px !important;}
+  body:not(.p007-mob-1col) .stations-grid:not(.tpl-list){gap:8px !important;}
+  body:not(.p007-mob-1col) .stations-grid:not(.tpl-list) .st-card{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:flex-start !important;text-align:center !important;padding:32px 7px 10px !important;gap:6px !important;min-height:122px;}
+  body:not(.p007-mob-1col) .stations-grid:not(.tpl-list) .st-acts{position:absolute !important;top:6px !important;inset-inline-end:6px !important;flex-direction:row !important;margin:0 !important;}
+  body:not(.p007-mob-1col) .stations-grid:not(.tpl-list) .st-logo{width:46px !important;height:46px !important;border-radius:12px !important;margin:0 auto !important;flex:0 0 auto !important;}
+  body:not(.p007-mob-1col) .stations-grid:not(.tpl-list) .st-info{width:100% !important;flex:1 1 auto !important;display:flex !important;flex-direction:column !important;align-items:center !important;gap:3px !important;}
+  body:not(.p007-mob-1col) .stations-grid:not(.tpl-list) .st-name{width:100% !important;font-size:11.5px !important;line-height:1.3 !important;white-space:normal !important;display:-webkit-box !important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden !important;text-overflow:ellipsis !important;word-break:break-word;margin:0 !important;}
+  body:not(.p007-mob-1col) .stations-grid:not(.tpl-list) .st-meta{width:100% !important;justify-content:center !important;flex-wrap:nowrap !important;overflow:hidden !important;gap:3px !important;margin:0 !important;}
+  body:not(.p007-mob-1col) .stations-grid:not(.tpl-list) .st-meta .tag.local,body:not(.p007-mob-1col) .stations-grid:not(.tpl-list) .st-meta .tag.custom{display:none !important;}
+  body:not(.p007-mob-1col) .stations-grid:not(.tpl-list) .st-meta .tag{background:transparent !important;border:0 !important;padding:0 !important;font-size:10px !important;color:var(--muted) !important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  body:not(.p007-mob-1col) .stations-grid:not(.tpl-list) .a2g-eq{display:none !important;}
+  body.p007-mob-1col .stations-grid .st-card,.stations-grid.tpl-list .st-card{display:flex !important;flex-direction:row !important;align-items:center !important;text-align:start !important;padding:9px 10px !important;gap:10px !important;min-height:auto !important;}
+  body.p007-mob-1col .stations-grid .st-acts,.stations-grid.tpl-list .st-acts{position:static !important;margin-inline-start:4px !important;}
+  body.p007-mob-1col .stations-grid .st-logo,.stations-grid.tpl-list .st-logo{width:44px !important;height:44px !important;margin:0 !important;}
+}
+
 /* @ANCHOR:CSS */
   </style>
 </head>
@@ -467,7 +574,7 @@ body.a2g-tv-pro .stations-grid.tpl-glass .st-card,body.a2g-tv-pro .st-card,body.
     <div class="brand">
       <span class="brand-dot"></span>
       <span data-i18n="appTitle">A2G Radio Live</span>
-      <span id="a2gTopVer" class="ver-pill ltr-mono">v1.4.0</span>
+      <span id="a2gTopVer" class="ver-pill ltr-mono">v1.6.0</span>
     </div>
     <div class="search-wrap">
       <input id="searchInput" type="search" placeholder="ابحث عن محطة، مدينة، دولة، قرآن..." autocomplete="off">
@@ -592,7 +699,7 @@ body.a2g-tv-pro .stations-grid.tpl-glass .st-card,body.a2g-tv-pro .st-card,body.
 
   <footer class="app-footer">
     <span>© A2G Store — Ahmed Salah Mezaal</span>
-    <span class="ltr-mono">ID: <b id="footerDevId">...</b> | <span id="a2gAppVer">v1.4.0</span></span>
+    <span class="ltr-mono">ID: <b id="footerDevId">...</b> | <span id="a2gAppVer">v1.6.0</span></span>
   </footer>
 
   <audio id="audioEl" preload="none" playsinline></audio>
@@ -1157,6 +1264,21 @@ state.p005 = {
   applying: false
 };
 
+/* P006_STATE_V1 */
+state.p006 = {
+  design: cleanStoredStr(safeLSGet('a2g_radio_design')) || 'studio',
+  font: cleanStoredStr(safeLSGet('a2g_radio_font')) || 'cairo',
+  rememberPlace: safeLSGet('a2g_radio_rem_place') !== '0',
+  restoringPlace: false,
+  placeRestored: false,
+  savePrefTimer: null
+};
+
+/* P007_STATE_V1 */
+state.p007 = {
+  showTech: safeLSGet('a2g_radio_show_tech') === '1'
+};
+
 /* @ANCHOR:JS_STATE */
 
       /* --- 3. Core Helpers, Toast, Modals, SVG Fallback --- */
@@ -1164,8 +1286,9 @@ state.p005 = {
       function toast(msg) {
         const b = $('toastBox');
         const el = document.createElement('div');
+        /* P006_TOAST_I18N */
         el.className = 'toast';
-        el.textContent = msg;
+        el.textContent = (typeof p006TranslateToast === 'function' ? p006TranslateToast(msg) : msg);
         b.appendChild(el);
         setTimeout(() => { el.remove(); }, 3200);
       }
@@ -1474,9 +1597,12 @@ state.p005 = {
           if (state.favOnly && !favSet.has(s.id)) return false;
           if (state.onlyWorking && s.alive === false) return false;
           if (genre === 'custom' && !s.custom) return false;
+          /* P006_RELIGIOUS_FILTER */
           if (genre && genre !== 'custom') {
             const hay = (s.tags + ' ' + s.name).toLowerCase();
-            if (!hay.includes(genre)) return false;
+            if (genre === 'quran' || genre === 'religious') {
+              if (!/(quran|koran|islam|islamic|relig|christian|church|gospel|bible|spiritual|nasheed|adhan|catholic|orthodox|faith|mosque|ديني|قرآن|إسلام)/.test(hay)) return false;
+            } else if (!hay.includes(genre)) return false;
           }
           if (cc && cc !== 'ALL' && s.countryCode && s.countryCode.toUpperCase() !== cc.toUpperCase() && !s.custom) return false;
           if (reg && (s.region || '').toLowerCase() !== reg.toLowerCase()) return false;
@@ -3095,7 +3221,7 @@ function p002ShowSettingsSection(secId, pushHist){
   if (secId === 'tabSources') renderAdminCustomList();
   if (secId === 'tabHistory') renderHistoryList();
   if (secId === 'p002TabAds') p001RenderAdsAdminList();
-  if (secId === 'p002TabLook') p002RenderLookControls();
+  /* P006_HOOK_LOOK */ if (secId === 'p002TabLook'){ p002RenderLookControls(); if (typeof p006RenderLookStudio === 'function') p006RenderLookStudio(); }
   if (secId === 'p002TabSecurity') p002RefreshSecurityUI();
   if ($('settingsModal')) $('settingsModal').scrollTop = 0;
   if (pushHist) try { history.pushState({ p002: 'set-sec', sec: secId }, ''); } catch(e){}
@@ -3217,7 +3343,7 @@ async function p002PullAllLive(force){
       if (rc.defaultTpl) p002ApplyTemplate(rc.defaultTpl);
       if (rc.defaultColsD){ state.colsDesktop = Number(rc.defaultColsD) || 4; safeLSSet('a2g_radio_cols_d', String(state.colsDesktop)); document.documentElement.style.setProperty('--grid-cols', state.colsDesktop); }
       if (rc.defaultColsM){ state.colsMobile = Number(rc.defaultColsM) || 2; safeLSSet('a2g_radio_cols_m', String(state.colsMobile)); document.documentElement.style.setProperty('--mob-cols', state.colsMobile); }
-      if (rc.defaultIconStyle) p002ApplyIconStyle(rc.defaultIconStyle);
+      /* P006_HOOK_CLOUD_LOOK */ if (rc.defaultIconStyle) p002ApplyIconStyle(rc.defaultIconStyle); if (rc.defaultDesignSkin && typeof p006ApplyDesign === 'function') p006ApplyDesign(rc.defaultDesignSkin); if (rc.defaultFont && typeof p006ApplyFont === 'function') p006ApplyFont(rc.defaultFont);
     }
   }
   if (adsRemote && typeof adsRemote === 'object' && ((adsRemote.updatedAt || 0) > state.p001.lastAdsUpdatedAt || force)){
@@ -4226,6 +4352,640 @@ function p005Boot(){
   p005ApplyAdsLayout();
 }
 
+/* P006_FEATURES_V1 */
+const P006_DICT = {
+  en: {
+    relCat:'Religious & Spiritual', designBox:'Full Luxury Design Skins (6 Styles)', fontBox:'Ultra-Crisp Font Family (Anti-Pixel)',
+    d_studio:'🎛️ Modern Studio', d_crystal:'💎 Crystal Diamond', d_arabesque:'🕌 Arabic Andalusian', d_minimal:'⬜ Swiss Minimal', d_neon:'⚡ Cyber Neon', d_velvet:'👑 Royal Velvet',
+    f_cairo:'Cairo + Jakarta (Ultra Crisp)', f_tajawal:'Tajawal Clean Pro', f_plex:'IBM Plex Precision', f_system:'System Native Sharp',
+    th_crystal_ice:'Crystal Ice', th_arabesque_gold:'Andalusian Gold', th_aurora_teal:'Aurora Teal', th_velvet_rose:'Velvet Rose', th_sapphire_luxe:'Royal Sapphire', th_desert_amber:'Desert Amber', th_carbon_pro:'Carbon Studio', th_pearl_ivory:'Pearl Ivory',
+    t_crystal:'Crystal', t_arabesque:'Arabesque', t_vinyl:'Vinyl Disc',
+    remPlaceLbl:'Auto-remember my chosen country, region & category on this device (Local + Cloud)',
+    placeRestored:'📍 Restored your saved location & category',
+    placeSaved:'💾 Saved your location for next visit',
+    ttFav:'Favorites', ttPin:'Admin Lock', ttPrev:'Previous', ttPlay:'Play / Pause', ttNext:'Next', ttMute:'Mute', ttCast:'AirPlay / Cast', ttSleep:'Sleep Timer', ttFs:'Fullscreen', ttOpenLink:'Open Link ↗', liveSub:'Live Radio Stream', minShort:'m',
+    noRec:'No stations played yet.', playNow:'▶ Play', noHist:'No snapshots saved yet.', restBtn:'Restore', delBtn:'Delete', pwDevLbl:'Your Device ID:', pwAdmBtn:'Admin Login'
+  },
+  ar: {
+    relCat:'برامج دينية', designBox:'تصاميم الواجهة الفخمة الكاملة (6 تصاميم)', fontBox:'نوع الخط فائق الوضوح (بدون بكسل)',
+    d_studio:'🎛️ ستوديو حديث', d_crystal:'💎 كريستال ماسي', d_arabesque:'🕌 عربي أندلسي فخم', d_minimal:'⬜ سويسري نقي', d_neon:'⚡ سايبر نيون', d_velvet:'👑 مخملي ملكي',
+    f_cairo:'Cairo + Jakarta (فائق الوضوح)', f_tajawal:'Tajawal نظيف', f_plex:'IBM Plex هندسي', f_system:'خط النظام الحاد',
+    th_crystal_ice:'كريستال ثلجي', th_arabesque_gold:'ذهبي أندلسي', th_aurora_teal:'شفق قطبي', th_velvet_rose:'مخملي وردي', th_sapphire_luxe:'ياقوت أزرق', th_desert_amber:'عنبر صحراوي', th_carbon_pro:'كاربون احترافي', th_pearl_ivory:'لؤلؤي نهاري',
+    t_crystal:'كريستال', t_arabesque:'عربي فخم', t_vinyl:'أسطوانة استوديو',
+    remPlaceLbl:'حفظ الدولة والمنطقة والقسم تلقائياً لهذا الجهاز (محلي + سحابي)',
+    placeRestored:'📍 تم فتح دولتك ومنطقتك المحفوظة تلقائياً',
+    placeSaved:'💾 تم حفظ موقعك للزيارة القادمة',
+    ttFav:'المفضلة', ttPin:'الإدارة', ttPrev:'السابق', ttPlay:'تشغيل / إيقاف', ttNext:'التالي', ttMute:'كتم', ttCast:'AirPlay / البث الخارجي', ttSleep:'مؤقت النوم', ttFs:'ملء الشاشة', ttOpenLink:'افتح الرابط ↗', liveSub:'بث راديو مباشر', minShort:'د',
+    noRec:'لم تستمع لمحطات بعد.', playNow:'▶ تشغيل', noHist:'لا توجد نسخ احتياطية مسجلة بعد.', restBtn:'استعادة', delBtn:'حذف', pwDevLbl:'معرّف جهازك:', pwAdmBtn:'دخول الإدارة'
+  },
+  de: {
+    relCat:'Religiös & Spirituell', designBox:'Komplette Luxus-Designs (6 Stile)', fontBox:'Gestochen scharfe Schriftart (Kein Pixeln)',
+    d_studio:'🎛️ Modernes Studio', d_crystal:'💎 Kristall Diamant', d_arabesque:'🕌 Arabisch Andalusisch', d_minimal:'⬜ Schweizer Minimal', d_neon:'⚡ Cyber Neon', d_velvet:'👑 Königlicher Samt',
+    f_cairo:'Cairo + Jakarta (Ultra Scharf)', f_tajawal:'Tajawal Klar', f_plex:'IBM Plex Präzision', f_system:'System-Schrift Scharf',
+    th_crystal_ice:'Kristall-Eis', th_arabesque_gold:'Andalusisch Gold', th_aurora_teal:'Nordlicht Türkis', th_velvet_rose:'Samt-Rosa', th_sapphire_luxe:'Königssaphir', th_desert_amber:'Wüsten-Bernstein', th_carbon_pro:'Carbon Studio', th_pearl_ivory:'Perlen-Elfenbein',
+    t_crystal:'Kristall', t_arabesque:'Arabesque', t_vinyl:'Vinyl-Disc',
+    remPlaceLbl:'Ausgewähltes Land, Region & Kategorie automatisch merken (Lokal + Cloud)',
+    placeRestored:'📍 Gespeichertes Land & Region wiederhergestellt',
+    placeSaved:'💾 Standort für den nächsten Besuch gespeichert',
+    ttFav:'Favoriten', ttPin:'Admin-Sperre', ttPrev:'Zurück', ttPlay:'Abspielen / Pause', ttNext:'Weiter', ttMute:'Stumm', ttCast:'AirPlay / Casting', ttSleep:'Sleep-Timer', ttFs:'Vollbild', ttOpenLink:'Link öffnen ↗', liveSub:'Live-Radiostream', minShort:'Min.',
+    noRec:'Noch keine Sender gehört.', playNow:'▶ Abspielen', noHist:'Noch keine Sicherungen.', restBtn:'Wiederherstellen', delBtn:'Löschen', pwDevLbl:'Ihre Geräte-ID:', pwAdmBtn:'Admin-Login'
+  }
+};
+function p006T(k){ const d = P006_DICT[state.lang] || P006_DICT.en; return d[k] || P006_DICT.en[k] || k; }
+
+/* 1. Toast & Legacy Arabic String Auto-Translator (Zero Language Leakage) */
+const P006_TOAST_MAP = [
+  ['أُضيفت للمفضلة ★', 'Added to Favorites ★', 'Zu Favoriten hinzugefügt ★'],
+  ['أُزيلت من المفضلة', 'Removed from Favorites', 'Aus Favoriten entfernt'],
+  ['لا توجد أجهزة بث قريبة', 'No cast devices found nearby', 'Keine Streaming-Geräte in der Nähe'],
+  ['البث الخارجي متاح عبر Safari AirPlay أو Chrome Cast', 'Casting available via Safari AirPlay or Chrome Cast', 'Casting über Safari AirPlay oder Chrome Cast verfügbar'],
+  ['انتهى مؤقت النوم — تم إيقاف الراديو', 'Sleep timer ended — radio stopped', 'Sleep-Timer beendet — Radio gestoppt'],
+  ['تم فتح لوحة الإدارة ✓', 'Admin mode unlocked ✓', 'Admin-Modus entsperrt ✓'],
+  ['تم فتح وضع المعاينة', 'Preview mode active', 'Vorschaumodus aktiv'],
+  ['الرمز غير صحيح', 'Incorrect PIN', 'Falsche PIN'],
+  ['تم قفل وضع الإدارة', 'Admin mode locked', 'Admin-Modus gesperrt'],
+  ['تم نسخ معرّف الجهاز', 'Device ID copied', 'Geräte-ID kopiert'],
+  ['☁️ تم الرفع السحابي التلقائي بنجاح', '☁️ Synced to cloud successfully', '☁️ Erfolgreich in der Cloud gespeichert'],
+  ['تعذر الرفع السحابي — تم الحفظ محلياً', 'Cloud sync failed — saved locally', 'Cloud-Sync fehlgeschlagen — lokal gespeichert'],
+  ['أدخل كود التفعيل أولاً', 'Enter activation code first', 'Bitte Aktivierungscode eingeben'],
+  ['الكود غير صالح أو منتهي', 'Invalid or expired code', 'Ungültiger oder abgelaufener Code'],
+  ['تم بلوغ الحد الأقصى للأجهزة لهذا الكود', 'Device limit reached for this code', 'Gerätelimit für diesen Code erreicht'],
+  ['تم تفعيل الجهاز بنجاح ✓', 'Device activated successfully ✓', 'Gerät erfolgreich aktiviert ✓'],
+  ['تم حفظ نقطة الأمان', 'Safety snapshot saved', 'Sicherungspunkt gespeichert'],
+  ['لا يوجد سجل للتراجع', 'No history available to undo', 'Kein Verlauf zum Rückgängigmachen'],
+  ['تم التراجع لآخر نسخة', 'Reverted to previous snapshot', 'Auf vorherige Version zurückgesetzt'],
+  ['تمت استعادة النسخة بنجاح', 'Snapshot restored successfully', 'Sicherung erfolgreich wiederhergestellt'],
+  ['تم تصدير نسخة Offline HTML نظيفة', 'Clean Offline HTML exported', 'Sauberes Offline-HTML exportiert'],
+  ['تم تحديث البيانات من السحابة ☁️', 'Cloud data refreshed ☁️', 'Cloud-Daten aktualisiert ☁️'],
+  ['تم نشر الإعدادات السحابية بنجاح ☁️', 'Cloud settings published ☁️', 'Cloud-Einstellungen veröffentlicht ☁️'],
+  ['تعذر الحفظ على السحابة', 'Failed to save to cloud', 'Speichern in der Cloud fehlgeschlagen'],
+  ['أدخل اسم المحطة ورابط البث الصحيح', 'Enter station name and valid stream URL', 'Sendername und gültige Stream-URL eingeben'],
+  ['أدخل رابط مصدر صحيح', 'Enter a valid source URL', 'Gültige Quellen-URL eingeben'],
+  ['جاري سحب المصادر أونلاين...', 'Fetching online sources...', 'Online-Quellen werden abgerufen...'],
+  ['لم يتم العثور على روابط بث صالحة في الرابط', 'No valid stream links found', 'Keine gültigen Stream-Links gefunden'],
+  ['لا توجد روابط صالحة في النص', 'No valid links found in text', 'Keine gültigen Links im Text'],
+  ['أدخل بريداً إلكترونياً صحيحاً', 'Enter a valid email address', 'Gültige E-Mail-Adresse eingeben'],
+  ['أدخل بريدك الإلكتروني أولاً', 'Enter your email address first', 'E-Mail-Adresse zuerst eingeben'],
+  ['تم حفظ مفضلتك في حسابك السحابي ☁️', 'Favorites saved to your cloud account ☁️', 'Favoriten im Cloud-Konto gespeichert ☁️'],
+  ['لم يتم العثور على حساب بهذا البريد', 'No account found for this email', 'Kein Konto für diese E-Mail gefunden'],
+  ['احفظ حسابك السحابي أولاً', 'Save your cloud account first', 'Speichern Sie zuerst Ihr Cloud-Konto'],
+  ['تم نسخ رابط المشاركة للمشاهدة فقط', 'View-only share link copied', 'Nur-Ansicht-Link kopiert'],
+  ['تم استيراد النسخة الاحتياطية ✓', 'Backup imported ✓', 'Backup importiert ✓'],
+  ['ملف JSON غير صالح', 'Invalid JSON file', 'Ungültige JSON-Datei']
+];
+function p006TranslateToast(msg){
+  const s = String(msg || '');
+  if (state.lang === 'ar') return s;
+  const idx = state.lang === 'de' ? 2 : 1;
+  for (const row of P006_TOAST_MAP){ if (s === row[0]) return row[idx]; }
+  let m;
+  if ((m = s.match(/^جاري فحص صلاحية أول (\d+)/))) return state.lang === 'de' ? ('Prüfe erste ' + m[1] + ' Sender...') : ('Checking first ' + m[1] + ' stations...');
+  if ((m = s.match(/^اكتمل الفحص: (\d+) \/ (\d+)/))) return state.lang === 'de' ? ('Prüfung fertig: ' + m[1] + ' / ' + m[2] + ' aktiv') : ('Check complete: ' + m[1] + ' / ' + m[2] + ' working');
+  if ((m = s.match(/^مؤقت النوم: (\d+)/))) return state.lang === 'de' ? ('Sleep-Timer: ' + m[1] + ' Min.') : ('Sleep timer: ' + m[1] + ' min');
+  if ((m = s.match(/^تم سحب (\d+)/))) return state.lang === 'de' ? (m[1] + ' Sender abgerufen & synchronisiert ✓') : ('Fetched & synced ' + m[1] + ' stations ✓');
+  if ((m = s.match(/^تم استيراد (\d+)/))) return state.lang === 'de' ? (m[1] + ' Sender importiert ✓') : ('Imported ' + m[1] + ' stations ✓');
+  if ((m = s.match(/^تم استرجاع مفضلتك \((\d+)\)/))) return state.lang === 'de' ? ('Favoriten geladen (' + m[1] + ')') : ('Favorites restored (' + m[1] + ')');
+  return s;
+}
+
+/* 2. Crisp Font Loader & Design Skins */
+const P006_FONTS = {
+  cairo: "'Cairo','Plus Jakarta Sans','Segoe UI',-apple-system,BlinkMacSystemFont,Tahoma,Arial,sans-serif",
+  tajawal: "'Tajawal','Plus Jakarta Sans','Segoe UI',-apple-system,Tahoma,Arial,sans-serif",
+  plex: "'IBM Plex Sans Arabic','Plus Jakarta Sans','Segoe UI',-apple-system,Arial,sans-serif",
+  system: "'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Tahoma,Arial,sans-serif"
+};
+function p006InjectFonts(){
+  if ($('p006GoogleFonts')) return;
+  const l = document.createElement('link');
+  l.id = 'p006GoogleFonts'; l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap';
+  document.head.appendChild(l);
+}
+function p006ApplyFont(fk){
+  const key = P006_FONTS[fk] ? fk : 'cairo';
+  state.p006.font = key;
+  safeLSSet('a2g_radio_font', key);
+  document.documentElement.style.setProperty('--app-font', P006_FONTS[key]);
+  if ($('p006FontSel')) $('p006FontSel').value = key;
+}
+function p006ApplyDesign(dk){
+  const valid = ['studio','crystal','arabesque','minimal','neon','velvet'];
+  const key = valid.includes(dk) ? dk : 'studio';
+  state.p006.design = key;
+  safeLSSet('a2g_radio_design', key);
+  document.documentElement.setAttribute('data-design', key);
+  document.querySelectorAll('#p006DesignGrid .p006-design-btn').forEach(b => b.classList.toggle('active', b.dataset.dk === key));
+}
+function p006ApplyTemplate(tpl){
+  const valid = ['grid','glass','neon','broadcast','editorial','crystal','arabesque','vinyl','compact','list'];
+  state.tpl = valid.includes(tpl) ? tpl : 'grid';
+  safeLSSet('a2g_radio_tpl', state.tpl);
+  const g = $('stationsGrid');
+  if (g){ valid.forEach(v => g.classList.remove('tpl-' + v)); g.classList.add('tpl-' + state.tpl); }
+  document.querySelectorAll('#p002TplGrid .p002-tpl-opt').forEach(b => b.classList.toggle('active', b.dataset.tpl === state.tpl));
+}
+
+/* 3. Expanded 18 Themes & 10 Templates Studio UI */
+const P006_ALL_THEMES = [
+  { id:'midnight', c:'#38bdf8', tk:'th_midnight', p:1 }, { id:'crystal-ice', c:'#a5f3fc', tk:'th_crystal_ice', p:6 },
+  { id:'arabesque-gold', c:'#f59e0b', tk:'th_arabesque_gold', p:6 }, { id:'royal', c:'#c084fc', tk:'th_royal', p:1 },
+  { id:'obsidian', c:'#e2b714', tk:'th_obsidian', p:1 }, { id:'aurora-teal', c:'#2dd4bf', tk:'th_aurora_teal', p:6 },
+  { id:'sapphire-luxe', c:'#60a5fa', tk:'th_sapphire_luxe', p:6 }, { id:'emerald', c:'#10b981', tk:'th_emerald', p:1 },
+  { id:'velvet-rose', c:'#f472b6', tk:'th_velvet_rose', p:6 }, { id:'cyber', c:'#f43f5e', tk:'th_cyber', p:1 },
+  { id:'crimson', c:'#fb7185', tk:'th_crimson', p:1 }, { id:'gold', c:'#fbbf24', tk:'th_gold', p:1 },
+  { id:'desert-amber', c:'#fb923c', tk:'th_desert_amber', p:6 }, { id:'sunset', c:'#f472b6', tk:'th_sunset', p:1 },
+  { id:'ocean', c:'#06b6d4', tk:'th_ocean', p:1 }, { id:'carbon-pro', c:'#22d3ee', tk:'th_carbon_pro', p:6 },
+  { id:'pearl-ivory', c:'#b45309', tk:'th_pearl_ivory', p:6 }, { id:'light', c:'#0284c7', tk:'th_light', p:1 }
+];
+const P006_ALL_TPLS = [
+  { id:'grid', tk:'t_grid', p:1 }, { id:'crystal', tk:'t_crystal', p:6 },
+  { id:'arabesque', tk:'t_arabesque', p:6 }, { id:'glass', tk:'t_glass', p:1 },
+  { id:'neon', tk:'t_neon', p:1 }, { id:'broadcast', tk:'t_broadcast', p:2 },
+  { id:'editorial', tk:'t_editorial', p:2 }, { id:'vinyl', tk:'t_vinyl', p:6 },
+  { id:'compact', tk:'t_compact', p:1 }, { id:'list', tk:'t_list', p:1 }
+];
+const P006_DESIGNS = [
+  { id:'studio', tk:'d_studio' }, { id:'crystal', tk:'d_crystal' }, { id:'arabesque', tk:'d_arabesque' },
+  { id:'minimal', tk:'d_minimal' }, { id:'neon', tk:'d_neon' }, { id:'velvet', tk:'d_velvet' }
+];
+
+function p006RenderLookStudio(){
+  const lookPane = $('p002TabLook'); if (!lookPane) return;
+  if (!$('p006DesignBox')){
+    const db = document.createElement('div'); db.id = 'p006DesignBox'; db.className = 'box';
+    db.innerHTML = '<div class="box-title" data-p6="designBox"></div><div id="p006DesignGrid" class="p006-design-grid"></div>';
+    lookPane.insertBefore(db, lookPane.firstChild);
+    const fb = document.createElement('div'); fb.id = 'p006FontBox'; fb.className = 'box';
+    fb.innerHTML = '<div class="box-title" data-p6="fontBox"></div><select id="p006FontSel" class="tselect" style="max-width:none;width:100%;"><option value="cairo" data-p6="f_cairo"></option><option value="tajawal" data-p6="f_tajawal"></option><option value="plex" data-p6="f_plex"></option><option value="system" data-p6="f_system"></option></select>';
+    lookPane.insertBefore(fb, lookPane.children[1]);
+    $('p006FontSel').onchange = e => p006ApplyFont(e.target.value);
+  }
+  const dg = $('p006DesignGrid'); dg.innerHTML = '';
+  P006_DESIGNS.forEach(d => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.dk = d.id;
+    b.className = 'p006-design-btn' + (state.p006.design === d.id ? ' active' : '');
+    b.textContent = p006T(d.tk);
+    b.onclick = () => { p006ApplyDesign(d.id); p006RenderLookStudio(); };
+    dg.appendChild(b);
+  });
+  const sw = $('p002SwatchGrid');
+  if (sw){
+    sw.innerHTML = '';
+    P006_ALL_THEMES.forEach(t => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'p002-swatch' + (state.theme === t.id ? ' active' : '');
+      const lbl = t.p === 6 ? p006T(t.tk) : p001T(t.tk);
+      b.innerHTML = '<i style="background:' + t.c + '"></i><span></span>';
+      b.querySelector('span').textContent = lbl;
+      b.onclick = () => { applyTheme(t.id); p006RenderLookStudio(); };
+      sw.appendChild(b);
+    });
+  }
+  const tg = $('p002TplGrid');
+  if (tg){
+    tg.innerHTML = '';
+    P006_ALL_TPLS.forEach(t => {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.tpl = t.id; b.className = 'p002-tpl-opt' + (state.tpl === t.id ? ' active' : '');
+      b.textContent = t.p === 6 ? p006T(t.tk) : (t.p === 2 ? p002T(t.tk) : p001T(t.tk));
+      b.onclick = () => { p006ApplyTemplate(t.id); p006RenderLookStudio(); };
+      tg.appendChild(b);
+    });
+  }
+  if ($('p006FontSel')) $('p006FontSel').value = state.p006.font;
+  document.querySelectorAll('[data-p6]').forEach(el => { const k = el.getAttribute('data-p6'); if (k) el.textContent = p006T(k); });
+}
+
+async function p006SaveLookToCloud(){
+  state.remoteConfig = Object.assign({}, state.remoteConfig, {
+    defaultTheme: state.theme,
+    defaultTpl: state.tpl,
+    defaultColsD: state.colsDesktop,
+    defaultColsM: state.colsMobile,
+    defaultIconStyle: state.p001.iconStyle || 'glow',
+    defaultDesignSkin: state.p006.design || 'studio',
+    defaultFont: state.p006.font || 'cairo',
+    cfgUpdatedAt: Date.now()
+  });
+  state.p002.lastCloudCfgTs = state.remoteConfig.cfgUpdatedAt;
+  const ok = await fbPut('/config.json', state.remoteConfig);
+  toast(ok ? p002T('lookSynced') : 'Sync failed');
+}
+
+/* 4. Crisp Small Country Flags & Rich Regional Emojis */
+const P006_REG_EMOJIS = [
+  ['bayern','🦁'],['bavaria','🦁'],['regensburg','🌉'],['munich','🍺'],['münchen','🍺'],['nürnberg','🏰'],['nuremberg','🏰'],
+  ['berlin','🐻'],['hamburg','⚓'],['bremen','🔑'],['hessen','🦁'],['hesse','🦁'],['frankfurt','🏙️'],['sachsen','👑'],['saxony','👑'],
+  ['nordrhein','🐎'],['north rhine','🐎'],['köln','⛪'],['cologne','⛪'],['düsseldorf','🏛️'],['baden','🦌'],['stuttgart','🚗'],
+  ['niedersachsen','🐎'],['brandenburg','🦅'],['saarland','🦁'],['schleswig','⛵'],['thüringen','🌲'],['thuringia','🌲'],['mecklenburg','🌊'],['rheinland','🍇'],
+  ['baghdad','🕌'],['بغداد','🕌'],['basra','🌴'],['البصرة','🌴'],['erbil','🏰'],['أربيل','🏰'],['kurdistan','☀️'],['mosul','🌉'],['nineveh','🌉'],['الموصل','🌉'],
+  ['najaf','🕌'],['karbala','🕌'],['sulaymaniyah','⛰️'],['kirkuk','🔥'],['anbar','🏜️'],['babil','🏛️'],['babylon','🏛️'],['diyala','🍊'],['wasit','🌾'],['dhi qar','🏺'],
+  ['riyadh','🏙️'],['makkah','🕋'],['mecca','🕋'],['madinah','🕌'],['jeddah','⚓'],['dammam','🌊'],['dubai','🌆'],['abu dhabi','🕌'],['sharjah','📚'],
+  ['cairo','🔺'],['alexandria','⚓'],['giza','🔺'],['doha','🏙️'],['kuwait','🗼'],['amman','🏛️'],['beirut','🌲'],['damascus','🕌'],['aleppo','🏰'],
+  ['casablanca','🌊'],['rabat','🕌'],['marrakech','🌴'],['tunis','🌙'],['algiers','🕌'],['muscat','⛵'],['manama','🌉'],['sanaa','🏔️'],['tripoli','🌊'],
+  ['istanbul','🌉'],['ankara','🏛️'],['izmir','🌊'],['antalya','🏖️'],['london','🎡'],['scotland','🏴'],['wales','🐉'],['england','👑'],['ireland','☘️'],
+  ['paris','🗼'],['ile-de-france','🗼'],['provence','🪻'],['alps','🏔️'],['vienna','🎼'],['wien','🎼'],['tirol','⛷️'],['zurich','🏔️'],['geneva','🕊️'],
+  ['madrid','👑'],['barcelona','🏖️'],['andalusia','🕌'],['rome','🏛️'],['milan','🎨'],['venice','🚣'],['sicily','🌋'],['athens','🏛️'],['amsterdam','🌷'],
+  ['new york','🗽'],['california','🌴'],['texas','🤠'],['florida','☀️'],['hawaii','🌺'],['alaska','❄️'],['nevada','🎰'],['washington','🌲'],['chicago','🌬️'],
+  ['ontario','🍁'],['quebec','⚜️'],['british columbia','🏔️'],['tokyo','⛩️'],['osaka','🏯'],['seoul','🏙️'],['sydney','⛵'],['melbourne','☕'],
+  ['north','🧭'],['south','☀️'],['east','🌅'],['west','🌇'],['coast','🌊'],['island','🏝️'],['mountain','⛰️'],['valley','🏞️'],['central','⭐']
+];
+const P006_FALLBACK_EMOJIS = ['🏛️','🏙️','🌄','🌿','🌊','⭐','🧭','🌉','🏰','🌅'];
+function p006RegionEmoji(name){
+  const low = String(name || '').toLowerCase();
+  for (const [k, em] of P006_REG_EMOJIS){ if (low.includes(k)) return em; }
+  let h = 0; for (let i = 0; i < low.length; i++) h = (h * 31 + low.charCodeAt(i)) >>> 0;
+  return P006_FALLBACK_EMOJIS[h % P006_FALLBACK_EMOJIS.length];
+}
+function p006SmallFlag(cc){
+  const code = String(cc || '').trim().toLowerCase();
+  const img = document.createElement('img');
+  img.className = 'p006-flag-xs'; img.loading = 'lazy'; img.alt = code.toUpperCase();
+  if (!/^[a-z]{2}$/.test(code)){ img.src = p003FlagFallbackSvg(code); return img; }
+  img.src = 'https://flagcdn.com/w40/' + code + '.png';
+  img.addEventListener('error', function onE(){ img.removeEventListener('error', onE); img.src = p003FlagFallbackSvg(code); });
+  return img;
+}
+function p006UpdateGeoButtons(){
+  const bc = $('p002BtnCountry'), br = $('p002BtnRegion');
+  if (!bc || !br) return;
+  const cc = $('countrySelect') ? $('countrySelect').value : 'ALL';
+  const reg = $('regionSelect') ? $('regionSelect').value : '';
+  bc.innerHTML = '';
+  if (cc && cc !== 'ALL'){
+    const obj = state.countries.find(x => (x.iso_3166_1 || '').toUpperCase() === cc.toUpperCase());
+    bc.appendChild(p006SmallFlag(cc));
+    const sp = document.createElement('span'); sp.className = 'p002-lbl'; sp.textContent = (obj ? obj.name : cc) + ' (' + cc.toUpperCase() + ')';
+    bc.appendChild(sp); bc.classList.add('has-val');
+  } else {
+    bc.innerHTML = '<span>🌍</span><span class="p002-lbl">' + p002T('countriesBtn') + '</span>';
+    bc.classList.remove('has-val');
+  }
+  br.innerHTML = '';
+  if (reg){
+    const em = document.createElement('span'); em.textContent = p006RegionEmoji(reg); em.style.fontSize = '15px';
+    const sp = document.createElement('span'); sp.className = 'p002-lbl'; sp.textContent = reg;
+    br.appendChild(em); br.appendChild(sp); br.classList.add('has-val');
+  } else {
+    br.innerHTML = '<span>📍</span><span class="p002-lbl">' + p002T('regionsBtn') + '</span>';
+    br.classList.remove('has-val');
+  }
+  const gb = $('geoBadge');
+  if (gb && state.geo.countryCode){
+    gb.innerHTML = '';
+    gb.appendChild(p006SmallFlag(state.geo.countryCode));
+    const tx = document.createElement('span'); tx.style.marginInlineStart = '5px';
+    tx.textContent = [state.geo.city, state.geo.region, state.geo.country].filter(Boolean).slice(0, 2).join(' — ');
+    gb.appendChild(tx);
+  }
+}
+
+function p006RenderGeoModal(){
+  const grid = $('p002GeoGrid'), pills = $('p002ActivePills');
+  if (!grid) return;
+  const tab = state.p002.geoTab;
+  $('p002SegCountries').classList.toggle('active', tab === 'countries');
+  $('p002SegRegions').classList.toggle('active', tab === 'regions');
+  const q = ($('p002GeoSearch').value || '').trim().toLowerCase();
+  const terms = q ? expandSearchTerm(q) : [];
+  const curCC = ($('countrySelect').value || 'ALL').toUpperCase();
+  const curReg = $('regionSelect').value || '';
+  pills.innerHTML = '';
+  if (curCC !== 'ALL'){
+    const obj = state.countries.find(x => (x.iso_3166_1 || '').toUpperCase() === curCC);
+    const p = document.createElement('span'); p.className = 'p002-apill';
+    p.appendChild(p006SmallFlag(curCC));
+    const sp = document.createElement('span'); sp.textContent = (obj ? obj.name : curCC) + ' (' + curCC + ') ✕'; p.appendChild(sp);
+    p.onclick = async () => { $('countrySelect').value = 'ALL'; $('regionSelect').value = ''; p006ScheduleSavePrefs(); await loadStationsForCountry('ALL'); p006UpdateGeoButtons(); p006RenderGeoModal(); toast(p002T('deselCountry')); };
+    pills.appendChild(p);
+  }
+  if (curReg){
+    const p = document.createElement('span'); p.className = 'p002-apill';
+    const sp = document.createElement('span'); sp.textContent = p006RegionEmoji(curReg) + ' ' + curReg + ' ✕'; p.appendChild(sp);
+    p.onclick = () => { $('regionSelect').value = ''; p006ScheduleSavePrefs(); applyFiltersAndRender(true); p006UpdateGeoButtons(); p006RenderGeoModal(); toast(p002T('deselRegion')); };
+    pills.appendChild(p);
+  }
+  if (!pills.children.length){ const h = document.createElement('span'); h.className = 'muted'; h.textContent = p002T('geoHint'); pills.appendChild(h); }
+  grid.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  if (tab === 'countries'){
+    const hidden = new Set(state.hiddenCountries.map(x => x.toUpperCase()));
+    let list = state.countries.filter(c => c.iso_3166_1 && !hidden.has(c.iso_3166_1.toUpperCase()));
+    if (terms.length) list = list.filter(c => { const hay = (c.name + ' ' + c.iso_3166_1).toLowerCase(); return terms.some(t => hay.includes(t)); });
+    list.sort((a, b) => {
+      const aSel = a.iso_3166_1.toUpperCase() === curCC ? 2 : (a.iso_3166_1.toUpperCase() === (state.geo.countryCode || '').toUpperCase() ? 1 : 0);
+      const bSel = b.iso_3166_1.toUpperCase() === curCC ? 2 : (b.iso_3166_1.toUpperCase() === (state.geo.countryCode || '').toUpperCase() ? 1 : 0);
+      return bSel !== aSel ? bSel - aSel : b.stationcount - a.stationcount;
+    });
+    if (!list.length){ grid.innerHTML = '<div class="muted" style="grid-column:1/-1;text-align:center;padding:16px;">' + p002T('noGeoItems') + '</div>'; return; }
+    list.forEach(c => {
+      const code = c.iso_3166_1.toUpperCase();
+      const isSel = code === curCC;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'p002-geo-item' + (isSel ? ' selected' : '');
+      b.appendChild(p006SmallFlag(code));
+      const tx = document.createElement('span'); tx.className = 'p002-geo-txt';
+      tx.innerHTML = '<span class="p002-geo-name"></span><span class="p002-geo-cnt"><span class="p006-iso-pill ltr-mono">' + code + '</span><span class="ltr-mono">' + c.stationcount + '</span></span>';
+      tx.querySelector('.p002-geo-name').textContent = c.name;
+      const chk = document.createElement('span'); chk.className = 'p002-geo-chk'; chk.textContent = '✓';
+      b.appendChild(tx); b.appendChild(chk);
+      b.onclick = async () => {
+        if (isSel){ $('countrySelect').value = 'ALL'; $('regionSelect').value = ''; p006ScheduleSavePrefs(); p006UpdateGeoButtons(); p006RenderGeoModal(); await loadStationsForCountry('ALL'); toast(p002T('deselCountry')); }
+        else { $('countrySelect').value = code; $('regionSelect').value = ''; p006ScheduleSavePrefs(); p006UpdateGeoButtons(); p006RenderGeoModal(); await loadStationsForCountry(code); p006RenderGeoModal(); }
+      };
+      frag.appendChild(b);
+    });
+  } else {
+    const map = new Map();
+    [...state.customStations, ...state.apiStations].forEach(s => {
+      if (s.region){
+        const prev = map.get(s.region) || { cnt: 0, cc: s.countryCode || curCC };
+        prev.cnt++; if (!prev.cc && s.countryCode) prev.cc = s.countryCode;
+        map.set(s.region, prev);
+      }
+    });
+    let list = [...map.entries()].sort((a, b) => b[1].cnt - a[1].cnt);
+    if (terms.length) list = list.filter(([r]) => terms.some(t => r.toLowerCase().includes(t)));
+    if (!list.length){ grid.innerHTML = '<div class="muted" style="grid-column:1/-1;text-align:center;padding:16px;">' + p002T('noGeoItems') + '</div>'; return; }
+    list.forEach(([r, info]) => {
+      const isSel = r.toLowerCase() === curReg.toLowerCase();
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'p002-geo-item' + (isSel ? ' selected' : '');
+      const rb = document.createElement('span'); rb.className = 'p006-reg-badge'; rb.textContent = p006RegionEmoji(r);
+      const rcc = info.cc && info.cc !== 'ALL' ? info.cc : (curCC !== 'ALL' ? curCC : '');
+      if (/^[A-Z]{2}$/.test(rcc)){
+        const f = p006SmallFlag(rcc); f.className = 'p006-reg-cc'; rb.appendChild(f);
+      }
+      const tx = document.createElement('span'); tx.className = 'p002-geo-txt';
+      tx.innerHTML = '<span class="p002-geo-name"></span><span class="p002-geo-cnt ltr-mono">' + (rcc ? rcc + ' • ' : '') + info.cnt + '</span>';
+      tx.querySelector('.p002-geo-name').textContent = r;
+      const chk = document.createElement('span'); chk.className = 'p002-geo-chk'; chk.textContent = '✓';
+      b.appendChild(rb); b.appendChild(tx); b.appendChild(chk);
+      b.onclick = () => {
+        if (isSel){ $('regionSelect').value = ''; p006ScheduleSavePrefs(); applyFiltersAndRender(true); p006UpdateGeoButtons(); p006RenderGeoModal(); toast(p002T('deselRegion')); }
+        else { $('regionSelect').value = r; p006ScheduleSavePrefs(); applyFiltersAndRender(true); p006UpdateGeoButtons(); p006RenderGeoModal(); }
+      };
+      frag.appendChild(b);
+    });
+  }
+  grid.appendChild(frag);
+}
+
+/* 5. Persistent Device Location & Filter Memory (Local Triple Vault + Firebase Cloud per Device) */
+function p006ScheduleSavePrefs(){
+  if (!state.p006.rememberPlace || state.p006.restoringPlace) return;
+  clearTimeout(state.p006.savePrefTimer);
+  state.p006.savePrefTimer = setTimeout(async () => {
+    const prefs = {
+      country: $('countrySelect') ? $('countrySelect').value : 'ALL',
+      region: $('regionSelect') ? $('regionSelect').value : '',
+      genre: $('genreSelect') ? $('genreSelect').value : '',
+      favOnly: !!state.favOnly,
+      vizMode: state.vizMode || 'spectrum',
+      updatedAt: Date.now()
+    };
+    const raw = JSON.stringify(prefs);
+    safeLSSet('a2g_radio_dev_prefs_v1', raw);
+    setCookie('a2g_radio_dev_prefs_v1', raw, 365);
+    await idbPut('kv', 'a2g_radio_dev_prefs_v1', raw);
+    if (state.deviceId) await fbPut('/device_prefs/' + encodeURIComponent(state.deviceId) + '.json', prefs);
+  }, 350);
+}
+
+async function p006LoadSavedPrefs(){
+  let localP = null;
+  try {
+    const raw = safeLSGet('a2g_radio_dev_prefs_v1') || (await idbGet('kv', 'a2g_radio_dev_prefs_v1')) || getCookie('a2g_radio_dev_prefs_v1');
+    if (raw) localP = typeof raw === 'string' ? JSON.parse(raw) : raw;
+  } catch(e){}
+  let cloudP = null;
+  if (state.deviceId){
+    const c = await fbGet('/device_prefs/' + encodeURIComponent(state.deviceId) + '.json');
+    if (c && typeof c === 'object' && c.updatedAt) cloudP = c;
+  }
+  if (cloudP && (!localP || (cloudP.updatedAt || 0) > (localP.updatedAt || 0))) return cloudP;
+  return localP;
+}
+
+async function p006RestoreDevicePlace(){
+  if (!state.p006.rememberPlace || state.p006.placeRestored) return;
+  let tries = 0;
+  while ((!state.deviceId || !state.countries.length) && tries < 25){ await new Promise(r => setTimeout(r, 300)); tries++; }
+  const prefs = await p006LoadSavedPrefs();
+  if (!prefs || !prefs.updatedAt) return;
+  state.p006.placeRestored = true;
+  state.p006.restoringPlace = true;
+  try {
+    if (prefs.vizMode){
+      state.vizMode = prefs.vizMode; safeLSSet('a2g_radio_viz', prefs.vizMode);
+      document.querySelectorAll('.viz-btn[data-viz]').forEach(x => x.classList.toggle('active', x.dataset.viz === prefs.vizMode));
+    }
+    const targetCC = (prefs.country || 'ALL').toUpperCase();
+    const curCC = ($('countrySelect').value || 'ALL').toUpperCase();
+    if ($('countrySelect') && [...$('countrySelect').options].some(o => o.value === targetCC)){
+      $('countrySelect').value = targetCC;
+      if (targetCC !== curCC) await loadStationsForCountry(targetCC, prefs.region || '');
+    }
+    if ($('regionSelect') && prefs.region){
+      if (![...$('regionSelect').options].some(o => o.value === prefs.region)){
+        const o = document.createElement('option'); o.value = prefs.region; o.textContent = prefs.region; $('regionSelect').appendChild(o);
+      }
+      $('regionSelect').value = prefs.region;
+    }
+    if ($('genreSelect') && typeof prefs.genre === 'string') $('genreSelect').value = prefs.genre;
+    state.favOnly = !!prefs.favOnly;
+    if ($('btnFavFilter')) $('btnFavFilter').classList.toggle('active', state.favOnly);
+    applyFiltersAndRender(true);
+    p006UpdateGeoButtons();
+    p006TranslateAll();
+  } finally { state.p006.restoringPlace = false; }
+}
+
+/* 6. Deep Complete Language Sweeper (Zero Mixed Language Anywhere) */
+function p006TranslateAll(){
+  if (typeof P001_DICT !== 'undefined'){
+    P001_DICT.en.g_quran = P006_DICT.en.relCat;
+    P001_DICT.ar.g_quran = P006_DICT.ar.relCat;
+    P001_DICT.de.g_quran = P006_DICT.de.relCat;
+  }
+  const gOpt = $('genreSelect')?.querySelector('option[value="quran"]');
+  if (gOpt) gOpt.textContent = p006T('relCat');
+  document.querySelectorAll('[data-p6]').forEach(el => { const k = el.getAttribute('data-p6'); if (k) el.textContent = p006T(k); });
+  const setTitle = (id, k) => { const el = $(id); if (el) el.title = p006T(k); };
+  setTitle('btnFavFilter', 'ttFav'); setTitle('btnPinQuick', 'ttPin'); setTitle('btnPrev', 'ttPrev'); setTitle('btnPlay', 'ttPlay');
+  setTitle('btnNext', 'ttNext'); setTitle('btnMute', 'ttMute'); setTitle('btnCast', 'ttCast'); setTitle('btnSleepQuick', 'ttSleep'); setTitle('btnStageFs', 'ttFs');
+  const adL = $('adLink');
+  if (adL && adL.textContent.trim()) adL.textContent = p006T('ttOpenLink');
+  const ns = $('nowSub');
+  if (ns && (ns.textContent === 'بث راديو مباشر' || ns.textContent === 'Live Radio Stream' || ns.textContent === 'Live-Radiostream')) ns.textContent = p006T('liveSub');
+  const sb = $('sleepBadge');
+  if (sb && sb.textContent){ const m = sb.textContent.match(/(\d+)/); if (m) sb.textContent = '⏱ ' + m[1] + ' ' + p006T('minShort'); }
+  const pwM = document.querySelector('#paywallModal .muted');
+  if (pwM && $('pwDevId')){ pwM.firstChild.textContent = p006T('pwDevLbl') + ' '; }
+  const pwAdm = document.querySelector('#paywallModal button.tbtn:not(.ok)');
+  if (pwAdm) pwAdm.textContent = p006T('pwAdmBtn');
+  document.querySelectorAll('#recentList .muted').forEach(el => { el.textContent = p006T('noRec'); });
+  document.querySelectorAll('#recentList .tbtn').forEach(el => { el.textContent = p006T('playNow'); });
+  document.querySelectorAll('#historyList .muted').forEach(el => { el.textContent = p006T('noHist'); });
+  document.querySelectorAll('#historyList .tbtn').forEach(el => { el.textContent = p006T('restBtn'); });
+  document.querySelectorAll('#customStationsList .tbtn.err').forEach(el => { el.textContent = p006T('delBtn'); });
+  p006UpdateGeoButtons();
+  if (typeof p003TranslateStudio === 'function') p003TranslateStudio();
+  if (typeof p005Translate === 'function') p005Translate();
+  if (state.p002 && state.p002.activeSetSection === 'p002TabLook') p006RenderLookStudio();
+}
+
+function p006Boot(){
+  p006InjectFonts();
+  p006ApplyFont(state.p006.font);
+  p006ApplyDesign(state.p006.design);
+  p006ApplyTemplate(state.tpl);
+
+  /* Add Remember Place Checkbox inside General Tab */
+  const genBox = document.querySelector('#tabGeneral .box');
+  if (genBox && !$('p006RemPlaceChk')){
+    const r = document.createElement('div'); r.className = 'row-h';
+    r.innerHTML = '<label class="muted grow"><input id="p006RemPlaceChk" type="checkbox" checked> <span data-p6="remPlaceLbl"></span></label>';
+    genBox.appendChild(r);
+    $('p006RemPlaceChk').checked = state.p006.rememberPlace;
+    $('p006RemPlaceChk').onchange = e => {
+      state.p006.rememberPlace = e.target.checked;
+      safeLSSet('a2g_radio_rem_place', e.target.checked ? '1' : '0');
+      if (e.target.checked) p006ScheduleSavePrefs();
+    };
+  }
+
+  /* Wire Geo Modal & Buttons to P006 Crisp Flags + Regional Emojis + Auto-Save */
+  const openGeo6 = tab => { state.p002.geoTab = tab || 'countries'; if ($('p002GeoSearch')) $('p002GeoSearch').value = ''; p006RenderGeoModal(); openModal('p002GeoModal'); try { history.pushState({ p002: 'geo' }, ''); } catch(e){} };
+  if ($('p002BtnCountry')) $('p002BtnCountry').onclick = () => openGeo6('countries');
+  if ($('p002BtnRegion')) $('p002BtnRegion').onclick = () => openGeo6('regions');
+  if ($('geoBadge')) $('geoBadge').onclick = () => openGeo6('countries');
+  if ($('p002SegCountries')) $('p002SegCountries').onclick = () => { state.p002.geoTab = 'countries'; p006RenderGeoModal(); };
+  if ($('p002SegRegions')) $('p002SegRegions').onclick = () => { state.p002.geoTab = 'regions'; p006RenderGeoModal(); };
+  if ($('p002GeoSearch')) $('p002GeoSearch').oninput = () => p006RenderGeoModal();
+  if ($('p002GeoClearAll')) $('p002GeoClearAll').onclick = async () => { $('countrySelect').value = 'ALL'; $('regionSelect').value = ''; p006ScheduleSavePrefs(); p006UpdateGeoButtons(); p006RenderGeoModal(); await loadStationsForCountry('ALL'); toast(p002T('deselCountry')); };
+
+  /* Track Genre, Favorites & Visualizer Changes for Persistent Memory */
+  if ($('genreSelect')) $('genreSelect').addEventListener('change', () => p006ScheduleSavePrefs());
+  if ($('btnFavFilter')) $('btnFavFilter').addEventListener('click', () => setTimeout(p006ScheduleSavePrefs, 20));
+  document.querySelectorAll('.viz-btn[data-viz]').forEach(b => b.addEventListener('click', () => setTimeout(p006ScheduleSavePrefs, 20)));
+
+  /* Override Save Look Button to Include Design Skin & Font */
+  if ($('p002SaveLookBtn')) $('p002SaveLookBtn').onclick = p006SaveLookToCloud;
+  if ($('p002PushAllBtn')) $('p002PushAllBtn').onclick = async () => { await saveState(false); await p001SaveAdsCloud(true); await p006SaveLookToCloud(); };
+
+  /* Keep All Translations Synchronized Across Every Patch */
+  document.querySelectorAll('#p001LangBar button').forEach(b => {
+    b.onclick = () => { p001TranslateAll(b.dataset.lang); p002TranslateAll(); p006TranslateAll(); };
+  });
+  if ($('langSelect')) $('langSelect').onchange = e => { p001TranslateAll(e.target.value); p002TranslateAll(); p006TranslateAll(); };
+  if ($('btnSettings')) $('btnSettings').addEventListener('click', () => setTimeout(p006TranslateAll, 30));
+
+  /* Apply Remote Design/Font if Already Pulled */
+  if (state.remoteConfig){
+    if (state.remoteConfig.defaultDesignSkin) p006ApplyDesign(state.remoteConfig.defaultDesignSkin);
+    if (state.remoteConfig.defaultFont) p006ApplyFont(state.remoteConfig.defaultFont);
+  }
+
+  p006TranslateAll();
+  p006RenderLookStudio();
+  p006RestoreDevicePlace();
+}
+
+/* P007_FEATURES_V1 */
+const P007_DICT = {
+  en: {
+    showTechLbl:'Show bitrate & codec numbers (MP3 / kbps) on station cards',
+    adminOnlyExp:'🔒 Export & Backup is restricted to Admin mode only'
+  },
+  ar: {
+    showTechLbl:'إظهار أرقام الجودة والترميز (MP3 / kbps) على بطاقات القنوات',
+    adminOnlyExp:'🔒 قسم التصدير والنسخ الاحتياطي مخصص للإدارة فقط'
+  },
+  de: {
+    showTechLbl:'Bitrate- und Codec-Zahlen (MP3 / kbps) auf Senderkarten anzeigen',
+    adminOnlyExp:'🔒 Export & Backup ist nur im Admin-Modus verfügbar'
+  }
+};
+function p007T(k){ const d = P007_DICT[state.lang] || P007_DICT.en; return d[k] || P007_DICT.en[k] || k; }
+
+function p007ApplyTechVisibility(on){
+  state.p007.showTech = !!on;
+  safeLSSet('a2g_radio_show_tech', state.p007.showTech ? '1' : '0');
+  document.body.classList.toggle('p007-show-tech', state.p007.showTech);
+  if ($('p007TechChk')) $('p007TechChk').checked = state.p007.showTech;
+}
+
+function p007SyncMobColsClass(){
+  document.body.classList.toggle('p007-mob-1col', Number(state.colsMobile) === 1);
+}
+
+function p007LockExportToAdmin(){
+  if (typeof P002_SECTIONS !== 'undefined'){
+    const ex = P002_SECTIONS.find(x => x.id === 'tabExport');
+    if (ex) ex.adm = true;
+  }
+  const te = $('tabExport');
+  if (te) te.classList.add('admin-only');
+  ['expM3U','expCSV','expTXT','expPDF','expJSON','expOffline','fileImportLocal'].forEach(id => {
+    const el = $(id);
+    if (el && !el.dataset.p7Guard){
+      el.dataset.p7Guard = '1';
+      el.addEventListener('click', e => {
+        if (!state.isAdmin){ e.preventDefault(); e.stopImmediatePropagation(); toast(p007T('adminOnlyExp')); }
+      }, true);
+    }
+  });
+  if (typeof p002RenderSettingsHub === 'function') p002RenderSettingsHub();
+}
+
+function p007InjectLookToggle(){
+  const lookPane = $('p002TabLook');
+  if (!lookPane || $('p007TechChk')) return;
+  const boxes = lookPane.querySelectorAll('.box');
+  const targetBox = boxes[boxes.length - 1];
+  if (!targetBox) return;
+  const lbl = document.createElement('label');
+  lbl.className = 'muted';
+  lbl.innerHTML = '<input id="p007TechChk" type="checkbox"> <span data-p7="showTechLbl"></span>';
+  const saveBtn = $('p002SaveLookBtn');
+  if (saveBtn && saveBtn.parentElement === targetBox) targetBox.insertBefore(lbl, saveBtn);
+  else targetBox.appendChild(lbl);
+  $('p007TechChk').checked = state.p007.showTech;
+  $('p007TechChk').onchange = e => p007ApplyTechVisibility(e.target.checked);
+}
+
+function p007Translate(){
+  document.querySelectorAll('[data-p7]').forEach(el => { const k = el.getAttribute('data-p7'); if (k) el.textContent = p007T(k); });
+}
+
+function p007Boot(){
+  p007ApplyTechVisibility(state.p007.showTech);
+  p007SyncMobColsClass();
+  p007LockExportToAdmin();
+  p007InjectLookToggle();
+  p007Translate();
+
+  /* Keep 1-column mobile class in sync whenever admin changes mobile columns */
+  const cm = $('p002ColsM');
+  if (cm && !cm.dataset.p7Hook){
+    cm.dataset.p7Hook = '1';
+    cm.addEventListener('click', () => setTimeout(p007SyncMobColsClass, 30));
+  }
+  /* Include defaultShowTech when saving look to cloud */
+  const saveBtn = $('p002SaveLookBtn');
+  if (saveBtn && !saveBtn.dataset.p7Hook){
+    saveBtn.dataset.p7Hook = '1';
+    saveBtn.addEventListener('click', () => {
+      state.remoteConfig.defaultShowTech = !!state.p007.showTech;
+    }, true);
+  }
+  if (state.remoteConfig && typeof state.remoteConfig.defaultShowTech === 'boolean'){
+    p007ApplyTechVisibility(state.remoteConfig.defaultShowTech);
+  }
+  document.querySelectorAll('#p001LangBar button').forEach(b => b.addEventListener('click', () => setTimeout(p007Translate, 30)));
+  if ($('langSelect')) $('langSelect').addEventListener('change', () => setTimeout(p007Translate, 30));
+  if ($('btnSettings')) $('btnSettings').addEventListener('click', () => setTimeout(() => { p007LockExportToAdmin(); p007InjectLookToggle(); p007Translate(); p007SyncMobColsClass(); }, 40));
+  setTimeout(() => { p007SyncMobColsClass(); if (typeof resizeViz === 'function') resizeViz(); }, 250);
+}
+
 /* @ANCHOR:JS_FEATURES */
 
       /* Public Helpers for inline handlers */
@@ -4292,6 +5052,12 @@ function p005Boot(){
 
 /* P005_BOOT_V1 */
 (function(){ if (!window.__p005Booted || !document.getElementById('p005ModeGrid')){ window.__p005Booted = true; setTimeout(p005Boot, 560); } })();
+
+/* P006_BOOT_V1 */
+(function(){ if (!window.__p006Booted || !document.getElementById('p006DesignBox')){ window.__p006Booted = true; setTimeout(p006Boot, 700); } })();
+
+/* P007_BOOT_V1 */
+(function(){ if (!window.__p007Booted || !document.getElementById('p007TechChk')){ window.__p007Booted = true; setTimeout(p007Boot, 840); } })();
 
 /* @ANCHOR:JS_AFTER_BOOT */
     })();
