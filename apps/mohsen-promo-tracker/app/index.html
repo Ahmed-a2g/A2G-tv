@@ -1,0 +1,4313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<!-- A2G-META: {"appId":"mohsen-promo-tracker","appName":"Mohsen Promo Tracker","currentVersion":"1.0.0","appliedPatches":[]} -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1426">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>نظام محسن المياحي لتتبع العمل والترويج</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+<style>
+:root {
+  --bg: #0b1426;
+  --bg-soft: #111d35;
+  --card: #162440;
+  --card-2: #1c2d4f;
+  --border: #2c4166;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-2: #2563eb;
+  --gold: #eab308;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --err: #ef4444;
+  --radius: 14px;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[dir="rtl"] * {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+body, p, span, div, button, label, h1, h2, h3, h4, td, th, li {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.ltr {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+}
+
+/* Top Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: linear-gradient(180deg, rgba(11,20,38,0.98), rgba(17,29,53,0.96));
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 220px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(14,165,233,0.3);
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.brand-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.badge-ver {
+  background: rgba(56,189,248,0.16);
+  color: var(--accent);
+  border: 1px solid rgba(56,189,248,0.35);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge-net {
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.badge-net.online { background: rgba(16,185,129,0.16); color: #34d399; border-color: rgba(16,185,129,0.35); }
+.badge-net.offline { background: rgba(245,158,11,0.18); color: #fbbf24; border-color: rgba(245,158,11,0.4); }
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lang-switch {
+  display: flex;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 0 9px;
+  min-height: 40px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lang-btn.active {
+  background: var(--accent-2);
+  color: #fff;
+}
+
+/* OTA Banner */
+.ota-banner {
+  display: none;
+  background: linear-gradient(90deg, #1d4ed8, #0284c7);
+  color: #fff;
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+.ota-banner.show { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+/* Main container */
+.app-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 12px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+  max-width: 100%;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: linear-gradient(135deg, #2563eb, #0284c7); border-color: #38bdf8; color: #fff; }
+.btn-ok { background: linear-gradient(135deg, #059669, #10b981); border-color: #34d399; color: #fff; }
+.btn-warn { background: linear-gradient(135deg, #d97706, #f59e0b); border-color: #fcd34d; color: #0b1426; }
+.btn-err { background: linear-gradient(135deg, #dc2626, #ef4444); border-color: #fca5a5; color: #fff; }
+.btn-ghost { background: transparent; border-color: var(--border); color: var(--text); }
+.btn-sm { min-height: 38px; padding: 6px 10px; font-size: 12.5px; }
+.btn-lg { min-height: 54px; padding: 12px 18px; font-size: 15.5px; }
+.btn-block { width: 100%; }
+
+/* Cards & Grids */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(44,65,102,0.7);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+
+@media (max-width: 760px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* Role Selector Cards */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 720px) {
+  .role-grid { grid-template-columns: 1fr; }
+}
+
+.role-card {
+  background: linear-gradient(160deg, var(--card-2), var(--card));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.role-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.role-icon { font-size: 30px; }
+.role-name { font-size: 17px; font-weight: 800; color: #fff; margin: 0; }
+.role-desc { font-size: 13px; color: var(--muted); margin: 0; }
+
+/* Stats */
+.stat-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.stat-label { font-size: 11.5px; color: var(--muted); }
+.stat-val { font-size: 19px; font-weight: 800; color: #fff; }
+.stat-sub { font-size: 11px; color: var(--accent); }
+
+/* Forms */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+.input, select.input, textarea.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.2); }
+textarea.input { min-height: 96px; resize: vertical; }
+
+/* Checkboxes list */
+.check-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-height: 42px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.check-pill input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+/* Tabs */
+.tabs-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.tab-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px 10px 0 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tab-btn.active {
+  background: var(--card-2);
+  color: #fff;
+  border-color: var(--border);
+  border-bottom-color: var(--card-2);
+}
+
+/* Map */
+.map-wrap {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0f172a;
+}
+@media (min-width: 768px) {
+  .map-wrap { height: 460px; }
+}
+.map-canvas { width: 100%; height: 100%; z-index: 1; }
+.map-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+/* Lists & Badges */
+.list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.item-row {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.item-main { flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px; }
+.item-title { font-size: 14.5px; font-weight: 800; color: #fff; }
+.item-meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
+.item-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: #e2e8f0;
+}
+.tag-ok { background: rgba(16,185,129,0.16); color: #34d399; border-color: rgba(16,185,129,0.35); }
+.tag-warn { background: rgba(245,158,11,0.16); color: #fbbf24; border-color: rgba(245,158,11,0.35); }
+.tag-err { background: rgba(239,68,68,0.16); color: #f87171; border-color: rgba(239,68,68,0.35); }
+.tag-info { background: rgba(56,189,248,0.16); color: #38bdf8; border-color: rgba(56,189,248,0.35); }
+
+/* Quota Saver Callout */
+.eco-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.3);
+  border-radius: 11px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  color: #a7f3d0;
+}
+
+/* Modals (Top-Aligned Zero-Scroll Ergonomics) */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(5, 10, 22, 0.78);
+  backdrop-filter: blur(5px);
+  align-items: flex-start !important;
+  justify-content: center;
+  overflow-y: auto !important;
+  padding: 14px 10px 40px;
+}
+.modal-overlay.open { display: flex; }
+
+.modal-box {
+  width: 100%;
+  max-width: 720px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--card-2);
+  border-bottom: 1px solid var(--border);
+}
+.modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+.modal-body { padding: 14px; }
+
+/* Toast Box (Top Pinned) */
+#toastBox {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  width: min(94vw, 440px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast-item {
+  pointer-events: auto;
+  background: #0f172a;
+  color: #fff;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toast-item.ok { border-color: var(--ok); }
+.toast-item.warn { border-color: var(--warn); }
+.toast-item.err { border-color: var(--err); }
+
+/* Footer */
+.app-footer {
+  max-width: 1120px;
+  margin: 18px auto 26px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.hidden { display: none !important; }
+
+.photo-preview {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #000;
+}
+
+.dryrun-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 12.5px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.hint-box {
+  background: rgba(56,189,248,0.08);
+  border: 1px solid rgba(56,189,248,0.28);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: #bae6fd;
+  margin-bottom: 10px;
+}
+
+/* @ANCHOR:CSS */
+</style>
+</head>
+<body>
+
+<div id="toastBox" aria-live="polite"></div>
+
+<div id="otaBanner" class="ota-banner">
+  <span id="otaBannerText"></span>
+  <button id="btnOtaApplyNow" class="btn btn-sm btn-warn" type="button"></button>
+  <button id="btnOtaDismiss" class="btn btn-sm btn-ghost" style="color:#fff;border-color:rgba(255,255,255,0.4);" type="button">✕</button>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-wrap">
+      <div class="brand-logo" aria-hidden="true">📍</div>
+      <div class="brand-titles">
+        <h1 class="brand-title" data-i18n="appTitle">نظام محسن المياحي لتتبع العمل والترويج</h1>
+        <div class="brand-sub">
+          <span id="a2gTopVer" class="badge-ver ltr">v1.0.0</span>
+          <span id="netStatusBadge" class="badge-net online"></span>
+          <span id="activeRoleBadge" class="tag tag-info hidden"></span>
+        </div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="ar" type="button">AR</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="de" type="button">DE</button>
+      </div>
+      <button id="btnGoHome" class="btn btn-sm btn-ghost hidden" type="button" data-i18n="btnSwitchPortal"></button>
+      <button id="btnOpenSettings" class="btn btn-sm" type="button">⚙️ <span data-i18n="btnSettings"></span></button>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+
+  <!-- VIEW 0: PORTAL SELECTION -->
+  <section id="viewHome" class="card">
+    <div class="card-head">
+      <h2 class="card-title">🧭 <span data-i18n="homeWelcome"></span></h2>
+      <span class="tag tag-ok" data-i18n="iraqMapBadge"></span>
+    </div>
+    <div class="eco-bar" style="margin-bottom:14px;">
+      <span data-i18n="ecoModeInfo"></span>
+      <span id="homeQueueBadge" class="tag tag-info"></span>
+    </div>
+    <div class="role-grid">
+      <div class="role-card" id="pickWorkerRole" role="button" tabindex="0">
+        <div class="role-icon">🚶‍♂️</div>
+        <h3 class="role-name" data-i18n="roleWorkerTitle"></h3>
+        <p class="role-desc" data-i18n="roleWorkerDesc"></p>
+        <button class="btn btn-primary btn-block" type="button" data-i18n="btnEnterWorker"></button>
+      </div>
+      <div class="role-card" id="pickOwnerRole" role="button" tabindex="0">
+        <div class="role-icon">🍽️</div>
+        <h3 class="role-name" data-i18n="roleOwnerTitle"></h3>
+        <p class="role-desc" data-i18n="roleOwnerDesc"></p>
+        <button class="btn btn-ok btn-block" type="button" data-i18n="btnEnterOwner"></button>
+      </div>
+      <div class="role-card" id="pickAdminRole" role="button" tabindex="0">
+        <div class="role-icon">🛡️</div>
+        <h3 class="role-name" data-i18n="roleAdminTitle"></h3>
+        <p class="role-desc" data-i18n="roleAdminDesc"></p>
+        <button class="btn btn-warn btn-block" type="button" data-i18n="btnEnterAdmin"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 1: WORKER PORTAL -->
+  <section id="viewWorker" class="hidden">
+    <!-- Worker Login Card -->
+    <div id="workerLoginCard" class="card">
+      <div class="card-head">
+        <h2 class="card-title">🚶‍♂️ <span data-i18n="workerLoginTitle"></span></h2>
+        <button id="btnRefreshWorkerList" class="btn btn-sm" type="button" data-i18n="btnSyncCloud"></button>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="workerLoginSelect" data-i18n="lblSelectWorker"></label>
+          <select id="workerLoginSelect" class="input"></select>
+        </div>
+        <div class="field">
+          <label for="workerLoginCode" data-i18n="lblWorkerCode"></label>
+          <input id="workerLoginCode" class="input ltr" type="password" inputmode="numeric" autocomplete="off">
+        </div>
+      </div>
+      <button id="btnWorkerLogin" class="btn btn-primary btn-lg btn-block" type="button" data-i18n="btnLoginNow"></button>
+    </div>
+
+    <!-- Worker Active Workspace -->
+    <div id="workerWorkCard" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">🚶‍♂️ <span id="workerHeaderName"></span></h2>
+            <div class="brand-sub" style="margin-top:4px;">
+              <span id="workerShiftBadge" class="tag tag-warn"></span>
+              <span id="workerSyncStatus" class="tag tag-info"></span>
+            </div>
+          </div>
+          <button id="btnWorkerLogout" class="btn btn-sm btn-err" type="button" data-i18n="btnLogout"></button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="workerActiveRest" data-i18n="lblActiveRestaurant"></label>
+            <select id="workerActiveRest" class="input"></select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="workerPinNote" data-i18n="lblQuickNote"></label>
+            <input id="workerPinNote" class="input" type="text">
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:12px;">
+          <div class="stat-box">
+            <span class="stat-label" data-i18n="statPinsToday"></span>
+            <span id="wStatPins" class="stat-val ltr">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label" data-i18n="statDistance"></span>
+            <span id="wStatDist" class="stat-val ltr">0 m</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label" data-i18n="statSpeed"></span>
+            <span id="wStatSpeed" class="stat-val ltr">0 km/h</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label" data-i18n="statOfflineQueue"></span>
+            <span id="wStatQueue" class="stat-val ltr">0</span>
+          </div>
+        </div>
+
+        <!-- Shift Controls -->
+        <div class="grid-2" style="margin-bottom:10px;">
+          <button id="btnToggleShift" class="btn btn-ok btn-lg btn-block" type="button"></button>
+          <button id="btnWorkerFlushQueue" class="btn btn-lg btn-block" type="button" data-i18n="btnSyncPending"></button>
+        </div>
+
+        <!-- Primary Street Proof Buttons -->
+        <div class="grid-2">
+          <button id="btnQuickPin" class="btn btn-primary btn-lg btn-block" type="button">📍 <span data-i18n="btnQuickPin"></span></button>
+          <label class="btn btn-warn btn-lg btn-block" for="cameraProofInput" style="margin:0;">
+            📷 <span data-i18n="btnCameraProof"></span>
+          </label>
+          <input id="cameraProofInput" type="file" accept="image/*" capture="environment" class="hidden">
+        </div>
+      </div>
+
+      <!-- Worker Map -->
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">🗺️ <span data-i18n="workerMapTitle"></span></h3>
+          <div class="map-tools" style="margin-bottom:0;">
+            <select id="workerGovJump" class="input" style="min-height:38px;padding:4px 8px;width:auto;"></select>
+            <button id="btnWorkerCenterMe" class="btn btn-sm" type="button">🎯 <span data-i18n="btnLocateMe"></span></button>
+            <button id="btnWorkerToggleSat" class="btn btn-sm" type="button">🛰️ <span data-i18n="btnSatellite"></span></button>
+          </div>
+        </div>
+        <div class="map-wrap"><div id="workerMap" class="map-canvas"></div></div>
+      </div>
+
+      <!-- Worker Today Pins & Export -->
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">📌 <span data-i18n="workerRecentPins"></span></h3>
+          <div class="item-actions">
+            <button id="btnWorkerExportHtml" class="btn btn-sm btn-primary" type="button">📄 <span data-i18n="btnExportReport"></span></button>
+            <a id="btnWorkerShareWa" class="btn btn-sm btn-ok" href="#" target="_blank" rel="noopener noreferrer">💬 <span data-i18n="btnWhatsAppReport"></span></a>
+          </div>
+        </div>
+        <div id="workerPinsList" class="list-stack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: RESTAURANT OWNER PORTAL -->
+  <section id="viewOwner" class="hidden">
+    <!-- Owner Login Card -->
+    <div id="ownerLoginCard" class="card">
+      <div class="card-head">
+        <h2 class="card-title">🍽️ <span data-i18n="ownerLoginTitle"></span></h2>
+        <button id="btnRefreshOwnerList" class="btn btn-sm" type="button" data-i18n="btnSyncCloud"></button>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="ownerLoginSelect" data-i18n="lblSelectRestaurant"></label>
+          <select id="ownerLoginSelect" class="input"></select>
+        </div>
+        <div class="field">
+          <label for="ownerLoginPass" data-i18n="lblRestaurantPassword"></label>
+          <input id="ownerLoginPass" class="input ltr" type="password" autocomplete="off">
+        </div>
+      </div>
+      <button id="btnOwnerLogin" class="btn btn-ok btn-lg btn-block" type="button" data-i18n="btnLoginNow"></button>
+    </div>
+
+    <!-- Owner Dashboard -->
+    <div id="ownerDashCard" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">🍽️ <span id="ownerRestTitle"></span></h2>
+            <div class="brand-sub" style="margin-top:4px;">
+              <span id="ownerRestArea" class="tag tag-info"></span>
+              <span id="ownerLiveTimer" class="tag tag-ok"></span>
+            </div>
+          </div>
+          <div class="item-actions">
+            <button id="btnOwnerRefreshNow" class="btn btn-sm btn-primary" type="button">🔄 <span data-i18n="btnRefreshNow"></span></button>
+            <button id="btnOwnerLogout" class="btn btn-sm btn-err" type="button" data-i18n="btnLogout"></button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:12px;">
+          <div class="stat-box">
+            <span class="stat-label" data-i18n="statAssignedWorkers"></span>
+            <span id="oStatWorkers" class="stat-val ltr">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label" data-i18n="statActiveNow"></span>
+            <span id="oStatOnline" class="stat-val ltr">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label" data-i18n="statFilteredPins"></span>
+            <span id="oStatPins" class="stat-val ltr">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label" data-i18n="statPhotoProofs"></span>
+            <span id="oStatPhotos" class="stat-val ltr">0</span>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field" style="margin-bottom:0;">
+            <label for="ownerFilterWorker" data-i18n="lblFilterWorker"></label>
+            <select id="ownerFilterWorker" class="input"></select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="ownerFilterRange" data-i18n="lblFilterRange"></label>
+            <select id="ownerFilterRange" class="input">
+              <option value="today" data-i18n="rangeToday"></option>
+              <option value="yesterday" data-i18n="rangeYesterday"></option>
+              <option value="7d" data-i18n="range7Days"></option>
+              <option value="all" data-i18n="rangeAll"></option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="ownerGovJump" data-i18n="lblGovernorate"></label>
+            <select id="ownerGovJump" class="input"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Owner Live Map -->
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">🛰️ <span data-i18n="ownerLiveMapTitle"></span></h3>
+          <div class="item-actions">
+            <button id="btnOwnerFitBounds" class="btn btn-sm" type="button">📐 <span data-i18n="btnFitMap"></span></button>
+            <button id="btnOwnerToggleSat" class="btn btn-sm" type="button">🛰️ <span data-i18n="btnSatellite"></span></button>
+          </div>
+        </div>
+        <div class="map-wrap"><div id="ownerMap" class="map-canvas"></div></div>
+      </div>
+
+      <!-- Assigned Workers Live Cards -->
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">👥 <span data-i18n="ownerWorkersLiveTitle"></span></h3>
+        </div>
+        <div id="ownerWorkersList" class="list-stack"></div>
+      </div>
+
+      <!-- Owner Pins List & Reports -->
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">📌 <span data-i18n="ownerPinsLogTitle"></span></h3>
+          <div class="item-actions">
+            <button id="btnOwnerExportHtml" class="btn btn-sm btn-primary" type="button">📄 <span data-i18n="btnExportReport"></span></button>
+            <a id="btnOwnerShareWa" class="btn btn-sm btn-ok" href="#" target="_blank" rel="noopener noreferrer">💬 <span data-i18n="btnWhatsAppReport"></span></a>
+          </div>
+        </div>
+        <div id="ownerPinsList" class="list-stack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: ADMIN PORTAL -->
+  <section id="viewAdmin" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">🛡️ <span data-i18n="adminPanelTitle"></span></h2>
+          <div class="brand-sub" style="margin-top:4px;">
+            <span id="adminDbBadge" class="tag tag-ok ltr"></span>
+          </div>
+        </div>
+        <div class="item-actions">
+          <button id="btnAdminSyncAll" class="btn btn-sm btn-primary" type="button">🔄 <span data-i18n="btnSyncCloud"></span></button>
+          <button id="btnAdminLock" class="btn btn-sm btn-err" type="button" data-i18n="btnLogout"></button>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:12px;">
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="statTotalRests"></span>
+          <span id="aStatRests" class="stat-val ltr">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="statTotalWorkers"></span>
+          <span id="aStatWorkers" class="stat-val ltr">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="statActiveNow"></span>
+          <span id="aStatOnline" class="stat-val ltr">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="statTotalPins"></span>
+          <span id="aStatPins" class="stat-val ltr">0</span>
+        </div>
+      </div>
+
+      <div class="tabs-bar" id="adminTabs">
+        <button class="tab-btn active" data-tab="adminTabRests" type="button">🍽️ <span data-i18n="tabRestaurants"></span></button>
+        <button class="tab-btn" data-tab="adminTabWorkers" type="button">👷 <span data-i18n="tabWorkers"></span></button>
+        <button class="tab-btn" data-tab="adminTabRadar" type="button">🗺️ <span data-i18n="tabLiveRadar"></span></button>
+        <button class="tab-btn" data-tab="adminTabQuota" type="button">⚡ <span data-i18n="tabQuotaSaver"></span></button>
+      </div>
+
+      <!-- Admin Tab 1: Restaurants -->
+      <div id="adminTabRests" class="admin-tab-panel">
+        <div class="card" style="background:var(--bg-soft);margin-bottom:12px;">
+          <h3 class="card-title" style="margin-bottom:10px;">➕ <span id="restFormHeading" data-i18n="addRestHeading"></span></h3>
+          <input id="editRestId" type="hidden">
+          <div class="grid-2">
+            <div class="field">
+              <label for="inRestName" data-i18n="lblRestName"></label>
+              <input id="inRestName" class="input" type="text">
+            </div>
+            <div class="field">
+              <label for="inRestOwner" data-i18n="lblRestOwnerName"></label>
+              <input id="inRestOwner" class="input" type="text">
+            </div>
+            <div class="field">
+              <label for="inRestArea" data-i18n="lblRestArea"></label>
+              <input id="inRestArea" class="input" type="text">
+            </div>
+            <div class="field">
+              <label for="inRestPass" data-i18n="lblRestPassSet"></label>
+              <input id="inRestPass" class="input ltr" type="text" autocomplete="off">
+            </div>
+          </div>
+          <div class="item-actions">
+            <button id="btnSaveRest" class="btn btn-ok" type="button">💾 <span data-i18n="btnSaveRest"></span></button>
+            <button id="btnCancelRestEdit" class="btn btn-ghost hidden" type="button" data-i18n="btnCancel"></button>
+          </div>
+        </div>
+        <div id="adminRestsList" class="list-stack"></div>
+      </div>
+
+      <!-- Admin Tab 2: Workers & Multi-Restaurant Linking -->
+      <div id="adminTabWorkers" class="admin-tab-panel hidden">
+        <div class="card" style="background:var(--bg-soft);margin-bottom:12px;">
+          <h3 class="card-title" style="margin-bottom:10px;">➕ <span id="workerFormHeading" data-i18n="addWorkerHeading"></span></h3>
+          <input id="editWorkerId" type="hidden">
+          <div class="grid-3">
+            <div class="field">
+              <label for="inWorkerName" data-i18n="lblWorkerName"></label>
+              <input id="inWorkerName" class="input" type="text">
+            </div>
+            <div class="field">
+              <label for="inWorkerPhone" data-i18n="lblWorkerPhone"></label>
+              <input id="inWorkerPhone" class="input ltr" type="tel">
+            </div>
+            <div class="field">
+              <label for="inWorkerCode" data-i18n="lblWorkerCodeSet"></label>
+              <input id="inWorkerCode" class="input ltr" type="text" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <label data-i18n="lblLinkRestaurantsMulti"></label>
+            <div id="workerRestCheckboxes" class="check-grid"></div>
+          </div>
+          <div class="item-actions">
+            <button id="btnSaveWorker" class="btn btn-primary" type="button">💾 <span data-i18n="btnSaveWorker"></span></button>
+            <button id="btnCancelWorkerEdit" class="btn btn-ghost hidden" type="button" data-i18n="btnCancel"></button>
+          </div>
+        </div>
+        <div id="adminWorkersList" class="list-stack"></div>
+      </div>
+
+      <!-- Admin Tab 3: Live Radar -->
+      <div id="adminTabRadar" class="admin-tab-panel hidden">
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="adminFilterRest" data-i18n="lblFilterRestaurant"></label>
+            <select id="adminFilterRest" class="input"></select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="adminFilterRange" data-i18n="lblFilterRange"></label>
+            <select id="adminFilterRange" class="input">
+              <option value="today" data-i18n="rangeToday"></option>
+              <option value="yesterday" data-i18n="rangeYesterday"></option>
+              <option value="7d" data-i18n="range7Days"></option>
+              <option value="all" data-i18n="rangeAll"></option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="adminGovJump" data-i18n="lblGovernorate"></label>
+            <select id="adminGovJump" class="input"></select>
+          </div>
+        </div>
+        <div class="map-tools">
+          <button id="btnAdminRefreshRadar" class="btn btn-sm btn-primary" type="button">🔄 <span data-i18n="btnRefreshNow"></span></button>
+          <button id="btnAdminFitRadar" class="btn btn-sm" type="button">📐 <span data-i18n="btnFitMap"></span></button>
+          <button id="btnAdminToggleSat" class="btn btn-sm" type="button">🛰️ <span data-i18n="btnSatellite"></span></button>
+        </div>
+        <div class="map-wrap" style="margin-bottom:12px;"><div id="adminMap" class="map-canvas"></div></div>
+        <div id="adminPinsList" class="list-stack"></div>
+      </div>
+
+      <!-- Admin Tab 4: Quota & Free-Tier Optimizer -->
+      <div id="adminTabQuota" class="admin-tab-panel hidden">
+        <div class="hint-box" data-i18n="quotaExplainBox"></div>
+        <div class="grid-2">
+          <div class="card" style="background:var(--bg-soft);">
+            <h4 style="margin:0 0 8px;" data-i18n="purgePhotosTitle"></h4>
+            <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);" data-i18n="purgePhotosDesc"></p>
+            <div class="field">
+              <label for="purgeDaysSelect" data-i18n="lblOlderThanDays"></label>
+              <select id="purgeDaysSelect" class="input">
+                <option value="7">7</option>
+                <option value="14" selected="">14</option>
+                <option value="30">30</option>
+                <option value="1">1</option>
+              </select>
+            </div>
+            <button id="btnPurgeOldPhotos" class="btn btn-err btn-block" type="button">🧹 <span data-i18n="btnPurgePhotos"></span></button>
+          </div>
+          <div class="card" style="background:var(--bg-soft);">
+            <h4 style="margin:0 0 8px;" data-i18n="dbDiagnosticsTitle"></h4>
+            <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);" data-i18n="dbDiagnosticsDesc"></p>
+            <button id="btnTestFirebase" class="btn btn-primary btn-block" type="button" style="margin-bottom:8px;">🔌 <span data-i18n="btnTestDb"></span></button>
+            <div id="dbDiagResult" class="dryrun-box ltr" style="min-height:60px;">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- @ANCHOR:HTML_MAIN -->
+</main>
+
+<footer class="app-footer">
+  <span>👑 © Ahmed Salah Mezaal | A2G Store</span>
+  <span class="ltr"><span data-i18n="lblVersion"></span>: <strong id="a2gAppVer">v1.0.0</strong></span>
+</footer>
+
+<!-- PIN MODAL (Admin / Settings Gate — Actual default PIN 2010, decoy placeholder shows 1234) -->
+<div id="modalPin" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-box" style="max-width:420px;">
+    <div class="modal-head">
+      <h3 id="pinModalTitle">🔒</h3>
+      <button class="btn btn-sm btn-ghost" data-close-modal="modalPin" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="inPinGate" id="pinModalLabel"></label>
+        <input id="inPinGate" class="input ltr" type="password" inputmode="numeric" autocomplete="off">
+      </div>
+      <div class="grid-2">
+        <button id="btnPinSubmit" class="btn btn-primary btn-block" type="button" data-i18n="btnConfirm"></button>
+        <button class="btn btn-ghost btn-block" data-close-modal="modalPin" type="button" data-i18n="btnCancel"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PIN DETAILS & LAZY PHOTO MODAL -->
+<div id="modalPinDetails" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>📌 <span data-i18n="pinDetailsTitle"></span></h3>
+      <button class="btn btn-sm btn-ghost" data-close-modal="modalPinDetails" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="pinDetailMeta" class="list-stack" style="margin-bottom:12px;"></div>
+      <div id="pinPhotoSection" class="hidden" style="margin-bottom:12px;">
+        <button id="btnLoadLazyPhoto" class="btn btn-warn btn-block" type="button" style="margin-bottom:10px;">🖼️ <span data-i18n="btnLoadProofPhoto"></span></button>
+        <img id="pinProofImg" class="photo-preview hidden" alt="Proof">
+      </div>
+      <div class="item-actions">
+        <a id="pinOpenGmaps" class="btn btn-sm btn-primary" href="#" target="_blank" rel="noopener noreferrer">🗺️ <span data-i18n="btnOpenGoogleMaps"></span></a>
+        <button class="btn btn-sm btn-ghost" data-close-modal="modalPinDetails" type="button" data-i18n="btnClose"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS, LIVE PATCHER, OTA, GITHUB PUBLISH & HISTORY/ROLLBACK MODAL -->
+<div id="modalSettings" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-box" style="max-width:820px;">
+    <div class="modal-head">
+      <h3>⚙️ <span data-i18n="settingsModalTitle"></span></h3>
+      <button class="btn btn-sm btn-ghost" data-close-modal="modalSettings" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tabs-bar" id="settingsTabs">
+        <button class="tab-btn active" data-stab="sTabGeneral" type="button">⚙️ <span data-i18n="sTabGeneral"></span></button>
+        <button class="tab-btn" data-stab="sTabPatcher" type="button">🧩 <span data-i18n="sTabPatcher"></span></button>
+        <button class="tab-btn" data-stab="sTabOta" type="button">☁️ <span data-i18n="sTabOta"></span></button>
+        <button class="tab-btn" data-stab="sTabHistory" type="button">🕒 <span data-i18n="sTabHistory"></span></button>
+      </div>
+
+      <!-- SETTINGS TAB 1: General & Cloud -->
+      <div id="sTabGeneral" class="settings-panel">
+        <div class="field">
+          <label for="setFirebaseUrl" data-i18n="lblFirebaseUrl"></label>
+          <input id="setFirebaseUrl" class="input ltr" type="url">
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="setMoveMeters" data-i18n="lblMoveMeters"></label>
+            <input id="setMoveMeters" class="input ltr" type="number" min="10" max="200">
+          </div>
+          <div class="field">
+            <label for="setPushSec" data-i18n="lblPushSec"></label>
+            <input id="setPushSec" class="input ltr" type="number" min="10" max="120">
+          </div>
+          <div class="field">
+            <label for="setNewPin" data-i18n="lblChangePin"></label>
+            <input id="setNewPin" class="input ltr" type="password" inputmode="numeric" autocomplete="off">
+          </div>
+        </div>
+        <button id="btnSaveSettings" class="btn btn-primary btn-block" type="button" style="margin-bottom:14px;">💾 <span data-i18n="btnSaveSettings"></span></button>
+
+        <div class="card" style="background:var(--bg-soft);">
+          <h4 style="margin:0 0 8px;" data-i18n="dataBackupTitle"></h4>
+          <div class="grid-2">
+            <button id="btnExportDataJson" class="btn btn-ok btn-block" type="button">⬇️ <span data-i18n="btnExportDataJson"></span></button>
+            <label class="btn btn-block" for="importDataFile" style="margin:0;">⬆️ <span data-i18n="btnImportDataJson"></span></label>
+            <input id="importDataFile" type="file" accept=".json,application/json" class="hidden">
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB 2: In-App Live Patcher -->
+      <div id="sTabPatcher" class="settings-panel hidden">
+        <div class="eco-bar" style="margin-bottom:10px;">
+          <span id="patcherMetaStatus" class="ltr"></span>
+          <button id="btnCodeRollback" class="btn btn-sm btn-warn" type="button">↩️ <span data-i18n="btnCodeRollback"></span></button>
+        </div>
+
+        <div class="field">
+          <label for="patchJsonInput" data-i18n="lblPastePatchJson"></label>
+          <textarea id="patchJsonInput" class="input ltr" style="min-height:130px;font-family:monospace;font-size:12px;"></textarea>
+        </div>
+        <div class="item-actions" style="margin-bottom:10px;">
+          <label class="btn btn-sm" for="patchFileInput" style="margin:0;">📂 <span data-i18n="btnPickPatchFile"></span></label>
+          <input id="patchFileInput" type="file" accept=".json,application/json" class="hidden">
+          <button id="btnPatchDryRun" class="btn btn-sm btn-primary" type="button">🧪 <span data-i18n="btnDryRun"></span></button>
+          <button id="btnPatchApply" class="btn btn-sm btn-ok" type="button" disabled="">⚡ <span data-i18n="btnApplyPatch"></span></button>
+        </div>
+
+        <div id="patchDryRunReport" class="dryrun-box ltr" style="margin-bottom:10px;">—</div>
+
+        <div id="patchPostActions" class="grid-2 hidden" style="margin-bottom:12px;">
+          <button id="btnRunPatchedLive" class="btn btn-ok btn-block" type="button">⚡ <span data-i18n="btnRunPatchedPhone"></span></button>
+          <button id="btnDownloadPatchedHtml" class="btn btn-primary btn-block" type="button">💾 <span data-i18n="btnDownloadPatched"></span></button>
+        </div>
+
+        <div class="card" style="background:var(--bg-soft);">
+          <h4 style="margin:0 0 8px;" data-i18n="appliedPatchesTitle"></h4>
+          <div id="appliedPatchesList" class="list-stack"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB 3: OTA Live Update & Phone GitHub Publish -->
+      <div id="sTabOta" class="settings-panel hidden">
+        <div class="card" style="background:var(--bg-soft);margin-bottom:12px;">
+          <h4 style="margin:0 0 8px;" data-i18n="otaSectionTitle"></h4>
+          <div class="field">
+            <label data-i18n="lblOtaSourceUrl"></label>
+            <input id="otaMetaUrlDisplay" class="input ltr" type="text" readonly="">
+          </div>
+          <div class="item-actions">
+            <button id="btnCheckOtaNow" class="btn btn-primary" type="button">🔍 <span data-i18n="btnCheckOta"></span></button>
+            <span id="otaCheckStatus" class="tag tag-info"></span>
+          </div>
+        </div>
+
+        <div class="card" style="background:var(--bg-soft);">
+          <h4 style="margin:0 0 8px;" data-i18n="ghPublishTitle"></h4>
+          <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);" data-i18n="ghPublishDesc"></p>
+          <div class="field">
+            <label for="inGhToken" data-i18n="lblGhToken"></label>
+            <input id="inGhToken" class="input ltr" type="password" autocomplete="off">
+          </div>
+          <div class="grid-2">
+            <button id="btnSaveGhToken" class="btn btn-block" type="button">🔐 <span data-i18n="btnSaveGhToken"></span></button>
+            <button id="btnPublishGhNow" class="btn btn-ok btn-block" type="button">🚀 <span data-i18n="btnPublishGh"></span></button>
+          </div>
+          <div id="ghPublishLog" class="dryrun-box ltr" style="margin-top:10px;">—</div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB 4: Permanent IndexedDB History & Rollback -->
+      <div id="sTabHistory" class="settings-panel hidden">
+        <div class="card" style="background:var(--bg-soft);margin-bottom:12px;">
+          <h4 style="margin:0 0 8px;" data-i18n="historySavepointTitle"></h4>
+          <div class="grid-2">
+            <input id="inSavepointLabel" class="input" type="text">
+            <div class="item-actions">
+              <button id="btnCreateSavepoint" class="btn btn-primary" type="button">📌 <span data-i18n="btnCreateSavepoint"></span></button>
+              <button id="btnUndoStep" class="btn btn-warn" type="button">↩️ <span data-i18n="btnUndoStep"></span></button>
+            </div>
+          </div>
+        </div>
+        <div id="historyEntriesList" class="list-stack"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- @ANCHOR:HTML_MODALS -->
+
+<script>
+(function() {
+  'use strict';
+
+  /* ================= CONSTANTS & META ================= */
+  const APP_ID = 'mohsen-promo-tracker';
+  const PROJECT_FILE_PREFIX = 'MohsenPromoTracker';
+  const LS_PREFIX = APP_ID + '_';
+  const IDB_NAME = APP_ID + '_idb';
+  const IDB_VER = 1;
+  const DEFAULT_FIREBASE = 'https://gps-work-tracker-default-rtdb.firebaseio.com';
+  const DEFAULT_PIN = '2010';
+  const GH_REPO = 'Ahmed-a2g/A2G-tv';
+  const OTA_META_URL = 'https://raw.githubusercontent.com/' + GH_REPO + '/main/apps/' + APP_ID + '/app/meta.json';
+  const OTA_HTML_URL = 'https://raw.githubusercontent.com/' + GH_REPO + '/main/apps/' + APP_ID + '/app/index.html';
+
+  /* ================= STORAGE HELPERS ================= */
+  function cleanStoredStr(val, fallback) {
+    if (typeof val !== 'string') return fallback || '';
+    return val.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+  }
+  function saveCleanString(key, val) {
+    try {
+      localStorage.setItem(LS_PREFIX + key, cleanStoredStr(String(val == null ? '' : val)));
+      return true;
+    } catch (e) { return false; }
+  }
+  function readCleanString(key, fallback) {
+    try {
+      const v = localStorage.getItem(LS_PREFIX + key);
+      return v === null ? (fallback || '') : cleanStoredStr(v, fallback);
+    } catch (e) { return fallback || ''; }
+  }
+  function readJsonLS(key, fallback) {
+    try {
+      const raw = localStorage.getItem(LS_PREFIX + key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function saveJsonLS(key, obj) {
+    try {
+      localStorage.setItem(LS_PREFIX + key, JSON.stringify(obj));
+      return true;
+    } catch (e) { return false; }
+  }
+  function normalizeDigits(str) {
+    return String(str || '').replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+      .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).trim();
+  }
+
+  /* ================= INDEXEDDB ENGINE ================= */
+  let _idbPromise = null;
+  function openIDB() {
+    if (_idbPromise) return _idbPromise;
+    _idbPromise = new Promise((resolve, reject) => {
+      try {
+        const req = indexedDB.open(IDB_NAME, IDB_VER);
+        req.onupgradeneeded = (ev) => {
+          const db = ev.target.result;
+          if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv', { keyPath: 'k' });
+          if (!db.objectStoreNames.contains('history')) db.createObjectStore('history', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('queue')) db.createObjectStore('queue', { keyPath: 'id' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      } catch (e) { reject(e); }
+    });
+    return _idbPromise;
+  }
+  async function idbPut(store, obj) {
+    try {
+      const db = await openIDB();
+      return await new Promise((res, rej) => {
+        const tx = db.transaction(store, 'readwrite');
+        tx.objectStore(store).put(obj);
+        tx.oncomplete = () => res(true);
+        tx.onerror = () => rej(tx.error);
+      });
+    } catch (e) { return false; }
+  }
+  async function idbGet(store, key) {
+    try {
+      const db = await openIDB();
+      return await new Promise((res, rej) => {
+        const tx = db.transaction(store, 'readonly');
+        const r = tx.objectStore(store).get(key);
+        r.onsuccess = () => res(r.result || null);
+        r.onerror = () => rej(r.error);
+      });
+    } catch (e) { return null; }
+  }
+  async function idbDelete(store, key) {
+    try {
+      const db = await openIDB();
+      return await new Promise((res, rej) => {
+        const tx = db.transaction(store, 'readwrite');
+        tx.objectStore(store).delete(key);
+        tx.oncomplete = () => res(true);
+        tx.onerror = () => rej(tx.error);
+      });
+    } catch (e) { return false; }
+  }
+  async function idbGetAll(store) {
+    try {
+      const db = await openIDB();
+      return await new Promise((res, rej) => {
+        const tx = db.transaction(store, 'readonly');
+        const r = tx.objectStore(store).getAll();
+        r.onsuccess = () => res(r.result || []);
+        r.onerror = () => rej(r.error);
+      });
+    } catch (e) { return []; }
+  }
+
+  /* ================= EMERGENCY ROLLBACK & LIVE OVERRIDE BOOT ================= */
+  async function checkLiveBootOverride() {
+    try {
+      const params = new URLSearchParams(location.search);
+      if (params.get('rollback') === '1') {
+        await idbDelete('kv', APP_ID + '_live_html');
+        if (history && history.replaceState) {
+          const cleanUrl = location.pathname + location.hash;
+          history.replaceState(null, '', cleanUrl);
+        }
+        return false;
+      }
+      if (window.__A2G_LIVE_OVERRIDE_RUNNING) return false;
+      const saved = await idbGet('kv', APP_ID + '_live_html');
+      if (saved && saved.html && saved.version && saved.version !== parseA2GMeta().currentVersion) {
+        const injected = saved.html.replace('<head>', '<head><script>window.__A2G_LIVE_OVERRIDE_RUNNING=true;<' + '/script>');
+        document.open();
+        document.write(injected);
+        document.close();
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  /* ================= A2G-META PARSER ================= */
+  function parseA2GMeta(sourceHtml) {
+    const fallback = { appId: APP_ID, appName: 'Mohsen Promo Tracker', currentVersion: '1.0.0', appliedPatches: [] };
+    try {
+      const text = sourceHtml || (document.head ? document.head.innerHTML : '');
+      const m = text.match(/<!--\s*A2G-META:\s*(\{[\s\S]*?\})\s*-->/);
+      if (m && m[1]) return JSON.parse(m[1]);
+      // Also inspect head childNodes directly
+      if (!sourceHtml && document.head) {
+        for (const node of document.head.childNodes) {
+          if (node.nodeType === 8 && node.nodeValue && node.nodeValue.includes('A2G-META:')) {
+            const j = node.nodeValue.replace(/^[\s\S]*?A2G-META:\s*/, '').trim();
+            return JSON.parse(j);
+          }
+        }
+      }
+    } catch (e) {}
+    return fallback;
+  }
+
+  /* ================= IRAQ GOVERNORATES (BAGHDAD DEFAULT) ================= */
+  const IRAQ_GOVS = [
+    { id: 'baghdad', lat: 33.3152, lng: 44.3661, z: 12, ar: 'بغداد (الافتراضي)', en: 'Baghdad (Default)', de: 'Bagdad (Standard)' },
+    { id: 'basra', lat: 30.5085, lng: 47.7804, z: 12, ar: 'البصرة', en: 'Basra', de: 'Basra' },
+    { id: 'ninawa', lat: 36.3489, lng: 43.1577, z: 12, ar: 'نينوى (الموصل)', en: 'Nineveh (Mosul)', de: 'Ninawa (Mossul)' },
+    { id: 'erbil', lat: 36.1911, lng: 44.0092, z: 12, ar: 'أربيل', en: 'Erbil', de: 'Erbil' },
+    { id: 'najaf', lat: 32.0000, lng: 44.3360, z: 12, ar: 'النجف الأشرف', en: 'Najaf', de: 'Nadschaf' },
+    { id: 'karbala', lat: 32.6160, lng: 44.0249, z: 12, ar: 'كربلاء المقدسة', en: 'Karbala', de: 'Kerbela' },
+    { id: 'babil', lat: 32.4637, lng: 44.4196, z: 12, ar: 'بابل (الحلة)', en: 'Babylon (Hillah)', de: 'Babil (Hilla)' },
+    { id: 'anbar', lat: 33.4258, lng: 43.2992, z: 11, ar: 'الأنبار (الرمادي)', en: 'Anbar (Ramadi)', de: 'Anbar (Ramadi)' },
+    { id: 'diyala', lat: 33.7486, lng: 44.6436, z: 11, ar: 'ديالى (بعقوبة)', en: 'Diyala (Baqubah)', de: 'Diyala (Baquba)' },
+    { id: 'kirkuk', lat: 35.4681, lng: 44.3922, z: 12, ar: 'كركوك', en: 'Kirkuk', de: 'Kirkuk' },
+    { id: 'sulaymaniyah', lat: 35.5650, lng: 45.4329, z: 12, ar: 'السليمانية', en: 'Sulaymaniyah', de: 'Sulaimaniyya' },
+    { id: 'duhok', lat: 36.8669, lng: 42.9503, z: 12, ar: 'دهوك', en: 'Duhok', de: 'Dohuk' },
+    { id: 'wasit', lat: 32.5128, lng: 45.8182, z: 12, ar: 'واسط (الكوت)', en: 'Wasit (Kut)', de: 'Wasit (Kut)' },
+    { id: 'dhiqar', lat: 31.0439, lng: 46.2573, z: 12, ar: 'ذي قار (الناصرية)', en: 'Dhi Qar (Nasiriyah)', de: 'Dhi Qar (Nasiriya)' },
+    { id: 'maysan', lat: 31.8356, lng: 47.1448, z: 12, ar: 'ميسان (العمارة)', en: 'Maysan (Amarah)', de: 'Maysan (Amara)' },
+    { id: 'muthanna', lat: 31.3188, lng: 45.2806, z: 12, ar: 'المثنى (السماوة)', en: 'Muthanna (Samawah)', de: 'Muthanna (Samawa)' },
+    { id: 'qadisiyah', lat: 31.9929, lng: 44.9255, z: 12, ar: 'القادسية (الديوانية)', en: 'Qadisiyah (Diwaniyah)', de: 'Qadisiyya (Diwaniya)' },
+    { id: 'saladin', lat: 34.6158, lng: 43.6786, z: 11, ar: 'صلاح الدين (تكريت)', en: 'Saladin (Tikrit)', de: 'Salah ad-Din (Tikrit)' },
+    { id: 'iraq_all', lat: 33.2232, lng: 43.6793, z: 6, ar: 'كل العراق', en: 'All Iraq', de: 'Ganz Irak' }
+  ];
+
+  /* ================= STRICT 100% I18N DICTIONARY (AR / EN / DE) ================= */
+  const I18N = {
+    ar: {
+      appTitle: 'نظام محسن المياحي لتتبع العمل والترويج',
+      btnSettings: 'الإعدادات',
+      btnSwitchPortal: 'تغيير البوابة',
+      netOnline: 'متصل',
+      netOffline: 'وضع أوفلاين',
+      homeWelcome: 'اختر بوابة الدخول',
+      iraqMapBadge: 'خريطة بغداد والعراق',
+      ecoModeInfo: '⚡ وضع توفير باقة Firebase نشط: عقدة موقع واحدة + ضغط الصور ~20KB وتحميلها عند الطلب فقط',
+      queuePendingBadge: 'معلّق للمزامنة: {n}',
+      queueCleanBadge: 'المزامنة محدّثة',
+      roleWorkerTitle: 'بوابة العامل (الموزّع)',
+      roleWorkerDesc: 'تتبّع مباشر، تثبيت دبابيس البيوت، توثيق بكاميرا مختومة، والعمل حتى بدون إنترنت.',
+      btnEnterWorker: 'دخول العامل',
+      roleOwnerTitle: 'بوابة صاحب المطعم',
+      roleOwnerDesc: 'متابعة عمالك المرتبطين بمطعمك لحظياً على الخريطة ومعاينة دبابيس وصور التوزيع.',
+      btnEnterOwner: 'دخول صاحب المطعم',
+      roleAdminTitle: 'لوحة الإدارة والتحكم',
+      roleAdminDesc: 'إضافة أصحاب المطاعم وكلمات سرهم، إدارة العمال وربط العامل بأكثر من مطعم، ومراقبة الكل.',
+      btnEnterAdmin: 'دخول الإدارة',
+      workerLoginTitle: 'تسجيل دخول العامل',
+      btnSyncCloud: 'مزامنة السحابة',
+      lblSelectWorker: 'اختر اسم العامل',
+      lblWorkerCode: 'رمز دخول العامل',
+      btnLoginNow: 'دخول',
+      lblActiveRestaurant: 'المطعم الحالي للتوزيع',
+      lblQuickNote: 'ملاحظة سريعة (رقم الزقاق / الدار)',
+      notePlaceholder: 'مثال: المنصور شارع 14 دار 22',
+      statPinsToday: 'دبابيس اليوم',
+      statDistance: 'المسافة',
+      statSpeed: 'السرعة',
+      statOfflineQueue: 'بانتظار الرفع',
+      btnStartShift: '▶️ بدء الجولة والتتبع',
+      btnStopShift: '⏹️ إيقاف الجولة',
+      shiftActive: '🟢 جولة نشطة',
+      shiftIdle: '⏸️ متوقف',
+      btnSyncPending: '☁️ رفع النقاط المعلّقة',
+      btnQuickPin: 'تثبيت نقطة بيت سريعة',
+      btnCameraProof: 'تصوير إثبات مختوم',
+      workerMapTitle: 'خريطة التوزيع الميداني',
+      btnLocateMe: 'موقعي',
+      btnSatellite: 'قمر صناعي',
+      btnStreetMap: 'شوارع',
+      workerRecentPins: 'دبابيس اليوم والتقارير',
+      btnExportReport: 'تصدير تقرير HTML',
+      btnWhatsAppReport: 'ملخص واتساب',
+      btnLogout: 'تسجيل خروج',
+      ownerLoginTitle: 'دخول صاحب المطعم',
+      lblSelectRestaurant: 'اختر المطعم',
+      lblRestaurantPassword: 'كلمة سر المطعم',
+      btnRefreshNow: 'تحديث الآن',
+      statAssignedWorkers: 'العمال المرتبطون',
+      statActiveNow: 'نشطون الآن',
+      statFilteredPins: 'الدبابيس المعروضة',
+      statPhotoProofs: 'صور الإثبات',
+      lblFilterWorker: 'تصفية حسب العامل',
+      allWorkersOpt: 'كل العمال المرتبطين',
+      allRestsOpt: 'كل المطاعم',
+      lblFilterRange: 'الفترة الزمنية',
+      rangeToday: 'اليوم',
+      rangeYesterday: 'أمس',
+      range7Days: 'آخر 7 أيام',
+      rangeAll: 'الكل',
+      lblGovernorate: 'المحافظة',
+      ownerLiveMapTitle: 'الخريطة اللحظية للعمال والدبابيس',
+      btnFitMap: 'احتواء الدبابيس',
+      ownerWorkersLiveTitle: 'حالة العمال المرتبطين الآن',
+      ownerPinsLogTitle: 'سجل نقاط التوزيع وإثباتات البيوت',
+      adminPanelTitle: 'لوحة إدارة نظام محسن المياحي',
+      statTotalRests: 'المطاعم',
+      statTotalWorkers: 'العمال',
+      statTotalPins: 'إجمالي الدبابيس',
+      tabRestaurants: 'أصحاب المطاعم',
+      tabWorkers: 'العمال والربط',
+      tabLiveRadar: 'الرادار المباشر',
+      tabQuotaSaver: 'توفير الباقة',
+      addRestHeading: 'إضافة مطعم / صاحب عمل جديد',
+      editRestHeading: 'تعديل بيانات المطعم',
+      lblRestName: 'اسم المطعم',
+      lblRestOwnerName: 'اسم صاحب المطعم',
+      lblRestArea: 'منطقة التوزيع (مثلاً: بغداد - الكرادة)',
+      lblRestPassSet: 'كلمة سر دخول صاحب المطعم',
+      btnSaveRest: 'حفظ المطعم',
+      btnCancel: 'إلغاء',
+      addWorkerHeading: 'إضافة عامل جديد وربطه بالمطاعم',
+      editWorkerHeading: 'تعديل بيانات العامل وروابطه',
+      lblWorkerName: 'اسم العامل',
+      lblWorkerPhone: 'رقم الهاتف (اختياري)',
+      lblWorkerCodeSet: 'رمز دخول العامل',
+      lblLinkRestaurantsMulti: 'ربط العامل بمطعم واحد أو عدة مطاعم:',
+      btnSaveWorker: 'حفظ العامل والربط',
+      lblFilterRestaurant: 'تصفية حسب المطعم',
+      quotaExplainBox: '💡 هندسة التوفير المدمجة: الموقع الحي يُكتب فوق عقدة واحدة لكل عامل فقط عند التحرك أو انتهاء الفاصل الزمني، وتُضغط الصور إلى ~20KB وتُحفظ منفصلة عن الدبابيس فلا تُستهلك الباقة إلا عند فتح الصورة يدوياً.',
+      purgePhotosTitle: 'تنظيف الصور القديمة من السحابة',
+      purgePhotosDesc: 'يحذف ملفات الصور الأقدم من المدة المحددة للحفاظ على مساحة Firebase المجانية مع بقاء الدبابيس والإحصائيات.',
+      lblOlderThanDays: 'حذف الصور الأقدم من (أيام)',
+      btnPurgePhotos: 'تنظيف الصور القديمة الآن',
+      dbDiagnosticsTitle: 'فحص اتصال قاعدة البيانات',
+      dbDiagnosticsDesc: 'تحقق من جاهزية رابط Firebase RTDB وسرعة الاستجابة الحقيقية.',
+      btnTestDb: 'اختبار الاتصال الآن',
+      lblVersion: 'الإصدار',
+      pinModalAdminTitle: 'دخول لوحة الإدارة',
+      pinModalSettingsTitle: 'فتح الإعدادات والتحديثات',
+      pinModalLabel: 'رمز الدخول',
+      pinPlaceholder: 'أدخل الرمز ١٢٣٤',
+      btnConfirm: 'تأكيد',
+      pinDetailsTitle: 'تفاصيل نقطة التوزيع',
+      btnLoadProofPhoto: 'عرض صورة الإثبات (تحميل عند الطلب)',
+      btnOpenGoogleMaps: 'فتح في خرائط جوجل',
+      btnClose: 'إغلاق',
+      settingsModalTitle: 'الإعدادات، التحديثات، وسجل التراجع',
+      sTabGeneral: 'عام والسحابة',
+      sTabPatcher: 'مُطبّق الباتشات',
+      sTabOta: 'تحديث سحابي و GitHub',
+      sTabHistory: 'سجل التعديلات والتراجع',
+      lblFirebaseUrl: 'رابط قاعدة بيانات Firebase RTDB',
+      lblMoveMeters: 'أقل مسافة لتحديث الموقع (متر)',
+      lblPushSec: 'أقل زمن بين التحديثات (ثانية)',
+      lblChangePin: 'تغيير رمز الدخول (اتركه فارغاً للإبقاء)',
+      btnSaveSettings: 'حفظ الإعدادات',
+      dataBackupTitle: 'النسخ الاحتياطي لبيانات النظام (JSON)',
+      btnExportDataJson: 'تصدير نسخة احتياطية',
+      btnImportDataJson: 'استيراد نسخة احتياطية',
+      btnCodeRollback: 'التراجع للإصدار السابق',
+      lblPastePatchJson: 'الصق نص باتش التحديث (JSON) هنا أو اختر ملفاً',
+      btnPickPatchFile: 'اختيار ملف JSON',
+      btnDryRun: 'فحص تجريبي (Dry-Run)',
+      btnApplyPatch: 'تطبيق الباتش',
+      btnRunPatchedPhone: 'تشغيل التحديث فوراً على الهاتف',
+      btnDownloadPatched: 'تنزيل النسخة المحدّثة',
+      appliedPatchesTitle: 'سجل الباتشات المطبّقة',
+      otaSectionTitle: 'الفحص والتحديث السحابي التلقائي (OTA)',
+      lblOtaSourceUrl: 'مسار فحص الإصدار',
+      btnCheckOta: 'فحص التحديثات الآن',
+      ghPublishTitle: 'نشر مباشر اختياري إلى GitHub من الهاتف',
+      ghPublishDesc: 'يُحفظ رمز GitHub محلياً في جهازك فقط ولا يُكتب أبداً داخل كود التطبيق.',
+      lblGhToken: 'رمز GitHub الشخصي (محلي فقط)',
+      btnSaveGhToken: 'حفظ الرمز محلياً',
+      btnPublishGh: 'نشر النسخة المحدّثة إلى GitHub',
+      historySavepointTitle: 'نقاط الحفظ والتراجع (IndexedDB)',
+      savepointPlaceholder: 'اسم نقطة الحفظ (مثال: قبل تعديل العمال)',
+      btnCreateSavepoint: 'حفظ نقطة يدوية',
+      btnUndoStep: 'تراجع خطوة للوراء',
+      btnRestore: 'استعادة',
+      btnEdit: 'تعديل',
+      btnDelete: 'حذف',
+      btnView: 'عرض',
+      emptyNoRests: 'لا توجد مطاعم مضافة بعد. أضف أول مطعم من لوحة الإدارة.',
+      emptyNoWorkers: 'لا يوجد عمال مضافون بعد.',
+      emptyNoPins: 'لا توجد نقاط توزيع مسجلة ضمن هذا النطاق.',
+      emptyNoPatches: 'لم تُطبّق أي باتشات بعد (الإصدار الأساسي).',
+      emptyNoHistory: 'لا توجد نقاط محفوظة في السجل بعد.',
+      toastWrongPin: 'رمز الدخول غير صحيح',
+      toastFillRequired: 'يرجى ملء الحقول المطلوبة أولاً',
+      toastSavedOk: 'تم الحفظ والمزامنة بنجاح',
+      toastDeletedOk: 'تم الحذف بنجاح',
+      toastWrongCreds: 'بيانات الدخول غير صحيحة',
+      toastNoRestLinked: 'هذا العامل غير مرتبط بأي مطعم حالياً',
+      toastGpsUnavailable: 'تعذر الحصول على إشارة GPS — تأكد من تفعيل الموقع',
+      toastPinAdded: 'تم تثبيت نقطة التوزيع بنجاح',
+      toastPinQueued: 'تم حفظ النقطة أوفلاين وستُرفع فور عودة الإنترنت',
+      toastPhotoStamped: 'تم التقاط الصورة وختمها وضغطها بنجاح ({kb} كيلوبايت)',
+      toastQueueFlushed: 'تمت مزامنة {n} عنصر معلّق بنجاح',
+      toastNoPending: 'لا توجد عناصر معلّقة للرفع',
+      toastDupWarn: 'تنبيه: هذه النقطة قريبة جداً من نقطة سابقة!',
+      toastFastWarn: 'تنبيه: السرعة مرتفعة (يبدو كحركة مركبة وليست مشياً)',
+      toastSyncedCloud: 'تم تحديث البيانات من السحابة',
+      toastCloudErr: 'تعذر الاتصال بالسحابة — يتم العمل بالبيانات المحلية',
+      toastPhotoLoaded: 'تم تحميل صورة الإثبات',
+      toastPhotoMissing: 'الصورة غير متوفرة أو تم تنظيفها لتوفير المساحة',
+      toastPurgedDone: 'تم حذف {n} صورة قديمة لتوفير المساحة',
+      toastSettingsSaved: 'تم حفظ الإعدادات بنجاح',
+      toastDataExported: 'تم تنزيل النسخة الاحتياطية',
+      toastDataImported: 'تم استيراد النسخة الاحتياطية بنجاح',
+      toastDryRunOk: 'نجح الفحص التجريبي — الباتش جاهز للتطبيق',
+      toastDryRunFail: 'فشل الفحص التجريبي — راجع التقرير',
+      toastPatchApplied: 'تم تطبيق الباتش بنجاح! اختر التشغيل الفوري أو التنزيل',
+      toastRollbackOk: 'تم التراجع واستعادة الإصدار السابق',
+      toastNoRollback: 'لا توجد نسخة احتياطية برمجية للتراجع إليها',
+      toastHistorySaved: 'تم حفظ نقطة استعادة جديدة',
+      toastHistoryRestored: 'تمت استعادة الحالة بنجاح (مع حفظ نسخة أمان تلقائية)',
+      toastHistoryEmpty: 'لا توجد خطوة سابقة للتراجع إليها',
+      toastOtaNew: '🔔 يتوفر إصدار جديد {v} — تحديث الآن',
+      toastOtaLatest: 'أنت تستخدم أحدث إصدار حالياً',
+      toastOtaApplying: 'جاري تحميل وتشغيل التحديث السحابي...',
+      toastGhTokenSaved: 'تم حفظ رمز GitHub محلياً في جهازك',
+      toastGhMissingToken: 'أدخل رمز GitHub الشخصي أولاً',
+      toastGhPublished: 'تم النشر إلى GitHub بنجاح!',
+      statusOnlineSec: '🟢 نشط الآن (منذ {s} ثانية)',
+      statusOnlineMin: '🟢 نشط (منذ {m} دقيقة)',
+      statusOfflineAgo: '⚪ غير متصل (آخر ظهور منذ {m} دقيقة)',
+      statusNeverSeen: '⚪ لم يبدأ التتبع بعد',
+      antiCheatOk: '✅ مشي طبيعي',
+      antiCheatFast: '⚠️ سرعة مركبة',
+      antiCheatDup: '⚠️ نقطة مكررة قريبة',
+      hasPhotoTag: '📷 صورة مختومة',
+      gpsOnlyTag: '📍 نقطة GPS',
+      syncedTag: '☁️ متزامن',
+      pendingTag: '⏳ أوفلاين',
+      linkedRestsLabel: 'المطاعم المرتبطة',
+      passLabel: 'كلمة السر',
+      codeLabel: 'رمز الدخول',
+      areaLabel: 'المنطقة',
+      ownerLabel: 'صاحب المطعم',
+      workerLabel: 'العامل',
+      restLabel: 'المطعم',
+      timeLabel: 'الوقت',
+      coordsLabel: 'الإحداثيات',
+      speedLabel: 'السرعة',
+      noteLabel: 'ملاحظة',
+      roleBadgeWorker: 'عامل',
+      roleBadgeOwner: 'صاحب مطعم',
+      roleBadgeAdmin: 'إدارة',
+      reportTitle: 'تقرير التوزيع الميداني — نظام محسن المياحي',
+      confirmDelete: 'هل أنت متأكد من الحذف؟',
+      lastUpdatedAt: 'آخر تحديث: {t}',
+      noLocationYet: 'جاري انتظار إشارة GPS...'
+    },
+    en: {
+      appTitle: 'Mohsen Al-Mayahi Work & Promo Tracker',
+      btnSettings: 'Settings',
+      btnSwitchPortal: 'Switch Portal',
+      netOnline: 'Online',
+      netOffline: 'Offline Mode',
+      homeWelcome: 'Choose Entry Portal',
+      iraqMapBadge: 'Baghdad & Iraq Map',
+      ecoModeInfo: '⚡ Firebase Eco-Saver Active: single overwritten live node + ~20KB compressed photos loaded on demand only',
+      queuePendingBadge: 'Pending sync: {n}',
+      queueCleanBadge: 'Synced',
+      roleWorkerTitle: 'Field Worker Portal',
+      roleWorkerDesc: 'Live tracking, quick house pins, watermarked live camera proofs, and offline queue.',
+      btnEnterWorker: 'Enter as Worker',
+      roleOwnerTitle: 'Restaurant Owner Portal',
+      roleOwnerDesc: 'Track your assigned workers live on the map and inspect distribution pins and proof photos.',
+      btnEnterOwner: 'Enter as Owner',
+      roleAdminTitle: 'Admin Control Panel',
+      roleAdminDesc: 'Create restaurants & passwords, manage workers, link workers to multiple restaurants, and monitor all.',
+      btnEnterAdmin: 'Enter Admin',
+      workerLoginTitle: 'Worker Login',
+      btnSyncCloud: 'Sync Cloud',
+      lblSelectWorker: 'Select Worker',
+      lblWorkerCode: 'Worker Access Code',
+      btnLoginNow: 'Sign In',
+      lblActiveRestaurant: 'Active Restaurant',
+      lblQuickNote: 'Quick Note (Street / House)',
+      notePlaceholder: 'e.g., Mansour St 14 House 22',
+      statPinsToday: 'Today Pins',
+      statDistance: 'Distance',
+      statSpeed: 'Speed',
+      statOfflineQueue: 'Pending Sync',
+      btnStartShift: '▶️ Start Shift & Tracking',
+      btnStopShift: '⏹️ Stop Shift',
+      shiftActive: '🟢 Shift Active',
+      shiftIdle: '⏸️ Stopped',
+      btnSyncPending: '☁️ Upload Pending Items',
+      btnQuickPin: 'Quick House Pin',
+      btnCameraProof: 'Live Watermarked Photo',
+      workerMapTitle: 'Field Distribution Map',
+      btnLocateMe: 'My Location',
+      btnSatellite: 'Satellite',
+      btnStreetMap: 'Streets',
+      workerRecentPins: 'Today Pins & Reports',
+      btnExportReport: 'Export HTML Report',
+      btnWhatsAppReport: 'WhatsApp Summary',
+      btnLogout: 'Sign Out',
+      ownerLoginTitle: 'Restaurant Owner Login',
+      lblSelectRestaurant: 'Select Restaurant',
+      lblRestaurantPassword: 'Restaurant Password',
+      btnRefreshNow: 'Refresh Now',
+      statAssignedWorkers: 'Assigned Workers',
+      statActiveNow: 'Online Now',
+      statFilteredPins: 'Shown Pins',
+      statPhotoProofs: 'Photo Proofs',
+      lblFilterWorker: 'Filter by Worker',
+      allWorkersOpt: 'All Assigned Workers',
+      allRestsOpt: 'All Restaurants',
+      lblFilterRange: 'Time Range',
+      rangeToday: 'Today',
+      rangeYesterday: 'Yesterday',
+      range7Days: 'Last 7 Days',
+      rangeAll: 'All Time',
+      lblGovernorate: 'Governorate',
+      ownerLiveMapTitle: 'Live Workers & Pins Map',
+      btnFitMap: 'Fit Pins',
+      ownerWorkersLiveTitle: 'Assigned Workers Live Status',
+      ownerPinsLogTitle: 'Distribution Pins & House Proofs',
+      adminPanelTitle: 'Mohsen Al-Mayahi System Admin',
+      statTotalRests: 'Restaurants',
+      statTotalWorkers: 'Workers',
+      statTotalPins: 'Total Pins',
+      tabRestaurants: 'Restaurants',
+      tabWorkers: 'Workers & Links',
+      tabLiveRadar: 'Live Radar',
+      tabQuotaSaver: 'Quota Saver',
+      addRestHeading: 'Add New Restaurant / Client',
+      editRestHeading: 'Edit Restaurant',
+      lblRestName: 'Restaurant Name',
+      lblRestOwnerName: 'Owner Name',
+      lblRestArea: 'Target Area (e.g., Baghdad - Karrada)',
+      lblRestPassSet: 'Owner Login Password',
+      btnSaveRest: 'Save Restaurant',
+      btnCancel: 'Cancel',
+      addWorkerHeading: 'Add Worker & Link Restaurants',
+      editWorkerHeading: 'Edit Worker & Links',
+      lblWorkerName: 'Worker Name',
+      lblWorkerPhone: 'Phone (Optional)',
+      lblWorkerCodeSet: 'Worker Access Code',
+      lblLinkRestaurantsMulti: 'Link worker to one or multiple restaurants:',
+      btnSaveWorker: 'Save Worker & Links',
+      lblFilterRestaurant: 'Filter by Restaurant',
+      quotaExplainBox: '💡 Built-in Quota Engineering: Live GPS overwrites a single lightweight node per worker only upon movement or interval, while photos are compressed to ~20KB in a separate path and fetched ONLY when clicked.',
+      purgePhotosTitle: 'Purge Old Cloud Photos',
+      purgePhotosDesc: 'Removes photo payloads older than selected days to preserve free Firebase storage while retaining pin coordinates and stats.',
+      lblOlderThanDays: 'Delete photos older than (days)',
+      btnPurgePhotos: 'Purge Old Photos Now',
+      dbDiagnosticsTitle: 'Database Connection Test',
+      dbDiagnosticsDesc: 'Verify Firebase RTDB endpoint reachability and real latency.',
+      btnTestDb: 'Test Connection Now',
+      lblVersion: 'Version',
+      pinModalAdminTitle: 'Admin Access Gate',
+      pinModalSettingsTitle: 'Open Settings & Updates',
+      pinModalLabel: 'Access PIN',
+      pinPlaceholder: 'Enter PIN 1234',
+      btnConfirm: 'Confirm',
+      pinDetailsTitle: 'Distribution Pin Details',
+      btnLoadProofPhoto: 'Load Proof Photo (On Demand)',
+      btnOpenGoogleMaps: 'Open in Google Maps',
+      btnClose: 'Close',
+      settingsModalTitle: 'Settings, Live Updates & Rollback',
+      sTabGeneral: 'General & Cloud',
+      sTabPatcher: 'Live Patcher',
+      sTabOta: 'OTA & GitHub',
+      sTabHistory: 'History & Rollback',
+      lblFirebaseUrl: 'Firebase RTDB URL',
+      lblMoveMeters: 'Min Distance to Push GPS (meters)',
+      lblPushSec: 'Min Interval Between Pushes (sec)',
+      lblChangePin: 'Change PIN (leave blank to keep)',
+      btnSaveSettings: 'Save Settings',
+      dataBackupTitle: 'System Data Backup (JSON)',
+      btnExportDataJson: 'Export Backup',
+      btnImportDataJson: 'Import Backup',
+      btnCodeRollback: 'Rollback Previous Version',
+      lblPastePatchJson: 'Paste JSON patch or select a .json file',
+      btnPickPatchFile: 'Choose JSON File',
+      btnDryRun: 'Dry-Run Check',
+      btnApplyPatch: 'Apply Patch',
+      btnRunPatchedPhone: 'Run Update Immediately on Phone',
+      btnDownloadPatched: 'Download Patched HTML',
+      appliedPatchesTitle: 'Applied Patches Log',
+      otaSectionTitle: 'Cloud OTA Auto-Update',
+      lblOtaSourceUrl: 'Version Check URL',
+      btnCheckOta: 'Check Updates Now',
+      ghPublishTitle: 'Optional Direct Publish to GitHub from Phone',
+      ghPublishDesc: 'Your GitHub token is stored locally on this device only and never hardcoded.',
+      lblGhToken: 'Personal GitHub Token (Local Only)',
+      btnSaveGhToken: 'Save Token Locally',
+      btnPublishGh: 'Publish Updated App to GitHub',
+      historySavepointTitle: 'State Snapshots & Rollback (IndexedDB)',
+      savepointPlaceholder: 'Savepoint label (e.g., Before worker edit)',
+      btnCreateSavepoint: 'Save Checkpoint',
+      btnUndoStep: 'Undo One Step',
+      btnRestore: 'Restore',
+      btnEdit: 'Edit',
+      btnDelete: 'Delete',
+      btnView: 'View',
+      emptyNoRests: 'No restaurants yet. Add your first restaurant in Admin.',
+      emptyNoWorkers: 'No workers added yet.',
+      emptyNoPins: 'No distribution pins recorded in this filter.',
+      emptyNoPatches: 'No patches applied yet (Base release).',
+      emptyNoHistory: 'No snapshots recorded yet.',
+      toastWrongPin: 'Invalid access PIN',
+      toastFillRequired: 'Please fill all required fields first',
+      toastSavedOk: 'Saved and synced successfully',
+      toastDeletedOk: 'Deleted successfully',
+      toastWrongCreds: 'Invalid login credentials',
+      toastNoRestLinked: 'This worker is not linked to any restaurant yet',
+      toastGpsUnavailable: 'Unable to acquire GPS signal — check location permission',
+      toastPinAdded: 'Distribution pin saved',
+      toastPinQueued: 'Saved offline — will sync automatically when online',
+      toastPhotoStamped: 'Photo captured, watermarked & compressed ({kb} KB)',
+      toastQueueFlushed: 'Synced {n} pending item(s) successfully',
+      toastNoPending: 'No pending offline items',
+      toastDupWarn: 'Alert: This pin is very close to a previous pin!',
+      toastFastWarn: 'Alert: High speed detected (vehicle movement suspected)',
+      toastSyncedCloud: 'Synced latest data from cloud',
+      toastCloudErr: 'Cloud unreachable — running on local cache',
+      toastPhotoLoaded: 'Proof photo loaded',
+      toastPhotoMissing: 'Photo unavailable or already purged',
+      toastPurgedDone: 'Purged {n} old photo(s) to free storage',
+      toastSettingsSaved: 'Settings saved successfully',
+      toastDataExported: 'Backup JSON downloaded',
+      toastDataImported: 'Backup imported successfully',
+      toastDryRunOk: 'Dry-Run passed — patch is ready to apply',
+      toastDryRunFail: 'Dry-Run failed — inspect report',
+      toastPatchApplied: 'Patch applied! Choose instant phone run or download',
+      toastRollbackOk: 'Rolled back to previous version',
+      toastNoRollback: 'No previous code backup available',
+      toastHistorySaved: 'Manual checkpoint created',
+      toastHistoryRestored: 'State restored (auto safety backup saved first)',
+      toastHistoryEmpty: 'No earlier snapshot to undo to',
+      toastOtaNew: '🔔 New version {v} available — Update Now',
+      toastOtaLatest: 'You are on the latest version',
+      toastOtaApplying: 'Fetching and activating cloud update...',
+      toastGhTokenSaved: 'GitHub token saved locally',
+      toastGhMissingToken: 'Enter your GitHub token first',
+      toastGhPublished: 'Published to GitHub successfully!',
+      statusOnlineSec: '🟢 Online ({s}s ago)',
+      statusOnlineMin: '🟢 Active ({m}m ago)',
+      statusOfflineAgo: '⚪ Offline ({m}m ago)',
+      statusNeverSeen: '⚪ Not tracked yet',
+      antiCheatOk: '✅ Normal Walk',
+      antiCheatFast: '⚠️ Vehicle Speed',
+      antiCheatDup: '⚠️ Near Duplicate',
+      hasPhotoTag: '📷 Stamped Photo',
+      gpsOnlyTag: '📍 GPS Pin',
+      syncedTag: '☁️ Synced',
+      pendingTag: '⏳ Offline',
+      linkedRestsLabel: 'Linked Restaurants',
+      passLabel: 'Password',
+      codeLabel: 'Access Code',
+      areaLabel: 'Area',
+      ownerLabel: 'Owner',
+      workerLabel: 'Worker',
+      restLabel: 'Restaurant',
+      timeLabel: 'Time',
+      coordsLabel: 'Coordinates',
+      speedLabel: 'Speed',
+      noteLabel: 'Note',
+      roleBadgeWorker: 'Worker',
+      roleBadgeOwner: 'Owner',
+      roleBadgeAdmin: 'Admin',
+      reportTitle: 'Field Distribution Report — Mohsen Al-Mayahi System',
+      confirmDelete: 'Are you sure you want to delete this item?',
+      lastUpdatedAt: 'Updated: {t}',
+      noLocationYet: 'Waiting for GPS signal...'
+    },
+    de: {
+      appTitle: 'Mohsen Al-Mayahi Arbeits- & Promo-Tracker',
+      btnSettings: 'Einstellungen',
+      btnSwitchPortal: 'Portal wechseln',
+      netOnline: 'Online',
+      netOffline: 'Offline-Modus',
+      homeWelcome: 'Zugangsportal wählen',
+      iraqMapBadge: 'Bagdad- & Irak-Karte',
+      ecoModeInfo: '⚡ Firebase-Sparmodus aktiv: einzelner überschriebener Live-Knoten + ~20KB Fotos nur bei Klick',
+      queuePendingBadge: 'Ausstehend: {n}',
+      queueCleanBadge: 'Synchronisiert',
+      roleWorkerTitle: 'Mitarbeiter-Portal',
+      roleWorkerDesc: 'Live-Tracking, schnelle Haus-Pins, Kamera-Nachweise mit Wasserzeichen und Offline-Speicher.',
+      btnEnterWorker: 'Als Mitarbeiter anmelden',
+      roleOwnerTitle: 'Restaurant-Inhaber-Portal',
+      roleOwnerDesc: 'Zugewiesene Mitarbeiter live auf der Karte verfolgen sowie Pins und Beweisfotos prüfen.',
+      btnEnterOwner: 'Als Inhaber anmelden',
+      roleAdminTitle: 'Admin-Steuerzentrale',
+      roleAdminDesc: 'Restaurants & Passwörter anlegen, Mitarbeiter mit mehreren Restaurants verknüpfen und alles überwachen.',
+      btnEnterAdmin: 'Admin öffnen',
+      workerLoginTitle: 'Mitarbeiter-Anmeldung',
+      btnSyncCloud: 'Cloud synchronisieren',
+      lblSelectWorker: 'Mitarbeiter wählen',
+      lblWorkerCode: 'Mitarbeiter-Code',
+      btnLoginNow: 'Anmelden',
+      lblActiveRestaurant: 'Aktives Restaurant',
+      lblQuickNote: 'Kurze Notiz (Straße / Haus)',
+      notePlaceholder: 'z.B. Mansour Str. 14 Haus 22',
+      statPinsToday: 'Pins heute',
+      statDistance: 'Distanz',
+      statSpeed: 'Tempo',
+      statOfflineQueue: 'Warteschlange',
+      btnStartShift: '▶️ Schicht & Tracking starten',
+      btnStopShift: '⏹️ Schicht beenden',
+      shiftActive: '🟢 Schicht aktiv',
+      shiftIdle: '⏸️ Gestoppt',
+      btnSyncPending: '☁️ Warteschlange hochladen',
+      btnQuickPin: 'Schneller Haus-Pin',
+      btnCameraProof: 'Live-Foto mit Stempel',
+      workerMapTitle: 'Verteilungskarte vor Ort',
+      btnLocateMe: 'Mein Standort',
+      btnSatellite: 'Satellit',
+      btnStreetMap: 'Straßen',
+      workerRecentPins: 'Heutige Pins & Berichte',
+      btnExportReport: 'HTML-Bericht exportieren',
+      btnWhatsAppReport: 'WhatsApp-Bericht',
+      btnLogout: 'Abmelden',
+      ownerLoginTitle: 'Restaurant-Inhaber Anmeldung',
+      lblSelectRestaurant: 'Restaurant wählen',
+      lblRestaurantPassword: 'Restaurant-Passwort',
+      btnRefreshNow: 'Jetzt aktualisieren',
+      statAssignedWorkers: 'Zugewiesene Mitarbeiter',
+      statActiveNow: 'Jetzt aktiv',
+      statFilteredPins: 'Angezeigte Pins',
+      statPhotoProofs: 'Foto-Nachweise',
+      lblFilterWorker: 'Nach Mitarbeiter filtern',
+      allWorkersOpt: 'Alle zugewiesenen Mitarbeiter',
+      allRestsOpt: 'Alle Restaurants',
+      lblFilterRange: 'Zeitraum',
+      rangeToday: 'Heute',
+      rangeYesterday: 'Gestern',
+      range7Days: 'Letzte 7 Tage',
+      rangeAll: 'Alle',
+      lblGovernorate: 'Gouvernement',
+      ownerLiveMapTitle: 'Live-Karte für Mitarbeiter & Pins',
+      btnFitMap: 'Pins einpassen',
+      ownerWorkersLiveTitle: 'Live-Status der Mitarbeiter',
+      ownerPinsLogTitle: 'Verteilungs-Pins & Hausnachweise',
+      adminPanelTitle: 'Admin-Zentrale Mohsen Al-Mayahi',
+      statTotalRests: 'Restaurants',
+      statTotalWorkers: 'Mitarbeiter',
+      statTotalPins: 'Pins gesamt',
+      tabRestaurants: 'Restaurants',
+      tabWorkers: 'Mitarbeiter & Zuordnung',
+      tabLiveRadar: 'Live-Radar',
+      tabQuotaSaver: 'Daten-Sparmodus',
+      addRestHeading: 'Neues Restaurant hinzufügen',
+      editRestHeading: 'Restaurant bearbeiten',
+      lblRestName: 'Restaurantname',
+      lblRestOwnerName: 'Name des Inhabers',
+      lblRestArea: 'Gebiet (z.B. Bagdad - Karrada)',
+      lblRestPassSet: 'Passwort für den Inhaber',
+      btnSaveRest: 'Restaurant speichern',
+      btnCancel: 'Abbrechen',
+      addWorkerHeading: 'Mitarbeiter anlegen & verknüpfen',
+      editWorkerHeading: 'Mitarbeiter & Zuordnungen bearbeiten',
+      lblWorkerName: 'Mitarbeitername',
+      lblWorkerPhone: 'Telefon (optional)',
+      lblWorkerCodeSet: 'Zugangscode',
+      lblLinkRestaurantsMulti: 'Mit einem oder mehreren Restaurants verknüpfen:',
+      btnSaveWorker: 'Mitarbeiter speichern',
+      lblFilterRestaurant: 'Nach Restaurant filtern',
+      quotaExplainBox: '💡 Eingebaute Kontingent-Optimierung: Live-GPS überschreibt nur einen schlanken Knoten pro Mitarbeiter bei Bewegung/Intervall; Fotos (~20KB) liegen getrennt und werden erst per Klick geladen.',
+      purgePhotosTitle: 'Alte Cloud-Fotos bereinigen',
+      purgePhotosDesc: 'Löscht ältere Bilddateien zur Schonung des kostenlosen Firebase-Speichers; Koordinaten und Statistiken bleiben erhalten.',
+      lblOlderThanDays: 'Fotos löschen älter als (Tage)',
+      btnPurgePhotos: 'Alte Fotos jetzt löschen',
+      dbDiagnosticsTitle: 'Datenbank-Verbindungstest',
+      dbDiagnosticsDesc: 'Prüft die Erreichbarkeit von Firebase RTDB und die echte Antwortzeit.',
+      btnTestDb: 'Verbindung testen',
+      lblVersion: 'Version',
+      pinModalAdminTitle: 'Admin-Zugang',
+      pinModalSettingsTitle: 'Einstellungen & Updates öffnen',
+      pinModalLabel: 'Zugangs-PIN',
+      pinPlaceholder: 'PIN 1234 eingeben',
+      btnConfirm: 'Bestätigen',
+      pinDetailsTitle: 'Details zum Verteilungs-Pin',
+      btnLoadProofPhoto: 'Beweisfoto laden (bei Bedarf)',
+      btnOpenGoogleMaps: 'In Google Maps öffnen',
+      btnClose: 'Schließen',
+      settingsModalTitle: 'Einstellungen, Updates & Rollback',
+      sTabGeneral: 'Allgemein & Cloud',
+      sTabPatcher: 'Live-Patcher',
+      sTabOta: 'OTA & GitHub',
+      sTabHistory: 'Verlauf & Rollback',
+      lblFirebaseUrl: 'Firebase RTDB-URL',
+      lblMoveMeters: 'Mindestdistanz für GPS-Update (m)',
+      lblPushSec: 'Mindestintervall (Sekunden)',
+      lblChangePin: 'PIN ändern (leer lassen = behalten)',
+      btnSaveSettings: 'Einstellungen speichern',
+      dataBackupTitle: 'System-Datensicherung (JSON)',
+      btnExportDataJson: 'Backup exportieren',
+      btnImportDataJson: 'Backup importieren',
+      btnCodeRollback: 'Auf vorherige Version zurück',
+      lblPastePatchJson: 'JSON-Patch einfügen oder .json-Datei wählen',
+      btnPickPatchFile: 'JSON-Datei wählen',
+      btnDryRun: 'Trockenlauf (Dry-Run)',
+      btnApplyPatch: 'Patch anwenden',
+      btnRunPatchedPhone: 'Update sofort auf dem Handy starten',
+      btnDownloadPatched: 'Aktualisierte HTML laden',
+      appliedPatchesTitle: 'Angewendete Patches',
+      otaSectionTitle: 'Cloud-OTA-Update',
+      lblOtaSourceUrl: 'Prüf-URL',
+      btnCheckOta: 'Jetzt nach Updates suchen',
+      ghPublishTitle: 'Optional direkt vom Handy auf GitHub veröffentlichen',
+      ghPublishDesc: 'Ihr GitHub-Token wird nur lokal auf diesem Gerät gespeichert.',
+      lblGhToken: 'Persönliches GitHub-Token (nur lokal)',
+      btnSaveGhToken: 'Token lokal speichern',
+      btnPublishGh: 'App auf GitHub veröffentlichen',
+      historySavepointTitle: 'Wiederherstellungspunkte (IndexedDB)',
+      savepointPlaceholder: 'Bezeichnung (z.B. Vor Bearbeitung)',
+      btnCreateSavepoint: 'Punkt speichern',
+      btnUndoStep: 'Einen Schritt zurück',
+      btnRestore: 'Wiederherstellen',
+      btnEdit: 'Bearbeiten',
+      btnDelete: 'Löschen',
+      btnView: 'Ansehen',
+      emptyNoRests: 'Noch keine Restaurants vorhanden. Bitte im Admin-Bereich anlegen.',
+      emptyNoWorkers: 'Noch keine Mitarbeiter angelegt.',
+      emptyNoPins: 'Keine Verteilungs-Pins für diesen Filter vorhanden.',
+      emptyNoPatches: 'Noch keine Patches angewendet (Basisversion).',
+      emptyNoHistory: 'Noch keine Verlaufspunkte gespeichert.',
+      toastWrongPin: 'Falscher Zugangs-PIN',
+      toastFillRequired: 'Bitte alle Pflichtfelder ausfüllen',
+      toastSavedOk: 'Erfolgreich gespeichert & synchronisiert',
+      toastDeletedOk: 'Erfolgreich gelöscht',
+      toastWrongCreds: 'Anmeldedaten ungültig',
+      toastNoRestLinked: 'Dieser Mitarbeiter ist noch keinem Restaurant zugeordnet',
+      toastGpsUnavailable: 'Kein GPS-Signal — Standortberechtigung prüfen',
+      toastPinAdded: 'Verteilungs-Pin gespeichert',
+      toastPinQueued: 'Offline gespeichert — automatische Synchronisation sobald online',
+      toastPhotoStamped: 'Foto aufgenommen, gestempelt & komprimiert ({kb} KB)',
+      toastQueueFlushed: '{n} ausstehende Einträge synchronisiert',
+      toastNoPending: 'Keine ausstehenden Offline-Einträge',
+      toastDupWarn: 'Warnung: Sehr nah an einem vorherigen Pin!',
+      toastFastWarn: 'Warnung: Hohes Tempo erkannt (Fahrzeug vermutet)',
+      toastSyncedCloud: 'Aktuelle Daten aus der Cloud geladen',
+      toastCloudErr: 'Cloud nicht erreichbar — lokaler Speicher aktiv',
+      toastPhotoLoaded: 'Beweisfoto geladen',
+      toastPhotoMissing: 'Foto nicht verfügbar oder bereits bereinigt',
+      toastPurgedDone: '{n} alte Fotos gelöscht',
+      toastSettingsSaved: 'Einstellungen gespeichert',
+      toastDataExported: 'Backup-JSON heruntergeladen',
+      toastDataImported: 'Backup erfolgreich importiert',
+      toastDryRunOk: 'Trockenlauf erfolgreich — Patch bereit',
+      toastDryRunFail: 'Trockenlauf fehlgeschlagen — Bericht prüfen',
+      toastPatchApplied: 'Patch angewendet! Jetzt starten oder herunterladen',
+      toastRollbackOk: 'Vorherige Version wiederhergestellt',
+      toastNoRollback: 'Kein vorheriges Code-Backup vorhanden',
+      toastHistorySaved: 'Speicherpunkt angelegt',
+      toastHistoryRestored: 'Zustand wiederhergestellt (Sicherheitskopie erstellt)',
+      toastHistoryEmpty: 'Kein früherer Zustand vorhanden',
+      toastOtaNew: '🔔 Neue Version {v} verfügbar — Jetzt aktualisieren',
+      toastOtaLatest: 'Sie nutzen bereits die neueste Version',
+      toastOtaApplying: 'Cloud-Update wird geladen...',
+      toastGhTokenSaved: 'GitHub-Token lokal gespeichert',
+      toastGhMissingToken: 'Bitte zuerst GitHub-Token eingeben',
+      toastGhPublished: 'Erfolgreich auf GitHub veröffentlicht!',
+      statusOnlineSec: '🟢 Online (vor {s}s)',
+      statusOnlineMin: '🟢 Aktiv (vor {m}m)',
+      statusOfflineAgo: '⚪ Offline (vor {m}m)',
+      statusNeverSeen: '⚪ Noch kein Tracking',
+      antiCheatOk: '✅ Normales Gehen',
+      antiCheatFast: '⚠️ Fahrzeugtempo',
+      antiCheatDup: '⚠️ Nahe Dublette',
+      hasPhotoTag: '📷 Stempelfoto',
+      gpsOnlyTag: '📍 GPS-Pin',
+      syncedTag: '☁️ Synchronisiert',
+      pendingTag: '⏳ Offline',
+      linkedRestsLabel: 'Zugeordnete Restaurants',
+      passLabel: 'Passwort',
+      codeLabel: 'Zugangscode',
+      areaLabel: 'Gebiet',
+      ownerLabel: 'Inhaber',
+      workerLabel: 'Mitarbeiter',
+      restLabel: 'Restaurant',
+      timeLabel: 'Zeit',
+      coordsLabel: 'Koordinaten',
+      speedLabel: 'Tempo',
+      noteLabel: 'Notiz',
+      roleBadgeWorker: 'Mitarbeiter',
+      roleBadgeOwner: 'Inhaber',
+      roleBadgeAdmin: 'Admin',
+      reportTitle: 'Verteilungsbericht — Mohsen Al-Mayahi System',
+      confirmDelete: 'Wirklich löschen?',
+      lastUpdatedAt: 'Aktualisiert: {t}',
+      noLocationYet: 'Warte auf GPS-Signal...'
+    }
+  };
+
+  /* ================= APPLICATION STATE ================= */
+  const STATE = {
+    lang: readCleanString('lang', 'ar') || 'ar',
+    meta: parseA2GMeta(),
+    settings: Object.assign({
+      firebaseUrl: DEFAULT_FIREBASE,
+      moveMeters: 20,
+      pushSec: 25,
+      pin: DEFAULT_PIN
+    }, readJsonLS('settings', {})),
+    restaurants: readJsonLS('restaurants', {}),
+    workers: readJsonLS('workers', {}),
+    live: {},
+    pinsByRest: readJsonLS('pinsByRest', {}),
+    localPhotos: {},
+    activeRole: 'home', // home | worker | owner | admin
+    currentWorkerId: null,
+    currentOwnerRestId: null,
+    pinGateTarget: null,
+    shift: {
+      active: false,
+      watchId: null,
+      wakeLock: null,
+      lastLat: null,
+      lastLng: null,
+      lastPushLat: null,
+      lastPushLng: null,
+      lastPushTs: 0,
+      distM: 0,
+      speedKmh: 0,
+      acc: 0
+    },
+    maps: {
+      worker: null,
+      owner: null,
+      admin: null
+    },
+    pollTimer: null,
+    cleanSourceHtml: '',
+    pendingPatchedHtml: null,
+    pendingPatchMeta: null,
+    otaLatestMeta: null
+  };
+
+  /* @ANCHOR:JS_STATE */
+
+  /* ================= TRANSLATOR & TOAST ================= */
+  function t(key, vars) {
+    const dict = I18N[STATE.lang] || I18N.ar;
+    let str = (dict && dict[key]) || I18N.ar[key] || key;
+    if (vars) {
+      Object.keys(vars).forEach(k => {
+        str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), String(vars[k]));
+      });
+    }
+    return str;
+  }
+
+  function toast(keyOrMsg, type, vars) {
+    const box = document.getElementById('toastBox');
+    if (!box) return;
+    const el = document.createElement('div');
+    el.className = 'toast-item ' + (type || '');
+    const msg = (I18N[STATE.lang] && I18N[STATE.lang][keyOrMsg]) ? t(keyOrMsg, vars) : keyOrMsg;
+    el.textContent = msg;
+    box.prepend(el);
+    setTimeout(() => {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 3600);
+  }
+
+  function applyLanguage(lang) {
+    if (!I18N[lang]) lang = 'ar';
+    STATE.lang = lang;
+    saveCleanString('lang', lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t('appTitle');
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      el.textContent = t(k);
+    });
+
+    // Dynamic placeholders
+    const phMap = [
+      ['inPinGate', 'pinPlaceholder'],
+      ['setNewPin', 'pinPlaceholder'],
+      ['workerPinNote', 'notePlaceholder'],
+      ['inSavepointLabel', 'savepointPlaceholder']
+    ];
+    phMap.forEach(([id, k]) => {
+      const el = document.getElementById(id);
+      if (el) el.placeholder = t(k);
+    });
+
+    populateGovSelects();
+    updateNetBadge();
+    updateRoleBadge();
+    updateShiftUI();
+    refreshActivePortalView();
+  }
+
+  function updateNetBadge() {
+    const el = document.getElementById('netStatusBadge');
+    if (!el) return;
+    const on = navigator.onLine;
+    el.className = 'badge-net ' + (on ? 'online' : 'offline');
+    el.textContent = on ? t('netOnline') : t('netOffline');
+  }
+
+  function updateRoleBadge() {
+    const el = document.getElementById('activeRoleBadge');
+    const homeBtn = document.getElementById('btnGoHome');
+    if (!el || !homeBtn) return;
+    if (STATE.activeRole === 'home') {
+      el.classList.add('hidden');
+      homeBtn.classList.add('hidden');
+    } else {
+      el.classList.remove('hidden');
+      homeBtn.classList.remove('hidden');
+      const mapRole = { worker: 'roleBadgeWorker', owner: 'roleBadgeOwner', admin: 'roleBadgeAdmin' };
+      el.textContent = t(mapRole[STATE.activeRole] || 'roleBadgeAdmin');
+    }
+  }
+
+  /* ================= MODALS (TOP-ALIGNED + ESC + MOBILE BACK) ================= */
+  let openModalsStack = [];
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('open');
+    el.scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!openModalsStack.includes(id)) {
+      openModalsStack.push(id);
+      try { history.pushState({ modal: id }, ''); } catch (e) {}
+    }
+  }
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('open');
+    openModalsStack = openModalsStack.filter(m => m !== id);
+  }
+  function closeTopModal() {
+    if (openModalsStack.length > 0) {
+      closeModal(openModalsStack[openModalsStack.length - 1]);
+      return true;
+    }
+    return false;
+  }
+
+  /* ================= FIREBASE REST API (ECO QUOTA LAYER) ================= */
+  function fbBase() {
+    const raw = cleanStoredStr(STATE.settings.firebaseUrl, DEFAULT_FIREBASE).replace(/\/+$/, '');
+    return raw || DEFAULT_FIREBASE;
+  }
+  async function fbReq(path, method, body) {
+    const url = fbBase() + '/mohsen_tracker/' + path.replace(/^\/+/, '') + '.json';
+    const opts = { method: method || 'GET', headers: {} };
+    if (body !== undefined) {
+      opts.headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify(body);
+    }
+    const resp = await fetch(url, opts);
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    return await resp.json();
+  }
+
+  async function syncConfigFromCloud(silent) {
+    try {
+      const cfg = await fbReq('config', 'GET');
+      if (cfg && typeof cfg === 'object') {
+        STATE.restaurants = cfg.restaurants || {};
+        STATE.workers = cfg.workers || {};
+        saveJsonLS('restaurants', STATE.restaurants);
+        saveJsonLS('workers', STATE.workers);
+      }
+      if (!silent) toast('toastSyncedCloud', 'ok');
+      return true;
+    } catch (e) {
+      if (!silent) toast('toastCloudErr', 'warn');
+      return false;
+    }
+  }
+
+  async function fetchLiveNodes() {
+    try {
+      const live = await fbReq('live', 'GET');
+      STATE.live = live && typeof live === 'object' ? live : {};
+      return true;
+    } catch (e) { return false; }
+  }
+
+  async function fetchPinsForRestaurant(restId) {
+    try {
+      const data = await fbReq('pins/' + encodeURIComponent(restId), 'GET');
+      STATE.pinsByRest[restId] = data && typeof data === 'object' ? data : {};
+      saveJsonLS('pinsByRest', STATE.pinsByRest);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  async function fetchAllPinsCloud() {
+    try {
+      const data = await fbReq('pins', 'GET');
+      if (data && typeof data === 'object') {
+        STATE.pinsByRest = data;
+        saveJsonLS('pinsByRest', STATE.pinsByRest);
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ================= GEO MATH & ANTI-CHEAT ================= */
+  function haversineM(lat1, lng1, lat2, lng2) {
+    const R = 6371000;
+    const toRad = d => d * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLng = toRad(lng2 - lng1);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function genId(prefix) {
+    return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+  }
+
+  function fmtTime(ts) {
+    if (!ts) return '—';
+    const d = new Date(ts);
+    return d.toLocaleTimeString(STATE.lang === 'ar' ? 'ar-IQ' : (STATE.lang === 'de' ? 'de-DE' : 'en-GB'), { hour: '2-digit', minute: '2-digit' });
+  }
+  function fmtDateTime(ts) {
+    if (!ts) return '—';
+    const d = new Date(ts);
+    return d.toLocaleDateString('en-CA') + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+
+  function isInRange(ts, range) {
+    if (!ts || range === 'all') return true;
+    const now = new Date();
+    const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    if (range === 'today') return ts >= startToday;
+    if (range === 'yesterday') return ts >= (startToday - 86400000) && ts < startToday;
+    if (range === '7d') return ts >= (startToday - 6 * 86400000);
+    return true;
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  /* ================= LEAFLET MAP FACTORY (BAGHDAD DEFAULT) ================= */
+  function createMapManager(containerId) {
+    const mgr = {
+      map: null,
+      streetLayer: null,
+      satLayer: null,
+      isSat: false,
+      markersLayer: null,
+      liveLayer: null,
+      pathLine: null,
+      init() {
+        if (this.map) {
+          setTimeout(() => this.map.invalidateSize(), 120);
+          return this.map;
+        }
+        if (typeof L === 'undefined') return null;
+        this.map = L.map(containerId, { zoomControl: true }).setView([33.3152, 44.3661], 12);
+        this.streetLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(this.map);
+        this.satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 19,
+          attribution: 'Tiles &copy; Esri'
+        });
+        this.markersLayer = L.layerGroup().addTo(this.map);
+        this.liveLayer = L.layerGroup().addTo(this.map);
+        this.pathLine = L.polyline([], { color: '#38bdf8', weight: 3, opacity: 0.85, dashArray: '6,6' }).addTo(this.map);
+        setTimeout(() => this.map.invalidateSize(), 180);
+        return this.map;
+      },
+      toggleSat(btnEl) {
+        if (!this.map) return;
+        this.isSat = !this.isSat;
+        if (this.isSat) {
+          this.map.removeLayer(this.streetLayer);
+          this.satLayer.addTo(this.map);
+        } else {
+          this.map.removeLayer(this.satLayer);
+          this.streetLayer.addTo(this.map);
+        }
+        if (btnEl) {
+          const span = btnEl.querySelector('span');
+          if (span) span.textContent = this.isSat ? t('btnStreetMap') : t('btnSatellite');
+        }
+      },
+      jumpGov(govId) {
+        if (!this.map) return;
+        const g = IRAQ_GOVS.find(x => x.id === govId) || IRAQ_GOVS[0];
+        this.map.setView([g.lat, g.lng], g.z);
+      },
+      fitAll() {
+        if (!this.map) return;
+        const pts = [];
+        this.markersLayer.eachLayer(l => { if (l.getLatLng) pts.push(l.getLatLng()); });
+        this.liveLayer.eachLayer(l => { if (l.getLatLng) pts.push(l.getLatLng()); });
+        if (pts.length === 1) this.map.setView(pts[0], 16);
+        else if (pts.length > 1) this.map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: 17 });
+      }
+    };
+    return mgr;
+  }
+
+  function makePinIcon(color, emoji) {
+    if (typeof L === 'undefined') return null;
+    return L.divIcon({
+      className: 'custom-pin-icon',
+      html: '<div style="width:28px;height:28px;border-radius:50%;background:' + color + ';border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;">' + emoji + '</div>',
+      iconSize: [28, 28],
+      iconAnchor: [14, 14]
+    });
+  }
+
+  function populateGovSelects() {
+    ['workerGovJump', 'ownerGovJump', 'adminGovJump'].forEach(id => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const prev = sel.value || 'baghdad';
+      sel.innerHTML = '';
+      const frag = document.createDocumentFragment();
+      IRAQ_GOVS.forEach(g => {
+        const opt = document.createElement('option');
+        opt.value = g.id;
+        opt.textContent = g[STATE.lang] || g.ar;
+        frag.appendChild(opt);
+      });
+      sel.appendChild(frag);
+      sel.value = prev;
+    });
+  }
+
+  /* ================= OFFLINE QUEUE (INDEXEDDB) ================= */
+  async function updateQueueCounters() {
+    const items = await idbGetAll('queue');
+    const n = items.length;
+    const hBadge = document.getElementById('homeQueueBadge');
+    if (hBadge) {
+      hBadge.textContent = n > 0 ? t('queuePendingBadge', { n }) : t('queueCleanBadge');
+      hBadge.className = 'tag ' + (n > 0 ? 'tag-warn' : 'tag-ok');
+    }
+    const wStat = document.getElementById('wStatQueue');
+    if (wStat) wStat.textContent = String(n);
+    return n;
+  }
+
+  async function enqueueOfflineItem(item) {
+    await idbPut('queue', item);
+    await updateQueueCounters();
+  }
+
+  async function flushOfflineQueue(showEmptyToast) {
+    const items = await idbGetAll('queue');
+    if (!items.length) {
+      if (showEmptyToast) toast('toastNoPending', 'ok');
+      return 0;
+    }
+    if (!navigator.onLine) {
+      toast('toastCloudErr', 'warn');
+      return 0;
+    }
+    let uploaded = 0;
+    for (const item of items) {
+      try {
+        if (item.kind === 'pin') {
+          await fbReq('pins/' + encodeURIComponent(item.pin.restId) + '/' + encodeURIComponent(item.pin.id), 'PUT', item.pin);
+          if (item.photoData) {
+            await fbReq('photos/' + encodeURIComponent(item.pin.id), 'PUT', {
+              ts: item.pin.ts,
+              restId: item.pin.restId,
+              workerId: item.pin.workerId,
+              img: item.photoData
+            });
+          }
+          // mark local pin synced
+          if (STATE.pinsByRest[item.pin.restId] && STATE.pinsByRest[item.pin.restId][item.pin.id]) {
+            STATE.pinsByRest[item.pin.restId][item.pin.id].offline = false;
+            saveJsonLS('pinsByRest', STATE.pinsByRest);
+          }
+        }
+        await idbDelete('queue', item.id);
+        uploaded++;
+      } catch (e) {
+        break;
+      }
+    }
+    await updateQueueCounters();
+    if (uploaded > 0) {
+      toast('toastQueueFlushed', 'ok', { n: uploaded });
+      if (STATE.activeRole === 'worker') renderWorkerPinsAndMap();
+    }
+    return uploaded;
+  }
+
+  /* ================= CAMERA WATERMARK & ~20KB COMPRESSION ================= */
+  function compressAndWatermarkPhoto(file, metaInfo) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('read_err'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('img_err'));
+        img.onload = () => {
+          const maxW = 540;
+          const scale = Math.min(1, maxW / img.width);
+          const w = Math.max(160, Math.round(img.width * scale));
+          const h = Math.max(120, Math.round(img.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          // Crisp bottom watermark strip
+          const barH = Math.max(58, Math.round(h * 0.17));
+          ctx.fillStyle = 'rgba(11, 20, 38, 0.78)';
+          ctx.fillRect(0, h - barH, w, barH);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(0, h - barH, w, 2);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold ' + Math.max(11, Math.round(w * 0.026)) + 'px system-ui, sans-serif';
+          ctx.textBaseline = 'top';
+          const pad = 8;
+          const line1 = 'Mohsen Al-Mayahi Tracker | ' + (metaInfo.restName || '') + ' - ' + (metaInfo.workerName || '');
+          const line2 = fmtDateTime(metaInfo.ts) + ' | GPS: ' + metaInfo.lat.toFixed(5) + ', ' + metaInfo.lng.toFixed(5);
+          ctx.fillText(line1.slice(0, 62), pad, h - barH + 8);
+          ctx.fillStyle = '#fcd34d';
+          ctx.fillText(line2, pad, h - barH + Math.round(barH * 0.52));
+
+          // Target ~20-28KB to maximize Firebase free tier
+          let quality = 0.54;
+          let dataUrl = canvas.toDataURL('image/jpeg', quality);
+          while (dataUrl.length > 36000 && quality > 0.25) {
+            quality -= 0.08;
+            dataUrl = canvas.toDataURL('image/jpeg', quality);
+          }
+          const kb = Math.round((dataUrl.length * 0.75) / 1024);
+          resolve({ dataUrl, kb });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ================= PORTAL ROUTING ================= */
+  function showPortal(role) {
+    stopPolling();
+    STATE.activeRole = role;
+    ['viewHome', 'viewWorker', 'viewOwner', 'viewAdmin'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
+    if (role === 'home') document.getElementById('viewHome').classList.remove('hidden');
+    if (role === 'worker') {
+      document.getElementById('viewWorker').classList.remove('hidden');
+      renderWorkerLoginSelect();
+    }
+    if (role === 'owner') {
+      document.getElementById('viewOwner').classList.remove('hidden');
+      renderOwnerLoginSelect();
+    }
+    if (role === 'admin') {
+      document.getElementById('viewAdmin').classList.remove('hidden');
+      enterAdminWorkspace();
+    }
+    updateRoleBadge();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function refreshActivePortalView() {
+    if (STATE.activeRole === 'worker' && STATE.currentWorkerId) renderWorkerWorkspace();
+    if (STATE.activeRole === 'owner' && STATE.currentOwnerRestId) renderOwnerDashboard();
+    if (STATE.activeRole === 'admin') renderAdminAll();
+  }
+
+  function stopPolling() {
+    if (STATE.pollTimer) {
+      clearInterval(STATE.pollTimer);
+      STATE.pollTimer = null;
+    }
+  }
+
+  /* ================= WORKER PORTAL LOGIC ================= */
+  function renderWorkerLoginSelect() {
+    const sel = document.getElementById('workerLoginSelect');
+    sel.innerHTML = '';
+    const list = Object.values(STATE.workers);
+    if (!list.length) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = t('emptyNoWorkers');
+      sel.appendChild(opt);
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    list.forEach(w => {
+      const opt = document.createElement('option');
+      opt.value = w.id;
+      opt.textContent = w.name;
+      frag.appendChild(opt);
+    });
+    sel.appendChild(frag);
+  }
+
+  function workerSignIn() {
+    const wid = document.getElementById('workerLoginSelect').value;
+    const code = normalizeDigits(document.getElementById('workerLoginCode').value);
+    const w = STATE.workers[wid];
+    if (!w || normalizeDigits(w.code) !== code) {
+      toast('toastWrongCreds', 'err');
+      return;
+    }
+    const linked = Array.isArray(w.restaurantIds) ? w.restaurantIds.filter(rid => STATE.restaurants[rid]) : [];
+    if (!linked.length) {
+      toast('toastNoRestLinked', 'warn');
+      return;
+    }
+    STATE.currentWorkerId = wid;
+    document.getElementById('workerLoginCode').value = '';
+    document.getElementById('workerLoginCard').classList.add('hidden');
+    document.getElementById('workerWorkCard').classList.remove('hidden');
+
+    if (!STATE.maps.worker) STATE.maps.worker = createMapManager('workerMap');
+    STATE.maps.worker.init();
+    renderWorkerWorkspace();
+    const restId = document.getElementById('workerActiveRest').value;
+    if (restId) fetchPinsForRestaurant(restId).then(() => renderWorkerPinsAndMap());
+    updateQueueCounters();
+  }
+
+  function renderWorkerWorkspace() {
+    const w = STATE.workers[STATE.currentWorkerId];
+    if (!w) return;
+    document.getElementById('workerHeaderName').textContent = w.name;
+    const sel = document.getElementById('workerActiveRest');
+    const prev = sel.value;
+    sel.innerHTML = '';
+    const linked = (w.restaurantIds || []).filter(rid => STATE.restaurants[rid]);
+    const frag = document.createDocumentFragment();
+    linked.forEach(rid => {
+      const r = STATE.restaurants[rid];
+      const opt = document.createElement('option');
+      opt.value = rid;
+      opt.textContent = r.name + (r.area ? ' — ' + r.area : '');
+      frag.appendChild(opt);
+    });
+    sel.appendChild(frag);
+    if (prev && linked.includes(prev)) sel.value = prev;
+    updateShiftUI();
+    renderWorkerPinsAndMap();
+  }
+
+  function updateShiftUI() {
+    const btn = document.getElementById('btnToggleShift');
+    const badge = document.getElementById('workerShiftBadge');
+    const syncB = document.getElementById('workerSyncStatus');
+    if (!btn || !badge) return;
+    if (STATE.shift.active) {
+      btn.textContent = t('btnStopShift');
+      btn.className = 'btn btn-err btn-lg btn-block';
+      badge.textContent = t('shiftActive');
+      badge.className = 'tag tag-ok';
+    } else {
+      btn.textContent = t('btnStartShift');
+      btn.className = 'btn btn-ok btn-lg btn-block';
+      badge.textContent = t('shiftIdle');
+      badge.className = 'tag tag-warn';
+    }
+    if (syncB) {
+      syncB.textContent = STATE.shift.lastPushTs ? t('lastUpdatedAt', { t: fmtTime(STATE.shift.lastPushTs) }) : t('noLocationYet');
+    }
+    const distEl = document.getElementById('wStatDist');
+    const spdEl = document.getElementById('wStatSpeed');
+    if (distEl) distEl.textContent = STATE.shift.distM >= 1000 ? (STATE.shift.distM / 1000).toFixed(2) + ' km' : Math.round(STATE.shift.distM) + ' m';
+    if (spdEl) spdEl.textContent = STATE.shift.speedKmh.toFixed(1) + ' km/h';
+  }
+
+  async function toggleWorkerShift() {
+    if (STATE.shift.active) {
+      stopWorkerShift();
+      return;
+    }
+    if (!navigator.geolocation) {
+      toast('toastGpsUnavailable', 'err');
+      return;
+    }
+    STATE.shift.active = true;
+    try {
+      if ('wakeLock' in navigator) {
+        STATE.shift.wakeLock = await navigator.wakeLock.request('screen');
+      }
+    } catch (e) {}
+
+    STATE.shift.watchId = navigator.geolocation.watchPosition(onWorkerGpsPos, () => {
+      toast('toastGpsUnavailable', 'warn');
+    }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
+    updateShiftUI();
+  }
+
+  function stopWorkerShift() {
+    STATE.shift.active = false;
+    if (STATE.shift.watchId !== null) {
+      navigator.geolocation.clearWatch(STATE.shift.watchId);
+      STATE.shift.watchId = null;
+    }
+    if (STATE.shift.wakeLock) {
+      try { STATE.shift.wakeLock.release(); } catch (e) {}
+      STATE.shift.wakeLock = null;
+    }
+    // Push offline live status cleanly
+    if (STATE.currentWorkerId && STATE.shift.lastLat) {
+      pushWorkerLiveNode(true);
+    }
+    updateShiftUI();
+  }
+
+  function onWorkerGpsPos(pos) {
+    const lat = pos.coords.latitude;
+    const lng = pos.coords.longitude;
+    const acc = Math.round(pos.coords.accuracy || 0);
+    const spdMs = typeof pos.coords.speed === 'number' && pos.coords.speed >= 0 ? pos.coords.speed : null;
+
+    if (STATE.shift.lastLat !== null) {
+      const step = haversineM(STATE.shift.lastLat, STATE.shift.lastLng, lat, lng);
+      if (step >= 3 && step <= 300) {
+        STATE.shift.distM += step;
+      }
+    }
+    STATE.shift.lastLat = lat;
+    STATE.shift.lastLng = lng;
+    STATE.shift.acc = acc;
+    STATE.shift.speedKmh = spdMs !== null ? (spdMs * 3.6) : STATE.shift.speedKmh;
+
+    // Update worker live marker on own map
+    if (STATE.maps.worker && STATE.maps.worker.map) {
+      STATE.maps.worker.liveLayer.clearLayers();
+      L.marker([lat, lng], { icon: makePinIcon('#10b981', '🚶') }).addTo(STATE.maps.worker.liveLayer);
+      STATE.maps.worker.pathLine.addLatLng([lat, lng]);
+    }
+
+    // Eco-Saver Push Rule: push ONLY if moved >= moveMeters OR >= pushSec elapsed
+    const now = Date.now();
+    const movedSincePush = STATE.shift.lastPushLat !== null
+      ? haversineM(STATE.shift.lastPushLat, STATE.shift.lastPushLng, lat, lng)
+      : 9999;
+    const minDist = Number(STATE.settings.moveMeters) || 20;
+    const minSec = (Number(STATE.settings.pushSec) || 25) * 1000;
+
+    if (movedSincePush >= minDist || (now - STATE.shift.lastPushTs) >= minSec) {
+      pushWorkerLiveNode(false);
+    }
+    updateShiftUI();
+  }
+
+  async function pushWorkerLiveNode(isStopping) {
+    const w = STATE.workers[STATE.currentWorkerId];
+    const restId = document.getElementById('workerActiveRest').value;
+    if (!w || !restId || STATE.shift.lastLat === null) return;
+    const now = Date.now();
+    const todayPins = getWorkerTodayPins(w.id, restId).length;
+    const payload = {
+      workerId: w.id,
+      workerName: w.name,
+      restId: restId,
+      lat: Number(STATE.shift.lastLat.toFixed(6)),
+      lng: Number(STATE.shift.lastLng.toFixed(6)),
+      acc: STATE.shift.acc,
+      speed: Number(STATE.shift.speedKmh.toFixed(1)),
+      distM: Math.round(STATE.shift.distM),
+      pinCount: todayPins,
+      status: isStopping ? 'offline' : 'online',
+      updatedAt: now
+    };
+    STATE.shift.lastPushLat = payload.lat;
+    STATE.shift.lastPushLng = payload.lng;
+    STATE.shift.lastPushTs = now;
+    if (navigator.onLine) {
+      try {
+        await fbReq('live/' + encodeURIComponent(w.id), 'PUT', payload);
+      } catch (e) {}
+    }
+    updateShiftUI();
+  }
+
+  function getCurrentPositionFast() {
+    return new Promise((resolve, reject) => {
+      if (STATE.shift.lastLat !== null && (Date.now() - STATE.shift.lastPushTs < 45000)) {
+        resolve({ lat: STATE.shift.lastLat, lng: STATE.shift.lastLng, acc: STATE.shift.acc, speedKmh: STATE.shift.speedKmh });
+        return;
+      }
+      if (!navigator.geolocation) { reject(new Error('no_gps')); return; }
+      navigator.geolocation.getCurrentPosition(pos => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        STATE.shift.lastLat = lat;
+        STATE.shift.lastLng = lng;
+        STATE.shift.acc = Math.round(pos.coords.accuracy || 0);
+        const sp = typeof pos.coords.speed === 'number' && pos.coords.speed >= 0 ? pos.coords.speed * 3.6 : 0;
+        STATE.shift.speedKmh = sp;
+        resolve({ lat, lng, acc: STATE.shift.acc, speedKmh: sp });
+      }, err => reject(err), { enableHighAccuracy: true, timeout: 12000, maximumAge: 8000 });
+    });
+  }
+
+  async function recordDistributionPin(photoFile) {
+    const w = STATE.workers[STATE.currentWorkerId];
+    const restId = document.getElementById('workerActiveRest').value;
+    const rest = STATE.restaurants[restId];
+    if (!w || !rest) {
+      toast('toastNoRestLinked', 'warn');
+      return;
+    }
+
+    let pos;
+    try {
+      pos = await getCurrentPositionFast();
+    } catch (e) {
+      toast('toastGpsUnavailable', 'err');
+      return;
+    }
+
+    const now = Date.now();
+    const note = cleanStoredStr(document.getElementById('workerPinNote').value, '');
+
+    // Anti-cheat checks (Real calculations)
+    const todayPins = getWorkerTodayPins(w.id, restId);
+    let dupWarn = false;
+    for (const p of todayPins) {
+      if (Math.abs(now - p.ts) <= 300000 && haversineM(p.lat, p.lng, pos.lat, pos.lng) < 12) {
+        dupWarn = true;
+        break;
+      }
+    }
+    const fastWarn = pos.speedKmh > 14;
+    if (dupWarn) toast('toastDupWarn', 'warn');
+    if (fastWarn) toast('toastFastWarn', 'warn');
+
+    let photoData = null;
+    if (photoFile) {
+      try {
+        const res = await compressAndWatermarkPhoto(photoFile, {
+          restName: rest.name,
+          workerName: w.name,
+          lat: pos.lat,
+          lng: pos.lng,
+          ts: now
+        });
+        photoData = res.dataUrl;
+        toast('toastPhotoStamped', 'ok', { kb: res.kb });
+      } catch (e) {
+        toast('toastCloudErr', 'err');
+      }
+    }
+
+    const pinId = genId('pin');
+    const pinObj = {
+      id: pinId,
+      workerId: w.id,
+      workerName: w.name,
+      restId: restId,
+      restName: rest.name,
+      lat: Number(pos.lat.toFixed(6)),
+      lng: Number(pos.lng.toFixed(6)),
+      acc: pos.acc,
+      speed: Number(pos.speedKmh.toFixed(1)),
+      ts: now,
+      note: note,
+      hasPhoto: Boolean(photoData),
+      dupWarn: dupWarn,
+      fastWarn: fastWarn,
+      offline: false
+    };
+
+    if (photoData) STATE.localPhotos[pinId] = photoData;
+
+    if (!STATE.pinsByRest[restId]) STATE.pinsByRest[restId] = {};
+    STATE.pinsByRest[restId][pinId] = pinObj;
+    saveJsonLS('pinsByRest', STATE.pinsByRest);
+    document.getElementById('workerPinNote').value = '';
+
+    // Upload or Queue offline
+    let synced = false;
+    if (navigator.onLine) {
+      try {
+        await fbReq('pins/' + encodeURIComponent(restId) + '/' + encodeURIComponent(pinId), 'PUT', pinObj);
+        if (photoData) {
+          await fbReq('photos/' + encodeURIComponent(pinId), 'PUT', {
+            ts: now,
+            restId: restId,
+            workerId: w.id,
+            img: photoData
+          });
+        }
+        synced = true;
+        pushWorkerLiveNode(false);
+      } catch (e) { synced = false; }
+    }
+
+    if (!synced) {
+      pinObj.offline = true;
+      STATE.pinsByRest[restId][pinId] = pinObj;
+      saveJsonLS('pinsByRest', STATE.pinsByRest);
+      await enqueueOfflineItem({ id: pinId, kind: 'pin', pin: pinObj, photoData: photoData });
+      toast('toastPinQueued', 'warn');
+    } else if (!photoFile) {
+      toast('toastPinAdded', 'ok');
+    }
+
+    await saveAutoSnapshot('Pin added: ' + rest.name);
+    renderWorkerPinsAndMap();
+  }
+
+  function getWorkerTodayPins(workerId, restId) {
+    const all = Object.values((STATE.pinsByRest[restId]) || {});
+    return all.filter(p => p.workerId === workerId && isInRange(p.ts, 'today')).sort((a, b) => b.ts - a.ts);
+  }
+
+  function renderWorkerPinsAndMap() {
+    const w = STATE.workers[STATE.currentWorkerId];
+    const restId = document.getElementById('workerActiveRest').value;
+    if (!w || !restId) return;
+    const pins = getWorkerTodayPins(w.id, restId);
+    document.getElementById('wStatPins').textContent = String(pins.length);
+
+    // Map markers
+    if (STATE.maps.worker && STATE.maps.worker.map) {
+      STATE.maps.worker.markersLayer.clearLayers();
+      const sortedAsc = pins.slice().reverse();
+      const latlngs = [];
+      sortedAsc.forEach(p => {
+        latlngs.push([p.lat, p.lng]);
+        const color = p.dupWarn || p.fastWarn ? '#f59e0b' : (p.hasPhoto ? '#2563eb' : '#0284c7');
+        const m = L.marker([p.lat, p.lng], { icon: makePinIcon(color, p.hasPhoto ? '📷' : '📍') });
+        m.on('click', () => openPinDetailsModal(p));
+        m.addTo(STATE.maps.worker.markersLayer);
+      });
+      STATE.maps.worker.pathLine.setLatLngs(latlngs);
+    }
+
+    // List
+    renderPinsListInto('workerPinsList', pins);
+
+    // WhatsApp Share Link
+    const rest = STATE.restaurants[restId];
+    const waBtn = document.getElementById('btnWorkerShareWa');
+    if (waBtn && rest) {
+      waBtn.href = buildWhatsAppReportUrl(rest, pins, w.name);
+    }
+  }
+
+  /* ================= OWNER PORTAL LOGIC ================= */
+  function renderOwnerLoginSelect() {
+    const sel = document.getElementById('ownerLoginSelect');
+    sel.innerHTML = '';
+    const list = Object.values(STATE.restaurants);
+    if (!list.length) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = t('emptyNoRests');
+      sel.appendChild(opt);
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    list.forEach(r => {
+      const opt = document.createElement('option');
+      opt.value = r.id;
+      opt.textContent = r.name + (r.area ? ' (' + r.area + ')' : '');
+      frag.appendChild(opt);
+    });
+    sel.appendChild(frag);
+  }
+
+  async function ownerSignIn() {
+    const rid = document.getElementById('ownerLoginSelect').value;
+    const pass = normalizeDigits(document.getElementById('ownerLoginPass').value);
+    const rest = STATE.restaurants[rid];
+    if (!rest || normalizeDigits(rest.password) !== pass) {
+      toast('toastWrongCreds', 'err');
+      return;
+    }
+    STATE.currentOwnerRestId = rid;
+    document.getElementById('ownerLoginPass').value = '';
+    document.getElementById('ownerLoginCard').classList.add('hidden');
+    document.getElementById('ownerDashCard').classList.remove('hidden');
+
+    if (!STATE.maps.owner) STATE.maps.owner = createMapManager('ownerMap');
+    STATE.maps.owner.init();
+
+    await refreshOwnerData(false);
+    // Smart eco-polling every 12s ONLY when page visible
+    stopPolling();
+    STATE.pollTimer = setInterval(() => {
+      if (document.visibilityState === 'visible' && STATE.activeRole === 'owner' && STATE.currentOwnerRestId) {
+        refreshOwnerData(true);
+      }
+    }, 12000);
+  }
+
+  async function refreshOwnerData(silent) {
+    if (!STATE.currentOwnerRestId) return;
+    await Promise.all([
+      fetchLiveNodes(),
+      fetchPinsForRestaurant(STATE.currentOwnerRestId)
+    ]);
+    renderOwnerDashboard();
+    if (!silent) toast('toastSyncedCloud', 'ok');
+  }
+
+  function getAssignedWorkers(restId) {
+    return Object.values(STATE.workers).filter(w => Array.isArray(w.restaurantIds) && w.restaurantIds.includes(restId));
+  }
+
+  function renderOwnerDashboard() {
+    const rest = STATE.restaurants[STATE.currentOwnerRestId];
+    if (!rest) return;
+    document.getElementById('ownerRestTitle').textContent = rest.name;
+    document.getElementById('ownerRestArea').textContent = rest.area || '—';
+    document.getElementById('ownerLiveTimer').textContent = t('lastUpdatedAt', { t: fmtTime(Date.now()) });
+
+    const workers = getAssignedWorkers(rest.id);
+    const fSel = document.getElementById('ownerFilterWorker');
+    const prevW = fSel.value || 'all';
+    fSel.innerHTML = '';
+    const optAll = document.createElement('option');
+    optAll.value = 'all';
+    optAll.textContent = t('allWorkersOpt');
+    fSel.appendChild(optAll);
+    workers.forEach(w => {
+      const o = document.createElement('option');
+      o.value = w.id;
+      o.textContent = w.name;
+      fSel.appendChild(o);
+    });
+    fSel.value = prevW;
+
+    const filterWorker = fSel.value;
+    const range = document.getElementById('ownerFilterRange').value;
+    const allPins = Object.values(STATE.pinsByRest[rest.id] || {});
+    const filteredPins = allPins.filter(p => {
+      if (filterWorker !== 'all' && p.workerId !== filterWorker) return false;
+      return isInRange(p.ts, range);
+    }).sort((a, b) => b.ts - a.ts);
+
+    const now = Date.now();
+    let onlineCount = 0;
+    const wListEl = document.getElementById('ownerWorkersList');
+    wListEl.innerHTML = '';
+    const wFrag = document.createDocumentFragment();
+
+    if (STATE.maps.owner && STATE.maps.owner.map) {
+      STATE.maps.owner.liveLayer.clearLayers();
+      STATE.maps.owner.markersLayer.clearLayers();
+    }
+
+    workers.forEach(w => {
+      const lv = STATE.live[w.id];
+      const ageSec = lv && lv.updatedAt ? Math.max(0, Math.round((now - lv.updatedAt) / 1000)) : null;
+      const isOnline = lv && lv.status === 'online' && ageSec !== null && ageSec <= 180;
+      if (isOnline) onlineCount++;
+
+      let statusTxt = t('statusNeverSeen');
+      let statusCls = 'tag';
+      if (ageSec !== null) {
+        if (isOnline && ageSec < 60) { statusTxt = t('statusOnlineSec', { s: ageSec }); statusCls = 'tag tag-ok'; }
+        else if (isOnline) { statusTxt = t('statusOnlineMin', { m: Math.round(ageSec / 60) }); statusCls = 'tag tag-ok'; }
+        else { statusTxt = t('statusOfflineAgo', { m: Math.max(1, Math.round(ageSec / 60)) }); statusCls = 'tag'; }
+      }
+
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      row.innerHTML =
+        '<div class="item-main">' +
+          '<div class="item-title">🚶 ' + escapeHtml(w.name) + '</div>' +
+          '<div class="item-meta">' +
+            '<span class="' + statusCls + '">' + escapeHtml(statusTxt) + '</span>' +
+            (lv ? '<span class="tag ltr">' + (lv.speed || 0) + ' km/h</span>' : '') +
+            (lv && lv.distM ? '<span class="tag ltr">' + (lv.distM >= 1000 ? (lv.distM/1000).toFixed(2)+' km' : lv.distM+' m') + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="item-actions">' +
+          (lv && lv.lat ? '<button class="btn btn-sm btn-primary" type="button" data-focus-lat="' + lv.lat + '" data-focus-lng="' + lv.lng + '">🎯</button>' : '') +
+        '</div>';
+      wFrag.appendChild(row);
+
+      if (lv && lv.lat && STATE.maps.owner && STATE.maps.owner.map) {
+        const lm = L.marker([lv.lat, lv.lng], { icon: makePinIcon(isOnline ? '#10b981' : '#64748b', '🚶') });
+        lm.bindPopup('<strong>' + escapeHtml(w.name) + '</strong><br>' + escapeHtml(statusTxt));
+        lm.addTo(STATE.maps.owner.liveLayer);
+      }
+    });
+    if (!workers.length) {
+      const empty = document.createElement('div');
+      empty.className = 'item-row';
+      empty.textContent = t('emptyNoWorkers');
+      wFrag.appendChild(empty);
+    }
+    wListEl.appendChild(wFrag);
+    wListEl.querySelectorAll('[data-focus-lat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (STATE.maps.owner && STATE.maps.owner.map) {
+          STATE.maps.owner.map.setView([Number(btn.dataset.focusLat), Number(btn.dataset.focusLng)], 16);
+        }
+      });
+    });
+
+    // Plot pins on Owner map
+    if (STATE.maps.owner && STATE.maps.owner.map) {
+      filteredPins.forEach(p => {
+        const color = p.dupWarn || p.fastWarn ? '#f59e0b' : (p.hasPhoto ? '#2563eb' : '#0284c7');
+        const m = L.marker([p.lat, p.lng], { icon: makePinIcon(color, p.hasPhoto ? '📷' : '📍') });
+        m.on('click', () => openPinDetailsModal(p));
+        m.addTo(STATE.maps.owner.markersLayer);
+      });
+    }
+
+    document.getElementById('oStatWorkers').textContent = String(workers.length);
+    document.getElementById('oStatOnline').textContent = String(onlineCount);
+    document.getElementById('oStatPins').textContent = String(filteredPins.length);
+    document.getElementById('oStatPhotos').textContent = String(filteredPins.filter(p => p.hasPhoto).length);
+
+    renderPinsListInto('ownerPinsList', filteredPins);
+    const waBtn = document.getElementById('btnOwnerShareWa');
+    if (waBtn) waBtn.href = buildWhatsAppReportUrl(rest, filteredPins, filterWorker === 'all' ? '' : (STATE.workers[filterWorker]?.name || ''));
+  }
+
+  /* ================= ADMIN PORTAL LOGIC ================= */
+  async function enterAdminWorkspace() {
+    document.getElementById('adminDbBadge').textContent = fbBase().replace(/^https?:\/\//, '');
+    await Promise.all([syncConfigFromCloud(true), fetchLiveNodes(), fetchAllPinsCloud()]);
+    renderAdminAll();
+  }
+
+  function renderAdminAll() {
+    const rests = Object.values(STATE.restaurants);
+    const workers = Object.values(STATE.workers);
+    const now = Date.now();
+    let onlineCount = 0;
+    Object.values(STATE.live).forEach(lv => {
+      if (lv && lv.status === 'online' && lv.updatedAt && (now - lv.updatedAt) <= 180000) onlineCount++;
+    });
+    let totalPins = 0;
+    Object.values(STATE.pinsByRest).forEach(mapObj => { totalPins += Object.keys(mapObj || {}).length; });
+
+    document.getElementById('aStatRests').textContent = String(rests.length);
+    document.getElementById('aStatWorkers').textContent = String(workers.length);
+    document.getElementById('aStatOnline').textContent = String(onlineCount);
+    document.getElementById('aStatPins').textContent = String(totalPins);
+
+    renderAdminRestsList();
+    renderWorkerRestCheckboxes([]);
+    renderAdminWorkersList();
+    renderAdminRadarFilters();
+    if (STATE.maps.admin && STATE.maps.admin.map) renderAdminRadar();
+  }
+
+  function renderAdminRestsList() {
+    const el = document.getElementById('adminRestsList');
+    el.innerHTML = '';
+    const list = Object.values(STATE.restaurants).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    if (!list.length) {
+      el.innerHTML = '<div class="item-row">' + escapeHtml(t('emptyNoRests')) + '</div>';
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    list.forEach(r => {
+      const assigned = getAssignedWorkers(r.id).length;
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      row.innerHTML =
+        '<div class="item-main">' +
+          '<div class="item-title">🍽️ ' + escapeHtml(r.name) + '</div>' +
+          '<div class="item-meta">' +
+            '<span>' + escapeHtml(t('ownerLabel')) + ': ' + escapeHtml(r.ownerName || '—') + '</span>' +
+            '<span>' + escapeHtml(t('areaLabel')) + ': ' + escapeHtml(r.area || '—') + '</span>' +
+            '<span class="tag ltr">' + escapeHtml(t('passLabel')) + ': ' + escapeHtml(r.password) + '</span>' +
+            '<span class="tag tag-info">' + escapeHtml(t('statAssignedWorkers')) + ': ' + assigned + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="item-actions">' +
+          '<button class="btn btn-sm" type="button" data-edit-rest="' + escapeHtml(r.id) + '">✏️ ' + escapeHtml(t('btnEdit')) + '</button>' +
+          '<button class="btn btn-sm btn-err" type="button" data-del-rest="' + escapeHtml(r.id) + '">🗑️ ' + escapeHtml(t('btnDelete')) + '</button>' +
+        '</div>';
+      frag.appendChild(row);
+    });
+    el.appendChild(frag);
+
+    el.querySelectorAll('[data-edit-rest]').forEach(b => b.addEventListener('click', () => startEditRest(b.dataset.editRest)));
+    el.querySelectorAll('[data-del-rest]').forEach(b => b.addEventListener('click', () => deleteRestaurant(b.dataset.delRest)));
+  }
+
+  function startEditRest(rid) {
+    const r = STATE.restaurants[rid];
+    if (!r) return;
+    document.getElementById('editRestId').value = r.id;
+    document.getElementById('inRestName').value = r.name || '';
+    document.getElementById('inRestOwner').value = r.ownerName || '';
+    document.getElementById('inRestArea').value = r.area || '';
+    document.getElementById('inRestPass').value = r.password || '';
+    document.getElementById('restFormHeading').textContent = t('editRestHeading');
+    document.getElementById('btnCancelRestEdit').classList.remove('hidden');
+  }
+
+  function resetRestForm() {
+    document.getElementById('editRestId').value = '';
+    document.getElementById('inRestName').value = '';
+    document.getElementById('inRestOwner').value = '';
+    document.getElementById('inRestArea').value = '';
+    document.getElementById('inRestPass').value = '';
+    document.getElementById('restFormHeading').textContent = t('addRestHeading');
+    document.getElementById('btnCancelRestEdit').classList.add('hidden');
+  }
+
+  async function saveRestaurant() {
+    const name = cleanStoredStr(document.getElementById('inRestName').value);
+    const ownerName = cleanStoredStr(document.getElementById('inRestOwner').value);
+    const area = cleanStoredStr(document.getElementById('inRestArea').value);
+    const password = normalizeDigits(document.getElementById('inRestPass').value);
+    if (!name || !password) {
+      toast('toastFillRequired', 'warn');
+      return;
+    }
+    const editId = document.getElementById('editRestId').value;
+    const id = editId || genId('rest');
+    const obj = {
+      id, name, ownerName, area, password,
+      createdAt: (STATE.restaurants[id] && STATE.restaurants[id].createdAt) || Date.now()
+    };
+    STATE.restaurants[id] = obj;
+    saveJsonLS('restaurants', STATE.restaurants);
+    try { await fbReq('config/restaurants/' + encodeURIComponent(id), 'PUT', obj); } catch (e) {}
+    await saveAutoSnapshot('Save restaurant: ' + name);
+    resetRestForm();
+    renderAdminAll();
+    toast('toastSavedOk', 'ok');
+  }
+
+  async function deleteRestaurant(rid) {
+    if (!confirm(t('confirmDelete'))) return;
+    const name = STATE.restaurants[rid] ? STATE.restaurants[rid].name : rid;
+    delete STATE.restaurants[rid];
+    saveJsonLS('restaurants', STATE.restaurants);
+    // Unlink from workers cleanly
+    for (const w of Object.values(STATE.workers)) {
+      if (Array.isArray(w.restaurantIds) && w.restaurantIds.includes(rid)) {
+        w.restaurantIds = w.restaurantIds.filter(x => x !== rid);
+        try { await fbReq('config/workers/' + encodeURIComponent(w.id), 'PUT', w); } catch (e) {}
+      }
+    }
+    saveJsonLS('workers', STATE.workers);
+    try { await fbReq('config/restaurants/' + encodeURIComponent(rid), 'DELETE'); } catch (e) {}
+    await saveAutoSnapshot('Delete restaurant: ' + name);
+    renderAdminAll();
+    toast('toastDeletedOk', 'ok');
+  }
+
+  function renderWorkerRestCheckboxes(selectedIds) {
+    const box = document.getElementById('workerRestCheckboxes');
+    box.innerHTML = '';
+    const rests = Object.values(STATE.restaurants);
+    if (!rests.length) {
+      box.innerHTML = '<span style="font-size:12.5px;color:var(--muted);">' + escapeHtml(t('emptyNoRests')) + '</span>';
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    rests.forEach(r => {
+      const lbl = document.createElement('label');
+      lbl.className = 'check-pill';
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.value = r.id;
+      chk.checked = selectedIds.includes(r.id);
+      const sp = document.createElement('span');
+      sp.textContent = r.name;
+      lbl.appendChild(chk);
+      lbl.appendChild(sp);
+      frag.appendChild(lbl);
+    });
+    box.appendChild(frag);
+  }
+
+  function renderAdminWorkersList() {
+    const el = document.getElementById('adminWorkersList');
+    el.innerHTML = '';
+    const list = Object.values(STATE.workers).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    if (!list.length) {
+      el.innerHTML = '<div class="item-row">' + escapeHtml(t('emptyNoWorkers')) + '</div>';
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    list.forEach(w => {
+      const restTags = (w.restaurantIds || []).filter(rid => STATE.restaurants[rid])
+        .map(rid => '<span class="tag tag-info">🍽️ ' + escapeHtml(STATE.restaurants[rid].name) + '</span>').join(' ');
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      row.innerHTML =
+        '<div class="item-main">' +
+          '<div class="item-title">👷 ' + escapeHtml(w.name) + '</div>' +
+          '<div class="item-meta">' +
+            '<span class="tag ltr">' + escapeHtml(t('codeLabel')) + ': ' + escapeHtml(w.code) + '</span>' +
+            (w.phone ? '<span class="tag ltr">📞 ' + escapeHtml(w.phone) + '</span>' : '') +
+          '</div>' +
+          '<div class="item-meta" style="margin-top:4px;">' + (restTags || '<span class="tag tag-warn">' + escapeHtml(t('toastNoRestLinked')) + '</span>') + '</div>' +
+        '</div>' +
+        '<div class="item-actions">' +
+          '<button class="btn btn-sm" type="button" data-edit-worker="' + escapeHtml(w.id) + '">✏️ ' + escapeHtml(t('btnEdit')) + '</button>' +
+          '<button class="btn btn-sm btn-err" type="button" data-del-worker="' + escapeHtml(w.id) + '">🗑️ ' + escapeHtml(t('btnDelete')) + '</button>' +
+        '</div>';
+      frag.appendChild(row);
+    });
+    el.appendChild(frag);
+
+    el.querySelectorAll('[data-edit-worker]').forEach(b => b.addEventListener('click', () => startEditWorker(b.dataset.editWorker)));
+    el.querySelectorAll('[data-del-worker]').forEach(b => b.addEventListener('click', () => deleteWorker(b.dataset.delWorker)));
+  }
+
+  function startEditWorker(wid) {
+    const w = STATE.workers[wid];
+    if (!w) return;
+    document.getElementById('editWorkerId').value = w.id;
+    document.getElementById('inWorkerName').value = w.name || '';
+    document.getElementById('inWorkerPhone').value = w.phone || '';
+    document.getElementById('inWorkerCode').value = w.code || '';
+    renderWorkerRestCheckboxes(w.restaurantIds || []);
+    document.getElementById('workerFormHeading').textContent = t('editWorkerHeading');
+    document.getElementById('btnCancelWorkerEdit').classList.remove('hidden');
+  }
+
+  function resetWorkerForm() {
+    document.getElementById('editWorkerId').value = '';
+    document.getElementById('inWorkerName').value = '';
+    document.getElementById('inWorkerPhone').value = '';
+    document.getElementById('inWorkerCode').value = '';
+    renderWorkerRestCheckboxes([]);
+    document.getElementById('workerFormHeading').textContent = t('addWorkerHeading');
+    document.getElementById('btnCancelWorkerEdit').classList.add('hidden');
+  }
+
+  async function saveWorker() {
+    const name = cleanStoredStr(document.getElementById('inWorkerName').value);
+    const phone = cleanStoredStr(document.getElementById('inWorkerPhone').value);
+    const code = normalizeDigits(document.getElementById('inWorkerCode').value);
+    const checked = Array.from(document.querySelectorAll('#workerRestCheckboxes input:checked')).map(c => c.value);
+    if (!name || !code) {
+      toast('toastFillRequired', 'warn');
+      return;
+    }
+    const editId = document.getElementById('editWorkerId').value;
+    const id = editId || genId('wrk');
+    const obj = {
+      id, name, phone, code,
+      restaurantIds: checked,
+      createdAt: (STATE.workers[id] && STATE.workers[id].createdAt) || Date.now()
+    };
+    STATE.workers[id] = obj;
+    saveJsonLS('workers', STATE.workers);
+    try { await fbReq('config/workers/' + encodeURIComponent(id), 'PUT', obj); } catch (e) {}
+    await saveAutoSnapshot('Save worker: ' + name);
+    resetWorkerForm();
+    renderAdminAll();
+    toast('toastSavedOk', 'ok');
+  }
+
+  async function deleteWorker(wid) {
+    if (!confirm(t('confirmDelete'))) return;
+    const name = STATE.workers[wid] ? STATE.workers[wid].name : wid;
+    delete STATE.workers[wid];
+    saveJsonLS('workers', STATE.workers);
+    try { await fbReq('config/workers/' + encodeURIComponent(wid), 'DELETE'); } catch (e) {}
+    await saveAutoSnapshot('Delete worker: ' + name);
+    renderAdminAll();
+    toast('toastDeletedOk', 'ok');
+  }
+
+  function renderAdminRadarFilters() {
+    const sel = document.getElementById('adminFilterRest');
+    const prev = sel.value || 'all';
+    sel.innerHTML = '';
+    const optAll = document.createElement('option');
+    optAll.value = 'all';
+    optAll.textContent = t('allRestsOpt');
+    sel.appendChild(optAll);
+    Object.values(STATE.restaurants).forEach(r => {
+      const o = document.createElement('option');
+      o.value = r.id;
+      o.textContent = r.name;
+      sel.appendChild(o);
+    });
+    sel.value = prev;
+  }
+
+  function renderAdminRadar() {
+    if (!STATE.maps.admin) STATE.maps.admin = createMapManager('adminMap');
+    STATE.maps.admin.init();
+    const restFilter = document.getElementById('adminFilterRest').value;
+    const range = document.getElementById('adminFilterRange').value;
+
+    STATE.maps.admin.liveLayer.clearLayers();
+    STATE.maps.admin.markersLayer.clearLayers();
+
+    const now = Date.now();
+    Object.values(STATE.live).forEach(lv => {
+      if (!lv || !lv.lat) return;
+      if (restFilter !== 'all' && lv.restId !== restFilter) return;
+      const isOnline = lv.status === 'online' && lv.updatedAt && (now - lv.updatedAt) <= 180000;
+      const m = L.marker([lv.lat, lv.lng], { icon: makePinIcon(isOnline ? '#10b981' : '#64748b', '🚶') });
+      m.bindPopup('<strong>' + escapeHtml(lv.workerName || lv.workerId) + '</strong><br>' + (lv.speed || 0) + ' km/h');
+      m.addTo(STATE.maps.admin.liveLayer);
+    });
+
+    let pins = [];
+    Object.keys(STATE.pinsByRest).forEach(rid => {
+      if (restFilter !== 'all' && rid !== restFilter) return;
+      Object.values(STATE.pinsByRest[rid] || {}).forEach(p => {
+        if (isInRange(p.ts, range)) pins.push(p);
+      });
+    });
+    pins.sort((a, b) => b.ts - a.ts);
+
+    pins.forEach(p => {
+      const color = p.dupWarn || p.fastWarn ? '#f59e0b' : (p.hasPhoto ? '#2563eb' : '#0284c7');
+      const m = L.marker([p.lat, p.lng], { icon: makePinIcon(color, p.hasPhoto ? '📷' : '📍') });
+      m.on('click', () => openPinDetailsModal(p));
+      m.addTo(STATE.maps.admin.markersLayer);
+    });
+
+    renderPinsListInto('adminPinsList', pins);
+  }
+
+  /* ================= SHARED PINS RENDERER & LAZY PHOTO VIEWER ================= */
+  function renderPinsListInto(containerId, pins) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = '';
+    if (!pins.length) {
+      el.innerHTML = '<div class="item-row">' + escapeHtml(t('emptyNoPins')) + '</div>';
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    pins.slice(0, 80).forEach(p => {
+      const rName = p.restName || (STATE.restaurants[p.restId] && STATE.restaurants[p.restId].name) || p.restId;
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      row.innerHTML =
+        '<div class="item-main">' +
+          '<div class="item-title">' + (p.hasPhoto ? '📷 ' : '📍 ') + escapeHtml(p.workerName || p.workerId) + ' — ' + escapeHtml(rName) + '</div>' +
+          '<div class="item-meta">' +
+            '<span class="ltr">' + escapeHtml(fmtDateTime(p.ts)) + '</span>' +
+            '<span class="ltr">' + p.lat.toFixed(5) + ', ' + p.lng.toFixed(5) + '</span>' +
+            (p.note ? '<span>📝 ' + escapeHtml(p.note) + '</span>' : '') +
+          '</div>' +
+          '<div class="item-meta" style="margin-top:4px;">' +
+            '<span class="tag ' + (p.hasPhoto ? 'tag-info' : '') + '">' + escapeHtml(p.hasPhoto ? t('hasPhotoTag') : t('gpsOnlyTag')) + '</span>' +
+            '<span class="tag ' + (p.offline ? 'tag-warn' : 'tag-ok') + '">' + escapeHtml(p.offline ? t('pendingTag') : t('syncedTag')) + '</span>' +
+            (p.dupWarn ? '<span class="tag tag-warn">' + escapeHtml(t('antiCheatDup')) + '</span>' : '') +
+            (p.fastWarn ? '<span class="tag tag-err">' + escapeHtml(t('antiCheatFast')) + '</span>' : '<span class="tag tag-ok">' + escapeHtml(t('antiCheatOk')) + '</span>') +
+          '</div>' +
+        '</div>' +
+        '<div class="item-actions">' +
+          '<button class="btn btn-sm btn-primary" type="button">' + escapeHtml(t('btnView')) + '</button>' +
+        '</div>';
+      row.querySelector('button').addEventListener('click', () => openPinDetailsModal(p));
+      frag.appendChild(row);
+    });
+    el.appendChild(frag);
+  }
+
+  let _currentDetailPin = null;
+  function openPinDetailsModal(pin) {
+    _currentDetailPin = pin;
+    const rName = pin.restName || (STATE.restaurants[pin.restId] && STATE.restaurants[pin.restId].name) || pin.restId;
+    const metaEl = document.getElementById('pinDetailMeta');
+    metaEl.innerHTML =
+      '<div class="item-row"><strong>' + escapeHtml(t('workerLabel')) + ':</strong><span>' + escapeHtml(pin.workerName || pin.workerId) + '</span></div>' +
+      '<div class="item-row"><strong>' + escapeHtml(t('restLabel')) + ':</strong><span>' + escapeHtml(rName) + '</span></div>' +
+      '<div class="item-row"><strong>' + escapeHtml(t('timeLabel')) + ':</strong><span class="ltr">' + escapeHtml(fmtDateTime(pin.ts)) + '</span></div>' +
+      '<div class="item-row"><strong>' + escapeHtml(t('coordsLabel')) + ':</strong><span class="ltr">' + pin.lat + ', ' + pin.lng + ' (±' + (pin.acc || 0) + 'm)</span></div>' +
+      '<div class="item-row"><strong>' + escapeHtml(t('speedLabel')) + ':</strong><span class="ltr">' + (pin.speed || 0) + ' km/h</span></div>' +
+      (pin.note ? '<div class="item-row"><strong>' + escapeHtml(t('noteLabel')) + ':</strong><span>' + escapeHtml(pin.note) + '</span></div>' : '');
+
+    const gmaps = document.getElementById('pinOpenGmaps');
+    gmaps.href = 'https://www.google.com/maps?q=' + encodeURIComponent(pin.lat + ',' + pin.lng);
+
+    const pSec = document.getElementById('pinPhotoSection');
+    const imgEl = document.getElementById('pinProofImg');
+    const btnLoad = document.getElementById('btnLoadLazyPhoto');
+    imgEl.classList.add('hidden');
+    imgEl.src = '';
+
+    if (pin.hasPhoto) {
+      pSec.classList.remove('hidden');
+      if (STATE.localPhotos[pin.id]) {
+        imgEl.src = STATE.localPhotos[pin.id];
+        imgEl.classList.remove('hidden');
+        btnLoad.classList.add('hidden');
+      } else {
+        btnLoad.classList.remove('hidden');
+      }
+    } else {
+      pSec.classList.add('hidden');
+    }
+    openModal('modalPinDetails');
+  }
+
+  async function loadLazyPhotoForCurrentPin() {
+    if (!_currentDetailPin) return;
+    const pinId = _currentDetailPin.id;
+    try {
+      const data = await fbReq('photos/' + encodeURIComponent(pinId), 'GET');
+      if (data && data.img) {
+        STATE.localPhotos[pinId] = data.img;
+        const imgEl = document.getElementById('pinProofImg');
+        imgEl.src = data.img;
+        imgEl.classList.remove('hidden');
+        document.getElementById('btnLoadLazyPhoto').classList.add('hidden');
+        toast('toastPhotoLoaded', 'ok');
+      } else {
+        toast('toastPhotoMissing', 'warn');
+      }
+    } catch (e) {
+      toast('toastCloudErr', 'err');
+    }
+  }
+
+  /* ================= QUOTA PURGE & DB DIAGNOSTICS ================= */
+  async function purgeOldPhotosCloud() {
+    const days = Number(document.getElementById('purgeDaysSelect').value) || 14;
+    const cutoff = Date.now() - days * 86400000;
+    try {
+      const allPhotos = await fbReq('photos', 'GET');
+      if (!allPhotos || typeof allPhotos !== 'object') {
+        toast('toastPurgedDone', 'ok', { n: 0 });
+        return;
+      }
+      let deleted = 0;
+      for (const pid of Object.keys(allPhotos)) {
+        const entry = allPhotos[pid];
+        if (!entry || !entry.ts || entry.ts < cutoff) {
+          await fbReq('photos/' + encodeURIComponent(pid), 'DELETE');
+          deleted++;
+        }
+      }
+      toast('toastPurgedDone', 'ok', { n: deleted });
+    } catch (e) {
+      toast('toastCloudErr', 'err');
+    }
+  }
+
+  async function testFirebaseDiag() {
+    const out = document.getElementById('dbDiagResult');
+    out.textContent = 'Testing ' + fbBase() + ' ...';
+    const t0 = performance.now();
+    try {
+      await fbReq('config', 'GET');
+      const ms = Math.round(performance.now() - t0);
+      out.textContent = '✅ Connected OK (' + ms + ' ms)\nEndpoint: ' + fbBase() + '/mohsen_tracker/';
+    } catch (e) {
+      out.textContent = '❌ Connection Failed: ' + e.message + '\nEndpoint: ' + fbBase();
+    }
+  }
+
+  /* ================= REPORTS (WHATSAPP + DOWNLOADABLE HTML) ================= */
+  function buildWhatsAppReportUrl(rest, pins, workerFilterName) {
+    const photoCount = pins.filter(p => p.hasPhoto).length;
+    const warnCount = pins.filter(p => p.dupWarn || p.fastWarn).length;
+    const lines = [
+      '📍 ' + t('reportTitle'),
+      '🍽️ ' + t('restLabel') + ': ' + rest.name + (rest.area ? ' (' + rest.area + ')' : ''),
+      workerFilterName ? ('🚶 ' + t('workerLabel') + ': ' + workerFilterName) : '',
+      '📌 ' + t('statFilteredPins') + ': ' + pins.length + ' | 📷 ' + photoCount + ' | ⚠️ ' + warnCount,
+      '🕒 ' + fmtDateTime(Date.now()),
+      '---'
+    ].filter(Boolean);
+    pins.slice(0, 15).forEach((p, idx) => {
+      lines.push((idx + 1) + '. ' + fmtTime(p.ts) + ' - ' + (p.workerName || '') + (p.note ? ' (' + p.note + ')' : '') + ' https://maps.google.com/?q=' + p.lat + ',' + p.lng);
+    });
+    return 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function exportPinsReportHtml(rest, pins) {
+    const rows = pins.map((p, i) => {
+      const imgTag = STATE.localPhotos[p.id] ? '<br><img src="' + STATE.localPhotos[p.id] + '" style="max-width:220px;border-radius:8px;margin-top:6px;">' : '';
+      return '<tr><td>' + (i + 1) + '</td><td>' + escapeHtml(fmtDateTime(p.ts)) + '</td><td>' + escapeHtml(p.workerName || '') + '</td><td>' + escapeHtml(p.note || '—') + '</td><td><a href="https://maps.google.com/?q=' + p.lat + ',' + p.lng + '" target="_blank">' + p.lat + ', ' + p.lng + '</a>' + imgTag + '</td></tr>';
+    }).join('');
+    const html = '<!DOCTYPE html><html lang="' + STATE.lang + '" dir="' + (STATE.lang === 'ar' ? 'rtl' : 'ltr') + '"><head><meta charset="UTF-8"><title>' + escapeHtml(t('reportTitle')) + '</title><style>body{font-family:system-ui,sans-serif;padding:18px;background:#f8fafc;color:#0f172a}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #cbd5e1;padding:8px;text-align:start;font-size:13px}th{background:#0b1426;color:#fff}</style></head><body><h2>' + escapeHtml(t('reportTitle')) + '</h2><p><strong>' + escapeHtml(rest.name) + '</strong> — ' + escapeHtml(fmtDateTime(Date.now())) + ' (' + pins.length + ')</p><table><thead><tr><th>#</th><th>' + escapeHtml(t('timeLabel')) + '</th><th>' + escapeHtml(t('workerLabel')) + '</th><th>' + escapeHtml(t('noteLabel')) + '</th><th>GPS</th></tr></thead><tbody>' + rows + '</tbody></table></body></html>';
+    downloadBlob(html, 'text/html;charset=utf-8', PROJECT_FILE_PREFIX + '_Report_' + new Date().toISOString().slice(0, 10) + '.html');
+  }
+
+  function downloadBlob(content, mime, filename) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 300);
+  }
+
+  /* ================= PIN GATE (ACTUAL 2010, DECOY PLACEHOLDER 1234) ================= */
+  function openPinGate(target) {
+    STATE.pinGateTarget = target;
+    document.getElementById('pinModalTitle').textContent = target === 'admin' ? ('🛡️ ' + t('pinModalAdminTitle')) : ('⚙️ ' + t('pinModalSettingsTitle'));
+    document.getElementById('pinModalLabel').textContent = t('pinModalLabel');
+    const inp = document.getElementById('inPinGate');
+    inp.value = '';
+    inp.placeholder = t('pinPlaceholder');
+    openModal('modalPin');
+    setTimeout(() => inp.focus(), 100);
+  }
+
+  function submitPinGate() {
+    const entered = normalizeDigits(document.getElementById('inPinGate').value);
+    const actual = normalizeDigits(STATE.settings.pin || DEFAULT_PIN);
+    if (entered !== actual) {
+      toast('toastWrongPin', 'err');
+      return;
+    }
+    closeModal('modalPin');
+    if (STATE.pinGateTarget === 'admin') showPortal('admin');
+    if (STATE.pinGateTarget === 'settings') openSettingsModal();
+  }
+
+  /* ================= SETTINGS, LIVE PATCHER, OTA, GITHUB & HISTORY ================= */
+  function openSettingsModal() {
+    document.getElementById('setFirebaseUrl').value = STATE.settings.firebaseUrl || DEFAULT_FIREBASE;
+    document.getElementById('setMoveMeters').value = STATE.settings.moveMeters || 20;
+    document.getElementById('setPushSec').value = STATE.settings.pushSec || 25;
+    document.getElementById('setNewPin').value = '';
+    document.getElementById('otaMetaUrlDisplay').value = OTA_META_URL;
+    document.getElementById('inGhToken').value = readCleanString('gh_token', '');
+    renderPatcherMeta();
+    renderHistoryList();
+    openModal('modalSettings');
+  }
+
+  async function saveGeneralSettings() {
+    const fb = cleanStoredStr(document.getElementById('setFirebaseUrl').value, DEFAULT_FIREBASE).replace(/\/+$/, '');
+    const mm = Math.max(10, Number(document.getElementById('setMoveMeters').value) || 20);
+    const ps = Math.max(10, Number(document.getElementById('setPushSec').value) || 25);
+    const np = normalizeDigits(document.getElementById('setNewPin').value);
+    STATE.settings.firebaseUrl = fb;
+    STATE.settings.moveMeters = mm;
+    STATE.settings.pushSec = ps;
+    if (np) STATE.settings.pin = np;
+    saveJsonLS('settings', STATE.settings);
+    await saveAutoSnapshot('Update settings');
+    toast('toastSettingsSaved', 'ok');
+  }
+
+  /* ---- Data Backup Export / Import ---- */
+  function exportSystemDataJson() {
+    const bundle = {
+      appId: APP_ID,
+      version: STATE.meta.currentVersion,
+      exportedAt: new Date().toISOString(),
+      settings: Object.assign({}, STATE.settings, { pin: undefined }),
+      restaurants: STATE.restaurants,
+      workers: STATE.workers,
+      pinsByRest: STATE.pinsByRest
+    };
+    downloadBlob(JSON.stringify(bundle, null, 2), 'application/json', PROJECT_FILE_PREFIX + '_Backup_' + new Date().toISOString().slice(0, 10) + '.json');
+    toast('toastDataExported', 'ok');
+  }
+
+  async function importSystemDataJson(file) {
+    if (!file) return;
+    try {
+      const txt = await file.text();
+      const data = JSON.parse(txt);
+      await saveAutoSnapshot('Auto safety backup before JSON import');
+      if (data.restaurants) { STATE.restaurants = data.restaurants; saveJsonLS('restaurants', STATE.restaurants); }
+      if (data.workers) { STATE.workers = data.workers; saveJsonLS('workers', STATE.workers); }
+      if (data.pinsByRest) { STATE.pinsByRest = data.pinsByRest; saveJsonLS('pinsByRest', STATE.pinsByRest); }
+      if (data.settings && data.settings.firebaseUrl) {
+        STATE.settings.firebaseUrl = data.settings.firebaseUrl;
+        saveJsonLS('settings', STATE.settings);
+      }
+      refreshActivePortalView();
+      toast('toastDataImported', 'ok');
+    } catch (e) {
+      toast('toastDryRunFail', 'err');
+    }
+  }
+
+  /* ---- Permanent IndexedDB History & Rollback ---- */
+  function captureStateSnapshotObj() {
+    return {
+      restaurants: JSON.parse(JSON.stringify(STATE.restaurants)),
+      workers: JSON.parse(JSON.stringify(STATE.workers)),
+      pinsByRest: JSON.parse(JSON.stringify(STATE.pinsByRest)),
+      settings: JSON.parse(JSON.stringify(STATE.settings))
+    };
+  }
+
+  async function saveAutoSnapshot(label) {
+    const entry = {
+      id: 'snap_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+      ts: Date.now(),
+      label: label || 'Auto snapshot',
+      data: captureStateSnapshotObj()
+    };
+    await idbPut('history', entry);
+    // Keep latest 40 snapshots
+    const all = (await idbGetAll('history')).sort((a, b) => b.ts - a.ts);
+    for (let i = 40; i < all.length; i++) {
+      await idbDelete('history', all[i].id);
+    }
+  }
+
+  async function renderHistoryList() {
+    const el = document.getElementById('historyEntriesList');
+    if (!el) return;
+    el.innerHTML = '';
+    const list = (await idbGetAll('history')).sort((a, b) => b.ts - a.ts);
+    if (!list.length) {
+      el.innerHTML = '<div class="item-row">' + escapeHtml(t('emptyNoHistory')) + '</div>';
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    list.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      row.innerHTML =
+        '<div class="item-main">' +
+          '<div class="item-title">🕒 ' + escapeHtml(item.label) + '</div>' +
+          '<div class="item-meta ltr">' + escapeHtml(fmtDateTime(item.ts)) + '</div>' +
+        '</div>' +
+        '<div class="item-actions">' +
+          '<button class="btn btn-sm btn-warn" type="button">↩️ ' + escapeHtml(t('btnRestore')) + '</button>' +
+        '</div>';
+      row.querySelector('button').addEventListener('click', () => restoreHistorySnapshot(item.id));
+      frag.appendChild(row);
+    });
+    el.appendChild(frag);
+  }
+
+  async function restoreHistorySnapshot(snapId) {
+    const target = await idbGet('history', snapId);
+    if (!target || !target.data) return;
+    // ALWAYS save safety backup before restoring
+    await saveAutoSnapshot('Safety backup before restore (' + target.label + ')');
+    STATE.restaurants = target.data.restaurants || {};
+    STATE.workers = target.data.workers || {};
+    STATE.pinsByRest = target.data.pinsByRest || {};
+    if (target.data.settings) STATE.settings = target.data.settings;
+    saveJsonLS('restaurants', STATE.restaurants);
+    saveJsonLS('workers', STATE.workers);
+    saveJsonLS('pinsByRest', STATE.pinsByRest);
+    saveJsonLS('settings', STATE.settings);
+    refreshActivePortalView();
+    renderHistoryList();
+    toast('toastHistoryRestored', 'ok');
+  }
+
+  async function undoOneHistoryStep() {
+    const list = (await idbGetAll('history')).sort((a, b) => b.ts - a.ts);
+    if (list.length < 2) {
+      toast('toastHistoryEmpty', 'warn');
+      return;
+    }
+    await restoreHistorySnapshot(list[1].id);
+  }
+
+  /* ---- In-App Live Patcher Engine ---- */
+  async function getCleanSourceForPatching() {
+    const liveSaved = await idbGet('kv', APP_ID + '_live_html');
+    if (liveSaved && liveSaved.html) return liveSaved.html;
+    if (STATE.cleanSourceHtml && STATE.cleanSourceHtml.includes('A2G-META:')) return STATE.cleanSourceHtml;
+    return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  }
+
+  function renderPatcherMeta() {
+    const m = STATE.meta;
+    const st = document.getElementById('patcherMetaStatus');
+    if (st) st.textContent = m.appId + ' | v' + m.currentVersion + ' | patches: ' + (m.appliedPatches ? m.appliedPatches.length : 0);
+    const listEl = document.getElementById('appliedPatchesList');
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    const patches = Array.isArray(m.appliedPatches) ? m.appliedPatches : [];
+    if (!patches.length) {
+      listEl.innerHTML = '<div class="item-row">' + escapeHtml(t('emptyNoPatches')) + '</div>';
+      return;
+    }
+    patches.slice().reverse().forEach(p => {
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      const label = typeof p === 'string' ? p : ((p.patchId || '') + ' — v' + (p.version || '') + (p.appliedAt ? ' (' + p.appliedAt + ')' : ''));
+      row.innerHTML = '<div class="item-main ltr">' + escapeHtml(label) + '</div>';
+      listEl.appendChild(row);
+    });
+  }
+
+  function executePatchOnSource(sourceHtml, rawPatchObj) {
+    const patches = Array.isArray(rawPatchObj.patches) ? rawPatchObj.patches : [rawPatchObj];
+    let working = sourceHtml;
+    let meta = parseA2GMeta(working);
+    const report = [];
+    let allOk = true;
+
+    for (const patch of patches) {
+      if (!patch || typeof patch !== 'object') {
+        report.push('❌ Invalid patch object');
+        allOk = false;
+        break;
+      }
+      if (patch.appId && patch.appId !== meta.appId) {
+        report.push('❌ appId mismatch: expected ' + meta.appId + ', got ' + patch.appId);
+        allOk = false;
+        break;
+      }
+      const appliedIds = (meta.appliedPatches || []).map(x => typeof x === 'string' ? x : x.patchId);
+      if (patch.patchId && appliedIds.includes(patch.patchId)) {
+        report.push('⚠️ Duplicate patchId already applied: ' + patch.patchId);
+        allOk = false;
+        break;
+      }
+      if (Array.isArray(patch.requires)) {
+        const missingReq = patch.requires.filter(r => !appliedIds.includes(r));
+        if (missingReq.length) {
+          report.push('❌ Missing required patches: ' + missingReq.join(', '));
+          allOk = false;
+          break;
+        }
+      }
+      const ops = Array.isArray(patch.ops) ? patch.ops : [];
+      if (!ops.length) {
+        report.push('❌ Patch has empty ops[]');
+        allOk = false;
+        break;
+      }
+      for (let i = 0; i < ops.length; i++) {
+        const op = ops[i];
+        const lbl = op.label || ('Op #' + (i + 1));
+        if (op.skipIfPresent && working.includes(op.skipIfPresent)) {
+          report.push('✅ [SKIP already present] ' + lbl);
+          continue;
+        }
+        if (!op.find || !working.includes(op.find)) {
+          report.push('❌ [NOT FOUND] ' + lbl);
+          allOk = false;
+          continue;
+        }
+        if (op.type === 'replace') {
+          working = working.replace(op.find, op.value || '');
+          report.push('✅ [replace] ' + lbl);
+        } else if (op.type === 'insertBefore') {
+          working = working.replace(op.find, (op.value || '') + '\n' + op.find);
+          report.push('✅ [insertBefore] ' + lbl);
+        } else if (op.type === 'insertAfter') {
+          working = working.replace(op.find, op.find + '\n' + (op.value || ''));
+          report.push('✅ [insertAfter] ' + lbl);
+        } else if (op.type === 'replaceBlock' && op.endFind) {
+          const sIdx = working.indexOf(op.find);
+          const eIdx = working.indexOf(op.endFind, sIdx + op.find.length);
+          if (eIdx === -1) {
+            report.push('❌ [endFind NOT FOUND] ' + lbl);
+            allOk = false;
+          } else {
+            working = working.slice(0, sIdx) + (op.value || '') + working.slice(eIdx + op.endFind.length);
+            report.push('✅ [replaceBlock] ' + lbl);
+          }
+        } else {
+          report.push('❌ [Unsupported type] ' + op.type + ' — ' + lbl);
+          allOk = false;
+        }
+      }
+      if (!allOk) break;
+      meta.currentVersion = patch.version || meta.currentVersion;
+      if (!Array.isArray(meta.appliedPatches)) meta.appliedPatches = [];
+      meta.appliedPatches.push({
+        patchId: patch.patchId || 'patch',
+        version: meta.currentVersion,
+        name: patch.name || '',
+        appliedAt: new Date().toISOString().slice(0, 10)
+      });
+    }
+
+    if (allOk) {
+      const newMetaComment = '<!-- A2G-META: ' + JSON.stringify(meta) + ' -->';
+      working = working.replace(/<!--\s*A2G-META:\s*\{[\s\S]*?\}\s*-->/, newMetaComment);
+      working = working.replace(/(id="a2gTopVer"[^>]*>)v?[0-9.]+(<\/span>)/, '$1v' + meta.currentVersion + '$2');
+      working = working.replace(/(id="a2gAppVer"[^>]*>)v?[0-9.]+(<\/strong>)/, '$1v' + meta.currentVersion + '$2');
+    }
+    return { ok: allOk, report, html: working, meta };
+  }
+
+  async function runPatchDryRun() {
+    const txt = document.getElementById('patchJsonInput').value.trim();
+    const repEl = document.getElementById('patchDryRunReport');
+    const applyBtn = document.getElementById('btnPatchApply');
+    document.getElementById('patchPostActions').classList.add('hidden');
+    applyBtn.disabled = true;
+    STATE.pendingPatchedHtml = null;
+    try {
+      const parsed = JSON.parse(txt);
+      const src = await getCleanSourceForPatching();
+      const res = executePatchOnSource(src, parsed);
+      repEl.textContent = res.report.join('\n') + (res.ok ? ('\n\n🎯 Target Version: v' + res.meta.currentVersion) : '');
+      if (res.ok) {
+        STATE.pendingPatchedHtml = res.html;
+        STATE.pendingPatchMeta = res.meta;
+        applyBtn.disabled = false;
+        toast('toastDryRunOk', 'ok');
+      } else {
+        toast('toastDryRunFail', 'err');
+      }
+    } catch (e) {
+      repEl.textContent = '❌ JSON Parse Error: ' + e.message;
+      toast('toastDryRunFail', 'err');
+    }
+  }
+
+  async function confirmApplyPatch() {
+    if (!STATE.pendingPatchedHtml || !STATE.pendingPatchMeta) return;
+    // Backup current clean version into IndexedDB before overwriting
+    const prevSrc = await getCleanSourceForPatching();
+    const prevMeta = parseA2GMeta(prevSrc);
+    await idbPut('kv', {
+      k: APP_ID + '_backup_v' + prevMeta.currentVersion,
+      version: prevMeta.currentVersion,
+      ts: Date.now(),
+      html: prevSrc
+    });
+    await idbPut('kv', { k: APP_ID + '_last_backup_key', val: APP_ID + '_backup_v' + prevMeta.currentVersion });
+
+    document.getElementById('patchPostActions').classList.remove('hidden');
+    toast('toastPatchApplied', 'ok');
+  }
+
+  async function activatePatchedHtmlOnPhone() {
+    if (!STATE.pendingPatchedHtml || !STATE.pendingPatchMeta) return;
+    await idbPut('kv', {
+      k: APP_ID + '_live_html',
+      version: STATE.pendingPatchMeta.currentVersion,
+      ts: Date.now(),
+      html: STATE.pendingPatchedHtml
+    });
+    location.reload();
+  }
+
+  function downloadPatchedHtmlFile() {
+    if (!STATE.pendingPatchedHtml || !STATE.pendingPatchMeta) return;
+    const fname = PROJECT_FILE_PREFIX + '_v' + STATE.pendingPatchMeta.currentVersion + '.html';
+    downloadBlob(STATE.pendingPatchedHtml, 'text/html;charset=utf-8', fname);
+  }
+
+  async function rollbackCodeVersion() {
+    const keyRec = await idbGet('kv', APP_ID + '_last_backup_key');
+    if (!keyRec || !keyRec.val) {
+      const liveRec = await idbGet('kv', APP_ID + '_live_html');
+      if (liveRec) {
+        await idbDelete('kv', APP_ID + '_live_html');
+        toast('toastRollbackOk', 'ok');
+        setTimeout(() => location.reload(), 600);
+        return;
+      }
+      toast('toastNoRollback', 'warn');
+      return;
+    }
+    const backup = await idbGet('kv', keyRec.val);
+    if (!backup || !backup.html) {
+      await idbDelete('kv', APP_ID + '_live_html');
+      toast('toastRollbackOk', 'ok');
+      setTimeout(() => location.reload(), 600);
+      return;
+    }
+    await idbPut('kv', { k: APP_ID + '_live_html', version: backup.version, ts: Date.now(), html: backup.html });
+    toast('toastRollbackOk', 'ok');
+    setTimeout(() => location.reload(), 600);
+  }
+
+  /* ---- OTA Cloud Update Check ---- */
+  function cmpVer(a, b) {
+    const pa = String(a || '0').replace(/^v/, '').split('.').map(Number);
+    const pb = String(b || '0').replace(/^v/, '').split('.').map(Number);
+    for (let i = 0; i < 3; i++) {
+      if ((pa[i] || 0) > (pb[i] || 0)) return 1;
+      if ((pa[i] || 0) < (pb[i] || 0)) return -1;
+    }
+    return 0;
+  }
+
+  async function checkOtaUpdate(manual) {
+    const st = document.getElementById('otaCheckStatus');
+    try {
+      const resp = await fetch(OTA_META_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const remote = await resp.json();
+      const rVer = remote.version || remote.currentVersion;
+      if (rVer && cmpVer(rVer, STATE.meta.currentVersion) > 0) {
+        STATE.otaLatestMeta = remote;
+        const banner = document.getElementById('otaBanner');
+        document.getElementById('otaBannerText').textContent = t('toastOtaNew', { v: 'v' + rVer });
+        document.getElementById('btnOtaApplyNow').textContent = t('btnApplyPatch');
+        banner.classList.add('show');
+        if (st) st.textContent = 'v' + rVer;
+      } else {
+        if (st) st.textContent = t('toastOtaLatest');
+        if (manual) toast('toastOtaLatest', 'ok');
+      }
+    } catch (e) {
+      if (st) st.textContent = '—';
+      if (manual) toast('toastCloudErr', 'warn');
+    }
+  }
+
+  async function applyOtaUpdateNow() {
+    toast('toastOtaApplying', 'ok');
+    try {
+      const resp = await fetch(OTA_HTML_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const html = await resp.text();
+      const remoteMeta = parseA2GMeta(html);
+      const prevSrc = await getCleanSourceForPatching();
+      await idbPut('kv', { k: APP_ID + '_backup_v' + STATE.meta.currentVersion, version: STATE.meta.currentVersion, ts: Date.now(), html: prevSrc });
+      await idbPut('kv', { k: APP_ID + '_last_backup_key', val: APP_ID + '_backup_v' + STATE.meta.currentVersion });
+      await idbPut('kv', { k: APP_ID + '_live_html', version: remoteMeta.currentVersion, ts: Date.now(), html });
+      location.reload();
+    } catch (e) {
+      toast('toastCloudErr', 'err');
+    }
+  }
+
+  /* ---- Optional Phone Direct Publish to GitHub ---- */
+  function toBase64Utf8(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+
+  async function ghPutFile(token, repoPath, contentStr, message) {
+    const api = 'https://api.github.com/repos/' + GH_REPO + '/contents/' + repoPath;
+    const headers = {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+    let sha = undefined;
+    const getResp = await fetch(api, { headers });
+    if (getResp.ok) {
+      const info = await getResp.json();
+      sha = info.sha;
+    }
+    const body = { message, content: toBase64Utf8(contentStr) };
+    if (sha) body.sha = sha;
+    const putResp = await fetch(api, { method: 'PUT', headers, body: JSON.stringify(body) });
+    if (!putResp.ok) throw new Error('GitHub HTTP ' + putResp.status);
+    return await putResp.json();
+  }
+
+  async function publishToGithubFromPhone() {
+    const log = document.getElementById('ghPublishLog');
+    const token = cleanStoredStr(document.getElementById('inGhToken').value || readCleanString('gh_token', ''));
+    if (!token) {
+      toast('toastGhMissingToken', 'warn');
+      return;
+    }
+    log.textContent = 'Publishing to ' + GH_REPO + ' ...';
+    try {
+      const html = STATE.pendingPatchedHtml || (await getCleanSourceForPatching());
+      const meta = parseA2GMeta(html);
+      const basePath = 'apps/' + APP_ID + '/app/';
+      await ghPutFile(token, basePath + 'index.html', html, 'Publish ' + APP_ID + ' v' + meta.currentVersion);
+      const metaJson = JSON.stringify({
+        appId: meta.appId,
+        appName: meta.appName,
+        version: meta.currentVersion,
+        updatedAt: new Date().toISOString()
+      }, null, 2);
+      await ghPutFile(token, basePath + 'meta.json', metaJson, 'Update meta.json v' + meta.currentVersion);
+      log.textContent = '✅ Published v' + meta.currentVersion + ' to ' + GH_REPO + '/' + basePath;
+      toast('toastGhPublished', 'ok');
+    } catch (e) {
+      log.textContent = '❌ Publish error: ' + e.message;
+      toast('toastCloudErr', 'err');
+    }
+  }
+
+  /* ================= VERSION BADGE SYNC ================= */
+  function syncVersionBadges() {
+    const v = 'v' + (STATE.meta.currentVersion || '1.0.0');
+    const topV = document.getElementById('a2gTopVer');
+    const appV = document.getElementById('a2gAppVer');
+    if (topV) topV.textContent = v;
+    if (appV) appV.textContent = v;
+  }
+
+  /* ================= EVENT WIRING ================= */
+  function wireEvents() {
+    // Language switch
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    // Top bar actions
+    document.getElementById('btnGoHome').addEventListener('click', () => {
+      stopWorkerShift();
+      showPortal('home');
+    });
+    document.getElementById('btnOpenSettings').addEventListener('click', () => openPinGate('settings'));
+
+    // Role cards
+    document.getElementById('pickWorkerRole').addEventListener('click', async () => {
+      await syncConfigFromCloud(true);
+      showPortal('worker');
+    });
+    document.getElementById('pickOwnerRole').addEventListener('click', async () => {
+      await syncConfigFromCloud(true);
+      showPortal('owner');
+    });
+    document.getElementById('pickAdminRole').addEventListener('click', () => openPinGate('admin'));
+
+    // PIN Gate
+    document.getElementById('btnPinSubmit').addEventListener('click', submitPinGate);
+    document.getElementById('inPinGate').addEventListener('keydown', e => { if (e.key === 'Enter') submitPinGate(); });
+
+    // Modal close buttons + overlay click + ESC + Mobile Back
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll('.modal-overlay').forEach(ov => {
+      ov.addEventListener('click', e => { if (e.target === ov) closeModal(ov.id); });
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTopModal(); });
+    window.addEventListener('popstate', () => { closeTopModal(); });
+
+    // Network online/offline listeners
+    window.addEventListener('online', () => { updateNetBadge(); flushOfflineQueue(false); });
+    window.addEventListener('offline', () => { updateNetBadge(); });
+
+    // Worker Portal events
+    document.getElementById('btnRefreshWorkerList').addEventListener('click', async () => {
+      await syncConfigFromCloud(false);
+      renderWorkerLoginSelect();
+    });
+    document.getElementById('btnWorkerLogin').addEventListener('click', workerSignIn);
+    document.getElementById('workerLoginCode').addEventListener('keydown', e => { if (e.key === 'Enter') workerSignIn(); });
+    document.getElementById('btnWorkerLogout').addEventListener('click', () => {
+      stopWorkerShift();
+      STATE.currentWorkerId = null;
+      document.getElementById('workerWorkCard').classList.add('hidden');
+      document.getElementById('workerLoginCard').classList.remove('hidden');
+    });
+    document.getElementById('workerActiveRest').addEventListener('change', async () => {
+      const rid = document.getElementById('workerActiveRest').value;
+      if (rid) await fetchPinsForRestaurant(rid);
+      renderWorkerPinsAndMap();
+    });
+    document.getElementById('btnToggleShift').addEventListener('click', toggleWorkerShift);
+    document.getElementById('btnWorkerFlushQueue').addEventListener('click', () => flushOfflineQueue(true));
+    document.getElementById('btnQuickPin').addEventListener('click', () => recordDistributionPin(null));
+    document.getElementById('cameraProofInput').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f) recordDistributionPin(f);
+      e.target.value = '';
+    });
+    document.getElementById('workerGovJump').addEventListener('change', e => {
+      if (STATE.maps.worker) STATE.maps.worker.jumpGov(e.target.value);
+    });
+    document.getElementById('btnWorkerCenterMe').addEventListener('click', async () => {
+      try {
+        const pos = await getCurrentPositionFast();
+        if (STATE.maps.worker && STATE.maps.worker.map) STATE.maps.worker.map.setView([pos.lat, pos.lng], 16);
+      } catch (e) { toast('toastGpsUnavailable', 'warn'); }
+    });
+    document.getElementById('btnWorkerToggleSat').addEventListener('click', e => {
+      if (STATE.maps.worker) STATE.maps.worker.toggleSat(e.currentTarget);
+    });
+    document.getElementById('btnWorkerExportHtml').addEventListener('click', () => {
+      const rid = document.getElementById('workerActiveRest').value;
+      const rest = STATE.restaurants[rid];
+      if (rest) exportPinsReportHtml(rest, getWorkerTodayPins(STATE.currentWorkerId, rid));
+    });
+
+    // Owner Portal events
+    document.getElementById('btnRefreshOwnerList').addEventListener('click', async () => {
+      await syncConfigFromCloud(false);
+      renderOwnerLoginSelect();
+    });
+    document.getElementById('btnOwnerLogin').addEventListener('click', ownerSignIn);
+    document.getElementById('ownerLoginPass').addEventListener('keydown', e => { if (e.key === 'Enter') ownerSignIn(); });
+    document.getElementById('btnOwnerLogout').addEventListener('click', () => {
+      stopPolling();
+      STATE.currentOwnerRestId = null;
+      document.getElementById('ownerDashCard').classList.add('hidden');
+      document.getElementById('ownerLoginCard').classList.remove('hidden');
+    });
+    document.getElementById('btnOwnerRefreshNow').addEventListener('click', () => refreshOwnerData(false));
+    document.getElementById('ownerFilterWorker').addEventListener('change', renderOwnerDashboard);
+    document.getElementById('ownerFilterRange').addEventListener('change', renderOwnerDashboard);
+    document.getElementById('ownerGovJump').addEventListener('change', e => {
+      if (STATE.maps.owner) STATE.maps.owner.jumpGov(e.target.value);
+    });
+    document.getElementById('btnOwnerFitBounds').addEventListener('click', () => {
+      if (STATE.maps.owner) STATE.maps.owner.fitAll();
+    });
+    document.getElementById('btnOwnerToggleSat').addEventListener('click', e => {
+      if (STATE.maps.owner) STATE.maps.owner.toggleSat(e.currentTarget);
+    });
+    document.getElementById('btnOwnerExportHtml').addEventListener('click', () => {
+      const rest = STATE.restaurants[STATE.currentOwnerRestId];
+      if (!rest) return;
+      const fw = document.getElementById('ownerFilterWorker').value;
+      const rg = document.getElementById('ownerFilterRange').value;
+      const pins = Object.values(STATE.pinsByRest[rest.id] || {}).filter(p => (fw === 'all' || p.workerId === fw) && isInRange(p.ts, rg)).sort((a, b) => b.ts - a.ts);
+      exportPinsReportHtml(rest, pins);
+    });
+
+    // Pin Details Lazy Photo
+    document.getElementById('btnLoadLazyPhoto').addEventListener('click', loadLazyPhotoForCurrentPin);
+
+    // Admin Tabs & Forms
+    document.querySelectorAll('#adminTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#adminTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+        if (btn.dataset.tab === 'adminTabRadar') renderAdminRadar();
+      });
+    });
+    document.getElementById('btnAdminSyncAll').addEventListener('click', async () => {
+      await Promise.all([syncConfigFromCloud(false), fetchLiveNodes(), fetchAllPinsCloud()]);
+      renderAdminAll();
+    });
+    document.getElementById('btnAdminLock').addEventListener('click', () => showPortal('home'));
+    document.getElementById('btnSaveRest').addEventListener('click', saveRestaurant);
+    document.getElementById('btnCancelRestEdit').addEventListener('click', resetRestForm);
+    document.getElementById('btnSaveWorker').addEventListener('click', saveWorker);
+    document.getElementById('btnCancelWorkerEdit').addEventListener('click', resetWorkerForm);
+    document.getElementById('adminFilterRest').addEventListener('change', renderAdminRadar);
+    document.getElementById('adminFilterRange').addEventListener('change', renderAdminRadar);
+    document.getElementById('adminGovJump').addEventListener('change', e => {
+      if (STATE.maps.admin) STATE.maps.admin.jumpGov(e.target.value);
+    });
+    document.getElementById('btnAdminRefreshRadar').addEventListener('click', async () => {
+      await Promise.all([fetchLiveNodes(), fetchAllPinsCloud()]);
+      renderAdminRadar();
+      toast('toastSyncedCloud', 'ok');
+    });
+    document.getElementById('btnAdminFitRadar').addEventListener('click', () => {
+      if (STATE.maps.admin) STATE.maps.admin.fitAll();
+    });
+    document.getElementById('btnAdminToggleSat').addEventListener('click', e => {
+      if (STATE.maps.admin) STATE.maps.admin.toggleSat(e.currentTarget);
+    });
+    document.getElementById('btnPurgeOldPhotos').addEventListener('click', purgeOldPhotosCloud);
+    document.getElementById('btnTestFirebase').addEventListener('click', testFirebaseDiag);
+
+    // Settings Modal Tabs & Controls
+    document.querySelectorAll('#settingsTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#settingsTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.settings-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(btn.dataset.stab).classList.remove('hidden');
+        if (btn.dataset.stab === 'sTabHistory') renderHistoryList();
+      });
+    });
+    document.getElementById('btnSaveSettings').addEventListener('click', saveGeneralSettings);
+    document.getElementById('btnExportDataJson').addEventListener('click', exportSystemDataJson);
+    document.getElementById('importDataFile').addEventListener('change', e => {
+      if (e.target.files && e.target.files[0]) importSystemDataJson(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    // Live Patcher Controls
+    document.getElementById('patchFileInput').addEventListener('change', async e => {
+      const f = e.target.files && e.target.files[0];
+      if (f) {
+        document.getElementById('patchJsonInput').value = await f.text();
+        runPatchDryRun();
+      }
+      e.target.value = '';
+    });
+    document.getElementById('btnPatchDryRun').addEventListener('click', runPatchDryRun);
+    document.getElementById('btnPatchApply').addEventListener('click', confirmApplyPatch);
+    document.getElementById('btnRunPatchedLive').addEventListener('click', activatePatchedHtmlOnPhone);
+    document.getElementById('btnDownloadPatchedHtml').addEventListener('click', downloadPatchedHtmlFile);
+    document.getElementById('btnCodeRollback').addEventListener('click', rollbackCodeVersion);
+
+    // OTA & GitHub
+    document.getElementById('btnCheckOtaNow').addEventListener('click', () => checkOtaUpdate(true));
+    document.getElementById('btnOtaApplyNow').addEventListener('click', applyOtaUpdateNow);
+    document.getElementById('btnOtaDismiss').addEventListener('click', () => document.getElementById('otaBanner').classList.remove('show'));
+    document.getElementById('btnSaveGhToken').addEventListener('click', () => {
+      saveCleanString('gh_token', document.getElementById('inGhToken').value);
+      toast('toastGhTokenSaved', 'ok');
+    });
+    document.getElementById('btnPublishGhNow').addEventListener('click', publishToGithubFromPhone);
+
+    // History Controls
+    document.getElementById('btnCreateSavepoint').addEventListener('click', async () => {
+      const lbl = cleanStoredStr(document.getElementById('inSavepointLabel').value, 'Manual Savepoint');
+      await saveAutoSnapshot(lbl);
+      document.getElementById('inSavepointLabel').value = '';
+      renderHistoryList();
+      toast('toastHistorySaved', 'ok');
+    });
+    document.getElementById('btnUndoStep').addEventListener('click', undoOneHistoryStep);
+  }
+
+  /* @ANCHOR:JS_FEATURES */
+
+  /* ================= BOOT SEQUENCE ================= */
+  async function boot() {
+    // Capture clean source before dynamic rendering
+    STATE.cleanSourceHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    if (location.protocol.startsWith('http')) {
+      fetch(location.href, { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(txt => {
+        if (txt && txt.includes('A2G-META:')) STATE.cleanSourceHtml = txt;
+      }).catch(() => {});
+    }
+
+    const overridden = await checkLiveBootOverride();
+    if (overridden) return;
+
+    syncVersionBadges();
+    wireEvents();
+    applyLanguage(STATE.lang);
+    await updateQueueCounters();
+    await syncConfigFromCloud(true);
+    if (navigator.onLine) {
+      flushOfflineQueue(false);
+      checkOtaUpdate(false);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+  /* @ANCHOR:JS_AFTER_BOOT */
+})();
+</script>
+
+
+</body></html>
