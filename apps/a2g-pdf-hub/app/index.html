@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- A2G-META: {"appId":"a2g-pdf-hub","appName":"A2G Smart PDF Hub","currentVersion":"1.1.0","appliedPatches":["p001-hybrid-reader-favorites"]} -->
+  <!-- A2G-META: {"appId":"a2g-pdf-hub","appName":"A2G Smart PDF Hub","currentVersion":"1.2.0","appliedPatches":["p001-hybrid-reader-favorites","p002-crawler-cloudcache-autodl"]} -->
   <title>A2G Smart PDF Hub</title>
   <style>
     /* 1. Eight Distinct Themes via CSS Variables */
@@ -440,6 +440,17 @@
     .p001-zone-l { left: 0; } .p001-zone-r { right: 0; }
     @media (hover: hover) and (pointer: fine) { .p001-zone-l:hover, .p001-zone-r:hover { opacity: 1; } }
     .p001-zbtn { background: rgba(15, 23, 42, 0.82); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+/* P002_CRAWL_AUTODL_CSS */
+    .p002-strip { margin: 8px 12px 6px; padding: 9px 12px; border-radius: 13px; background: var(--bg-surface); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .p002-row { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .p002-row::-webkit-scrollbar { display: none; }
+    .p002-row > * { flex-shrink: 0; }
+    .p002-prog-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.72rem; color: var(--muted); }
+    .p002-track { flex: 1; min-width: 140px; height: 7px; background: var(--bg-elevated); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+    .p002-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--ok)); transition: width 0.25s ease; }
+    .p002-harvest-bar { padding: 8px 12px 14px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .p002-done-tag { background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(16, 185, 129, 0.55); color: #6ee7b7; font-size: 0.64rem; font-weight: 700; padding: 2px 7px; border-radius: 99px; }
+    .book-card.p002-dl-done { border-color: rgba(16, 185, 129, 0.55); }
 /* @ANCHOR:CSS */
   </style>
 </head>
@@ -454,7 +465,7 @@
             <h1 data-i18n="appTitle">A2G Smart PDF Hub</h1>
             <p>
               <span data-i18n="ownerLine">A2G Store</span>
-              <span class="ver-pill ltr-code" id="a2gTopVer">v1.1.0</span>
+              <span class="ver-pill ltr-code" id="a2gTopVer">v1.2.0</span>
             </p>
           </span>
         </button>
@@ -546,12 +557,40 @@
       <div id="a2gScrollSentinel"></div>
     </section>
 
-    <!-- @ANCHOR:HTML_MAIN -->
+    <!-- P002_AUTODL_HARVEST_HTML -->
+    <section class="p002-strip" id="p002AutoDlBar">
+      <div class="p002-row">
+        <button type="button" class="btn btn-primary btn-sm" id="p002PickFolderBtn">&#128193; <span data-i18n="p002PickFolder">Folder</span></button>
+        <span class="ver-pill" id="p002FolderPill" data-i18n="p002FolderDef">Default</span>
+        <select id="p002SubfolderSel" class="quick-select" data-i18n-title="p002SubfolderTitle">
+          <option value="none" data-i18n="p002SubNone">No Subfolder</option>
+          <option value="category" data-i18n="p002SubCat">By Category</option>
+          <option value="lang" data-i18n="p002SubLang">By Language</option>
+        </select>
+        <select id="p002ScopeSel" class="quick-select" data-i18n-title="p002ScopeTitle">
+          <option value="all" data-i18n="p002ScopeAll">All Books</option>
+          <option value="category" data-i18n="p002ScopeCat">Current Category</option>
+        </select>
+        <button type="button" class="btn btn-danger btn-sm" id="p002AutoToggleBtn">&#9889; <span id="p002AutoToggleTxt">OFF</span></button>
+        <button type="button" class="btn btn-ok btn-sm" id="p002ResumePauseBtn">&#9654; <span id="p002ResumePauseTxt">Start</span></button>
+        <button type="button" class="btn btn-sm" id="p002ResetDlLogBtn" data-i18n="p002ResetLog">Reset Log</button>
+      </div>
+      <div class="p002-prog-row">
+        <span id="p002StatsTxt">0 / 0</span>
+        <div class="p002-track"><div class="p002-fill" id="p002ProgFill"></div></div>
+        <span id="p002CurTxt"></span>
+      </div>
+    </section>
+    <div class="p002-harvest-bar" id="p002HarvestBar">
+      <button type="button" class="btn btn-primary" id="p002HarvestNextBtn">&#128218; <span data-i18n="p002HarvestNext">Harvest Batch</span></button>
+      <button type="button" class="btn btn-ok" id="p002HarvestDeepBtn">&#128640; <span data-i18n="p002HarvestDeep">Deep Multi-Page Crawl</span></button>
+    </div>
+<!-- @ANCHOR:HTML_MAIN -->
   </main>
 
   <footer class="a2g-footer">
     <span data-i18n="footerCopy">A2G Store</span>
-    <span class="ver-pill ltr-code" id="a2gAppVer">v1.1.0</span>
+    <span class="ver-pill ltr-code" id="a2gAppVer">v1.2.0</span>
   </footer>
 
   <a href="https://wa.me/964784349434" target="_blank" rel="noopener" class="wa-fab">
@@ -1123,6 +1162,21 @@
       state.p001Favs = loadJSON('p001_favs', {});
       state.p001Progress = loadJSON('p001_progress', {});
       state.p001Reader = { activeBook: null, mode: 'normal', pageNum: 1, pageCount: 1, scale: 1.0, filterIdx: 0, pageImages: [], pdfDoc: null, pdfUrl: '', flipDir: 'next', hudTimer: null, wakeLock: null };
+/* P002_STATE_INIT */
+      state.p002Crawling = false;
+      state.p002AutoDl = {
+        enabled: loadCleanString('p002_autodl_on', '0') === '1',
+        running: false,
+        paused: false,
+        scope: loadCleanString('p002_scope', 'all'),
+        subMode: loadCleanString('p002_submode', 'category'),
+        dirHandle: null,
+        folderName: '',
+        dlMap: loadJSON('p002_dl_map', {}),
+        queue: [],
+        curTitle: '',
+        curPageProg: ''
+      };
 /* @ANCHOR:JS_STATE */
 
       window.__A2G_HUB__ = {
@@ -2219,6 +2273,730 @@
           p001EnhanceCards();
         });
       }
+/* P002_CRAWL_AUTODL_DEF */
+      function initP002CrawlerAndAutoDownload() {
+        Object.assign(I18N.ar, {
+          p002PickFolder: '\u062a\u062d\u062f\u064a\u062f \u062d\u0627\u0641\u0638\u0629 \u0627\u0644\u062a\u062d\u0645\u064a\u0644',
+          p002FolderDef: '\u0627\u0644\u062d\u0627\u0641\u0638\u0629: \u062a\u0646\u0632\u064a\u0644\u0627\u062a \u0627\u0644\u0645\u062a\u0635\u0641\u062d',
+          p002FolderPre: '\u0627\u0644\u062d\u0627\u0641\u0638\u0629: ',
+          p002SubfolderTitle: '\u0627\u0644\u0641\u0631\u0632 \u0628\u0645\u062c\u0644\u062f\u0627\u062a \u0641\u0631\u0639\u064a\u0629',
+          p002SubNone: '\u0628\u062f\u0648\u0646 \u0645\u062c\u0644\u062f\u0627\u062a \u0641\u0631\u0639\u064a\u0629',
+          p002SubCat: '\u0641\u0631\u0632 \u062d\u0633\u0628 \u0627\u0644\u0642\u0633\u0645',
+          p002SubLang: '\u0641\u0631\u0632 \u062d\u0633\u0628 \u0627\u0644\u0644\u063a\u0629',
+          p002ScopeTitle: '\u0646\u0637\u0627\u0642 \u0627\u0644\u062a\u062d\u0645\u064a\u0644',
+          p002ScopeAll: '\u0643\u0644 \u0627\u0644\u0645\u0643\u062a\u0628\u0629',
+          p002ScopeCat: '\u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u062d\u0627\u0644\u064a \u0641\u0642\u0637',
+          p002AutoOn: '\u062a\u062d\u0645\u064a\u0644 \u062a\u0644\u0642\u0627\u0626\u064a: \u0645\u0641\u0639\u0644',
+          p002AutoOff: '\u062a\u062d\u0645\u064a\u0644 \u062a\u0644\u0642\u0627\u0626\u064a: \u0645\u062a\u0648\u0642\u0641',
+          p002Resume: '\u0628\u062f\u0621 / \u0627\u0633\u062a\u0626\u0646\u0627\u0641',
+          p002Pause: '\u0625\u064a\u0642\u0627\u0641 \u0645\u0624\u0642\u062a',
+          p002ResetLog: '\u062a\u0635\u0641\u064a\u0631 \u0633\u062c\u0644 \u0627\u0644\u062a\u062d\u0645\u064a\u0644',
+          p002HarvestNext: '\u0633\u062d\u0628 \u062f\u0641\u0639\u0629 \u062c\u062f\u064a\u062f\u0629 \u0645\u0646 \u0627\u0644\u0645\u0635\u0627\u062f\u0631',
+          p002HarvestDeep: '\u0632\u062d\u0641 \u0639\u0645\u064a\u0642 \u0645\u062a\u0639\u062f\u062f \u0627\u0644\u0635\u0641\u062d\u0627\u062a',
+          p002TabSources: '\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0645\u0635\u0627\u062f\u0631',
+          p002SrcUrlsLbl: '\u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u0645\u0635\u0627\u062f\u0631 (\u0631\u0627\u0628\u0637 \u0641\u064a \u0643\u0644 \u0633\u0637\u0631)',
+          p002AddCrawlBtn: '\u0625\u0636\u0627\u0641\u0629 \u0648\u0633\u062d\u0628 \u0627\u0644\u0643\u062a\u0628 \u0648\u0645\u0632\u0627\u0645\u0646\u062a\u0647\u0627',
+          p002CrawlingMsg: '\u062c\u0627\u0631\u064a \u0633\u062d\u0628 \u0627\u0644\u0643\u062a\u0628 \u0648\u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0628\u0627\u0634\u0631\u0629...',
+          p002DeepFound: '\u062a\u0645 \u0627\u0644\u0639\u062b\u0648\u0631 \u0639\u0644\u0649 \u0643\u062a\u0628 \u0648\u062d\u0641\u0638 \u0646\u062a\u064a\u062c\u0629 \u0627\u0644\u0628\u062d\u062b \u0633\u062d\u0627\u0628\u064a\u0627\u064b: ',
+          p002DoneTag: '\u062a\u0645 \u0627\u0644\u062a\u062d\u0645\u064a\u0644',
+          p002StatsDone: '\u062a\u0645 \u062a\u062d\u0645\u064a\u0644',
+          p002StatsLeft: '\u0627\u0644\u0645\u062a\u0628\u0642\u064a',
+          p002FolderSetOk: '\u062a\u0645 \u062a\u062d\u062f\u064a\u062f \u0627\u0644\u062d\u0627\u0641\u0638\u0629: ',
+          p002LogCleared: '\u062a\u0645 \u062a\u0635\u0641\u064a\u0631 \u0633\u062c\u0644 \u0627\u0644\u062a\u062d\u0645\u064a\u0644\u0627\u062a',
+          p002PausedTxt: '\u0645\u062a\u0648\u0642\u0641 \u0645\u0624\u0642\u062a\u0627\u064b',
+          p002AllDoneTxt: '\u0627\u0643\u062a\u0645\u0644 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0643\u0644 \u0628\u062f\u0648\u0646 \u062a\u0643\u0631\u0627\u0631'
+        });
+        Object.assign(I18N.en, {
+          p002PickFolder: 'Select Folder',
+          p002FolderDef: 'Folder: Browser Default',
+          p002FolderPre: 'Folder: ',
+          p002SubfolderTitle: 'Subfolder Sorting',
+          p002SubNone: 'No Subfolders',
+          p002SubCat: 'Sort by Category',
+          p002SubLang: 'Sort by Language',
+          p002ScopeTitle: 'Download Scope',
+          p002ScopeAll: 'All Books',
+          p002ScopeCat: 'Current Category',
+          p002AutoOn: 'Auto-Download: ON',
+          p002AutoOff: 'Auto-Download: OFF',
+          p002Resume: 'Start / Resume',
+          p002Pause: 'Pause',
+          p002ResetLog: 'Reset Log',
+          p002HarvestNext: 'Harvest Next Batch',
+          p002HarvestDeep: 'Deep Multi-Page Crawl',
+          p002TabSources: 'Sources Manager',
+          p002SrcUrlsLbl: 'Source URLs (one per line)',
+          p002AddCrawlBtn: 'Add, Crawl & Sync',
+          p002CrawlingMsg: 'Crawling sources & resolving direct links...',
+          p002DeepFound: 'Books found & cached to Cloud: ',
+          p002DoneTag: 'Downloaded',
+          p002StatsDone: 'Downloaded',
+          p002StatsLeft: 'Remaining',
+          p002FolderSetOk: 'Download folder selected: ',
+          p002LogCleared: 'Download history reset',
+          p002PausedTxt: 'Paused',
+          p002AllDoneTxt: 'All books downloaded without duplicates'
+        });
+        Object.assign(I18N.de, {
+          p002PickFolder: 'Zielordner w\u00e4hlen',
+          p002FolderDef: 'Ordner: Standard',
+          p002FolderPre: 'Ordner: ',
+          p002SubfolderTitle: 'Unterordner-Sortierung',
+          p002SubNone: 'Keine Unterordner',
+          p002SubCat: 'Nach Kategorie',
+          p002SubLang: 'Nach Sprache',
+          p002ScopeTitle: 'Download-Bereich',
+          p002ScopeAll: 'Alle B\u00fccher',
+          p002ScopeCat: 'Aktuelle Kategorie',
+          p002AutoOn: 'Auto-Download: EIN',
+          p002AutoOff: 'Auto-Download: AUS',
+          p002Resume: 'Start / Fortsetzen',
+          p002Pause: 'Pause',
+          p002ResetLog: 'Verlauf leeren',
+          p002HarvestNext: 'N\u00e4chste Serie laden',
+          p002HarvestDeep: 'Tiefen-Scan aller Seiten',
+          p002TabSources: 'Quellenverwaltung',
+          p002SrcUrlsLbl: 'Quellen-URLs (eine pro Zeile)',
+          p002AddCrawlBtn: 'Hinzuf\u00fcgen, scannen & abgleichen',
+          p002CrawlingMsg: 'Quellen werden gescannt und Direktlinks aufgel\u00f6st...',
+          p002DeepFound: 'B\u00fccher gefunden & in Cloud gespeichert: ',
+          p002DoneTag: 'Geladen',
+          p002StatsDone: 'Geladen',
+          p002StatsLeft: 'Verbleibend',
+          p002FolderSetOk: 'Zielordner gew\u00e4hlt: ',
+          p002LogCleared: 'Download-Verlauf zur\u00fcckgesetzt',
+          p002PausedTxt: 'Pausiert',
+          p002AllDoneTxt: 'Alle B\u00fccher ohne Duplikate geladen'
+        });
+
+        var ARC_API = 'https://archive.org/advancedsearch.php?q=mediatype:texts+AND+format:PDF+AND+';
+        var ARC_END = '&fl[]=identifier,title,imagecount&rows=45&page=1&output=json';
+
+        var defaultExtraSources = [
+          { id: 'src_arc_misc', url: ARC_API + '(%D8%B1%D9%88%D8%A7%D9%8A%D8%A7%D8%AA+OR+%D9%83%D8%AA%D8%A8+OR+%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE)' + ARC_END, category: 'misc', type: 'archive_api', lastPage: 0 },
+          { id: 'src_arc_cart', url: ARC_API + '(%D9%85%D8%A7%D8%AC%D8%AF+OR+%D9%85%D9%8A%D9%83%D9%8A+OR+%D8%A8%D8%A7%D8%B3%D9%85+OR+%D8%A8%D8%B7%D9%88%D8%B7)' + ARC_END, category: 'cartoon', type: 'archive_api', lastPage: 0 },
+          { id: 'src_arc_kids', url: ARC_API + '(%D8%A3%D8%B7%D9%81%D8%A7%D9%84+OR+Kinderbuch+OR+Grimms+OR+Children)' + ARC_END, category: 'kids', type: 'archive_api', lastPage: 0 },
+          { id: 'src_arc_ent', url: ARC_API + '(%D9%84%D9%8A%D9%84%D8%A9+OR+%D9%83%D9%84%D9%8A%D9%84%D8%A9+OR+%D9%85%D8%BA%D8%A7%D9%85%D8%B1%D8%A7%D8%AA)' + ARC_END, category: 'entertainment', type: 'archive_api', lastPage: 0 }
+        ];
+        defaultExtraSources.forEach(function (ds) {
+          if (!state.sources.some(function (s) { return s.id === ds.id; })) state.sources.push(ds);
+        });
+
+        /* Inject Dedicated Sources Manager Tab Inside Settings */
+        var tabsRow = $id('settingsTabsRow');
+        var unlockedWrap = $id('settingsUnlockedWrap');
+        if (tabsRow && unlockedWrap && !$id('tabSources')) {
+          var tabBtn = document.createElement('button');
+          tabBtn.type = 'button';
+          tabBtn.className = 'btn btn-sm';
+          tabBtn.setAttribute('data-tab', 'tabSources');
+          tabBtn.setAttribute('data-i18n', 'p002TabSources');
+          tabsRow.insertBefore(tabBtn, tabsRow.firstChild);
+
+          var pane = document.createElement('div');
+          pane.className = 'tab-pane';
+          pane.id = 'tabSources';
+          pane.innerHTML =
+            '<div class="field-grp"><label for="p002SrcUrlsInp" data-i18n="p002SrcUrlsLbl"></label>' +
+            '<textarea id="p002SrcUrlsInp" class="txtarea ltr-code" placeholder="https://kolalkotob.com/\nhttps://ekitabs.com/books/\nhttps://maktbapdf.com/?page=5\nhttps://www.arabic-toons.com/books.php"></textarea></div>' +
+            '<div class="row-2"><div class="field-grp"><label for="p002SrcCatSel" data-i18n="bookCatLbl"></label>' +
+            '<select id="p002SrcCatSel" class="sel"><option value="misc" data-i18n="catMisc"></option><option value="cartoon" data-i18n="catCartoon"></option><option value="kids" data-i18n="catKids"></option><option value="entertainment" data-i18n="catEnt"></option></select></div>' +
+            '<div class="field-grp"><label for="p002SrcCustomCat" data-i18n="customCatLbl"></label><input type="text" id="p002SrcCustomCat" class="inp" data-i18n-placeholder="customCatPh"></div></div>' +
+            '<button type="button" class="btn btn-ok" id="p002AddCrawlBtn" data-i18n="p002AddCrawlBtn"></button>' +
+            '<div class="list-box" id="p002SourcesList"></div>';
+          unlockedWrap.appendChild(pane);
+        }
+
+        function p002CleanTitle(raw) {
+          var s = String(raw || '').replace(/\s+/g, ' ').trim();
+          s = s.replace(/^Image\s*\d+\s*:\s*/i, '').replace(/^Book\s+/i, '');
+          s = s.replace(/^(\u063a\u0644\u0627\u0641\s+\u0643\u062a\u0627\u0628|\u062a\u062d\u0645\u064a\u0644\s+\u0643\u062a\u0627\u0628|\u0642\u0631\u0627\u0621\u0629\s+\u0643\u062a\u0627\u0628|\u0643\u062a\u0627\u0628)\s+/i, '');
+          s = s.replace(/\s+(pdf|\u0645\u062c\u0627\u0646\u0627|\u0643\u0644\s+\u0627\u0644\u0643\u062a\u0628)$/i, '');
+          return s.trim();
+        }
+
+        function p002IsJunk(title) {
+          return /^(home|about|contact|\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629|\u0627\u0644\u062a\u0635\u0646\u064a\u0641\u0627\u062a|\u0627\u062a\u0635\u0644 \u0628\u0646\u0627|\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629|\u0643\u0644 \u0627\u0644\u0643\u062a\u0628|\u0627\u0644\u0643\u062a\u0628)$/i.test(title);
+        }
+
+        function p002DetectLang(txt) {
+          var s = String(txt || '');
+          if (/[\u0600-\u06FF]/.test(s)) return 'ar';
+          if (/[\u00e4\u00f6\u00fc\u00df\u00c4\u00d6\u00dc]|\b(der|die|das|und|kinder|m\u00e4rchen|buch|f\u00fcr|deutsch)\b/i.test(s)) return 'de';
+          return 'en';
+        }
+
+        async function p002FetchText(url, ms) {
+          var ctrl = new AbortController();
+          var tid = setTimeout(function () { ctrl.abort(); }, ms || 8500);
+          try {
+            var r = await fetch(url, { signal: ctrl.signal });
+            clearTimeout(tid);
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return await r.text();
+          } catch (e) { clearTimeout(tid); throw e; }
+        }
+
+        async function p002MultiGatewayFetch(targetUrl) {
+          if (targetUrl.indexOf('archive.org/') !== -1) {
+            try { return await p002FetchText(targetUrl, 7500); } catch (e) {}
+          }
+          try {
+            var ao = JSON.parse(await p002FetchText('https://api.allorigins.win/get?url=' + encodeURIComponent(targetUrl), 8500));
+            if (ao && ao.contents && ao.contents.length > 100) return ao.contents;
+          } catch (e) {}
+          try {
+            var ct = await p002FetchText('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(targetUrl), 8500);
+            if (ct && ct.length > 100) return ct;
+          } catch (e) {}
+          try {
+            var cp = await p002FetchText('https://corsproxy.io/?' + encodeURIComponent(targetUrl), 8500);
+            if (cp && cp.length > 100) return cp;
+          } catch (e) {}
+          try {
+            var jn = await p002FetchText('https://r.jina.ai/' + targetUrl, 9500);
+            if (jn && jn.length > 80) return jn;
+          } catch (e) {}
+          throw new Error('Gateway failed');
+        }
+
+        function p002Abs(base, rel) {
+          if (!rel || /^(javascript:|mailto:|#)/i.test(rel.trim())) return '';
+          try { return new URL(rel.trim(), base).href; } catch (e) { return rel.trim(); }
+        }
+
+        function p002ParentCard(aTag) {
+          var cur = aTag;
+          for (var d = 0; d < 5; d++) {
+            if (!cur || !cur.parentElement || cur.parentElement.tagName === 'BODY') break;
+            var p = cur.parentElement;
+            if (p.querySelectorAll('img').length >= 1 && p.querySelectorAll('a[href]').length <= 6) return p;
+            cur = p;
+          }
+          return aTag.parentElement || aTag;
+        }
+
+        function p002ParseContent(content, srcObj, pageBase) {
+          var out = [];
+          var base = pageBase || srcObj.url;
+          if (content.indexOf('<') !== -1 && content.indexOf('>') !== -1) {
+            var doc = new DOMParser().parseFromString(content, 'text/html');
+            var links = doc.querySelectorAll('a[href]');
+            for (var i = 0; i < links.length; i++) {
+              var a = links[i];
+              var href = p002Abs(base, a.getAttribute('href') || '');
+              if (!href || /login|register|contact|privacy|facebook|twitter|whatsapp|telegram|\?page=\d+$/i.test(href)) continue;
+              var card = p002ParentCard(a);
+              var img = a.querySelector('img') || (card && card.querySelector('img'));
+              var cov = img ? p002Abs(base, img.getAttribute('data-src') || img.getAttribute('data-lazy-src') || img.getAttribute('src') || '') : '';
+              var hd = a.querySelector('h1,h2,h3,h4,.title,.book-title') || (card && card.querySelector('h1,h2,h3,h4,.title,.book-title'));
+              var rawT = ((hd && hd.textContent) || a.getAttribute('title') || a.textContent || (img && img.getAttribute('alt')) || '').trim();
+              var title = p002CleanTitle(rawT);
+              var isPdf = /\.pdf(\?.*)?$/i.test(href);
+              if (!isPdf && (!cov || title.length < 3 || p002IsJunk(title))) continue;
+              out.push({ title: title, url: href, directPdfUrl: isPdf ? href : '', cover: cov, category: srcObj.category || 'misc', lang: p002DetectLang(title), ts: Date.now() });
+            }
+          }
+          var mdRe = /\[!\[([^\]]*)\]\((https?:\/\/[^)]+)\)\]\((https?:\/\/[^)]+)\)/g;
+          var m;
+          while ((m = mdRe.exec(content)) !== null) {
+            var mt = p002CleanTitle(m[1]);
+            if (mt.length >= 3 && !p002IsJunk(mt)) {
+              out.push({ title: mt, url: m[3], directPdfUrl: /\.pdf(\?.*)?$/i.test(m[3]) ? m[3] : '', cover: m[2], category: srcObj.category || 'misc', lang: p002DetectLang(mt), ts: Date.now() });
+            }
+          }
+          return out;
+        }
+
+        async function p002ResolveArchiveDirectPdf(id) {
+          try {
+            var raw = await p002FetchText('https://archive.org/metadata/' + encodeURIComponent(id), 7000);
+            var meta = JSON.parse(raw);
+            var files = (meta && meta.files) ? meta.files : [];
+            var best = '';
+            for (var i = 0; i < files.length; i++) {
+              var fn = String(files[i].name || '');
+              if (/\.pdf$/i.test(fn)) { best = fn; if (!/_bw\.pdf|_text\.pdf/i.test(fn)) break; }
+            }
+            var base = 'https://archive.org/download/' + encodeURIComponent(id) + '/';
+            var cnt = Math.min(parseInt(meta && meta.metadata && meta.metadata.imagecount, 10) || 36, 180);
+            var imgs = [];
+            for (var p = 0; p < cnt; p++) imgs.push(base + 'page/n' + p + '_w800.jpg');
+            return {
+              pdfUrl: best ? (base + best.split('/').map(encodeURIComponent).join('/')) : (base + encodeURIComponent(id) + '.pdf'),
+              pageImages: imgs
+            };
+          } catch (e) {
+            return { pdfUrl: 'https://archive.org/download/' + encodeURIComponent(id) + '/' + encodeURIComponent(id) + '.pdf', pageImages: [] };
+          }
+        }
+
+        function p002ParseArchiveJson(jsonStr, srcObj) {
+          var out = [];
+          try {
+            var d = JSON.parse(jsonStr);
+            var docs = (d && d.response && d.response.docs) ? d.response.docs : [];
+            for (var i = 0; i < docs.length; i++) {
+              var it = docs[i];
+              if (!it.identifier || !it.title) continue;
+              var id = it.identifier;
+              var title = p002CleanTitle(Array.isArray(it.title) ? it.title[0] : it.title);
+              if (title.length < 2 || p002IsJunk(title)) continue;
+              out.push({
+                id: 'arc_' + id,
+                archiveId: id,
+                title: title,
+                url: 'https://archive.org/details/' + encodeURIComponent(id),
+                directPdfUrl: 'https://archive.org/download/' + encodeURIComponent(id) + '/' + encodeURIComponent(id) + '.pdf',
+                cover: 'https://archive.org/services/img/' + encodeURIComponent(id),
+                category: srcObj.category || 'misc',
+                lang: p002DetectLang(title),
+                ts: Date.now()
+              });
+            }
+          } catch (e) {}
+          return out;
+        }
+
+        function p002BuildPages(src, count) {
+          var u = String(src.url || '').trim();
+          var start = (src.lastPage || 0) + 1;
+          var list = [];
+          if (/\.pdf(\?.*)?$/i.test(u)) return [u];
+          if (src.type === 'archive_api' || u.indexOf('archive.org/advancedsearch.php') !== -1) {
+            for (var p = start; p < start + count; p++) {
+              var pu = u.replace(/&page=\d+/i, '&page=' + p);
+              if (pu.indexOf('&page=') === -1) pu += '&page=' + p;
+              list.push(pu);
+            }
+            src.lastPage = start + count - 1;
+            return list;
+          }
+          for (var k = start; k < start + count; k++) {
+            if (k === 1) list.push(u);
+            else if (u.indexOf('?page=') !== -1) list.push(u.replace(/\?page=\d+/i, '?page=' + k));
+            else list.push(u + (u.indexOf('?') !== -1 ? '&' : '?') + 'page=' + k);
+          }
+          src.lastPage = start + count - 1;
+          return list;
+        }
+
+        async function p002HarvestBatch(pagesPerSrc) {
+          if (state.p002Crawling) return;
+          state.p002Crawling = true;
+          setCloudStatus('busy');
+          showToast(t('p002CrawlingMsg'));
+          var addedAll = [];
+          for (var i = 0; i < state.sources.length; i++) {
+            var src = state.sources[i];
+            var urls = p002BuildPages(src, pagesPerSrc || 2);
+            for (var j = 0; j < urls.length; j++) {
+              try {
+                var u = urls[j];
+                var found = [];
+                if (/\.pdf(\?.*)?$/i.test(u)) {
+                  var fn = p002CleanTitle(decodeURIComponent(u.split('/').pop().replace(/\.pdf.*$/i, '')));
+                  found = [{ title: fn || 'PDF Book', url: u, directPdfUrl: u, cover: '', category: src.category || 'misc', lang: p002DetectLang(fn), ts: Date.now() }];
+                } else if (src.type === 'archive_api' || u.indexOf('archive.org/advancedsearch.php') !== -1) {
+                  found = p002ParseArchiveJson(await p002MultiGatewayFetch(u), src);
+                } else {
+                  found = p002ParseContent(await p002MultiGatewayFetch(u), src, u);
+                }
+                if (found.length) {
+                  addedAll = addedAll.concat(found);
+                  state.books = mergeBooksUnique(state.books, found);
+                  renderAll();
+                  p002UpdateDlUI();
+                }
+              } catch (e) {}
+            }
+          }
+          state.p002Crawling = false;
+          await saveState(false);
+          p002RenderSourcesList();
+          if (addedAll.length && state.p002AutoDl.enabled) p002Enqueue(addedAll, true);
+          showToast(t('savedOk') + ' (' + state.books.length + ')');
+        }
+
+        /* Deep Online Search -> Resolve Direct Links -> Save Compact Cache to Firebase */
+        window.__A2G_RUN_DEEP_SEARCH__ = async function (queryText) {
+          var q = String(queryText || '').trim();
+          if (!q || state.p002Crawling) return;
+          state.p002Crawling = true;
+          setCloudStatus('busy');
+          showToast(t('p002CrawlingMsg'));
+          var found = [];
+          var cat = state.activeCat === 'all' ? 'misc' : state.activeCat;
+          try {
+            var arcUrl = ARC_API + '(' + encodeURIComponent(q) + ')' + ARC_END;
+            var arcItems = p002ParseArchiveJson(await p002MultiGatewayFetch(arcUrl), { category: cat });
+            /* Resolve exact direct PDF URLs for top matches so next users get direct downloads immediately */
+            for (var i = 0; i < Math.min(arcItems.length, 8); i++) {
+              var det = await p002ResolveArchiveDirectPdf(arcItems[i].archiveId);
+              if (det && det.pdfUrl) arcItems[i].directPdfUrl = det.pdfUrl;
+            }
+            found = found.concat(arcItems);
+          } catch (e) {}
+          var siteQ = ['https://kolalkotob.com/?s=' + encodeURIComponent(q), 'https://maktbapdf.com/?s=' + encodeURIComponent(q)];
+          for (var s = 0; s < siteQ.length; s++) {
+            try {
+              var html = await p002MultiGatewayFetch(siteQ[s]);
+              found = found.concat(p002ParseContent(html, { url: siteQ[s], category: cat }, siteQ[s]));
+            } catch (e) {}
+          }
+          state.p002Crawling = false;
+          if (found.length) {
+            state.books = mergeBooksUnique(state.books, found);
+            await saveLightweightSearchCacheToCloud(q, found);
+            await saveState(false);
+            renderAll();
+            if (state.p002AutoDl.enabled) p002Enqueue(found, true);
+            showToast(t('p002DeepFound') + found.length);
+          } else {
+            setCloudStatus(state.cloudConnected ? 'online' : 'offline');
+          }
+        };
+
+        /* Hook Manual Book Save for Immediate Auto-Download when Enabled */
+        var origSaveBtn = $id('saveNewBookBtn');
+        if (origSaveBtn) {
+          origSaveBtn.addEventListener('click', function () {
+            setTimeout(function () {
+              if (state.p002AutoDl.enabled && state.books.length) p002Enqueue([state.books[0]], true);
+            }, 350);
+          });
+        }
+
+        /* --- PC Folder Picker, Subfolders & Full-Pages Auto-Download Queue --- */
+        function p002BookKey(b) {
+          return String((b && (b.archiveId || b.title || b.id)) || '').toLowerCase().replace(/[^\u0600-\u06FFa-z0-9]/g, '');
+        }
+        function p002SafeName(title) {
+          return 'A2G_PDF_Hub_' + String(title || 'Book').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_').slice(0, 65) + '.pdf';
+        }
+        function p002IsDone(b) { return !!state.p002AutoDl.dlMap[p002BookKey(b)]; }
+        function p002MarkDone(b) {
+          state.p002AutoDl.dlMap[p002BookKey(b)] = Date.now();
+          saveJSON('p002_dl_map', state.p002AutoDl.dlMap);
+          idbStore.putKV('p002_dl_map', state.p002AutoDl.dlMap);
+        }
+
+        function p002TargetBooks() {
+          if (state.p002AutoDl.scope === 'category' && state.activeCat !== 'all') {
+            return state.books.filter(function (b) { return b.category === state.activeCat; });
+          }
+          return state.books;
+        }
+
+        function p002UpdateDlUI() {
+          var d = state.p002AutoDl;
+          var pill = $id('p002FolderPill');
+          if (pill) pill.textContent = d.folderName ? (t('p002FolderPre') + d.folderName) : t('p002FolderDef');
+          var tg = $id('p002AutoToggleBtn');
+          if (tg) tg.className = d.enabled ? 'btn btn-ok btn-sm' : 'btn btn-danger btn-sm';
+          if ($id('p002AutoToggleTxt')) $id('p002AutoToggleTxt').textContent = d.enabled ? t('p002AutoOn') : t('p002AutoOff');
+          if ($id('p002ResumePauseTxt')) $id('p002ResumePauseTxt').textContent = (d.running && !d.paused) ? t('p002Pause') : t('p002Resume');
+          if ($id('p002SubfolderSel')) $id('p002SubfolderSel').value = d.subMode;
+          if ($id('p002ScopeSel')) $id('p002ScopeSel').value = d.scope;
+
+          var targets = p002TargetBooks();
+          var done = 0;
+          for (var i = 0; i < targets.length; i++) if (p002IsDone(targets[i])) done++;
+          var left = Math.max(0, targets.length - done);
+          if ($id('p002StatsTxt')) $id('p002StatsTxt').textContent = t('p002StatsDone') + ': ' + done + ' / ' + targets.length + ' | ' + t('p002StatsLeft') + ': ' + left;
+          var pct = targets.length ? Math.round((done / targets.length) * 100) : 0;
+          if ($id('p002ProgFill')) $id('p002ProgFill').style.width = pct + '%';
+          var curEl = $id('p002CurTxt');
+          if (curEl) {
+            if (d.running && d.curTitle) curEl.textContent = d.curTitle + ' ' + d.curPageProg;
+            else if (d.paused) curEl.textContent = t('p002PausedTxt');
+            else if (left === 0 && targets.length > 0) curEl.textContent = t('p002AllDoneTxt');
+            else curEl.textContent = pct + '%';
+          }
+        }
+
+        function p002EnsureJsPdf() {
+          return new Promise(function (resolve) {
+            if (window.jspdf && window.jspdf.jsPDF) return resolve(window.jspdf.jsPDF);
+            var sc = document.createElement('script');
+            sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+            sc.onload = function () { resolve((window.jspdf && window.jspdf.jsPDF) || null); };
+            sc.onerror = function () { resolve(null); };
+            document.head.appendChild(sc);
+          });
+        }
+
+        function p002LoadImgCors(src) {
+          return new Promise(function (resolve) {
+            var tries = [src, 'https://corsproxy.io/?' + encodeURIComponent(src), 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(src)];
+            var idx = 0;
+            function next() {
+              if (idx >= tries.length) return resolve(null);
+              var img = new Image();
+              img.crossOrigin = 'anonymous';
+              var tid = setTimeout(function () { idx++; next(); }, 4500);
+              img.onload = function () { clearTimeout(tid); resolve(img); };
+              img.onerror = function () { clearTimeout(tid); idx++; next(); };
+              img.src = tries[idx];
+            }
+            next();
+          });
+        }
+
+        async function p002GetRealPdfBlobOrUrl(book) {
+          var pdfUrl = book.directPdfUrl || (/\.pdf(\?.*)?$/i.test(book.url || '') ? book.url : '');
+          var pageImages = [];
+          if (book.archiveId) {
+            var det = await p002ResolveArchiveDirectPdf(book.archiveId);
+            if (det.pdfUrl) { pdfUrl = det.pdfUrl; book.directPdfUrl = pdfUrl; }
+            pageImages = det.pageImages || [];
+          }
+          if (pdfUrl) {
+            var tries = [pdfUrl, 'https://corsproxy.io/?' + encodeURIComponent(pdfUrl)];
+            for (var i = 0; i < tries.length; i++) {
+              try {
+                var ctrl = new AbortController();
+                var tid = setTimeout(function () { ctrl.abort(); }, 12000);
+                var resp = await fetch(tries[i], { signal: ctrl.signal });
+                clearTimeout(tid);
+                if (resp.ok) {
+                  var buf = await resp.arrayBuffer();
+                  if (buf && buf.byteLength > 1000) {
+                    var sig = String.fromCharCode.apply(null, new Uint8Array(buf.slice(0, 5)));
+                    if (sig.indexOf('%PDF') !== -1) return { blob: new Blob([buf], { type: 'application/pdf' }), url: pdfUrl };
+                  }
+                }
+              } catch (e) {}
+            }
+          }
+          /* Compile ALL extracted real pages into one complete PDF (Zero-Fake Data: no blank text pages) */
+          if (pageImages.length > 0) {
+            var JsPDF = await p002EnsureJsPdf();
+            if (JsPDF) {
+              var pdf = new JsPDF({ orientation: 'p', unit: 'pt', format: 'a4' });
+              var pw = pdf.internal.pageSize.getWidth();
+              var ph = pdf.internal.pageSize.getHeight();
+              var added = 0;
+              for (var p = 0; p < pageImages.length; p++) {
+                if (state.p002AutoDl.running && (!state.p002AutoDl.enabled || state.p002AutoDl.paused)) break;
+                state.p002AutoDl.curPageProg = '(' + (p + 1) + '/' + pageImages.length + ')';
+                p002UpdateDlUI();
+                var img = await p002LoadImgCors(pageImages[p]);
+                if (!img || img.naturalWidth < 40) { if (added > 0) break; continue; }
+                if (added > 0) pdf.addPage();
+                var cv = document.createElement('canvas');
+                cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+                cv.getContext('2d').drawImage(img, 0, 0);
+                try { pdf.addImage(cv.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, pw, ph); added++; } catch (err) {}
+              }
+              state.p002AutoDl.curPageProg = '';
+              if (added > 0) return { blob: pdf.output('blob'), url: pdfUrl };
+            }
+          }
+          return { blob: null, url: pdfUrl || book.url };
+        }
+
+        async function p002SaveBook(book) {
+          var d = state.p002AutoDl;
+          var fileName = p002SafeName(book.title);
+          if (d.dirHandle) {
+            var targetDir = d.dirHandle;
+            if (d.subMode === 'category') {
+              var subC = String(book.category || 'misc').replace(/[\\/:*?"<>|]/g, '_');
+              targetDir = await d.dirHandle.getDirectoryHandle(subC, { create: true });
+            } else if (d.subMode === 'lang') {
+              var subL = String(book.lang || 'ar').toUpperCase();
+              targetDir = await d.dirHandle.getDirectoryHandle(subL, { create: true });
+            }
+            try {
+              var exists = await targetDir.getFileHandle(fileName, { create: false });
+              if (exists) { p002MarkDone(book); return true; }
+            } catch (e) {}
+            var pack = await p002GetRealPdfBlobOrUrl(book);
+            if (pack && pack.blob) {
+              var fh = await targetDir.getFileHandle(fileName, { create: true });
+              var w = await fh.createWritable();
+              await w.write(pack.blob);
+              await w.close();
+              p002MarkDone(book);
+              return true;
+            }
+          }
+          var res = await p002GetRealPdfBlobOrUrl(book);
+          if (res && res.blob) {
+            var u = URL.createObjectURL(res.blob);
+            var a = document.createElement('a');
+            a.href = u; a.download = fileName;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(u); }, 9000);
+            p002MarkDone(book);
+            return true;
+          }
+          if (res && res.url) {
+            var a2 = document.createElement('a');
+            a2.href = res.url; a2.download = fileName; a2.target = '_blank'; a2.rel = 'noopener';
+            document.body.appendChild(a2); a2.click(); document.body.removeChild(a2);
+            p002MarkDone(book);
+            return true;
+          }
+          return false;
+        }
+
+        function p002Enqueue(list, startNow) {
+          var q = state.p002AutoDl.queue;
+          var seen = {};
+          q.forEach(function (x) { seen[p002BookKey(x)] = true; });
+          list.forEach(function (b) {
+            var k = p002BookKey(b);
+            if (k && !p002IsDone(b) && !seen[k]) { q.push(b); seen[k] = true; }
+          });
+          p002UpdateDlUI();
+          if (startNow && state.p002AutoDl.enabled && !state.p002AutoDl.paused) p002RunQueue();
+        }
+
+        async function p002RunQueue() {
+          var d = state.p002AutoDl;
+          if (d.running || !d.enabled || d.paused) return;
+          d.running = true;
+          p002UpdateDlUI();
+          while (d.queue.length > 0 && d.enabled && !d.paused) {
+            var bk = d.queue[0];
+            if (!bk || p002IsDone(bk)) { d.queue.shift(); p002UpdateDlUI(); continue; }
+            d.curTitle = bk.title;
+            d.curPageProg = '';
+            p002UpdateDlUI();
+            try { await p002SaveBook(bk); } catch (e) {}
+            d.queue.shift();
+            p002MarkCards();
+            p002UpdateDlUI();
+            await new Promise(function (r) { setTimeout(r, 700); });
+          }
+          d.curTitle = ''; d.curPageProg = ''; d.running = false;
+          p002UpdateDlUI();
+        }
+
+        function p002MarkCards() {
+          var grid = $id('booksGrid');
+          if (!grid) return;
+          grid.querySelectorAll('.book-card').forEach(function (card, idx) {
+            var bk = currentFilteredCache[idx];
+            if (!bk) return;
+            var done = p002IsDone(bk);
+            card.classList.toggle('p002-dl-done', done);
+            var badges = card.querySelector('.book-badges');
+            if (badges && done && !badges.querySelector('.p002-done-tag')) {
+              var tg = document.createElement('span');
+              tg.className = 'p002-done-tag';
+              tg.textContent = t('p002DoneTag');
+              badges.appendChild(tg);
+            }
+          });
+        }
+
+        function p002RenderSourcesList() {
+          var box = $id('p002SourcesList');
+          if (!box) return;
+          box.innerHTML = '';
+          state.sources.forEach(function (src, idx) {
+            var row = document.createElement('div');
+            row.className = 'list-row';
+            row.innerHTML = '<div class="list-row-info"><strong>[' + escapeHtml(getCategoryDisplayName(src.category)) + ']</strong> <span class="ltr-code">' + escapeHtml(src.url.slice(0, 56)) + '</span> (P:' + (src.lastPage || 0) + ')</div>';
+            var del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'btn btn-danger btn-sm';
+            del.textContent = 'X';
+            del.addEventListener('click', function () { state.sources.splice(idx, 1); saveState(false); p002RenderSourcesList(); });
+            row.appendChild(del);
+            box.appendChild(row);
+          });
+        }
+
+        /* Event Bindings */
+        $id('p002PickFolderBtn').addEventListener('click', async function () {
+          if (window.showDirectoryPicker) {
+            try {
+              var h = await window.showDirectoryPicker({ mode: 'readwrite' });
+              if (h) {
+                state.p002AutoDl.dirHandle = h;
+                state.p002AutoDl.folderName = h.name;
+                p002UpdateDlUI();
+                showToast(t('p002FolderSetOk') + h.name);
+                if (state.p002AutoDl.enabled) p002Enqueue(p002TargetBooks(), true);
+              }
+            } catch (e) {}
+          }
+        });
+        $id('p002SubfolderSel').addEventListener('change', function () {
+          state.p002AutoDl.subMode = this.value;
+          saveCleanString('p002_submode', this.value);
+        });
+        $id('p002ScopeSel').addEventListener('change', function () {
+          state.p002AutoDl.scope = this.value;
+          saveCleanString('p002_scope', this.value);
+          p002UpdateDlUI();
+        });
+        $id('p002AutoToggleBtn').addEventListener('click', function () {
+          state.p002AutoDl.enabled = !state.p002AutoDl.enabled;
+          saveCleanString('p002_autodl_on', state.p002AutoDl.enabled ? '1' : '0');
+          state.p002AutoDl.paused = !state.p002AutoDl.enabled;
+          if (state.p002AutoDl.enabled) p002Enqueue(p002TargetBooks(), true);
+          p002UpdateDlUI();
+        });
+        $id('p002ResumePauseBtn').addEventListener('click', function () {
+          var d = state.p002AutoDl;
+          if (!d.enabled) { d.enabled = true; saveCleanString('p002_autodl_on', '1'); d.paused = false; p002Enqueue(p002TargetBooks(), true); }
+          else if (d.running && !d.paused) { d.paused = true; }
+          else { d.paused = false; p002Enqueue(p002TargetBooks(), true); }
+          p002UpdateDlUI();
+        });
+        $id('p002ResetDlLogBtn').addEventListener('click', function () {
+          state.p002AutoDl.dlMap = {};
+          state.p002AutoDl.queue = [];
+          saveJSON('p002_dl_map', {});
+          idbStore.putKV('p002_dl_map', {});
+          resetAndRenderBooks();
+          p002UpdateDlUI();
+          showToast(t('p002LogCleared'));
+        });
+        $id('p002HarvestNextBtn').addEventListener('click', function () { p002HarvestBatch(2); });
+        $id('p002HarvestDeepBtn').addEventListener('click', function () { p002HarvestBatch(5); });
+
+        var addCrawlBtn = $id('p002AddCrawlBtn');
+        if (addCrawlBtn) {
+          addCrawlBtn.addEventListener('click', async function () {
+            var lines = ($id('p002SrcUrlsInp').value || '').split(/\r?\n/);
+            var cust = ($id('p002SrcCustomCat').value || '').trim();
+            var cat = cust || $id('p002SrcCatSel').value;
+            if (cust && state.customCategories.indexOf(cust) === -1) state.customCategories.push(cust);
+            var added = 0;
+            lines.forEach(function (ln, idx) {
+              var u = ln.trim();
+              if (!u) return;
+              state.sources.unshift({ id: 'src_' + Date.now() + '_' + idx, url: u, category: cat, type: /\.pdf(\?.*)?$/i.test(u) ? 'direct_pdf' : 'multipager', lastPage: 0 });
+              added++;
+            });
+            $id('p002SrcUrlsInp').value = '';
+            $id('p002SrcCustomCat').value = '';
+            p002RenderSourcesList();
+            renderCategories();
+            if (added > 0) await p002HarvestBatch(2);
+          });
+        }
+
+        var gObs = new MutationObserver(function () { p002MarkCards(); p002UpdateDlUI(); });
+        if ($id('booksGrid')) gObs.observe($id('booksGrid'), { childList: true });
+        var lObs = new MutationObserver(function () { p002UpdateDlUI(); p002RenderSourcesList(); });
+        lObs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+        idbStore.init().then(function () { return idbStore.getKV('p002_dl_map'); }).then(function (m) {
+          if (m && typeof m === 'object') state.p002AutoDl.dlMap = Object.assign({}, m, state.p002AutoDl.dlMap);
+          applyLanguage();
+          p002RenderSourcesList();
+          p002UpdateDlUI();
+          p002MarkCards();
+          if (state.p002AutoDl.enabled) p002Enqueue(p002TargetBooks(), true);
+        });
+      }
 /* @ANCHOR:JS_FEATURES */
 
       /* --- 7. Centralized Idempotent Bootloader --- */
@@ -2449,6 +3227,12 @@
       }
       /* P001_READER_FAV_BOOT */
       (function () { if (!window.__p001Booted) { window.__p001Booted = true; initP001HybridReaderAndFavorites(); } })();
+/* P002_CRAWL_AUTODL_BOOT */
+      (function () {
+        function startP002() { if (!window.__p002Booted) { window.__p002Booted = true; initP002CrawlerAndAutoDownload(); } }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startP002);
+        else startP002();
+      })();
 /* @ANCHOR:JS_AFTER_BOOT */
     })();
   </script>
