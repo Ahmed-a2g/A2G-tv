@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- A2G-META: {"appId":"a2g-pdf-hub","appName":"A2G Smart PDF Hub","currentVersion":"1.2.0","appliedPatches":["p001-hybrid-reader-favorites","p002-crawler-cloudcache-autodl"]} -->
+  <!-- A2G-META: {"appId":"a2g-pdf-hub","appName":"A2G Smart PDF Hub","currentVersion":"1.3.0","appliedPatches":["p001-hybrid-reader-favorites","p002-crawler-cloudcache-autodl","p003-admin-approvals-owner-export"]} -->
   <title>A2G Smart PDF Hub</title>
   <style>
     /* 1. Eight Distinct Themes via CSS Variables */
@@ -451,6 +451,23 @@
     .p002-harvest-bar { padding: 8px 12px 14px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
     .p002-done-tag { background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(16, 185, 129, 0.55); color: #6ee7b7; font-size: 0.64rem; font-weight: 700; padding: 2px 7px; border-radius: 99px; }
     .book-card.p002-dl-done { border-color: rgba(16, 185, 129, 0.55); }
+/* P003_ADMIN_EXPORT_CSS */
+    .p003-sub-banner { display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(14, 165, 233, 0.45); font-size: 0.76rem; font-weight: 700; color: var(--text); }
+    body.a2g-sub-admin .p003-sub-banner { display: flex; }
+    .p003-perms-row { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.76rem; }
+    .p003-perms-row label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .p003-diff-box { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; margin-top: 6px; font-size: 0.72rem; }
+    .p003-diff-old, .p003-diff-new { padding: 6px 8px; border-radius: 8px; overflow-wrap: anywhere; border: 1px solid var(--border); }
+    .p003-diff-old { background: rgba(239, 68, 68, 0.12); }
+    .p003-diff-new { background: rgba(16, 185, 129, 0.12); }
+    .p003-edit-box { display: none; flex-direction: column; gap: 6px; width: 100%; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .p003-edit-box.open { display: flex; }
+    .p003-btn-row { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-top: 6px; }
+    .p003-sec-box { padding: 10px; border-radius: 12px; background: var(--bg-elevated); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .p003-sec-title { font-size: 0.82rem; font-weight: 800; color: var(--accent); }
+    .p003-tab-badge { background: var(--danger); color: #fff; border-radius: 99px; font-size: 0.64rem; padding: 1px 6px; margin-inline-start: 4px; display: none; }
+    .p003-tab-badge.show { display: inline-block; }
+    @media (max-width: 640px) { .p003-diff-box { grid-template-columns: minmax(0, 1fr); } }
 /* @ANCHOR:CSS */
   </style>
 </head>
@@ -465,7 +482,7 @@
             <h1 data-i18n="appTitle">A2G Smart PDF Hub</h1>
             <p>
               <span data-i18n="ownerLine">A2G Store</span>
-              <span class="ver-pill ltr-code" id="a2gTopVer">v1.2.0</span>
+              <span class="ver-pill ltr-code" id="a2gTopVer">v1.3.0</span>
             </p>
           </span>
         </button>
@@ -590,7 +607,7 @@
 
   <footer class="a2g-footer">
     <span data-i18n="footerCopy">A2G Store</span>
-    <span class="ver-pill ltr-code" id="a2gAppVer">v1.2.0</span>
+    <span class="ver-pill ltr-code" id="a2gAppVer">v1.3.0</span>
   </footer>
 
   <a href="https://wa.me/964784349434" target="_blank" rel="noopener" class="wa-fab">
@@ -746,6 +763,10 @@
       <button type="button" class="btn btn-sm" id="p001ZoomInBtn">&#10133;</button>
     </div>
   </div>
+<!-- P003_BAKED_SLOT_HTML -->
+  <script id="p003BakedData" type="text/plain"></script>
+  <input type="file" id="p003ImportVaultFile" accept=".json" style="display:none;">
+  <input type="file" id="p003ImportJsonFile" accept=".json" style="display:none;">
 <!-- @ANCHOR:HTML_MODALS -->
 
   <script>
@@ -1177,6 +1198,10 @@
         curTitle: '',
         curPageProg: ''
       };
+/* P003_STATE_INIT */
+      state.p003ActiveSubAdmin = null;
+      state.p003SubAdmins = loadJSON('p003_sub_admins', []);
+      state.p003PendingApprovals = loadJSON('p003_pending_approvals', []);
 /* @ANCHOR:JS_STATE */
 
       window.__A2G_HUB__ = {
@@ -2997,6 +3022,760 @@
           if (state.p002AutoDl.enabled) p002Enqueue(p002TargetBooks(), true);
         });
       }
+/* P003_ADMIN_EXPORT_DEF */
+      function initP003AdminApprovalsAndExport() {
+        Object.assign(I18N.ar, {
+          p003TabSubAdmins: '\u0627\u0644\u0623\u062f\u0645\u0646 \u0627\u0644\u0641\u0631\u0639\u064a\u0648\u0646',
+          p003TabApprovals: '\u0637\u0644\u0628\u0627\u062a \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629',
+          p003TabExport: '\u062a\u0635\u062f\u064a\u0631 \u0648\u0646\u0633\u062e \u0627\u0644\u0645\u0627\u0644\u0643',
+          p003SubNameLbl: '\u0627\u0633\u0645 \u0627\u0644\u0623\u062f\u0645\u0646 \u0627\u0644\u0641\u0631\u0639\u064a',
+          p003SubNamePh: '\u0627\u0643\u062a\u0628 \u0627\u0644\u0627\u0633\u0645...',
+          p003SubPinLbl: '\u0627\u0644\u0631\u0645\u0632 \u0627\u0644\u0633\u0631\u064a \u0627\u0644\u062e\u0627\u0635 (\u064a\u064f\u062d\u0641\u0638 \u0645\u0634\u0641\u0651\u0631\u0627\u064b)',
+          p003SubPinPh: '\u0645\u062b\u0627\u0644: 5588',
+          p003PermBooks: '\u0625\u0636\u0627\u0641\u0629 \u0648\u062a\u0639\u062f\u064a\u0644 \u0627\u0644\u0643\u062a\u0628',
+          p003PermSources: '\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0645\u0635\u0627\u062f\u0631',
+          p003PermCloud: '\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0633\u062d\u0627\u0628\u0629',
+          p003CreateSubBtn: '\u0625\u0646\u0634\u0627\u0621 \u0623\u062f\u0645\u0646 \u0641\u0631\u0639\u064a',
+          p003NoSubs: '\u0644\u0627 \u064a\u0648\u062c\u062f \u0623\u062f\u0645\u0646 \u0641\u0631\u0639\u064a\u0648\u0646 \u0628\u0639\u062f',
+          p003NoApprovals: '\u0644\u0627 \u062a\u0648\u062c\u062f \u0637\u0644\u0628\u0627\u062a \u0645\u0639\u0644\u0651\u0642\u0629 \u062d\u0627\u0644\u064a\u0627\u064b',
+          p003SubActive: '\u0645\u0641\u0639\u0651\u0644',
+          p003SubDisabled: '\u0645\u0639\u0637\u0651\u0644',
+          p003SubBannerPre: '\u0623\u062f\u0645\u0646 \u0641\u0631\u0639\u064a: ',
+          p003SubLogout: '\u062a\u0633\u062c\u064a\u0644 \u062e\u0631\u0648\u062c',
+          p003SubWelcome: '\u0645\u0631\u062d\u0628\u0627\u064b \u0628\u0627\u0644\u0623\u062f\u0645\u0646 \u0627\u0644\u0641\u0631\u0639\u064a: ',
+          p003NoPerm: '\u0644\u0627 \u062a\u0645\u0644\u0643 \u0635\u0644\u0627\u062d\u064a\u0629 \u0627\u0644\u062a\u0639\u062f\u064a\u0644 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645',
+          p003SentForApproval: '\u062a\u0645 \u0631\u0641\u0639 \u0627\u0644\u062a\u0639\u062f\u064a\u0644 \u0643\u0637\u0644\u0628 \u0645\u0639\u0644\u0651\u0642 \u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u0645\u0627\u0644\u0643',
+          p003OldVal: '\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u0642\u062f\u064a\u0645\u0629',
+          p003NewVal: '\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u062c\u062f\u064a\u062f\u0629',
+          p003ApproveBtn: '\u0645\u0648\u0627\u0641\u0642\u0629 \u0648\u062a\u0637\u0628\u064a\u0642',
+          p003RejectBtn: '\u0631\u0641\u0636',
+          p003EditBtn: '\u062a\u0639\u062f\u064a\u0644',
+          p003SaveApplyBtn: '\u062d\u0641\u0638 \u0648\u062a\u0637\u0628\u064a\u0642',
+          p003ApprovedOk: '\u062a\u0645\u062a \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0648\u062a\u0637\u0628\u064a\u0642 \u0627\u0644\u062a\u0639\u062f\u064a\u0644 \u0628\u0646\u062c\u0627\u062d',
+          p003RejectedOk: '\u062a\u0645 \u0631\u0641\u0636 \u0627\u0644\u0637\u0644\u0628 \u0648\u0625\u0644\u063a\u0627\u0624\u0647',
+          p003HtmlSecTitle: '\u062a\u0635\u062f\u064a\u0631 \u0645\u0644\u0641 \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0623\u0648\u0641\u0644\u0627\u064a\u0646 (\u062d\u0635\u0631\u064a \u0644\u0644\u0645\u0627\u0644\u0643)',
+          p003DlOfflineHtml: '\u062a\u0646\u0632\u064a\u0644 \u0645\u0644\u0641 \u0623\u0648\u0641\u0644\u0627\u064a\u0646 \u0643\u0627\u0645\u0644 \u0628\u062c\u0645\u064a\u0639 \u0627\u0644\u0643\u062a\u0628',
+          p003CopyOfflineHtml: '\u0646\u0633\u062e \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0643\u0627\u0645\u0644 \u0623\u0648\u0641\u0644\u0627\u064a\u0646',
+          p003VaultSecTitle: '\u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a \u0627\u0644\u0645\u0634\u0641\u0651\u0631 (AES-256-GCM)',
+          p003VaultPassLbl: '\u0643\u0644\u0645\u0629 \u0645\u0631\u0648\u0631 \u0627\u0644\u062a\u0634\u0641\u064a\u0631 / \u0641\u0643 \u0627\u0644\u062a\u0634\u0641\u064a\u0631',
+          p003VaultPassPh: '\u0623\u062f\u062e\u0644 \u0643\u0644\u0645\u0629 \u0645\u0631\u0648\u0631 \u0642\u0648\u064a\u0629...',
+          p003ExportEncBtn: '\u062a\u0635\u062f\u064a\u0631 \u062e\u0632\u0646\u0629 \u0645\u0634\u0641\u0651\u0631\u0629',
+          p003ImportEncBtn: '\u0627\u0633\u062a\u064a\u0631\u0627\u062f \u062e\u0632\u0646\u0629 \u0645\u0634\u0641\u0651\u0631\u0629',
+          p003ExportJsonBtn: '\u062a\u0635\u062f\u064a\u0631 \u0646\u0633\u062e\u0629 \u0628\u064a\u0627\u0646\u0627\u062a JSON',
+          p003ImportJsonBtn: '\u0627\u0633\u062a\u064a\u0631\u0627\u062f \u0646\u0633\u062e\u0629 JSON',
+          p003OwnerOnlyErr: '\u0647\u0630\u0627 \u0627\u0644\u0625\u062c\u0631\u0627\u0621 \u0645\u062d\u0635\u0648\u0631 \u0628\u0627\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637',
+          p003ExportOk: '\u062a\u0645 \u0627\u0644\u062a\u0635\u062f\u064a\u0631 \u0628\u0646\u062c\u0627\u062d',
+          p003ImportOk: '\u062a\u0645 \u0627\u0644\u0627\u0633\u062a\u064a\u0631\u0627\u062f \u0648\u0627\u0644\u0645\u0632\u0627\u0645\u0646\u0629 \u0628\u0646\u062c\u0627\u062d',
+          p003CryptoErr: '\u0641\u0634\u0644 \u0627\u0644\u062a\u0634\u0641\u064a\u0631 \u0623\u0648 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u063a\u064a\u0631 \u0635\u062d\u064a\u062d\u0629 (\u064a\u062a\u0637\u0644\u0628 HTTPS \u0623\u0648 localhost)',
+          p003NeedPass: '\u064a\u0631\u062c\u0649 \u0625\u062f\u062e\u0627\u0644 \u0643\u0644\u0645\u0629 \u0645\u0631\u0648\u0631 \u0627\u0644\u062a\u0634\u0641\u064a\u0631 \u0623\u0648\u0644\u0627\u064b'
+        });
+        Object.assign(I18N.en, {
+          p003TabSubAdmins: 'Sub-Admins',
+          p003TabApprovals: 'Approvals',
+          p003TabExport: 'Owner Export',
+          p003SubNameLbl: 'Sub-Admin Name',
+          p003SubNamePh: 'Enter name...',
+          p003SubPinLbl: 'Private PIN (Stored as Hash)',
+          p003SubPinPh: 'Example: 5588',
+          p003PermBooks: 'Add & Edit Books',
+          p003PermSources: 'Manage Sources',
+          p003PermCloud: 'Cloud Settings',
+          p003CreateSubBtn: 'Create Sub-Admin',
+          p003NoSubs: 'No sub-admins created yet',
+          p003NoApprovals: 'No pending approval requests',
+          p003SubActive: 'Active',
+          p003SubDisabled: 'Disabled',
+          p003SubBannerPre: 'Sub-Admin: ',
+          p003SubLogout: 'Logout',
+          p003SubWelcome: 'Signed in as Sub-Admin: ',
+          p003NoPerm: 'You do not have permission for this section',
+          p003SentForApproval: 'Change submitted for Super Admin approval',
+          p003OldVal: 'Old Value',
+          p003NewVal: 'Proposed Value',
+          p003ApproveBtn: 'Approve & Apply',
+          p003RejectBtn: 'Reject',
+          p003EditBtn: 'Edit',
+          p003SaveApplyBtn: 'Save & Apply',
+          p003ApprovedOk: 'Request approved and applied',
+          p003RejectedOk: 'Request rejected and removed',
+          p003HtmlSecTitle: 'Clean Offline HTML Export (Owner Only)',
+          p003DlOfflineHtml: 'Download Complete Offline HTML',
+          p003CopyOfflineHtml: 'Copy Complete Offline HTML',
+          p003VaultSecTitle: 'Encrypted Backup Vault (AES-256-GCM)',
+          p003VaultPassLbl: 'Encryption / Decryption Password',
+          p003VaultPassPh: 'Enter strong password...',
+          p003ExportEncBtn: 'Export Encrypted Vault',
+          p003ImportEncBtn: 'Import Encrypted Vault',
+          p003ExportJsonBtn: 'Export JSON Backup',
+          p003ImportJsonBtn: 'Import JSON Backup',
+          p003OwnerOnlyErr: 'This action is restricted to Super Admin only',
+          p003ExportOk: 'Export completed successfully',
+          p003ImportOk: 'Imported and synced successfully',
+          p003CryptoErr: 'Crypto failed or invalid password (requires HTTPS or localhost)',
+          p003NeedPass: 'Please enter an encryption password first'
+        });
+        Object.assign(I18N.de, {
+          p003TabSubAdmins: 'Unter-Admins',
+          p003TabApprovals: 'Freigaben',
+          p003TabExport: 'Inhaber-Export',
+          p003SubNameLbl: 'Name des Unter-Admins',
+          p003SubNamePh: 'Namen eingeben...',
+          p003SubPinLbl: 'Pers\u00f6nlicher Code (verschl\u00fcsselt gespeichert)',
+          p003SubPinPh: 'Beispiel: 5588',
+          p003PermBooks: 'B\u00fccher hinzuf\u00fcgen & bearbeiten',
+          p003PermSources: 'Quellen verwalten',
+          p003PermCloud: 'Cloud-Einstellungen',
+          p003CreateSubBtn: 'Unter-Admin erstellen',
+          p003NoSubs: 'Noch keine Unter-Admins angelegt',
+          p003NoApprovals: 'Keine offenen Freigabeanfragen',
+          p003SubActive: 'Aktiv',
+          p003SubDisabled: 'Deaktiviert',
+          p003SubBannerPre: 'Unter-Admin: ',
+          p003SubLogout: 'Abmelden',
+          p003SubWelcome: 'Angemeldet als Unter-Admin: ',
+          p003NoPerm: 'Keine Berechtigung f\u00fcr diesen Bereich',
+          p003SentForApproval: '\u00c4nderung zur Freigabe an den Inhaber gesendet',
+          p003OldVal: 'Alter Wert',
+          p003NewVal: 'Vorgeschlagener Wert',
+          p003ApproveBtn: 'Genehmigen & anwenden',
+          p003RejectBtn: 'Ablehnen',
+          p003EditBtn: 'Bearbeiten',
+          p003SaveApplyBtn: 'Speichern & anwenden',
+          p003ApprovedOk: 'Anfrage genehmigt und angewendet',
+          p003RejectedOk: 'Anfrage abgelehnt und entfernt',
+          p003HtmlSecTitle: 'Offline-HTML-Export (Nur Inhaber)',
+          p003DlOfflineHtml: 'Vollst\u00e4ndige Offline-HTML-Datei herunterladen',
+          p003CopyOfflineHtml: 'Vollst\u00e4ndigen Offline-HTML-Code kopieren',
+          p003VaultSecTitle: 'Verschl\u00fcsselte Sicherung (AES-256-GCM)',
+          p003VaultPassLbl: 'Passwort zum Verschl\u00fcsseln / Entschl\u00fcsseln',
+          p003VaultPassPh: 'Starkes Passwort eingeben...',
+          p003ExportEncBtn: 'Verschl\u00fcsselten Tresor exportieren',
+          p003ImportEncBtn: 'Verschl\u00fcsselten Tresor importieren',
+          p003ExportJsonBtn: 'JSON-Sicherung exportieren',
+          p003ImportJsonBtn: 'JSON-Sicherung importieren',
+          p003OwnerOnlyErr: 'Diese Aktion ist nur dem Inhaber vorbehalten',
+          p003ExportOk: 'Export erfolgreich abgeschlossen',
+          p003ImportOk: 'Erfolgreich importiert und synchronisiert',
+          p003CryptoErr: 'Verschl\u00fcsselung fehlgeschlagen oder falsches Passwort (erfordert HTTPS/localhost)',
+          p003NeedPass: 'Bitte zuerst ein Passwort eingeben'
+        });
+
+        try {
+          var bakedNode = $id('p003BakedData');
+          if (bakedNode && bakedNode.textContent && bakedNode.textContent.trim().length > 10) {
+            var bp = JSON.parse(decodeURIComponent(bakedNode.textContent.trim()));
+            if (bp) {
+              if (Array.isArray(bp.books) && bp.books.length) state.books = mergeBooksUnique(state.books, bp.books);
+              if (Array.isArray(bp.sources) && bp.sources.length) state.sources = bp.sources;
+              if (Array.isArray(bp.customCategories) && bp.customCategories.length) state.customCategories = bp.customCategories;
+              persistLocalOnly();
+            }
+          }
+        } catch (e) {}
+
+        function p003HashPin(rawPin) {
+          var clean = toAsciiDigits(rawPin) || String(rawPin || '').trim();
+          var s = 'A2G_SUB_SALT_2026::' + clean + '::MEZAAL';
+          var h1 = 2166136261;
+          var h2 = 33554467;
+          for (var round = 0; round < 64; round++) {
+            for (var i = 0; i < s.length; i++) {
+              var ch = s.charCodeAt(i) ^ (round * 31);
+              h1 = Math.imul(h1 ^ ch, 16777619) >>> 0;
+              h2 = Math.imul(h2 ^ ((ch << 3) | round), 2246822519) >>> 0;
+            }
+          }
+          return 'a2gh:' + h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+        }
+
+        function p003ReadCurrentVersion() {
+          var m = document.head.innerHTML.match(/A2G-META:\s*(\{[\s\S]*?\})/);
+          if (m) { try { var j = JSON.parse(m[1]); if (j.currentVersion) return String(j.currentVersion).replace(/^v/i, ''); } catch (e) {} }
+          return '1.3.0';
+        }
+
+        async function p003SaveGovernanceToCloud() {
+          saveJSON('p003_sub_admins', state.p003SubAdmins);
+          saveJSON('p003_pending_approvals', state.p003PendingApprovals);
+          idbStore.putKV('p003_sub_admins', state.p003SubAdmins);
+          idbStore.putKV('p003_pending_approvals', state.p003PendingApprovals);
+          if (!state.firebaseUrl) return;
+          try {
+            await fetch(state.firebaseUrl + '/a2g_pdf_hub/governance.json', {
+              method: 'PUT',
+              cache: 'no-store',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                updatedAt: Date.now(),
+                subAdmins: state.p003SubAdmins,
+                pendingApprovals: state.p003PendingApprovals
+              })
+            });
+          } catch (e) {}
+        }
+
+        async function p003PullGovernanceFromCloud() {
+          if (!state.firebaseUrl) return;
+          try {
+            var r = await fetch(state.firebaseUrl + '/a2g_pdf_hub/governance.json', { cache: 'no-store' });
+            if (!r.ok) return;
+            var d = await r.json();
+            if (d && typeof d === 'object') {
+              if (Array.isArray(d.subAdmins)) {
+                state.p003SubAdmins = d.subAdmins;
+                saveJSON('p003_sub_admins', state.p003SubAdmins);
+              }
+              if (Array.isArray(d.pendingApprovals)) {
+                state.p003PendingApprovals = d.pendingApprovals;
+                saveJSON('p003_pending_approvals', state.p003PendingApprovals);
+              }
+              p003UpdateBadges();
+              p003RenderSubAdmins();
+              p003RenderApprovals();
+            }
+          } catch (e) {}
+        }
+
+        var unlockedWrap = $id('settingsUnlockedWrap');
+        var tabsRow = $id('settingsTabsRow');
+        if (unlockedWrap && tabsRow && !$id('tabSubAdmins')) {
+          var subBanner = document.createElement('div');
+          subBanner.className = 'p003-sub-banner';
+          subBanner.id = 'p003SubBanner';
+          subBanner.innerHTML = '<span id="p003SubBannerTxt"></span><button type="button" class="btn btn-danger btn-sm" id="p003SubLogoutBtn" data-i18n="p003SubLogout"></button>';
+          unlockedWrap.insertBefore(subBanner, tabsRow);
+
+          var histTabBtn = tabsRow.querySelector('[data-tab="tabHistory"]');
+          if (histTabBtn) histTabBtn.classList.add('a2g-owner-only');
+
+          function addOwnerTab(tabId, i18nKey, extraHtml) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn btn-sm a2g-owner-only';
+            b.setAttribute('data-tab', tabId);
+            b.innerHTML = '<span data-i18n="' + i18nKey + '"></span>' + (extraHtml || '');
+            tabsRow.appendChild(b);
+          }
+
+          addOwnerTab('tabSubAdmins', 'p003TabSubAdmins');
+          addOwnerTab('tabApprovals', 'p003TabApprovals', '<span class="p003-tab-badge" id="p003ApprovalsTabBadge">0</span>');
+          addOwnerTab('tabOwnerExport', 'p003TabExport');
+
+          var pSub = document.createElement('div');
+          pSub.className = 'tab-pane a2g-owner-only';
+          pSub.id = 'tabSubAdmins';
+          pSub.innerHTML =
+            '<div class="row-2">' +
+              '<div class="field-grp"><label for="p003SubNameInp" data-i18n="p003SubNameLbl"></label><input type="text" id="p003SubNameInp" class="inp" data-i18n-placeholder="p003SubNamePh"></div>' +
+              '<div class="field-grp"><label for="p003SubPinInp" data-i18n="p003SubPinLbl"></label><input type="password" id="p003SubPinInp" class="inp ltr-code" data-i18n-placeholder="p003SubPinPh" inputmode="numeric"></div>' +
+            '</div>' +
+            '<div class="p003-perms-row">' +
+              '<label><input type="checkbox" id="p003PermBooksChk" checked> <span data-i18n="p003PermBooks"></span></label>' +
+              '<label><input type="checkbox" id="p003PermSourcesChk" checked> <span data-i18n="p003PermSources"></span></label>' +
+              '<label><input type="checkbox" id="p003PermCloudChk"> <span data-i18n="p003PermCloud"></span></label>' +
+            '</div>' +
+            '<button type="button" class="btn btn-ok" id="p003CreateSubBtn" data-i18n="p003CreateSubBtn"></button>' +
+            '<div class="list-box" id="p003SubAdminsList"></div>';
+
+          var pApp = document.createElement('div');
+          pApp.className = 'tab-pane a2g-owner-only';
+          pApp.id = 'tabApprovals';
+          pApp.innerHTML = '<div class="list-box" id="p003ApprovalsList" style="max-height:360px;"></div>';
+
+          var pExp = document.createElement('div');
+          pExp.className = 'tab-pane a2g-owner-only';
+          pExp.id = 'tabOwnerExport';
+          pExp.innerHTML =
+            '<div class="p003-sec-box">' +
+              '<div class="p003-sec-title" data-i18n="p003HtmlSecTitle"></div>' +
+              '<div class="p003-btn-row">' +
+                '<button type="button" class="btn btn-primary" id="p003DlOfflineBtn" data-i18n="p003DlOfflineHtml"></button>' +
+                '<button type="button" class="btn btn-ok" id="p003CopyOfflineBtn" data-i18n="p003CopyOfflineHtml"></button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="p003-sec-box">' +
+              '<div class="p003-sec-title" data-i18n="p003VaultSecTitle"></div>' +
+              '<div class="field-grp"><label for="p003VaultPassInp" data-i18n="p003VaultPassLbl"></label><input type="password" id="p003VaultPassInp" class="inp ltr-code" data-i18n-placeholder="p003VaultPassPh"></div>' +
+              '<div class="p003-btn-row">' +
+                '<button type="button" class="btn btn-primary" id="p003ExportEncBtn" data-i18n="p003ExportEncBtn"></button>' +
+                '<button type="button" class="btn btn-ok" id="p003ImportEncBtn" data-i18n="p003ImportEncBtn"></button>' +
+                '<button type="button" class="btn" id="p003ExportJsonBtn" data-i18n="p003ExportJsonBtn"></button>' +
+                '<button type="button" class="btn" id="p003ImportJsonBtn" data-i18n="p003ImportJsonBtn"></button>' +
+              '</div>' +
+            '</div>';
+
+          unlockedWrap.appendChild(pSub);
+          unlockedWrap.appendChild(pApp);
+          unlockedWrap.appendChild(pExp);
+        }
+
+        function p003UpdateBadges() {
+          var cnt = state.p003PendingApprovals.length;
+          var show = state.isSuperAdmin && cnt > 0;
+          var dot = $id('pendingBadgeDot');
+          if (dot) { dot.textContent = String(cnt); dot.classList.toggle('show', show); }
+          var tb = $id('p003ApprovalsTabBadge');
+          if (tb) { tb.textContent = String(cnt); tb.classList.toggle('show', show); }
+        }
+
+        function p003ApplySubAdminTabVisibility() {
+          var sub = state.p003ActiveSubAdmin;
+          var map = { tabBooks: 'books', tabSources: 'sources', tabCloud: 'cloud' };
+          Object.keys(map).forEach(function (tid) {
+            var btn = tabsRow.querySelector('[data-tab="' + tid + '"]');
+            if (!btn) return;
+            if (!sub || state.isSuperAdmin) { btn.style.display = ''; }
+            else { btn.style.display = (sub.perms && sub.perms[map[tid]]) ? '' : 'none'; }
+          });
+          if (sub && !state.isSuperAdmin) {
+            $id('p003SubBannerTxt').textContent = t('p003SubBannerPre') + sub.name;
+            var firstVisible = tabsRow.querySelector('[data-tab]:not(.a2g-owner-only):not([style*="display: none"])');
+            if (firstVisible) firstVisible.click();
+          }
+        }
+
+        function p003EnterSubAdminSession(subObj) {
+          state.isSuperAdmin = false;
+          state.isAdminUnlocked = true;
+          state.p003ActiveSubAdmin = subObj;
+          document.body.classList.remove('a2g-super-admin');
+          document.body.classList.add('a2g-admin-unlocked', 'a2g-sub-admin');
+          $id('pinGatePane').style.display = 'none';
+          $id('settingsUnlockedWrap').style.display = 'flex';
+          p003ApplySubAdminTabVisibility();
+          p003UpdateBadges();
+        }
+
+        function p003LogoutSubAdmin() {
+          state.p003ActiveSubAdmin = null;
+          state.isAdminUnlocked = false;
+          state.isSuperAdmin = false;
+          document.body.classList.remove('a2g-sub-admin', 'a2g-admin-unlocked', 'a2g-super-admin');
+          $id('pinGatePane').style.display = 'flex';
+          $id('settingsUnlockedWrap').style.display = 'none';
+          p003ApplySubAdminTabVisibility();
+          p003UpdateBadges();
+        }
+
+        async function p003HandlePinAttempt(ev) {
+          var pin = ($id('adminPinInput').value || '').trim();
+          if (!pin) return;
+          if (verifySuperAdminPin(pin)) {
+            state.p003ActiveSubAdmin = null;
+            document.body.classList.remove('a2g-sub-admin');
+            setTimeout(function () {
+              p003ApplySubAdminTabVisibility();
+              p003UpdateBadges();
+              p003RenderSubAdmins();
+              p003RenderApprovals();
+              p003PullGovernanceFromCloud();
+            }, 50);
+            return;
+          }
+          ev.stopImmediatePropagation();
+          ev.preventDefault();
+          var h = p003HashPin(pin);
+          var found = state.p003SubAdmins.find(function (s) { return s.active !== false && s.pinHash === h; });
+          if (!found) {
+            await p003PullGovernanceFromCloud();
+            found = state.p003SubAdmins.find(function (s) { return s.active !== false && s.pinHash === h; });
+          }
+          if (found) {
+            $id('adminPinInput').value = '';
+            p003EnterSubAdminSession(found);
+            showToast(t('p003SubWelcome') + found.name);
+          } else {
+            showToast(t('wrongPin'));
+          }
+        }
+
+        $id('unlockAdminBtn').addEventListener('click', p003HandlePinAttempt, true);
+        $id('adminPinInput').addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') p003HandlePinAttempt(ev);
+        }, true);
+        $id('p003SubLogoutBtn').addEventListener('click', function () {
+          p003LogoutSubAdmin();
+          closeModal('settingsModal');
+        });
+
+        async function p003SubmitPending(section, action, oldVal, newVal, payload) {
+          var sub = state.p003ActiveSubAdmin;
+          if (!sub) return;
+          var item = {
+            id: 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            adminName: sub.name,
+            adminId: sub.id,
+            ts: Date.now(),
+            section: section,
+            action: action,
+            oldVal: String(oldVal || '-'),
+            newVal: String(newVal || ''),
+            payload: payload
+          };
+          state.p003PendingApprovals.unshift(item);
+          await p003SaveGovernanceToCloud();
+          p003UpdateBadges();
+          showToast(t('p003SentForApproval'));
+        }
+
+        $id('saveNewBookBtn').addEventListener('click', async function (ev) {
+          if (state.isSuperAdmin || !state.p003ActiveSubAdmin) return;
+          ev.stopImmediatePropagation(); ev.preventDefault();
+          if (!state.p003ActiveSubAdmin.perms || !state.p003ActiveSubAdmin.perms.books) { showToast(t('p003NoPerm')); return; }
+          var title = ($id('newBookTitle').value || '').trim();
+          var url = ($id('newBookUrl').value || '').trim();
+          var cover = ($id('newBookCover').value || '').trim();
+          var cat = ($id('newCustomCat').value || '').trim() || $id('newBookCat').value;
+          var lang = $id('newBookLang').value;
+          if (!title || !url) { showToast(t('needFields')); return; }
+          await p003SubmitPending('books', 'add_book', '-', title + ' | ' + url, { title: title, url: url, cover: cover, category: cat, lang: lang });
+          $id('newBookTitle').value = ''; $id('newBookUrl').value = ''; $id('newBookCover').value = ''; $id('newCustomCat').value = '';
+        }, true);
+
+        $id('saveCloudUrlBtn').addEventListener('click', async function (ev) {
+          if (state.isSuperAdmin || !state.p003ActiveSubAdmin) return;
+          ev.stopImmediatePropagation(); ev.preventDefault();
+          if (!state.p003ActiveSubAdmin.perms || !state.p003ActiveSubAdmin.perms.cloud) { showToast(t('p003NoPerm')); return; }
+          var nextUrl = ($id('firebaseUrlInput').value || '').trim().replace(/\/+$/, '');
+          await p003SubmitPending('cloud', 'update_cloud_url', state.firebaseUrl, nextUrl, { firebaseUrl: nextUrl });
+        }, true);
+
+        document.addEventListener('click', async function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest('#p002AddCrawlBtn') : null;
+          if (!btn || state.isSuperAdmin || !state.p003ActiveSubAdmin) return;
+          ev.stopImmediatePropagation(); ev.preventDefault();
+          if (!state.p003ActiveSubAdmin.perms || !state.p003ActiveSubAdmin.perms.sources) { showToast(t('p003NoPerm')); return; }
+          var rawLines = ($id('p002SrcUrlsInp').value || '').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+          var cat = ($id('p002SrcCustomCat').value || '').trim() || $id('p002SrcCatSel').value;
+          if (!rawLines.length) { showToast(t('needFields')); return; }
+          await p003SubmitPending('sources', 'add_sources', state.sources.length + ' sources', rawLines.join(' , '), { urls: rawLines, category: cat });
+          $id('p002SrcUrlsInp').value = ''; $id('p002SrcCustomCat').value = '';
+        }, true);
+
+        async function p003ApplyApprovedItem(item) {
+          if (!state.isSuperAdmin) { showToast(t('p003OwnerOnlyErr')); return; }
+          var p = item.payload || {};
+          if (item.action === 'add_book' && p.title && p.url) {
+            if (p.category && ['cartoon','kids','entertainment','misc'].indexOf(p.category) === -1 && state.customCategories.indexOf(p.category) === -1) {
+              state.customCategories.push(p.category);
+            }
+            state.books = mergeBooksUnique(state.books, [{ title: p.title, url: p.url, directPdfUrl: p.url, cover: p.cover || '', category: p.category || 'misc', lang: p.lang || 'ar', ts: Date.now() }]);
+            renderAll();
+            await saveState(false);
+          } else if (item.action === 'add_sources' && Array.isArray(p.urls)) {
+            if (p.category && ['cartoon','kids','entertainment','misc'].indexOf(p.category) === -1 && state.customCategories.indexOf(p.category) === -1) {
+              state.customCategories.push(p.category);
+            }
+            p.urls.forEach(function (u, i) {
+              state.sources.unshift({ id: 'src_' + Date.now() + '_' + i, url: u, category: p.category || 'misc', type: /\.pdf(\?.*)?$/i.test(u) ? 'direct_pdf' : 'multipager', lastPage: 0 });
+            });
+            renderAll();
+            await saveState(false);
+          } else if (item.action === 'update_cloud_url' && p.firebaseUrl) {
+            state.firebaseUrl = String(p.firebaseUrl).replace(/\/+$/, '');
+            saveCleanString('firebaseUrl', state.firebaseUrl);
+            $id('firebaseUrlInput').value = state.firebaseUrl;
+            await pullCatalogFromCloud(true);
+          }
+        }
+
+        function p003RenderSubAdmins() {
+          var box = $id('p003SubAdminsList');
+          if (!box) return;
+          box.innerHTML = '';
+          if (!state.p003SubAdmins.length) {
+            box.innerHTML = '<div style="text-align:center;color:var(--muted);padding:10px;font-size:0.75rem;">' + escapeHtml(t('p003NoSubs')) + '</div>';
+            return;
+          }
+          state.p003SubAdmins.forEach(function (sub, idx) {
+            var row = document.createElement('div');
+            row.className = 'list-row';
+            var pList = [];
+            if (sub.perms && sub.perms.books) pList.push(t('p003PermBooks'));
+            if (sub.perms && sub.perms.sources) pList.push(t('p003PermSources'));
+            if (sub.perms && sub.perms.cloud) pList.push(t('p003PermCloud'));
+            row.innerHTML = '<div class="list-row-info"><strong>' + escapeHtml(sub.name) + '</strong> (' + escapeHtml(sub.active !== false ? t('p003SubActive') : t('p003SubDisabled')) + ')<br><span style="color:var(--muted);font-size:0.68rem;">' + escapeHtml(pList.join(' | ')) + '</span></div>';
+            var tgBtn = document.createElement('button');
+            tgBtn.type = 'button';
+            tgBtn.className = 'btn btn-sm ' + (sub.active !== false ? 'btn-ok' : '');
+            tgBtn.textContent = sub.active !== false ? t('p003SubActive') : t('p003SubDisabled');
+            tgBtn.addEventListener('click', async function () {
+              if (!state.isSuperAdmin) return;
+              sub.active = sub.active === false;
+              await p003SaveGovernanceToCloud();
+              p003RenderSubAdmins();
+            });
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-danger btn-sm';
+            delBtn.textContent = 'X';
+            delBtn.addEventListener('click', async function () {
+              if (!state.isSuperAdmin) return;
+              state.p003SubAdmins.splice(idx, 1);
+              await p003SaveGovernanceToCloud();
+              p003RenderSubAdmins();
+            });
+            row.appendChild(tgBtn);
+            row.appendChild(delBtn);
+            box.appendChild(row);
+          });
+        }
+
+        function p003RenderApprovals() {
+          var box = $id('p003ApprovalsList');
+          if (!box) return;
+          box.innerHTML = '';
+          p003UpdateBadges();
+          if (!state.p003PendingApprovals.length) {
+            box.innerHTML = '<div style="text-align:center;color:var(--muted);padding:12px;font-size:0.75rem;">' + escapeHtml(t('p003NoApprovals')) + '</div>';
+            return;
+          }
+          state.p003PendingApprovals.forEach(function (req, idx) {
+            var row = document.createElement('div');
+            row.className = 'list-row';
+            var dt = new Date(req.ts).toLocaleString();
+            row.innerHTML =
+              '<div class="list-row-info"><strong>' + escapeHtml(req.adminName) + '</strong> &bull; ' + escapeHtml(req.section) + ' &bull; <span class="ltr-code" style="color:var(--muted);font-size:0.68rem;">' + escapeHtml(dt) + '</span></div>' +
+              '<div class="p003-diff-box">' +
+                '<div class="p003-diff-old"><strong>' + escapeHtml(t('p003OldVal')) + ':</strong> ' + escapeHtml(req.oldVal) + '</div>' +
+                '<div class="p003-diff-new"><strong>' + escapeHtml(t('p003NewVal')) + ':</strong> ' + escapeHtml(req.newVal) + '</div>' +
+              '</div>';
+
+            var editWrap = document.createElement('div');
+            editWrap.className = 'p003-edit-box';
+            var editA = document.createElement('input');
+            editA.className = 'inp';
+            var editB = document.createElement('input');
+            editB.className = 'inp ltr-code';
+            if (req.action === 'add_book') {
+              editA.value = (req.payload && req.payload.title) || '';
+              editB.value = (req.payload && req.payload.url) || '';
+              editWrap.appendChild(editA);
+              editWrap.appendChild(editB);
+            } else if (req.action === 'add_sources') {
+              editB.value = (req.payload && Array.isArray(req.payload.urls)) ? req.payload.urls.join(', ') : '';
+              editA.value = (req.payload && req.payload.category) || 'misc';
+              editWrap.appendChild(editB);
+              editWrap.appendChild(editA);
+            } else {
+              editB.value = (req.payload && req.payload.firebaseUrl) || req.newVal || '';
+              editWrap.appendChild(editB);
+            }
+
+            var saveApplyBtn = document.createElement('button');
+            saveApplyBtn.type = 'button';
+            saveApplyBtn.className = 'btn btn-ok btn-sm';
+            saveApplyBtn.textContent = t('p003SaveApplyBtn');
+            saveApplyBtn.addEventListener('click', async function () {
+              if (!state.isSuperAdmin) return;
+              if (req.action === 'add_book') { req.payload.title = editA.value.trim(); req.payload.url = editB.value.trim(); }
+              else if (req.action === 'add_sources') { req.payload.urls = editB.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean); req.payload.category = editA.value.trim() || 'misc'; }
+              else { req.payload.firebaseUrl = editB.value.trim(); }
+              await p003ApplyApprovedItem(req);
+              state.p003PendingApprovals.splice(idx, 1);
+              await p003SaveGovernanceToCloud();
+              p003RenderApprovals();
+              showToast(t('p003ApprovedOk'));
+            });
+            editWrap.appendChild(saveApplyBtn);
+
+            var btnRow = document.createElement('div');
+            btnRow.className = 'p003-btn-row';
+            var appBtn = document.createElement('button');
+            appBtn.type = 'button'; appBtn.className = 'btn btn-ok btn-sm'; appBtn.textContent = t('p003ApproveBtn');
+            appBtn.addEventListener('click', async function () {
+              if (!state.isSuperAdmin) return;
+              await p003ApplyApprovedItem(req);
+              state.p003PendingApprovals.splice(idx, 1);
+              await p003SaveGovernanceToCloud();
+              p003RenderApprovals();
+              showToast(t('p003ApprovedOk'));
+            });
+            var edBtn = document.createElement('button');
+            edBtn.type = 'button'; edBtn.className = 'btn btn-primary btn-sm'; edBtn.textContent = t('p003EditBtn');
+            edBtn.addEventListener('click', function () { editWrap.classList.toggle('open'); });
+            var rejBtn = document.createElement('button');
+            rejBtn.type = 'button'; rejBtn.className = 'btn btn-danger btn-sm'; rejBtn.textContent = t('p003RejectBtn');
+            rejBtn.addEventListener('click', async function () {
+              if (!state.isSuperAdmin) return;
+              state.p003PendingApprovals.splice(idx, 1);
+              await p003SaveGovernanceToCloud();
+              p003RenderApprovals();
+              showToast(t('p003RejectedOk'));
+            });
+            btnRow.appendChild(appBtn); btnRow.appendChild(edBtn); btnRow.appendChild(rejBtn);
+            row.appendChild(btnRow);
+            row.appendChild(editWrap);
+            box.appendChild(row);
+          });
+        }
+
+        $id('p003CreateSubBtn').addEventListener('click', async function () {
+          if (!state.isSuperAdmin) { showToast(t('p003OwnerOnlyErr')); return; }
+          var name = ($id('p003SubNameInp').value || '').trim();
+          var pin = ($id('p003SubPinInp').value || '').trim();
+          if (!name || pin.length < 3) { showToast(t('needFields')); return; }
+          state.p003SubAdmins.unshift({
+            id: 'sub_' + Date.now(),
+            name: name,
+            pinHash: p003HashPin(pin),
+            active: true,
+            perms: {
+              books: $id('p003PermBooksChk').checked,
+              sources: $id('p003PermSourcesChk').checked,
+              cloud: $id('p003PermCloudChk').checked
+            }
+          });
+          $id('p003SubNameInp').value = ''; $id('p003SubPinInp').value = '';
+          await p003SaveGovernanceToCloud();
+          p003RenderSubAdmins();
+          showToast(t('savedOk'));
+        });
+
+        function p003BuildCleanOfflineHtml() {
+          var toastEl = $id('toastBox');
+          if (toastEl) { toastEl.style.display = 'none'; toastEl.textContent = ''; }
+          var payload = { books: state.books, sources: state.sources, customCategories: state.customCategories };
+          var clone = document.documentElement.cloneNode(true);
+          var bd = clone.querySelector('body');
+          if (bd) bd.classList.remove('a2g-super-admin', 'a2g-admin-unlocked', 'a2g-sub-admin');
+          clone.querySelectorAll('.modal-backdrop.open, .p001-reader.open').forEach(function (el) { el.classList.remove('open'); });
+          var pg = clone.querySelector('#pinGatePane'); if (pg) pg.style.display = 'flex';
+          var su = clone.querySelector('#settingsUnlockedWrap'); if (su) su.style.display = 'none';
+          var gr = clone.querySelector('#booksGrid'); if (gr) gr.innerHTML = '';
+          var tb = clone.querySelector('#toastBox'); if (tb) { tb.style.display = 'none'; tb.textContent = ''; }
+          var bSlot = clone.querySelector('#p003BakedData');
+          if (bSlot) bSlot.textContent = encodeURIComponent(JSON.stringify(payload));
+          return '<!DOCTYPE html>\n' + clone.outerHTML;
+        }
+
+        function p003DownloadBlob(filename, content, mime) {
+          var blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = filename;
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 6000);
+        }
+
+        $id('p003DlOfflineBtn').addEventListener('click', function () {
+          if (!state.isSuperAdmin) { showToast(t('p003OwnerOnlyErr')); return; }
+          var ver = p003ReadCurrentVersion();
+          p003DownloadBlob('A2G_PDF_Hub_Offline_v' + ver + '.html', p003BuildCleanOfflineHtml(), 'text/html;charset=utf-8');
+          showToast(t('p003ExportOk'));
+        });
+        $id('p003CopyOfflineBtn').addEventListener('click', async function () {
+          if (!state.isSuperAdmin) { showToast(t('p003OwnerOnlyErr')); return; }
+          try { await navigator.clipboard.writeText(p003BuildCleanOfflineHtml()); showToast(t('p003ExportOk')); }
+          catch (e) { $id('p003DlOfflineBtn').click(); }
+        });
+
+        function p003BufToB64(buf) {
+          var bytes = new Uint8Array(buf), bin = '';
+          for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return btoa(bin);
+        }
+        function p003B64ToBuf(b64) {
+          var bin = atob(b64), arr = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          return arr;
+        }
+        async function p003DeriveKey(pass, salt) {
+          var km = await window.crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+          return window.crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: 60000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+        }
+
+        $id('p003ExportEncBtn').addEventListener('click', async function () {
+          if (!state.isSuperAdmin) { showToast(t('p003OwnerOnlyErr')); return; }
+          var pass = ($id('p003VaultPassInp').value || '').trim();
+          if (!pass) { showToast(t('p003NeedPass')); return; }
+          if (!window.crypto || !window.crypto.subtle) { showToast(t('p003CryptoErr')); return; }
+          try {
+            var salt = window.crypto.getRandomValues(new Uint8Array(16));
+            var iv = window.crypto.getRandomValues(new Uint8Array(12));
+            var key = await p003DeriveKey(pass, salt);
+            var plain = JSON.stringify({ books: state.books, sources: state.sources, customCategories: state.customCategories, subAdmins: state.p003SubAdmins });
+            var enc = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(plain));
+            var vault = { v: 1, alg: 'AES-256-GCM', iter: 60000, salt: p003BufToB64(salt), iv: p003BufToB64(iv), data: p003BufToB64(enc) };
+            p003DownloadBlob('A2G_PDF_Hub_Vault_v' + p003ReadCurrentVersion() + '.json', JSON.stringify(vault), 'application/json;charset=utf-8');
+            showToast(t('p003ExportOk'));
+          } catch (e) { showToast(t('p003CryptoErr')); }
+        });
+
+        $id('p003ImportEncBtn').addEventListener('click', function () {
+          if (!state.isSuperAdmin) { showToast(t('p003OwnerOnlyErr')); return; }
+          if (!($id('p003VaultPassInp').value || '').trim()) { showToast(t('p003NeedPass')); return; }
+          $id('p003ImportVaultFile').click();
+        });
+        $id('p003ImportVaultFile').addEventListener('change', function (e) {
+          var f = e.target.files && e.target.files[0]; if (!f) return;
+          var r = new FileReader();
+          r.onload = async function () {
+            try {
+              var pass = ($id('p003VaultPassInp').value || '').trim();
+              var vault = JSON.parse(r.result);
+              var key = await p003DeriveKey(pass, p003B64ToBuf(vault.salt));
+              var dec = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: p003B64ToBuf(vault.iv) }, key, p003B64ToBuf(vault.data));
+              var obj = JSON.parse(new TextDecoder().decode(dec));
+              if (Array.isArray(obj.books)) state.books = mergeBooksUnique(state.books, obj.books);
+              if (Array.isArray(obj.sources)) state.sources = obj.sources;
+              if (Array.isArray(obj.customCategories)) state.customCategories = obj.customCategories;
+              if (Array.isArray(obj.subAdmins)) state.p003SubAdmins = obj.subAdmins;
+              renderAll();
+              await saveState(false);
+              await p003SaveGovernanceToCloud();
+              p003RenderSubAdmins();
+              showToast(t('p003ImportOk'));
+            } catch (err) { showToast(t('p003CryptoErr')); }
+          };
+          r.readAsText(f, 'utf-8');
+        });
+
+        $id('p003ExportJsonBtn').addEventListener('click', function () {
+          if (!state.isSuperAdmin) { showToast(t('p003OwnerOnlyErr')); return; }
+          var data = { appId: 'a2g-pdf-hub', version: p003ReadCurrentVersion(), books: state.books, sources: state.sources, customCategories: state.customCategories };
+          p003DownloadBlob('A2G_PDF_Hub_Backup_v' + p003ReadCurrentVersion() + '.json', JSON.stringify(data, null, 2), 'application/json;charset=utf-8');
+          showToast(t('p003ExportOk'));
+        });
+        $id('p003ImportJsonBtn').addEventListener('click', function () {
+          if (!state.isSuperAdmin) { showToast(t('p003OwnerOnlyErr')); return; }
+          $id('p003ImportJsonFile').click();
+        });
+        $id('p003ImportJsonFile').addEventListener('change', function (e) {
+          var f = e.target.files && e.target.files[0]; if (!f) return;
+          var r = new FileReader();
+          r.onload = async function () {
+            try {
+              var obj = JSON.parse(r.result);
+              if (Array.isArray(obj.books)) state.books = mergeBooksUnique(state.books, obj.books);
+              if (Array.isArray(obj.sources)) state.sources = obj.sources;
+              if (Array.isArray(obj.customCategories)) state.customCategories = obj.customCategories;
+              renderAll();
+              await saveState(false);
+              showToast(t('p003ImportOk'));
+            } catch (err) { showToast(t('p003CryptoErr')); }
+          };
+          r.readAsText(f, 'utf-8');
+        });
+
+        $id('openSettingsBtn').addEventListener('click', function () {
+          p003PullGovernanceFromCloud();
+          p003RenderSubAdmins();
+          p003RenderApprovals();
+        });
+
+        var lObs = new MutationObserver(function () {
+          p003RenderSubAdmins();
+          p003RenderApprovals();
+          if (state.p003ActiveSubAdmin) $id('p003SubBannerTxt').textContent = t('p003SubBannerPre') + state.p003ActiveSubAdmin.name;
+        });
+        lObs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+        applyLanguage();
+        p003RenderSubAdmins();
+        p003RenderApprovals();
+        p003PullGovernanceFromCloud();
+      }
 /* @ANCHOR:JS_FEATURES */
 
       /* --- 7. Centralized Idempotent Bootloader --- */
@@ -3232,6 +4011,12 @@
         function startP002() { if (!window.__p002Booted) { window.__p002Booted = true; initP002CrawlerAndAutoDownload(); } }
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startP002);
         else startP002();
+      })();
+/* P003_ADMIN_EXPORT_BOOT */
+      (function () {
+        function startP003() { if (!window.__p003Booted) { window.__p003Booted = true; initP003AdminApprovalsAndExport(); } }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startP003);
+        else startP003();
       })();
 /* @ANCHOR:JS_AFTER_BOOT */
     })();
