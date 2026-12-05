@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <!-- A2G-META: {"appId":"a2g-procv-studio","appName":"ProCV & Bewerbung Studio","currentVersion":"1.2.0","appliedPatches":["p001-templates","p002-hd-pdf"]} -->
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ProCV &amp; Bewerbung Studio | Ahmed Salah Mezaal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #1e40af;
+      --primary-light: rgba(30, 64, 175, 0.12);
+      --primary-dark: #1e3a8a;
+      --bg-app: #f1f5f9;
+      --bg-panel: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+      --cv-font: 'Inter', 'Cairo', sans-serif;
+      --radius-md: 10px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 12px 30px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--cv-font);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100dvh;
+      overflow-y: auto;
+      padding-bottom: calc(105px + env(safe-area-inset-bottom, 20px));
+      line-height: 1.5;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-group { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .app-title { font-size: 1.08rem; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+    .ver-pill {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: monospace;
+    }
+
+    .asm-badge {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 3px;
+      border: 1px solid #334155;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .lang-btn.active { background: var(--primary-color); color: #ffffff; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.2s;
+    }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn-demo { background: #334155; color: #f8fafc; }
+    .btn-history { background: #475569; color: #ffffff; }
+    .btn-print { background: #0284c7; color: #ffffff; }
+    .btn-add {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px dashed var(--primary-color);
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+    }
+    .btn-remove {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* TOP TOAST */
+    #toastBox {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10050;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+      width: min(92vw, 420px);
+    }
+    .toast-item {
+      background: #0f172a;
+      color: #ffffff;
+      border-inline-start: 4px solid #38bdf8;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      text-align: start;
+    }
+    .toast-item.success { border-inline-start-color: #22c55e; }
+    .toast-item.error { border-inline-start-color: #ef4444; }
+
+    /* SPLIT-SCREEN WORKSPACE */
+    .workspace {
+      display: grid;
+      grid-template-columns: 450px 1fr;
+      gap: 22px;
+      max-width: 1680px;
+      margin: 18px auto;
+      padding: 0 18px;
+      align-items: start;
+    }
+    @media (max-width: 1150px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .editor-panel { display: flex; flex-direction: column; gap: 12px; }
+
+    .style-bar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .style-bar .full-col { grid-column: 1 / -1; }
+    .template-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .tpl-btn {
+      padding: 7px 12px;
+      border: 2px solid var(--border-color);
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-main);
+    }
+    .tpl-btn.active {
+      border-color: var(--primary-color);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* ACCORDION & FORMS */
+    .accordion-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .accordion-header {
+      width: 100%;
+      padding: 12px 15px;
+      background: #ffffff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      border-bottom: 1px solid transparent;
+    }
+    .accordion-card.open .accordion-header { border-bottom-color: var(--border-color); background: #f8fafc; }
+    .accordion-body { display: none; padding: 14px; }
+    .accordion-card.open .accordion-body { display: block; }
+    .chevron { transition: transform 0.2s; font-size: 0.78rem; color: var(--text-muted); }
+    .accordion-card.open .chevron { transform: rotate(180deg); }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-align: start; }
+
+    input[type="text"], input[type="password"], input[type="email"],
+    input[type="tel"], select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+    textarea { resize: vertical; min-height: 70px; }
+
+    .dynamic-item {
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 9px;
+    }
+    .dynamic-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; }
+    .switch { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-size: 0.83rem; font-weight: 600; }
+    .photo-upload-bar { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
+
+    /* LIVE A4 PREVIEW */
+    .preview-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: auto;
+      padding-bottom: 20px;
+    }
+
+    .a4-wrapper {
+      width: 794px;
+      min-height: 1123px;
+      background: #ffffff;
+      box-shadow: var(--shadow-lg);
+      font-family: var(--cv-font);
+      color: #1e293b;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .a4-wrapper.multi-page::after {
+      content: '';
+      position: absolute;
+      top: 1123px;
+      left: 0;
+      right: 0;
+      border-top: 2px dashed rgba(148, 163, 184, 0.55);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .cv-photo {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary-color);
+      display: block;
+      flex-shrink: 0;
+    }
+    .cv-name { font-size: 1.8rem; font-weight: 700; line-height: 1.25; color: var(--primary-dark); }
+    .cv-role { font-size: 1rem; font-weight: 600; color: var(--primary-color); margin-top: 4px; }
+    .cv-contact-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 14px;
+      font-size: 0.81rem;
+      margin-top: 10px;
+      color: #475569;
+    }
+    .cv-contact-list li { display: inline-flex; align-items: center; gap: 5px; word-break: break-word; }
+    .cv-section { margin-bottom: 16px; page-break-inside: avoid; break-inside: avoid; }
+    .cv-section-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 4px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    [dir="rtl"] .cv-section-title, [dir="rtl"] .cv-name, [dir="rtl"] .cv-role {
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+    }
+    .cv-entry { margin-bottom: 10px; page-break-inside: avoid; break-inside: avoid; }
+    .cv-entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .cv-entry-title { font-weight: 700; font-size: 0.91rem; color: #0f172a; }
+    .cv-entry-date { font-size: 0.78rem; font-weight: 600; color: var(--primary-color); white-space: nowrap; }
+    .cv-entry-sub { font-size: 0.83rem; font-weight: 600; color: #475569; margin-bottom: 3px; }
+    .cv-entry-desc { font-size: 0.83rem; color: #334155; white-space: pre-line; line-height: 1.55; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .skill-tag {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .lang-list { list-style: none; display: grid; gap: 6px; font-size: 0.82rem; }
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      gap: 8px;
+    }
+    .lang-level {
+      font-weight: 700;
+      font-size: 0.74rem;
+      color: var(--primary-color);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    /* CORE TEMPLATE: MODERN (Multi-page full-bleed sidebar) */
+    .a4-wrapper.tpl-modern {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      background: linear-gradient(to right, var(--primary-color) 0, var(--primary-color) 260px, #ffffff 260px, #ffffff 100%);
+    }
+    .a4-wrapper.tpl-modern[dir="rtl"] {
+      background: linear-gradient(to left, var(--primary-color) 0, var(--primary-color) 260px, #ffffff 260px, #ffffff 100%);
+    }
+    .tpl-modern .cv-sidebar {
+      background: transparent;
+      color: #ffffff;
+      padding: 26px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tpl-modern .cv-main { padding: 26px 24px; background: transparent; }
+    .tpl-modern .cv-photo { border-color: #ffffff; margin: 0 auto 10px auto; }
+    .tpl-modern .cv-sidebar .cv-name { color: #ffffff; font-size: 1.4rem; text-align: center; }
+    .tpl-modern .cv-sidebar .cv-role { color: rgba(255, 255, 255, 0.88); text-align: center; font-size: 0.9rem; }
+    .tpl-modern .cv-sidebar .cv-contact-list { flex-direction: column; gap: 6px; color: rgba(255, 255, 255, 0.92); margin-top: 12px; }
+    .tpl-modern .cv-sidebar .cv-section-title { color: #ffffff; border-bottom-color: rgba(255, 255, 255, 0.35); }
+    .tpl-modern .cv-sidebar .skill-tag { background: rgba(255, 255, 255, 0.18); color: #ffffff; }
+    .tpl-modern .cv-sidebar .lang-item { border-bottom-color: rgba(255, 255, 255, 0.22); color: #ffffff; }
+    .tpl-modern .cv-sidebar .lang-level { background: #ffffff; color: var(--primary-color); }
+    .tpl-modern .cv-sidebar .skill-group-label { color: rgba(255, 255, 255, 0.82) !important; }
+
+    /* TOP-ALIGNED MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      z-index: 9999;
+      display: none;
+      align-items: flex-start !important;
+      justify-content: center;
+      padding: 24px 14px;
+      overflow-y: auto !important;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      color: var(--text-main);
+      width: 100%;
+      max-width: 580px;
+      border-radius: 14px;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+    .modal-header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .modal-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+
+    /* HISTORY LIST */
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 0.82rem;
+    }
+    .history-meta { display: flex; flex-direction: column; gap: 2px; text-align: start; }
+    .history-time { font-size: 0.72rem; color: var(--text-muted); font-family: monospace; }
+
+    .app-footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      margin-top: 24px;
+      background: #ffffff;
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      html, body {
+        width: 210mm !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .topbar, .editor-panel, .modal-backdrop, .app-footer, #toastBox, .a4-wrapper.multi-page::after { display: none !important; }
+      .workspace { display: block !important; margin: 0 !important; padding: 0 !important; }
+      .preview-panel { padding: 0 !important; margin: 0 !important; overflow: visible !important; }
+      .a4-wrapper { width: 210mm !important; box-shadow: none !important; margin: 0 !important; }
+      .cv-section, .cv-entry { page-break-inside: avoid !important; break-inside: avoid !important; }
+    }
+    /* P001_TEMPLATES_CSS */
+    .template-pills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 6px; }
+    @media (max-width: 520px) { .template-pills { grid-template-columns: repeat(3, 1fr); } }
+    .tpl-btn { padding: 7px 4px; font-size: 0.72rem; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: all 0.2s; }
+    .tpl-btn:hover { border-color: #94a3b8; }
+    .tpl-thumb { width: 46px; height: 60px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px; overflow: hidden; position: relative; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .t-modern .b-side { position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: 34%; background: var(--primary-color); }
+    .t-modern .b-l1 { position: absolute; top: 9px; inset-inline-start: 42%; width: 46%; height: 5px; background: #64748b; border-radius: 2px; }
+    .t-modern .b-l2 { position: absolute; top: 20px; inset-inline-start: 42%; width: 48%; height: 28px; background: #e2e8f0; border-radius: 2px; }
+    .t-minimal .b-head { height: 13px; border-bottom: 2px solid var(--primary-color); margin: 4px 5px; }
+    .t-minimal .b-body { margin: 5px; height: 34px; background: #e2e8f0; border-radius: 2px; }
+    .t-creative .b-top { height: 17px; background: var(--primary-color); width: 100%; }
+    .t-creative .b-c1 { margin: 5px 4px; height: 14px; border-top: 2px solid var(--primary-color); background: #f1f5f9; }
+    .t-creative .b-c2 { margin: 4px; height: 14px; border-top: 2px solid var(--primary-color); background: #f1f5f9; }
+    .t-executive .b-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--primary-color); margin: 4px auto 2px; }
+    .t-executive .b-rule { height: 2px; background: var(--primary-color); margin: 2px 6px 5px; }
+    .t-executive .b-cols { display: flex; gap: 3px; padding: 0 5px; }
+    .t-executive .b-cols span { flex: 1; height: 26px; background: #e2e8f0; border-radius: 2px; }
+    .t-swiss { border-inline-start: 5px solid var(--primary-color); }
+    .t-swiss .b-sh { height: 11px; border-bottom: 1.5px solid #0f172a; margin: 4px; }
+    .t-swiss .b-sg { display: flex; gap: 3px; padding: 2px 4px; }
+    .t-swiss .b-sg .s1 { width: 35%; height: 31px; background: #cbd5e1; }
+    .t-swiss .b-sg .s2 { flex: 1; height: 31px; background: #e2e8f0; }
+    .color-swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #cbd5e1; cursor: pointer; flex-shrink: 0; }
+    .a4-wrapper.tpl-minimal { display: flex; flex-direction: column; padding: 32px 38px; border-top: 8px solid var(--primary-color); border-bottom: 8px solid var(--primary-color); }
+    .tpl-minimal .cv-header-minimal { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 3px solid var(--primary-color); padding-bottom: 16px; margin-bottom: 18px; }
+    .tpl-minimal .cv-photo { width: 92px; height: 112px; border-radius: 6px; border: 2px solid var(--primary-color); }
+    .tpl-minimal .cv-section-title { border-bottom: 1px solid #cbd5e1; color: #0f172a; position: relative; }
+    .tpl-minimal .cv-section-title::after { content: ''; position: absolute; bottom: -1px; inset-inline-start: 0; width: 55px; height: 3px; background: var(--primary-color); }
+    .tpl-minimal .minimal-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .a4-wrapper.tpl-creative { display: flex; flex-direction: column; background: #f8fafc; border-bottom: 8px solid var(--primary-color); }
+    .tpl-creative .creative-banner { background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: #ffffff; padding: 26px 32px; display: flex; align-items: center; gap: 22px; }
+    .tpl-creative .creative-banner .cv-name { color: #ffffff; }
+    .tpl-creative .creative-banner .cv-role { color: rgba(255,255,255,0.88); }
+    .tpl-creative .creative-banner .cv-contact-list { color: rgba(255,255,255,0.92); }
+    .tpl-creative .creative-banner .cv-photo { border-color: #ffffff; width: 98px; height: 98px; }
+    .tpl-creative .creative-grid { display: grid; grid-template-columns: 62% 35%; gap: 3%; padding: 22px 28px; flex: 1; }
+    .tpl-creative .cv-section { background: #ffffff; border: 1px solid #e2e8f0; border-top: 3px solid var(--primary-color); border-radius: 8px; padding: 14px 16px; }
+    .tpl-creative .cv-section-title { border-bottom: none; margin-bottom: 6px; }
+    .a4-wrapper.tpl-executive { display: flex; flex-direction: column; padding: 34px 40px; border: 10px double var(--primary-light); }
+    .tpl-executive .exec-header { text-align: center; border-bottom: 4px double var(--primary-color); padding-bottom: 16px; margin-bottom: 20px; }
+    .tpl-executive .exec-header .cv-photo { margin: 0 auto 10px auto; width: 94px; height: 94px; }
+    .tpl-executive .exec-header .cv-contact-list { justify-content: center; }
+    .tpl-executive .cv-section-title { justify-content: center; background: var(--primary-light); color: var(--primary-dark); border-bottom: none; padding: 5px 12px; border-radius: 4px; }
+    .tpl-executive .exec-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .a4-wrapper.tpl-swiss { display: flex; flex-direction: column; padding: 30px 34px; background: #ffffff; border-inline-start: 14px solid var(--primary-color); }
+    .tpl-swiss .swiss-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 2px solid #0f172a; }
+    .tpl-swiss .swiss-body { display: grid; grid-template-columns: 230px 1fr; gap: 26px; flex: 1; }
+    .tpl-swiss .swiss-side { border-inline-end: 1px solid #e2e8f0; padding-inline-end: 18px; }
+    .tpl-swiss .cv-section-title { border-bottom: none; color: #0f172a; border-inline-start: 4px solid var(--primary-color); padding-inline-start: 8px; padding-bottom: 0; }
+    /* P002_HDPDF_CSS */
+    .btn-pdf { background: #16a34a; color: #ffffff; }
+    .btn-pdf:hover { background: #15803d; }
+    /* @ANCHOR:CSS */
+  </style>
+</head>
+<body>
+
+  <div id="toastBox"></div>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="app-title">
+        <span>&#128196;</span>
+        <span data-i18n="appTitle">ProCV Studio</span>
+      </div>
+      <span class="ver-pill" id="a2gTopVer">v1.2.0</span>
+      <button type="button" class="asm-badge" id="openCopyrightModalBtn">
+        <span>&#128081;</span>
+        <span>&copy; Ahmed Salah Mezaal</span>
+      </button>
+    </div>
+
+    <!-- Slot for Mode Switchers (Bewerbung, etc.) -->
+    <div id="topbarModeSlot"></div>
+
+    <div class="toolbar-actions" id="topbarActions">
+      <div class="lang-switcher" role="group">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+        <button type="button" class="lang-btn" data-lang="ar">AR</button>
+      </div>
+
+      <button type="button" class="btn btn-history" id="openHistoryBtn">
+        <span>&#128338;</span>
+        <span data-i18n="btnHistory">History</span>
+      </button>
+
+      <button type="button" class="btn btn-demo" id="fillDemoBtn">
+        <span>&#9889;</span>
+        <span data-i18n="btnFillDemo">Demo</span>
+      </button>
+
+      <button type="button" class="btn btn-print" id="browserPrintBtn">
+        <span>&#128424;</span>
+        <span data-i18n="btnPrint">Print</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN SPLIT-SCREEN WORKSPACE -->
+  <main class="workspace">
+    <aside class="editor-panel" id="editorPanel">
+      <!-- Extension Slot for AI Banner / Extra Controls -->
+      <div id="editorTopSlot"></div>
+
+      <!-- Template & Style Bar -->
+      <div class="style-bar">
+        <div class="full-col">
+          <label data-i18n="lblTemplate">Template</label>
+          <div class="template-pills" id="templatePills">
+            <button type="button" class="tpl-btn active" data-tpl="modern" data-i18n="tplModern">Modern</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="accentColorPicker" data-i18n="lblColor">Primary Color</label>
+          <div id="colorControlsWrap" style="display:flex; align-items:center; gap:6px;">
+            <input type="color" id="accentColorPicker" value="#1e40af" style="width:38px; height:32px; padding:2px; cursor:pointer; border-radius:6px; border:1px solid #cbd5e1;">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fontSelector" data-i18n="lblFont">Font Family</label>
+          <select id="fontSelector">
+            <option value="'Inter', 'Cairo', sans-serif">Inter / Cairo</option>
+            <option value="'Roboto', 'Tajawal', sans-serif">Roboto / Tajawal</option>
+            <option value="'Cairo', sans-serif">Cairo</option>
+            <option value="'Tajawal', sans-serif">Tajawal</option>
+            <option value="'Merriweather', 'Cairo', serif">Merriweather</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 1. Personal Information -->
+      <div class="accordion-card open">
+        <button type="button" class="accordion-header">
+          <span data-i18n="secPersonal">1. Personal Information</span>
+          <span class="chevron">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="form-grid">
+            <div class="form-group"><label data-i18n="lblFullName">Full Name</label><input type="text" id="inpFullName" data-field="fullName"></div>
+            <div class="form-group"><label data-i18n="lblJobTitle">Job Title</label><input type="text" id="inpJobTitle" data-field="jobTitle"></div>
+            <div class="form-group"><label data-i18n="lblEmail">Email</label><input type="email" id="inpEmail" data-field="email"></div>
+            <div class="form-group"><label data-i18n="lblPhone">Phone</label><input type="tel" id="inpPhone" data-field="phone"></div>
+            <div class="form-group"><label data-i18n="lblLocation">City &amp; Address</label><input type="text" id="inpLocation" data-field="location"></div>
+            <div class="form-group"><label data-i18n="lblLinkedin">LinkedIn / Web</label><input type="text" id="inpLinkedin" data-field="linkedin"></div>
+            <div class="form-group full">
+              <label data-i18n="lblPhoto">Profile Photo</label>
+              <div class="photo-upload-bar">
+                <input type="file" id="inpPhoto" accept="image/*">
+                <button type="button" class="btn-remove" id="clearPhotoBtn" data-i18n="btnDelete">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slot for Alternate Document Editors (e.g. Bewerbung) -->
+      <div id="altEditorSlot"></div>
+
+      <!-- CV Sections Wrapper -->
+      <div id="cvEditorGroup" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="accordion-card">
+          <button type="button" class="accordion-header"><span data-i18n="secSummary">2. Summary</span><span class="chevron">&#9660;</span></button>
+          <div class="accordion-body"><textarea id="inpSummary" data-field="summary"></textarea></div>
+        </div>
+
+        <div class="accordion-card">
+          <button type="button" class="accordion-header"><span data-i18n="secExperience">3. Work Experience</span><span class="chevron">&#9660;</span></button>
+          <div class="accordion-body">
+            <div id="experienceListContainer"></div>
+            <button type="button" class="btn btn-add" id="addExpBtn">+ <span data-i18n="btnAddExp">Add Experience</span></button>
+          </div>
+        </div>
+
+        <div class="accordion-card">
+          <button type="button" class="accordion-header"><span data-i18n="secEducation">4. Education</span><span class="chevron">&#9660;</span></button>
+          <div class="accordion-body">
+            <div id="educationListContainer"></div>
+            <button type="button" class="btn btn-add" id="addEduBtn">+ <span data-i18n="btnAddEdu">Add Education</span></button>
+          </div>
+        </div>
+
+        <div class="accordion-card">
+          <button type="button" class="accordion-header"><span data-i18n="secSkillsLang">5. Skills &amp; Languages</span><span class="chevron">&#9660;</span></button>
+          <div class="accordion-body">
+            <div class="form-grid">
+              <div class="form-group full"><label data-i18n="lblTechSkills">Technical Skills</label><input type="text" id="inpTechSkills" data-field="skillsTech"></div>
+              <div class="form-group full"><label data-i18n="lblSoftSkills">Soft Skills</label><input type="text" id="inpSoftSkills" data-field="skillsSoft"></div>
+              <div class="form-group full"><label data-i18n="lblLangSkills">Communication</label><input type="text" id="inpLangSkills" data-field="skillsLang"></div>
+            </div>
+            <hr style="margin:12px 0; border:none; border-top:1px solid var(--border-color);">
+            <label style="display:block; margin-bottom:6px;" data-i18n="secLanguages">6. Languages</label>
+            <div id="languageListContainer"></div>
+            <button type="button" class="btn btn-add" id="addLangBtn">+ <span data-i18n="btnAddLang">Add Language</span></button>
+          </div>
+        </div>
+
+        <div class="accordion-card">
+          <button type="button" class="accordion-header"><span data-i18n="secOptional">7. Optional Sections</span><span class="chevron">&#9660;</span></button>
+          <div class="accordion-body">
+            <div class="toggle-row"><label class="switch"><input type="checkbox" id="togCerts" checked> <span data-i18n="lblCerts">Certifications</span></label></div>
+            <div id="certsEditorWrap" style="margin-bottom:8px;"><textarea id="inpCerts" data-field="certifications" rows="2"></textarea></div>
+            <div class="toggle-row"><label class="switch"><input type="checkbox" id="togProjects" checked> <span data-i18n="lblProjects">Projects</span></label></div>
+            <div id="projectsEditorWrap" style="margin-bottom:8px;"><textarea id="inpProjects" data-field="projects" rows="2"></textarea></div>
+            <div class="toggle-row"><label class="switch"><input type="checkbox" id="togHobbies" checked> <span data-i18n="lblHobbies">Hobbies</span></label></div>
+            <div id="hobbiesEditorWrap"><textarea id="inpHobbies" data-field="hobbies" rows="2"></textarea></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL: LIVE A4 PREVIEW -->
+    <section class="preview-panel">
+      <div id="previewTopSlot" style="width:794px; max-width:100%;"></div>
+      <div id="cvPaper" class="a4-wrapper tpl-modern" dir="ltr"></div>
+    </section>
+
+    <!-- @ANCHOR:HTML_MAIN -->
+  </main>
+
+  <footer class="app-footer">
+    <span>&#128081; ProCV &amp; Bewerbung Studio &mdash; <strong>Ahmed Salah Mezaal</strong> &copy; 2026 &bull; <span id="a2gAppVer">v1.2.0</span></span>
+  </footer>
+
+  <!-- HISTORY & ROLLBACK MODAL (IndexedDB) -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size:0.98rem;">&#128338; <span data-i18n="histTitle">History &amp; Rollback</span></h3>
+        <button type="button" class="modal-close" data-close-modal="historyModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="inpManualSaveName" data-i18n-placeholder="phSaveName" placeholder="Savepoint name..." style="flex:1; min-width:160px;">
+          <button type="button" class="btn btn-print" id="btnManualSave" data-i18n="btnSavePoint">Save Point</button>
+          <button type="button" class="btn btn-demo" id="btnUndoStep" data-i18n="btnUndo">Undo 1 Step</button>
+        </div>
+        <div id="historyListContainer" style="display:flex; flex-direction:column; gap:8px; max-height:360px; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COPYRIGHT MODAL -->
+  <div class="modal-backdrop" id="copyrightModal">
+    <div class="modal-card" style="max-width:400px; text-align:center; background:linear-gradient(145deg,#0f172a,#1e293b); color:#ffffff; padding:26px 22px; border:1px solid rgba(245,158,11,0.45);">
+      <div style="font-size:2.6rem; margin-bottom:6px;">&#128081;</div>
+      <h3 style="color:#fbbf24; font-size:1.25rem; margin-bottom:6px;">Ahmed Salah Mezaal</h3>
+      <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:18px; line-height:1.6;">
+        ProCV &amp; Bewerbung Studio.<br>Modular A2G Single-File Architecture.<br>All Rights Reserved &copy; Ahmed Salah Mezaal.
+      </p>
+      <button type="button" class="asm-badge" data-close-modal="copyrightModal" style="margin:0 auto; padding:8px 24px;">OK</button>
+    </div>
+  </div>
+
+  <!-- @ANCHOR:HTML_MODALS -->
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* --- 1. UNICODE-SAFE I18N DICTIONARY (EN / DE / AR) --- */
+      const I18N = {
+        en: {
+          appTitle: "ProCV Studio",
+          btnHistory: "History",
+          btnFillDemo: "Demo",
+          btnPrint: "Print",
+          lblTemplate: "Template",
+          tplModern: "Modern",
+          lblColor: "Primary Color",
+          lblFont: "Font Family",
+          secPersonal: "1. Personal Information",
+          lblFullName: "Full Name",
+          lblJobTitle: "Specialty / Job Title",
+          lblEmail: "Email",
+          lblPhone: "Phone",
+          lblLocation: "City & Address",
+          lblLinkedin: "LinkedIn / Portfolio",
+          lblPhoto: "Profile Photo",
+          secSummary: "2. Professional Summary",
+          secExperience: "3. Work Experience",
+          btnAddExp: "Add Experience",
+          secEducation: "4. Education",
+          btnAddEdu: "Add Education",
+          secSkillsLang: "5. Skills & Languages",
+          lblTechSkills: "Technical Skills (Comma separated)",
+          lblSoftSkills: "Soft Skills (Comma separated)",
+          lblLangSkills: "Communication Skills",
+          secLanguages: "6. Languages & Proficiency",
+          btnAddLang: "Add Language",
+          secOptional: "7. Optional Sections",
+          lblCerts: "Certifications",
+          lblProjects: "Projects",
+          lblHobbies: "Hobbies & References",
+          cvSummary: "Executive Summary",
+          cvExperience: "Work Experience",
+          cvEducation: "Education",
+          cvSkills: "Core Competencies",
+          cvSkillTechSub: "Technical",
+          cvSkillSoftSub: "Personal",
+          cvSkillLangSub: "Communication",
+          cvLanguages: "Languages",
+          cvCerts: "Certifications",
+          cvProjects: "Projects",
+          cvHobbies: "Interests & References",
+          lblRole: "Job Title",
+          lblCompany: "Company / Clinic",
+          lblPeriod: "Period",
+          lblDetails: "Details",
+          lblDegree: "Degree / Diploma",
+          lblSchool: "Institution",
+          lblLangName: "Language",
+          lblLangLevel: "Level",
+          btnDelete: "Remove",
+          histTitle: "History & Rollback",
+          phSaveName: "Checkpoint name...",
+          btnSavePoint: "Save Point",
+          btnUndo: "Undo 1 Step",
+          btnRestore: "Restore",
+          histEmpty: "No snapshots saved yet.",
+          profLevels: ["Native / C2", "Fluent / C1", "Upper-Intermediate / B2", "Intermediate / B1", "Elementary / A2", "Beginner / A1"]
+        },
+        de: {
+          appTitle: "ProCV Studio",
+          btnHistory: "Verlauf",
+          btnFillDemo: "Muster",
+          btnPrint: "Drucken",
+          lblTemplate: "Vorlage",
+          tplModern: "Modern",
+          lblColor: "Akzentfarbe",
+          lblFont: "Schriftart",
+          secPersonal: "1. Pers\u00f6nliche Daten",
+          lblFullName: "Vor- und Nachname",
+          lblJobTitle: "Fachgebiet / Beruf",
+          lblEmail: "E-Mail",
+          lblPhone: "Telefon",
+          lblLocation: "Adresse & Ort",
+          lblLinkedin: "LinkedIn / Web",
+          lblPhoto: "Bewerbungsfoto",
+          secSummary: "2. Kurzprofil",
+          secExperience: "3. Berufserfahrung",
+          btnAddExp: "Erfahrung hinzuf\u00fcgen",
+          secEducation: "4. Ausbildung",
+          btnAddEdu: "Ausbildung hinzuf\u00fcgen",
+          secSkillsLang: "5. F\u00e4higkeiten & Sprachen",
+          lblTechSkills: "Fachkenntnisse (Kommagetrennt)",
+          lblSoftSkills: "Pers\u00f6nliche St\u00e4rken",
+          lblLangSkills: "Kommunikation",
+          secLanguages: "6. Sprachkenntnisse (A1-C2)",
+          btnAddLang: "Sprache hinzuf\u00fcgen",
+          secOptional: "7. Optionale Rubriken",
+          lblCerts: "Zertifikate",
+          lblProjects: "Projekte",
+          lblHobbies: "Interessen",
+          cvSummary: "Kurzprofil",
+          cvExperience: "Berufserfahrung",
+          cvEducation: "Ausbildung",
+          cvSkills: "Kompetenzen",
+          cvSkillTechSub: "Fachkenntnisse",
+          cvSkillSoftSub: "St\u00e4rken",
+          cvSkillLangSub: "Kommunikation",
+          cvLanguages: "Sprachkenntnisse",
+          cvCerts: "Zertifikate",
+          cvProjects: "Projekte",
+          cvHobbies: "Interessen & Referenzen",
+          lblRole: "Position",
+          lblCompany: "Arbeitgeber / Praxis",
+          lblPeriod: "Zeitraum",
+          lblDetails: "T\u00e4tigkeiten",
+          lblDegree: "Abschluss",
+          lblSchool: "Institution",
+          lblLangName: "Sprache",
+          lblLangLevel: "Niveau",
+          btnDelete: "L\u00f6schen",
+          histTitle: "Verlauf & Wiederherstellung",
+          phSaveName: "Name des Speicherpunkts...",
+          btnSavePoint: "Speichern",
+          btnUndo: "1 Schritt zur\u00fcck",
+          btnRestore: "Wiederherstellen",
+          histEmpty: "Noch keine Speicherpunkte vorhanden.",
+          profLevels: ["Muttersprache / C2", "Verhandlungssicher / C1", "Flie\u00dfend / B2", "Gute Kenntnisse / B1", "Grundkenntnisse / A2", "Einsteiger / A1"]
+        },
+        ar: {
+          appTitle: "\u0627\u0633\u062a\u0648\u062f\u064a\u0648 \u0627\u0644\u0633\u064a\u0631\u0629 \u0627\u0644\u0630\u0627\u062a\u064a\u0629",
+          btnHistory: "\u0627\u0644\u0633\u062c\u0644",
+          btnFillDemo: "\u0645\u062b\u0627\u0644 \u062c\u0627\u0647\u0632",
+          btnPrint: "\u0637\u0628\u0627\u0639\u0629",
+          lblTemplate: "\u0627\u062e\u062a\u0631 \u0627\u0644\u0642\u0627\u0644\u0628",
+          tplModern: "\u0639\u0635\u0631\u064a",
+          lblColor: "\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0631\u0626\u064a\u0633\u064a",
+          lblFont: "\u0646\u0648\u0639 \u0627\u0644\u062e\u0637",
+          secPersonal: "1. \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0627\u0644\u0634\u062e\u0635\u064a\u0629",
+          lblFullName: "\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0643\u0627\u0645\u0644",
+          lblJobTitle: "\u0627\u0644\u0627\u062e\u062a\u0635\u0627\u0635 / \u0627\u0644\u0645\u0633\u0645\u0649 \u0627\u0644\u0648\u0638\u064a\u0641\u064a",
+          lblEmail: "\u0627\u0644\u0628\u0631\u064a\u062f \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a",
+          lblPhone: "\u0631\u0642\u0645 \u0627\u0644\u0647\u0627\u062a\u0641",
+          lblLocation: "\u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0648\u0627\u0644\u0639\u0646\u0648\u0627\u0646",
+          lblLinkedin: "\u0631\u0627\u0628\u0637 \u0627\u0644\u0623\u0639\u0645\u0627\u0644 / LinkedIn",
+          lblPhoto: "\u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u0634\u062e\u0635\u064a\u0629",
+          secSummary: "2. \u0627\u0644\u0646\u0628\u0630\u0629 \u0627\u0644\u062a\u0639\u0631\u064a\u0641\u064a\u0629",
+          secExperience: "3. \u0627\u0644\u062e\u0628\u0631\u0627\u062a \u0627\u0644\u0645\u0647\u0646\u064a\u0629",
+          btnAddExp: "\u0625\u0636\u0627\u0641\u0629 \u062e\u0628\u0631\u0629",
+          secEducation: "4. \u0627\u0644\u0645\u0624\u0647\u0644\u0627\u062a \u0627\u0644\u062a\u0639\u0644\u064a\u0645\u064a\u0629",
+          btnAddEdu: "\u0625\u0636\u0627\u0641\u0629 \u0645\u0624\u0647\u0644",
+          secSkillsLang: "5. \u0627\u0644\u0645\u0647\u0627\u0631\u0627\u062a \u0648\u0627\u0644\u0644\u063a\u0627\u062a",
+          lblTechSkills: "\u0627\u0644\u0645\u0647\u0627\u0631\u0627\u062a \u0627\u0644\u062a\u0642\u0646\u064a\u0629 (\u0628\u0641\u0627\u0635\u0644\u0629)",
+          lblSoftSkills: "\u0627\u0644\u0645\u0647\u0627\u0631\u0627\u062a \u0627\u0644\u0634\u062e\u0635\u064a\u0629 (\u0628\u0641\u0627\u0635\u0644\u0629)",
+          lblLangSkills: "\u0645\u0647\u0627\u0631\u0627\u062a \u0627\u0644\u062a\u0648\u0627\u0635\u0644",
+          secLanguages: "6. \u0627\u0644\u0644\u063a\u0627\u062a \u0648\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0625\u062a\u0642\u0627\u0646",
+          btnAddLang: "\u0625\u0636\u0627\u0641\u0629 \u0644\u063a\u0629",
+          secOptional: "7. \u0623\u0642\u0633\u0627\u0645 \u0625\u0636\u0627\u0641\u064a\u0629",
+          lblCerts: "\u0627\u0644\u0634\u0647\u0627\u062f\u0627\u062a \u0648\u0627\u0644\u062f\u0648\u0631\u0627\u062a",
+          lblProjects: "\u0627\u0644\u0645\u0634\u0627\u0631\u064a\u0639 \u0648\u0627\u0644\u0625\u0646\u062c\u0627\u0632\u0627\u062a",
+          lblHobbies: "\u0627\u0644\u0647\u0648\u0627\u064a\u0627\u062a \u0648\u0627\u0644\u0645\u0631\u0627\u062c\u0639",
+          cvSummary: "\u0627\u0644\u0646\u0628\u0630\u0629 \u0627\u0644\u0645\u0647\u0646\u064a\u0629",
+          cvExperience: "\u0627\u0644\u062e\u0628\u0631\u0627\u062a \u0627\u0644\u0639\u0645\u0644\u064a\u0629",
+          cvEducation: "\u0627\u0644\u0645\u0624\u0647\u0644\u0627\u062a \u0627\u0644\u0639\u0644\u0645\u064a\u0629",
+          cvSkills: "\u0627\u0644\u0645\u0647\u0627\u0631\u0627\u062a \u0648\u0627\u0644\u0643\u0641\u0627\u0621\u0627\u062a",
+          cvSkillTechSub: "\u062a\u0642\u0646\u064a\u0629",
+          cvSkillSoftSub: "\u0634\u062e\u0635\u064a\u0629",
+          cvSkillLangSub: "\u062a\u0648\u0627\u0635\u0644",
+          cvLanguages: "\u0627\u0644\u0644\u063a\u0627\u062a",
+          cvCerts: "\u0627\u0644\u0634\u0647\u0627\u062f\u0627\u062a",
+          cvProjects: "\u0627\u0644\u0645\u0634\u0627\u0631\u064a\u0639",
+          cvHobbies: "\u0627\u0644\u0627\u0647\u062a\u0645\u0627\u0645\u0627\u062a \u0648\u0627\u0644\u0645\u0631\u0627\u062c\u0639",
+          lblRole: "\u0627\u0644\u0645\u0633\u0645\u0649 \u0627\u0644\u0648\u0638\u064a\u0641\u064a",
+          lblCompany: "\u062c\u0647\u0629 \u0627\u0644\u0639\u0645\u0644",
+          lblPeriod: "\u0627\u0644\u0641\u062a\u0631\u0629",
+          lblDetails: "\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644",
+          lblDegree: "\u0627\u0644\u0634\u0647\u0627\u062f\u0629 / \u0627\u0644\u062a\u062e\u0635\u0635",
+          lblSchool: "\u0627\u0644\u0645\u0624\u0633\u0633\u0629 \u0627\u0644\u062a\u0639\u0644\u064a\u0645\u064a\u0629",
+          lblLangName: "\u0627\u0644\u0644\u063a\u0629",
+          lblLangLevel: "\u0627\u0644\u0645\u0633\u062a\u0648\u0649",
+          btnDelete: "\u062d\u0630\u0641",
+          histTitle: "\u0633\u062c\u0644 \u0627\u0644\u062a\u0639\u062f\u064a\u0644\u0627\u062a \u0648\u0627\u0644\u062a\u0631\u0627\u062c\u0639",
+          phSaveName: "\u0627\u0633\u0645 \u0646\u0642\u0637\u0629 \u0627\u0644\u062d\u0641\u0638...",
+          btnSavePoint: "\u062d\u0641\u0638 \u0646\u0642\u0637\u0629 \u064a\u062f\u0648\u064a\u0629",
+          btnUndo: "\u062a\u0631\u0627\u062c\u0639 \u062e\u0637\u0648\u0629 \u0644\u0644\u0648\u0631\u0627\u0621",
+          btnRestore: "\u0627\u0633\u062a\u0639\u0627\u062f\u0629",
+          histEmpty: "\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u0642\u0627\u0637 \u062d\u0641\u0638 \u0628\u0639\u062f.",
+          profLevels: ["\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0623\u0645 / C2", "\u0637\u0644\u0627\u0642\u0629 / C1", "\u0645\u062a\u0642\u062f\u0645 / B2", "\u0645\u062a\u0648\u0633\u0637 / B1", "\u0623\u0633\u0627\u0633\u064a / A2", "\u0645\u0628\u062a\u062f\u0626 / A1"]
+        }
+      };
+
+      const DEMO_DATA = {
+        en: {
+          fullName: "Alex Carter",
+          jobTitle: "Senior Full-Stack Architect",
+          email: "alex.carter@techmail.io",
+          phone: "+44 20 7946 0921",
+          location: "London, UK",
+          linkedin: "linkedin.com/in/alexcarter",
+          summary: "Results-driven Software Architect with 8+ years of experience building scalable cloud platforms and high-performance web applications.",
+          experiences: [
+            { role: "Lead Software Architect", company: "NovaFin Ltd., London", period: "2022 - Present", details: "\u2022 Built a modular TypeScript design system serving 1.4M users.\n\u2022 Cut page load latency by 42% via edge caching." }
+          ],
+          educations: [
+            { degree: "M.Sc. Computer Science", school: "Imperial College London", period: "2017 - 2019" }
+          ],
+          skillsTech: "TypeScript, React, Node.js, PostgreSQL, Docker, AWS",
+          skillsSoft: "Architecture, Agile Leadership, Mentoring",
+          skillsLang: "Technical Documentation, Presentations",
+          languages: [{ name: "English", level: "Native / C2" }, { name: "German", level: "Upper-Intermediate / B2" }],
+          certifications: "\u2022 AWS Certified Solutions Architect",
+          projects: "\u2022 Open-Source UI Kit (4,500+ stars)",
+          hobbies: "Photography, Open Source, Running"
+        },
+        de: {
+          fullName: "Maximilian Weber",
+          jobTitle: "Zahnmedizinischer Fachangestellter (ZFA) | Hygiene & Technik",
+          email: "m.weber@praxis-mail.de",
+          phone: "+49 941 1234567",
+          location: "Regensburg, Deutschland",
+          linkedin: "linkedin.com/in/m-weber",
+          summary: "Engagierter Fachspezialist mit fundierter Erfahrung in digitaler Abformung, Qualit\u00e4tsmanagement (QM), Sterilisation und Patientenbetreuung.",
+          experiences: [
+            { role: "ZFA & Hygiene- / Technikbeauftragter", company: "MVZ Dentalzentrum, Bayern", period: "2022 - Heute", details: "\u2022 Leitung der QM-Hygienepr\u00fcfungen und Sterilisationsprozesse.\n\u2022 Intraorale 3D-Scans, CAD-Design und 3D-Druck." }
+          ],
+          educations: [
+            { degree: "Ausbildung: Zahnmedizinischer Fachangestellter", school: "Berufsschule Regensburg", period: "2018 - 2021" }
+          ],
+          skillsTech: "3Shape TRIOS, iTero, exocad, 3D-Druck, MELAG, QM-Hygiene",
+          skillsSoft: "Sorgfalt, Zuverl\u00e4ssigkeit, Teamgeist",
+          skillsLang: "Patientenkommunikation, Dokumentation",
+          languages: [{ name: "Deutsch", level: "Verhandlungssicher / C1" }, { name: "Englisch", level: "Flie\u00dfend / B2" }],
+          certifications: "\u2022 Hygienebeauftragter\n\u2022 R\u00f6ntgenschein (Strahlenschutz)",
+          projects: "\u2022 Digitale QM-Checklisten f\u00fcr den Praxisalltag",
+          hobbies: "3D-Druck, Technik, Wandern"
+        },
+        ar: {
+          fullName: "\u0643\u0631\u064a\u0645 \u0627\u0644\u0645\u0646\u0635\u0648\u0631",
+          jobTitle: "\u0623\u062e\u0635\u0627\u0626\u064a \u0631\u0639\u0627\u064a\u0629 \u0637\u0628\u064a\u0629 \u0648\u0645\u0633\u0624\u0648\u0644 \u0627\u0644\u062c\u0648\u062f\u0629 \u0648\u0627\u0644\u062a\u0642\u0646\u064a\u0629",
+          email: "kareem.mansour@medmail.com",
+          phone: "+49 176 00000000",
+          location: "\u0645\u064a\u0648\u0646\u062e\u060c \u0623\u0644\u0645\u0627\u0646\u064a\u0627",
+          linkedin: "linkedin.com/in/kareem-mansour",
+          summary: "\u0643\u0641\u0627\u0621\u0629 \u0645\u0647\u0646\u064a\u0629 \u0628\u062e\u0628\u0631\u0629 \u0639\u0645\u0644\u064a\u0629 \u0641\u064a \u0625\u062f\u0627\u0631\u0629 \u0628\u0631\u0648\u062a\u0648\u0643\u0648\u0644\u0627\u062a \u0627\u0644\u062c\u0648\u062f\u0629 \u0648\u0627\u0644\u062a\u0639\u0642\u064a\u0645 \u0648\u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0623\u0646\u0638\u0645\u0629 \u0627\u0644\u0631\u0642\u0645\u064a\u0629 \u0627\u0644\u062d\u062f\u064a\u062b\u0629.",
+          experiences: [
+            { role: "\u0645\u0633\u0624\u0648\u0644 \u0627\u0644\u062a\u0639\u0642\u064a\u0645 \u0648\u0627\u0644\u062a\u0642\u0646\u064a\u0629", company: "\u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0637\u0628\u064a \u0627\u0644\u062a\u062e\u0635\u0635\u064a", period: "2022 - \u0627\u0644\u0622\u0646", details: "\u2022 \u0627\u0644\u0625\u0634\u0631\u0627\u0641 \u0639\u0644\u0649 \u0645\u0639\u0627\u064a\u064a\u0631 \u0627\u0644\u062c\u0648\u062f\u0629 \u0648\u0627\u0644\u062a\u0639\u0642\u064a\u0645.\n\u2022 \u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0645\u0633\u062d \u0627\u0644\u0631\u0642\u0645\u064a 3D \u0648\u0627\u0644\u0637\u0628\u0627\u0639\u0629." }
+          ],
+          educations: [
+            { degree: "\u062f\u0628\u0644\u0648\u0645 \u0627\u0644\u062a\u0623\u0647\u064a\u0644 \u0627\u0644\u0645\u0647\u0646\u064a", school: "\u0627\u0644\u0645\u0639\u0647\u062f \u0627\u0644\u0645\u0647\u0646\u064a - \u0623\u0644\u0645\u0627\u0646\u064a\u0627", period: "2018 - 2021" }
+          ],
+          skillsTech: "\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u062c\u0648\u062f\u0629, \u0627\u0644\u0645\u0633\u062d \u0627\u0644\u0631\u0642\u0645\u064a 3D, \u062a\u0635\u0645\u064a\u0645 CAD",
+          skillsSoft: "\u0627\u0644\u062f\u0642\u0629, \u0627\u0644\u0639\u0645\u0644 \u0627\u0644\u062c\u0645\u0627\u0639\u064a, \u062d\u0644 \u0627\u0644\u0645\u0634\u0643\u0644\u0627\u062a",
+          skillsLang: "\u062a\u0648\u0627\u0635\u0644 \u0645\u0647\u0646\u064a \u0628\u062b\u0644\u0627\u062b \u0644\u063a\u0627\u062a",
+          languages: [{ name: "\u0627\u0644\u0639\u0631\u0628\u064a\u0629", level: "\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0623\u0645 / C2" }, { name: "\u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064a\u0629", level: "\u0637\u0644\u0627\u0642\u0629 / C1" }],
+          certifications: "\u2022 \u0634\u0647\u0627\u062f\u0629 \u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u062c\u0648\u062f\u0629 \u0648\u0627\u0644\u062a\u0639\u0642\u064a\u0645",
+          projects: "\u2022 \u0646\u0645\u0627\u0630\u062c \u0639\u0645\u0644 \u0631\u0642\u0645\u064a\u0629 \u0644\u0644\u0639\u064a\u0627\u062f\u0629",
+          hobbies: "\u0627\u0644\u0637\u0628\u0627\u0639\u0629 \u062b\u0644\u0627\u062b\u064a\u0629 \u0627\u0644\u0623\u0628\u0639\u0627\u062f\u060c \u0627\u0644\u0642\u0631\u0627\u0621\u0629"
+        }
+      };
+
+      /* --- 2. CORE STATE & PLUGIN REGISTRIES --- */
+      const state = {
+        lang: 'en',
+        docMode: 'cv',
+        isUsingDemoData: true,
+        template: 'modern',
+        primaryColor: '#1e40af',
+        fontFamily: "'Inter', 'Cairo', sans-serif",
+        photoDataUrl: '',
+        fullName: '',
+        jobTitle: '',
+        email: '',
+        phone: '',
+        location: '',
+        linkedin: '',
+        summary: '',
+        experiences: [],
+        educations: [],
+        skillsTech: '',
+        skillsSoft: '',
+        skillsLang: '',
+        languages: [],
+        showCerts: true,
+        certifications: '',
+        showProjects: true,
+        projects: '',
+        showHobbies: true,
+        hobbies: ''
+      };
+
+      const templateRegistry = {};
+      const docRendererRegistry = {};
+      const onLanguageHooks = [];
+      let autoSnapTimer = null;
+      /* @ANCHOR:JS_STATE */
+
+      /* --- 3. SAFE UTILITIES --- */
+      function escapeHtml(s) {
+        if (!s) return '';
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+      }
+
+      function normalizeDigits(s) {
+        if (!s) return '';
+        return String(s).replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x0660).replace(/[\u06f0-\u06f9]/g, d => d.charCodeAt(0) - 0x06f0).trim();
+      }
+
+      function showToast(msg, type) {
+        const box = document.getElementById('toastBox');
+        if (!box) return;
+        const item = document.createElement('div');
+        item.className = 'toast-item ' + (type || '');
+        item.textContent = msg;
+        box.appendChild(item);
+        setTimeout(() => { if (item.parentNode) item.parentNode.removeChild(item); }, 3200);
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('open');
+        el.scrollTop = 0;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        try { history.pushState({ modal: id }, ''); } catch (e) {}
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function applyThemeVariables() {
+        const c = state.primaryColor.replace('#', '');
+        const r = parseInt(c.substring(0, 2), 16) || 30;
+        const g = parseInt(c.substring(2, 4), 16) || 64;
+        const b = parseInt(c.substring(4, 6), 16) || 175;
+        const root = document.documentElement;
+        root.style.setProperty('--primary-color', state.primaryColor);
+        root.style.setProperty('--primary-light', `rgba(${r}, ${g}, ${b}, 0.12)`);
+        root.style.setProperty('--primary-dark', `rgb(${Math.floor(r * 0.78)}, ${Math.floor(g * 0.78)}, ${Math.floor(b * 0.78)})`);
+        root.style.setProperty('--cv-font', state.fontFamily);
+      }
+
+      function syncMultiPageHeight() {
+        const paper = document.getElementById('cvPaper');
+        if (!paper) return;
+        paper.style.minHeight = '1123px';
+        const pages = Math.max(1, Math.ceil(paper.scrollHeight / 1123));
+        paper.style.minHeight = (pages * 1123) + 'px';
+        paper.classList.toggle('multi-page', pages > 1);
+      }
+
+      /* --- 4. PERMANENT INDEXEDDB HISTORY & ROLLBACK --- */
+      const DB_NAME = 'A2G_ProCV_History_v1';
+      const STORE_NAME = 'snapshots';
+      const MAX_SNAPS = 28;
+
+      function openHistoryDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) { reject(new Error('No IndexedDB')); return; }
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+            }
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = (e) => reject(e.target.error);
+        });
+      }
+
+      function cloneCoreState() {
+        return JSON.parse(JSON.stringify(state));
+      }
+
+      async function saveSnapshot(label) {
+        try {
+          const db = await openHistoryDB();
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          store.add({ label: label || 'Auto-Save', ts: new Date().toLocaleString(), data: cloneCoreState() });
+          tx.oncomplete = async () => {
+            const all = await listSnapshots();
+            if (all.length > MAX_SNAPS) {
+              const delTx = db.transaction(STORE_NAME, 'readwrite');
+              const delStore = delTx.objectStore(STORE_NAME);
+              all.slice(0, all.length - MAX_SNAPS).forEach(item => delStore.delete(item.id));
+            }
+          };
+        } catch (e) {}
+      }
+
+      function scheduleAutoSnapshot(label) {
+        clearTimeout(autoSnapTimer);
+        autoSnapTimer = setTimeout(() => saveSnapshot(label || 'Auto-Edit'), 1600);
+      }
+
+      async function listSnapshots() {
+        try {
+          const db = await openHistoryDB();
+          return await new Promise((resolve) => {
+            const req = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => resolve([]);
+          });
+        } catch (e) { return []; }
+      }
+
+      async function restoreSnapshotById(id) {
+        const list = await listSnapshots();
+        const target = list.find(x => x.id === id);
+        if (!target || !target.data) return;
+        await saveSnapshot('[Safety Backup]');
+        Object.assign(state, JSON.parse(JSON.stringify(target.data)));
+        applyThemeVariables();
+        syncInputsFromState();
+        setLanguage(state.lang, true);
+        renderHistoryList();
+        showToast('Restored (+ Safety Backup saved)', 'success');
+      }
+
+      async function undoOneStep() {
+        const list = await listSnapshots();
+        if (list.length < 2) { showToast('Nothing to undo', 'error'); return; }
+        await restoreSnapshotById(list[list.length - 2].id);
+      }
+
+      async function renderHistoryList() {
+        const box = document.getElementById('historyListContainer');
+        if (!box) return;
+        const dict = I18N[state.lang] || I18N.en;
+        const list = (await listSnapshots()).reverse();
+        if (!list.length) {
+          box.innerHTML = `<div style="text-align:center;color:#64748b;font-size:0.83rem;padding:12px;">${escapeHtml(dict.histEmpty)}</div>`;
+          return;
+        }
+        box.innerHTML = list.map(item => `
+          <div class="history-item">
+            <div class="history-meta">
+              <strong>${escapeHtml(item.label)}</strong>
+              <span class="history-time">${escapeHtml(item.ts)}</span>
+            </div>
+            <button type="button" class="btn btn-print" data-restore-id="${item.id}" style="padding:5px 10px;font-size:0.76rem;">${escapeHtml(dict.btnRestore)}</button>
+          </div>
+        `).join('');
+        box.querySelectorAll('[data-restore-id]').forEach(btn => {
+          btn.addEventListener('click', () => restoreSnapshotById(Number(btn.getAttribute('data-restore-id'))));
+        });
+      }
+
+      /* --- 5. CV BUILDERS & RENDERING --- */
+      function buildContactHtml() {
+        const items = [];
+        if (state.email) items.push(`<li><span>&#9993;</span> <span dir="ltr">${escapeHtml(state.email)}</span></li>`);
+        if (state.phone) items.push(`<li><span>&#9742;</span> <span dir="ltr">${escapeHtml(state.phone)}</span></li>`);
+        if (state.location) items.push(`<li><span>&#128205;</span> <span>${escapeHtml(state.location)}</span></li>`);
+        if (state.linkedin) items.push(`<li><span>&#128279;</span> <span dir="ltr">${escapeHtml(state.linkedin)}</span></li>`);
+        return items.length ? `<ul class="cv-contact-list">${items.join('')}</ul>` : '';
+      }
+
+      function buildPhotoHtml() {
+        return state.photoDataUrl ? `<img src="${state.photoDataUrl}" alt="Photo" class="cv-photo">` : '';
+      }
+
+      function buildSummarySection(d) {
+        return state.summary.trim() ? `<div class="cv-section"><h3 class="cv-section-title">${escapeHtml(d.cvSummary)}</h3><p class="cv-entry-desc">${escapeHtml(state.summary)}</p></div>` : '';
+      }
+
+      function buildExperienceSection(d) {
+        if (!state.experiences.length) return '';
+        const rows = state.experiences.map(e => `
+          <div class="cv-entry">
+            <div class="cv-entry-head"><span class="cv-entry-title">${escapeHtml(e.role)}</span><span class="cv-entry-date">${escapeHtml(e.period)}</span></div>
+            <div class="cv-entry-sub">${escapeHtml(e.company)}</div>
+            <div class="cv-entry-desc">${escapeHtml(e.details)}</div>
+          </div>`).join('');
+        return `<div class="cv-section"><h3 class="cv-section-title">${escapeHtml(d.cvExperience)}</h3>${rows}</div>`;
+      }
+
+      function buildEducationSection(d) {
+        if (!state.educations.length) return '';
+        const rows = state.educations.map(e => `
+          <div class="cv-entry">
+            <div class="cv-entry-head"><span class="cv-entry-title">${escapeHtml(e.degree)}</span><span class="cv-entry-date">${escapeHtml(e.period)}</span></div>
+            <div class="cv-entry-sub">${escapeHtml(e.school)}</div>
+          </div>`).join('');
+        return `<div class="cv-section"><h3 class="cv-section-title">${escapeHtml(d.cvEducation)}</h3>${rows}</div>`;
+      }
+
+      function parseTags(s) {
+        return s ? String(s).split(/[,\u060c]+/).map(x => x.trim()).filter(Boolean) : [];
+      }
+
+      function buildSkillsSection(d) {
+        const tech = parseTags(state.skillsTech), soft = parseTags(state.skillsSoft), langS = parseTags(state.skillsLang);
+        if (!tech.length && !soft.length && !langS.length) return '';
+        let h = `<div class="cv-section"><h3 class="cv-section-title">${escapeHtml(d.cvSkills)}</h3>`;
+        if (tech.length) h += `<div style="margin-bottom:7px;"><div class="skill-group-label" style="font-size:0.75rem;font-weight:700;color:#475569;">${escapeHtml(d.cvSkillTechSub)}</div><div class="skill-tags">${tech.map(t => `<span class="skill-tag">${escapeHtml(t)}</span>`).join('')}</div></div>`;
+        if (soft.length) h += `<div style="margin-bottom:7px;"><div class="skill-group-label" style="font-size:0.75rem;font-weight:700;color:#475569;">${escapeHtml(d.cvSkillSoftSub)}</div><div class="skill-tags">${soft.map(t => `<span class="skill-tag">${escapeHtml(t)}</span>`).join('')}</div></div>`;
+        if (langS.length) h += `<div><div class="skill-group-label" style="font-size:0.75rem;font-weight:700;color:#475569;">${escapeHtml(d.cvSkillLangSub)}</div><div class="skill-tags">${langS.map(t => `<span class="skill-tag">${escapeHtml(t)}</span>`).join('')}</div></div>`;
+        return h + `</div>`;
+      }
+
+      function buildLanguagesSection(d) {
+        const valid = state.languages.filter(l => l.name && l.name.trim());
+        if (!valid.length) return '';
+        return `<div class="cv-section"><h3 class="cv-section-title">${escapeHtml(d.cvLanguages)}</h3><ul class="lang-list">${valid.map(l => `<li class="lang-item"><span>${escapeHtml(l.name)}</span><span class="lang-level">${escapeHtml(l.level)}</span></li>`).join('')}</ul></div>`;
+      }
+
+      function buildOptionalSections(d) {
+        let out = '';
+        if (state.showCerts && state.certifications.trim()) out += `<div class="cv-section"><h3 class="cv-section-title">${escapeHtml(d.cvCerts)}</h3><div class="cv-entry-desc">${escapeHtml(state.certifications)}</div></div>`;
+        if (state.showProjects && state.projects.trim()) out += `<div class="cv-section"><h3 class="cv-section-title">${escapeHtml(d.cvProjects)}</h3><div class="cv-entry-desc">${escapeHtml(state.projects)}</div></div>`;
+        if (state.showHobbies && state.hobbies.trim()) out += `<div class="cv-section"><h3 class="cv-section-title">${escapeHtml(d.cvHobbies)}</h3><div class="cv-entry-desc">${escapeHtml(state.hobbies)}</div></div>`;
+        return out;
+      }
+
+      // Built-in default Modern template
+      templateRegistry.modern = function (dict) {
+        return `
+          <div class="cv-sidebar">
+            <div>${buildPhotoHtml()}<div class="cv-name">${escapeHtml(state.fullName)}</div><div class="cv-role">${escapeHtml(state.jobTitle)}</div>${buildContactHtml()}</div>
+            ${buildSkillsSection(dict)}${buildLanguagesSection(dict)}
+          </div>
+          <div class="cv-main">
+            ${buildSummarySection(dict)}${buildExperienceSection(dict)}${buildEducationSection(dict)}${buildOptionalSections(dict)}
+          </div>`;
+      };
+
+      function renderDocumentPreview() {
+        const paper = document.getElementById('cvPaper');
+        if (!paper) return;
+        const dict = I18N[state.lang] || I18N.en;
+        paper.dir = (state.lang === 'ar') ? 'rtl' : 'ltr';
+
+        if (state.docMode !== 'cv' && typeof docRendererRegistry[state.docMode] === 'function') {
+          docRendererRegistry[state.docMode](paper, dict);
+          syncMultiPageHeight();
+          return;
+        }
+
+        const tplKey = templateRegistry[state.template] ? state.template : 'modern';
+        paper.className = 'a4-wrapper tpl-' + tplKey;
+        paper.innerHTML = templateRegistry[tplKey](dict);
+        syncMultiPageHeight();
+      }
+
+      /* --- 6. DYNAMIC EDITORS & STATE SYNC --- */
+      function renderExperienceEditors() {
+        const box = document.getElementById('experienceListContainer');
+        const d = I18N[state.lang] || I18N.en;
+        box.innerHTML = state.experiences.map((exp, i) => `
+          <div class="dynamic-item">
+            <div class="dynamic-item-head"><span>#${i + 1}</span><button type="button" class="btn-remove" data-del-exp="${i}">${escapeHtml(d.btnDelete)}</button></div>
+            <div class="form-grid">
+              <div class="form-group"><label>${escapeHtml(d.lblRole)}</label><input type="text" data-exp="${i}" data-k="role" value="${escapeHtml(exp.role)}"></div>
+              <div class="form-group"><label>${escapeHtml(d.lblCompany)}</label><input type="text" data-exp="${i}" data-k="company" value="${escapeHtml(exp.company)}"></div>
+              <div class="form-group full"><label>${escapeHtml(d.lblPeriod)}</label><input type="text" data-exp="${i}" data-k="period" value="${escapeHtml(exp.period)}"></div>
+              <div class="form-group full"><label>${escapeHtml(d.lblDetails)}</label><textarea rows="2" data-exp="${i}" data-k="details">${escapeHtml(exp.details)}</textarea></div>
+            </div>
+          </div>`).join('');
+        box.querySelectorAll('[data-exp]').forEach(el => {
+          el.addEventListener('input', (e) => {
+            state.isUsingDemoData = false;
+            state.experiences[+e.target.getAttribute('data-exp')][e.target.getAttribute('data-k')] = e.target.value;
+            renderDocumentPreview();
+            scheduleAutoSnapshot('Edit Experience');
+          });
+        });
+        box.querySelectorAll('[data-del-exp]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            state.isUsingDemoData = false;
+            state.experiences.splice(+e.currentTarget.getAttribute('data-del-exp'), 1);
+            renderExperienceEditors(); renderDocumentPreview(); saveSnapshot('Delete Experience');
+          });
+        });
+      }
+
+      function renderEducationEditors() {
+        const box = document.getElementById('educationListContainer');
+        const d = I18N[state.lang] || I18N.en;
+        box.innerHTML = state.educations.map((edu, i) => `
+          <div class="dynamic-item">
+            <div class="dynamic-item-head"><span>#${i + 1}</span><button type="button" class="btn-remove" data-del-edu="${i}">${escapeHtml(d.btnDelete)}</button></div>
+            <div class="form-grid">
+              <div class="form-group full"><label>${escapeHtml(d.lblDegree)}</label><input type="text" data-edu="${i}" data-k="degree" value="${escapeHtml(edu.degree)}"></div>
+              <div class="form-group"><label>${escapeHtml(d.lblSchool)}</label><input type="text" data-edu="${i}" data-k="school" value="${escapeHtml(edu.school)}"></div>
+              <div class="form-group"><label>${escapeHtml(d.lblPeriod)}</label><input type="text" data-edu="${i}" data-k="period" value="${escapeHtml(edu.period)}"></div>
+            </div>
+          </div>`).join('');
+        box.querySelectorAll('[data-edu]').forEach(el => {
+          el.addEventListener('input', (e) => {
+            state.isUsingDemoData = false;
+            state.educations[+e.target.getAttribute('data-edu')][e.target.getAttribute('data-k')] = e.target.value;
+            renderDocumentPreview();
+            scheduleAutoSnapshot('Edit Education');
+          });
+        });
+        box.querySelectorAll('[data-del-edu]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            state.isUsingDemoData = false;
+            state.educations.splice(+e.currentTarget.getAttribute('data-del-edu'), 1);
+            renderEducationEditors(); renderDocumentPreview(); saveSnapshot('Delete Education');
+          });
+        });
+      }
+
+      function renderLanguageEditors() {
+        const box = document.getElementById('languageListContainer');
+        const d = I18N[state.lang] || I18N.en;
+        box.innerHTML = state.languages.map((item, i) => {
+          const allLv = d.profLevels.includes(item.level) ? d.profLevels : [item.level].concat(d.profLevels);
+          return `
+            <div class="dynamic-item">
+              <div class="dynamic-item-head"><span>#${i + 1}</span><button type="button" class="btn-remove" data-del-lang="${i}">${escapeHtml(d.btnDelete)}</button></div>
+              <div class="form-grid">
+                <div class="form-group"><label>${escapeHtml(d.lblLangName)}</label><input type="text" data-lng="${i}" data-k="name" value="${escapeHtml(item.name)}"></div>
+                <div class="form-group"><label>${escapeHtml(d.lblLangLevel)}</label><select data-lng="${i}" data-k="level">${allLv.map(lv => `<option value="${escapeHtml(lv)}" ${item.level === lv ? 'selected' : ''}>${escapeHtml(lv)}</option>`).join('')}</select></div>
+              </div>
+            </div>`;
+        }).join('');
+        box.querySelectorAll('[data-lng]').forEach(el => {
+          el.addEventListener('input', (e) => {
+            state.isUsingDemoData = false;
+            state.languages[+e.target.getAttribute('data-lng')][e.target.getAttribute('data-k')] = e.target.value;
+            renderDocumentPreview();
+            scheduleAutoSnapshot('Edit Language');
+          });
+        });
+        box.querySelectorAll('[data-del-lang]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            state.isUsingDemoData = false;
+            state.languages.splice(+e.currentTarget.getAttribute('data-del-lang'), 1);
+            renderLanguageEditors(); renderDocumentPreview(); saveSnapshot('Delete Language');
+          });
+        });
+      }
+
+      function syncInputsFromState() {
+        document.querySelectorAll('[data-field]').forEach(inp => {
+          const f = inp.getAttribute('data-field');
+          if (state[f] !== undefined) inp.value = state[f];
+        });
+        document.getElementById('accentColorPicker').value = state.primaryColor;
+        document.getElementById('fontSelector').value = state.fontFamily;
+        ['Certs', 'Projects', 'Hobbies'].forEach(k => {
+          const cb = document.getElementById('tog' + k);
+          if (cb) cb.checked = !!state['show' + k];
+        });
+        renderExperienceEditors();
+        renderEducationEditors();
+        renderLanguageEditors();
+      }
+
+      function applyStructuredCVData(data, keepDemo) {
+        state.isUsingDemoData = !!keepDemo;
+        ['fullName', 'jobTitle', 'email', 'phone', 'location', 'linkedin', 'summary'].forEach(k => { state[k] = data[k] || ''; });
+        state.experiences = Array.isArray(data.experiences) ? JSON.parse(JSON.stringify(data.experiences)) : [];
+        state.educations = Array.isArray(data.educations) ? JSON.parse(JSON.stringify(data.educations)) : [];
+        state.skillsTech = Array.isArray(data.skillsTech) ? data.skillsTech.join(', ') : (data.skillsTech || '');
+        state.skillsSoft = Array.isArray(data.skillsSoft) ? data.skillsSoft.join(', ') : (data.skillsSoft || '');
+        state.skillsLang = Array.isArray(data.skillsLang) ? data.skillsLang.join(', ') : (data.skillsLang || '');
+        state.languages = Array.isArray(data.languages) ? JSON.parse(JSON.stringify(data.languages)) : [];
+        state.certifications = Array.isArray(data.certifications) ? data.certifications.map(c => '\u2022 ' + c).join('\n') : (data.certifications || '');
+        state.projects = Array.isArray(data.projects) ? data.projects.map(p => '\u2022 ' + p).join('\n') : (data.projects || '');
+        state.hobbies = Array.isArray(data.hobbies) ? data.hobbies.join(', ') : (data.hobbies || '');
+        syncInputsFromState();
+        renderDocumentPreview();
+      }
+
+      function selectTemplate(tplKey) {
+        state.template = tplKey;
+        document.querySelectorAll('.tpl-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tpl') === tplKey));
+        renderDocumentPreview();
+      }
+
+      function setLanguage(langCode, skipDemoReload) {
+        if (!I18N[langCode]) return;
+        state.lang = langCode;
+        document.documentElement.lang = langCode;
+        document.documentElement.dir = (langCode === 'ar') ? 'rtl' : 'ltr';
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang') === langCode));
+
+        const dict = I18N[langCode];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const k = el.getAttribute('data-i18n-placeholder');
+          if (dict[k]) el.placeholder = dict[k];
+        });
+
+        if (state.isUsingDemoData && !skipDemoReload) {
+          applyStructuredCVData(DEMO_DATA[langCode] || DEMO_DATA.en, true);
+        } else {
+          renderExperienceEditors();
+          renderEducationEditors();
+          renderLanguageEditors();
+          renderDocumentPreview();
+        }
+        onLanguageHooks.forEach(fn => { try { fn(langCode); } catch (e) {} });
+      }
+
+      /* --- 7. PUBLIC MODULAR API FOR FUTURE JSON PATCHES --- */
+      window.ProCV = {
+        state: state,
+        I18N: I18N,
+        DEMO_DATA: DEMO_DATA,
+        templates: templateRegistry,
+        docRenderers: docRendererRegistry,
+        onLanguage: function (fn) { onLanguageHooks.push(fn); },
+        render: renderDocumentPreview,
+        syncMultiPageHeight: syncMultiPageHeight,
+        setLanguage: setLanguage,
+        selectTemplate: selectTemplate,
+        applyData: applyStructuredCVData,
+        syncInputs: syncInputsFromState,
+        applyTheme: applyThemeVariables,
+        showToast: showToast,
+        openModal: openModal,
+        closeModal: closeModal,
+        saveSnapshot: saveSnapshot,
+        helpers: {
+          escapeHtml, normalizeDigits, buildContactHtml, buildPhotoHtml,
+          buildSummarySection, buildExperienceSection, buildEducationSection,
+          buildSkillsSection, buildLanguagesSection, buildOptionalSections
+        }
+      };
+
+      /* P001_TEMPLATES_DEF */
+      function initP001Templates() {
+        var P = window.ProCV;
+        if (!P) return;
+        var S = P.state;
+        var H = P.helpers;
+
+        Object.assign(P.I18N.en, { lblTemplate: 'Select Template (Visual Preview)', tplMinimal: 'Corporate', tplCreative: 'Creative', tplExecutive: 'Executive', tplSwiss: 'Swiss' });
+        Object.assign(P.I18N.de, { lblTemplate: 'Design-Vorlage w\u00e4hlen (Vorschau)', tplMinimal: 'Klassisch', tplCreative: 'Kreativ', tplExecutive: 'Executive', tplSwiss: 'Swiss' });
+        Object.assign(P.I18N.ar, { lblTemplate: '\u0627\u062e\u062a\u0631 \u0627\u0644\u0642\u0627\u0644\u0628 (\u0645\u0639 \u0646\u0645\u0648\u0630\u062c \u0645\u0635\u063a\u0631)', tplMinimal: '\u0643\u0644\u0627\u0633\u064a\u0643\u064a', tplCreative: '\u0625\u0628\u062f\u0627\u0639\u064a', tplExecutive: '\u062a\u0646\u0641\u064a\u0630\u064a', tplSwiss: '\u0634\u0628\u0643\u064a' });
+
+        P.templates.minimal = function (d) {
+          return '<div>' +
+            '<div class="cv-header-minimal"><div><div class="cv-name">' + H.escapeHtml(S.fullName) + '</div><div class="cv-role">' + H.escapeHtml(S.jobTitle) + '</div>' + H.buildContactHtml() + '</div>' + H.buildPhotoHtml() + '</div>' +
+            H.buildSummarySection(d) + H.buildExperienceSection(d) + H.buildEducationSection(d) +
+            '<div class="minimal-two-col"><div>' + H.buildSkillsSection(d) + '</div><div>' + H.buildLanguagesSection(d) + '</div></div>' +
+            H.buildOptionalSections(d) + '</div>';
+        };
+
+        P.templates.creative = function (d) {
+          return '<div class="creative-banner">' + H.buildPhotoHtml() + '<div><div class="cv-name">' + H.escapeHtml(S.fullName) + '</div><div class="cv-role">' + H.escapeHtml(S.jobTitle) + '</div>' + H.buildContactHtml() + '</div></div>' +
+            '<div class="creative-grid">' +
+              '<div>' + H.buildSummarySection(d) + H.buildExperienceSection(d) + H.buildOptionalSections(d) + '</div>' +
+              '<div>' + H.buildSkillsSection(d) + H.buildLanguagesSection(d) + H.buildEducationSection(d) + '</div>' +
+            '</div>';
+        };
+
+        P.templates.executive = function (d) {
+          return '<div>' +
+            '<div class="exec-header">' + H.buildPhotoHtml() + '<div class="cv-name">' + H.escapeHtml(S.fullName) + '</div><div class="cv-role">' + H.escapeHtml(S.jobTitle) + '</div>' + H.buildContactHtml() + '</div>' +
+            H.buildSummarySection(d) + H.buildExperienceSection(d) +
+            '<div class="exec-two-col"><div>' + H.buildEducationSection(d) + H.buildLanguagesSection(d) + '</div><div>' + H.buildSkillsSection(d) + '</div></div>' +
+            H.buildOptionalSections(d) + '</div>';
+        };
+
+        P.templates.swiss = function (d) {
+          return '<div class="swiss-header"><div><div class="cv-name">' + H.escapeHtml(S.fullName) + '</div><div class="cv-role">' + H.escapeHtml(S.jobTitle) + '</div>' + H.buildContactHtml() + '</div>' + H.buildPhotoHtml() + '</div>' +
+            '<div class="swiss-body">' +
+              '<div class="swiss-side">' + H.buildSkillsSection(d) + H.buildLanguagesSection(d) + H.buildEducationSection(d) + '</div>' +
+              '<div class="swiss-main">' + H.buildSummarySection(d) + H.buildExperienceSection(d) + H.buildOptionalSections(d) + '</div>' +
+            '</div>';
+        };
+
+        var pills = document.getElementById('templatePills');
+        if (pills) {
+          pills.innerHTML =
+            '<button type="button" class="tpl-btn" data-tpl="modern"><div class="tpl-thumb t-modern"><span class="b-side"></span><span class="b-l1"></span><span class="b-l2"></span></div><span data-i18n="tplModern">Modern</span></button>' +
+            '<button type="button" class="tpl-btn" data-tpl="minimal"><div class="tpl-thumb t-minimal"><div class="b-head"></div><div class="b-body"></div></div><span data-i18n="tplMinimal">Corporate</span></button>' +
+            '<button type="button" class="tpl-btn" data-tpl="creative"><div class="tpl-thumb t-creative"><div class="b-top"></div><div class="b-c1"></div><div class="b-c2"></div></div><span data-i18n="tplCreative">Creative</span></button>' +
+            '<button type="button" class="tpl-btn" data-tpl="executive"><div class="tpl-thumb t-executive"><div class="b-dot"></div><div class="b-rule"></div><div class="b-cols"><span></span><span></span></div></div><span data-i18n="tplExecutive">Executive</span></button>' +
+            '<button type="button" class="tpl-btn" data-tpl="swiss"><div class="tpl-thumb t-swiss"><div class="b-sh"></div><div class="b-sg"><span class="s1"></span><span class="s2"></span></div></div><span data-i18n="tplSwiss">Swiss</span></button>';
+          pills.querySelectorAll('.tpl-btn').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-tpl') === S.template);
+          });
+        }
+
+        var colorWrap = document.getElementById('colorControlsWrap');
+        if (colorWrap && !colorWrap.querySelector('.color-swatch')) {
+          ['#1e40af', '#0f766e', '#334155', '#7e22ce', '#b91c1c'].forEach(function (hex) {
+            var sw = document.createElement('button');
+            sw.type = 'button';
+            sw.className = 'color-swatch';
+            sw.style.background = hex;
+            sw.title = hex;
+            sw.addEventListener('click', function () {
+              S.primaryColor = hex;
+              var pk = document.getElementById('accentColorPicker');
+              if (pk) pk.value = hex;
+              P.applyTheme();
+              P.saveSnapshot('Color Theme');
+            });
+            colorWrap.appendChild(sw);
+          });
+        }
+
+        P.setLanguage(S.lang, true);
+      }
+      /* P002_HDPDF_DEF */
+      function initP002HdPdf() {
+        var P = window.ProCV;
+        if (!P) return;
+        var S = P.state;
+
+        Object.assign(P.I18N.en, {
+          btnExportPdf: 'Export PDF',
+          exportingPdf: 'Generating PDF...',
+          pdfDone: 'High-Res A4 PDF exported!',
+          pdfFallback: 'Opening print dialog...'
+        });
+        Object.assign(P.I18N.de, {
+          btnExportPdf: 'PDF Export',
+          exportingPdf: 'PDF wird erstellt...',
+          pdfDone: 'HD A4 PDF erfolgreich exportiert!',
+          pdfFallback: 'Druckdialog wird ge\u00f6ffnet...'
+        });
+        Object.assign(P.I18N.ar, {
+          btnExportPdf: '\u062a\u0635\u062f\u064a\u0631 PDF',
+          exportingPdf: '\u062c\u0627\u0631\u064a \u062a\u062c\u0647\u064a\u0632 PDF...',
+          pdfDone: '\u062a\u0645 \u062a\u0635\u062f\u064a\u0631 \u0645\u0644\u0641 PDF \u0628\u062f\u0642\u0629 \u0639\u0627\u0644\u064a\u0629!',
+          pdfFallback: '\u0641\u062a\u062d \u0646\u0627\u0641\u0630\u0629 \u0627\u0644\u0637\u0628\u0627\u0639\u0629...'
+        });
+
+        function ensureHtml2PdfLib() {
+          return new Promise(function (resolve, reject) {
+            if (typeof window.html2pdf !== 'undefined') { resolve(window.html2pdf); return; }
+            var existing = document.getElementById('a2gHtml2PdfCdn');
+            if (existing) {
+              var wait = setInterval(function () {
+                if (typeof window.html2pdf !== 'undefined') { clearInterval(wait); resolve(window.html2pdf); }
+              }, 150);
+              setTimeout(function () { clearInterval(wait); reject(new Error('CDN timeout')); }, 8000);
+              return;
+            }
+            var sc = document.createElement('script');
+            sc.id = 'a2gHtml2PdfCdn';
+            sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+            sc.onload = function () {
+              if (typeof window.html2pdf !== 'undefined') resolve(window.html2pdf);
+              else reject(new Error('html2pdf missing'));
+            };
+            sc.onerror = function () { reject(new Error('Offline or CDN blocked')); };
+            document.head.appendChild(sc);
+          });
+        }
+
+        async function exportDocumentToPdf() {
+          var sourcePaper = document.getElementById('cvPaper');
+          var btn = document.getElementById('exportPdfBtn');
+          var lbl = btn ? btn.querySelector('[data-i18n="btnExportPdf"]') : null;
+          var dict = P.I18N[S.lang] || P.I18N.en;
+          var cleanName = (S.fullName || 'Document').trim().replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_\u0600-\u06FF-]/g, '');
+          var suffix = (S.docMode === 'bewerbung') ? 'Bewerbung' : 'CV';
+          var cloneStage = null;
+
+          try {
+            if (btn) btn.disabled = true;
+            if (lbl) lbl.textContent = dict.exportingPdf;
+
+            var h2p = await ensureHtml2PdfLib();
+            if (document.fonts && document.fonts.ready) { await document.fonts.ready; }
+
+            P.syncMultiPageHeight();
+            var exactHeight = parseInt(sourcePaper.style.minHeight, 10) || 1123;
+
+            cloneStage = document.createElement('div');
+            cloneStage.style.cssText = 'position:fixed;top:0;left:0;width:794px;z-index:-9999;background:#ffffff;pointer-events:none;';
+            cloneStage.dir = 'ltr';
+
+            var clonedPaper = sourcePaper.cloneNode(true);
+            clonedPaper.classList.remove('multi-page');
+            clonedPaper.style.boxShadow = 'none';
+            clonedPaper.style.margin = '0';
+            clonedPaper.style.width = '794px';
+            clonedPaper.style.minHeight = exactHeight + 'px';
+            clonedPaper.dir = (S.lang === 'ar') ? 'rtl' : 'ltr';
+
+            cloneStage.appendChild(clonedPaper);
+            document.body.appendChild(cloneStage);
+
+            await h2p().set({
+              margin: 0,
+              filename: (cleanName || 'ProCV') + '_' + suffix + '_' + S.lang.toUpperCase() + '.pdf',
+              image: { type: 'jpeg', quality: 1.0 },
+              html2canvas: {
+                scale: 3,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: '#ffffff',
+                width: 794,
+                windowWidth: 794,
+                x: 0,
+                y: 0,
+                scrollX: 0,
+                scrollY: 0
+              },
+              jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
+              pagebreak: { mode: ['css', 'legacy'] }
+            }).from(clonedPaper).save();
+
+            P.showToast(dict.pdfDone, 'success');
+          } catch (err) {
+            P.showToast(dict.pdfFallback, 'error');
+            window.print();
+          } finally {
+            if (cloneStage && cloneStage.parentNode) cloneStage.parentNode.removeChild(cloneStage);
+            if (btn) btn.disabled = false;
+            if (lbl) lbl.textContent = dict.btnExportPdf;
+          }
+        }
+
+        P.exportPdf = exportDocumentToPdf;
+
+        var actionsBar = document.getElementById('topbarActions');
+        if (actionsBar && !document.getElementById('exportPdfBtn')) {
+          var pdfBtn = document.createElement('button');
+          pdfBtn.type = 'button';
+          pdfBtn.id = 'exportPdfBtn';
+          pdfBtn.className = 'btn btn-pdf';
+          pdfBtn.innerHTML = '<span>&#128229;</span> <span data-i18n="btnExportPdf">Export PDF</span>';
+          pdfBtn.addEventListener('click', exportDocumentToPdf);
+          actionsBar.appendChild(pdfBtn);
+        }
+
+        // Preload library silently in background
+        ensureHtml2PdfLib().catch(function () {});
+        P.setLanguage(S.lang, true);
+      }
+      /* @ANCHOR:JS_FEATURES */
+
+      /* --- 8. CENTRALIZED IDEMPOTENT BOOTLOADER --- */
+      function bootApp() {
+        if (window.__A2G_PROCV_BOOTED__) return;
+        window.__A2G_PROCV_BOOTED__ = true;
+
+        document.querySelectorAll('.accordion-header').forEach(h => {
+          h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+        });
+
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.addEventListener('click', () => setLanguage(b.getAttribute('data-lang')));
+        });
+
+        document.getElementById('templatePills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.tpl-btn');
+          if (btn) { selectTemplate(btn.getAttribute('data-tpl')); saveSnapshot('Change Template'); }
+        });
+
+        document.getElementById('accentColorPicker').addEventListener('input', (e) => {
+          state.primaryColor = e.target.value; applyThemeVariables();
+        });
+        document.getElementById('fontSelector').addEventListener('change', (e) => {
+          state.fontFamily = e.target.value; applyThemeVariables();
+        });
+
+        document.querySelectorAll('[data-field]').forEach(inp => {
+          inp.addEventListener('input', (e) => {
+            state.isUsingDemoData = false;
+            state[e.target.getAttribute('data-field')] = e.target.value;
+            renderDocumentPreview();
+            scheduleAutoSnapshot('Edit Text');
+          });
+        });
+
+        document.getElementById('inpPhoto').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = (ev) => { state.photoDataUrl = ev.target.result; renderDocumentPreview(); saveSnapshot('Upload Photo'); };
+          r.readAsDataURL(f);
+        });
+        document.getElementById('clearPhotoBtn').addEventListener('click', () => {
+          state.photoDataUrl = ''; document.getElementById('inpPhoto').value = ''; renderDocumentPreview(); saveSnapshot('Remove Photo');
+        });
+
+        document.getElementById('addExpBtn').addEventListener('click', () => {
+          state.isUsingDemoData = false;
+          state.experiences.push({ role: '', company: '', period: '', details: '' });
+          renderExperienceEditors(); renderDocumentPreview(); saveSnapshot('Add Experience');
+        });
+        document.getElementById('addEduBtn').addEventListener('click', () => {
+          state.isUsingDemoData = false;
+          state.educations.push({ degree: '', school: '', period: '' });
+          renderEducationEditors(); renderDocumentPreview(); saveSnapshot('Add Education');
+        });
+        document.getElementById('addLangBtn').addEventListener('click', () => {
+          state.isUsingDemoData = false;
+          state.languages.push({ name: '', level: I18N[state.lang].profLevels[1] });
+          renderLanguageEditors(); renderDocumentPreview(); saveSnapshot('Add Language');
+        });
+
+        ['Certs', 'Projects', 'Hobbies'].forEach(sec => {
+          document.getElementById('tog' + sec).addEventListener('change', (e) => {
+            state['show' + sec] = e.target.checked;
+            document.getElementById(sec.toLowerCase() + 'EditorWrap').style.display = e.target.checked ? 'block' : 'none';
+            renderDocumentPreview();
+          });
+        });
+
+        document.getElementById('fillDemoBtn').addEventListener('click', () => {
+          applyStructuredCVData(DEMO_DATA[state.lang] || DEMO_DATA.en, true);
+          saveSnapshot('Load Demo');
+        });
+        document.getElementById('browserPrintBtn').addEventListener('click', () => window.print());
+
+        // History & Copyright Modals + Physical Back Button Support
+        document.getElementById('openHistoryBtn').addEventListener('click', () => { renderHistoryList(); openModal('historyModal'); });
+        document.getElementById('openCopyrightModalBtn').addEventListener('click', () => openModal('copyrightModal'));
+        document.getElementById('btnManualSave').addEventListener('click', async () => {
+          const inp = document.getElementById('inpManualSaveName');
+          await saveSnapshot(inp.value.trim() || 'Manual Savepoint');
+          inp.value = '';
+          renderHistoryList();
+          showToast('Checkpoint saved', 'success');
+        });
+        document.getElementById('btnUndoStep').addEventListener('click', undoOneStep);
+
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+        });
+        window.addEventListener('popstate', () => {
+          document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        });
+
+        applyThemeVariables();
+        setLanguage('en');
+        saveSnapshot('Initial Boot v1.0.0');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootApp);
+      } else {
+        bootApp();
+      }
+      /* P001_TEMPLATES_BOOT */
+      (function () {
+        function runP001() {
+          if (window.__p001TemplatesBooted) return;
+          window.__p001TemplatesBooted = true;
+          if (typeof initP001Templates === 'function') initP001Templates();
+        }
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', runP001); }
+        else { runP001(); }
+      })();
+      /* P002_HDPDF_BOOT */
+      (function () {
+        function runP002() {
+          if (window.__p002HdPdfBooted) return;
+          window.__p002HdPdfBooted = true;
+          if (typeof initP002HdPdf === 'function') initP002HdPdf();
+        }
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', runP002); }
+        else { runP002(); }
+      })();
+      /* @ANCHOR:JS_AFTER_BOOT */
+    })();
+  </script>
+</body>
+</html>
