@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Keysfinder | A2G Store</title>
-  <!-- A2G-META: {"appId":"keysfinder","appName":"Keysfinder","currentVersion":"1.0.0","appliedPatches":[]} -->
+  <!-- A2G-META: {"appId":"keysfinder","appName":"Keysfinder","currentVersion":"1.1.0","appliedPatches":["p001"]} -->
   <style>
     :root {
       --bg-main: #0b1320;
@@ -139,7 +139,8 @@
       margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.5;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .codes-box { display: flex; flex-direction: column; gap: 6px; }
+    .codes-box { display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; padding-inline-end: 4px; }
+    .codes-header { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
     .code-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: #070d17; border: 1px solid var(--border); border-radius: 9px;
@@ -278,7 +279,7 @@
 
       const APP_ID = "keysfinder";
       const STORAGE_PREFIX = APP_ID + "_";
-      const DATA_URL = "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/keysfinder/data/data.json";
+      const DATA_URL = "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/a2g-keysfinder/data/data.json";
 
       // قراءة A2G-META ومزامنة الإصدار تلقائياً
       function parseA2GMeta() {
@@ -339,6 +340,7 @@
           catGuide: "مصادر وطرق",
           didYouMean: "هل تقصد:",
           copy: "نسخ",
+          copyAll: "نسخ الكل",
           copied: "تم نسخ الكود بنجاح",
           copyFail: "تعذر النسخ التلقائي",
           openSource: "فتح المصدر ↗",
@@ -370,6 +372,7 @@
           catGuide: "Guides & Sources",
           didYouMean: "Did you mean:",
           copy: "Copy",
+          copyAll: "Copy All",
           copied: "Code copied to clipboard",
           copyFail: "Automatic copy failed",
           openSource: "Open Source ↗",
@@ -401,6 +404,7 @@
           catGuide: "Anleitungen",
           didYouMean: "Meintest du:",
           copy: "Kopieren",
+          copyAll: "Alle kopieren",
           copied: "Code in die Zwischenablage kopiert",
           copyFail: "Kopieren fehlgeschlagen",
           openSource: "Quelle öffnen ↗",
@@ -653,9 +657,23 @@
 
         const codes = Array.isArray(item.extractedCodes) ? item.extractedCodes : [];
         if (codes.length) {
+          const cHead = document.createElement("div");
+          cHead.className = "codes-header";
+          const cCnt = document.createElement("span");
+          cCnt.textContent = "🔑 " + codes.length;
+          cHead.appendChild(cCnt);
+          if (codes.length > 1) {
+            const allBtn = document.createElement("button");
+            allBtn.type = "button";
+            allBtn.className = "copy-btn";
+            allBtn.textContent = t("copyAll");
+            allBtn.onclick = () => copyText(codes.join("\n"));
+            cHead.appendChild(allBtn);
+          }
+          card.appendChild(cHead);
           const box = document.createElement("div");
           box.className = "codes-box";
-          codes.slice(0, 4).forEach(code => {
+          codes.forEach(code => {
             const row = document.createElement("div");
             row.className = "code-row";
             const span = document.createElement("span");
@@ -743,7 +761,7 @@
             }
           }
         }
-        return out.slice(0, 6);
+        return out.slice(0, 60);
       }
 
       async function runLiveSearch() {
@@ -763,24 +781,32 @@
           const r = await fetch(ghUrl, { headers: { Accept: "application/vnd.github+json" } });
           if (r.ok) {
             const d = await r.json();
-            (d.items || []).forEach(repo => {
+            const repos = (d.items || []).slice(0, 6);
+            await Promise.all(repos.map(async repo => {
               const title = repo.full_name || repo.name || "";
               const desc = repo.description || "";
-              const codes = extractCodesJS(title + "\n" + desc);
+              const br = repo.default_branch || "main";
+              let readme = "";
+              try {
+                const rr = await fetch(`https://raw.githubusercontent.com/${title}/${br}/README.md`);
+                if (rr.ok) readme = (await rr.text()).slice(0, 40000);
+              } catch (_) {}
+              const codes = extractCodesJS(title + "\n" + desc + "\n" + readme);
+              if (!codes.length && !/script|kms|mas|powershell/i.test(title + desc)) return;
               liveItems.push({
                 id: "live_gh_" + repo.id,
                 program: searchTerm,
                 aliases: [raw],
-                category: codes.length ? "key" : (/script|kms|mas|powershell/i.test(title + desc) ? "script" : "guide"),
+                category: codes.length ? "key" : "script",
                 title,
                 extractedCodes: codes,
                 snippet: desc || title,
-                source: "GitHub (Live)",
+                source: "GitHub (Live README)",
                 url: repo.html_url,
                 stars: repo.stargazers_count || 0,
                 checkedAt: now
               });
-            });
+            }));
           }
         } catch (_) {}
 
@@ -816,9 +842,14 @@
         saveCleanString("lang", state.lang);
         applyLanguage();
       });
+      let autoSearchTimer = null;
       document.getElementById("searchInput").addEventListener("input", e => {
         state.query = e.target.value;
         filterItems();
+        clearTimeout(autoSearchTimer);
+        if (state.query.trim().length >= 3 && state.filtered.length === 0) {
+          autoSearchTimer = setTimeout(() => runLiveSearch(), 900);
+        }
       });
       document.getElementById("searchInput").addEventListener("keydown", e => {
         if (e.key === "Enter") runLiveSearch();
