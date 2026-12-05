@@ -1,0 +1,3784 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="crystal">
+<head>
+  <!-- A2G-META: {"appId":"a2g-skill-hub-v1-0-2","appName":"A2G Skill Hub & Extractor v1.0.2","currentVersion":"1.0.0","appliedPatches":[]} -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<!-- A2G:ANCHOR:META_VERSION:START -->
+<meta name="a2g-app" content="a2g-skill-hub">
+<meta name="a2g-version" content="1.0.2">
+<title>A2G Skill Hub & Extractor v1.0.2</title>
+<!-- A2G:ANCHOR:META_VERSION:END -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   A2G SKILL HUB v1.0.0 - HIGH PERFORMANCE ZERO-LAG ENGINE
+   ========================================================= */
+/* A2G:ANCHOR:CSS_THEMES:START */
+:root, [data-theme="crystal"] {
+  --bg: #070b14;
+  --bg-grad: radial-gradient(circle at 12% 10%, rgba(56,189,248,0.16), transparent 42%), radial-gradient(circle at 88% 15%, rgba(129,140,248,0.15), transparent 40%), #070b14;
+  --surface: #0f172a;
+  --surface-2: #162036;
+  --surface-hover: #1e293b;
+  --border: rgba(148,163,184,0.18);
+  --border-strong: rgba(56,189,248,0.45);
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #38bdf8;
+  --primary-2: #818cf8;
+  --primary-text: #04111d;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+  --radius: 16px;
+}
+[data-theme="neon"] {
+  --bg: #05020d;
+  --bg-grad: radial-gradient(circle at 15% 10%, rgba(0,245,212,0.16), transparent 40%), radial-gradient(circle at 85% 20%, rgba(247,37,133,0.16), transparent 42%), #05020d;
+  --surface: #100820;
+  --surface-2: #190e30;
+  --surface-hover: #241442;
+  --border: rgba(0,245,212,0.25);
+  --border-strong: rgba(247,37,133,0.6);
+  --text: #f8f5ff;
+  --text-muted: #a799c9;
+  --primary: #00f5d4;
+  --primary-2: #f72585;
+  --primary-text: #090314;
+  --success: #00f59b;
+  --warning: #fee440;
+  --danger: #ff3b6b;
+  --shadow: 0 0 24px rgba(0,245,212,0.14);
+  --radius: 14px;
+}
+[data-theme="arabic"] {
+  --bg: #0c0a08;
+  --bg-grad: radial-gradient(circle at 20% 0%, rgba(212,175,55,0.18), transparent 45%), radial-gradient(circle at 85% 10%, rgba(16,120,90,0.18), transparent 40%), #0c0a08;
+  --surface: #17130f;
+  --surface-2: #211b14;
+  --surface-hover: #2c241b;
+  --border: rgba(212,175,55,0.26);
+  --border-strong: rgba(212,175,55,0.65);
+  --text: #fdf8ec;
+  --text-muted: #c2b394;
+  --primary: #d4af37;
+  --primary-2: #10b981;
+  --primary-text: #140f08;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --shadow: 0 12px 28px rgba(0,0,0,0.45);
+  --radius: 16px;
+}
+[data-theme="emerald"] {
+  --bg: #04120e;
+  --bg-grad: radial-gradient(circle at 15% 10%, rgba(16,185,129,0.18), transparent 45%), #04120e;
+  --surface: #0a1f19;
+  --surface-2: #112d25;
+  --surface-hover: #173d32;
+  --border: rgba(52,211,153,0.22);
+  --border-strong: rgba(52,211,153,0.55);
+  --text: #ecfdf5;
+  --text-muted: #86b8a6;
+  --primary: #34d399;
+  --primary-2: #38bdf8;
+  --primary-text: #032016;
+  --success: #22c55e;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --shadow: 0 10px 26px rgba(0,0,0,0.4);
+  --radius: 16px;
+}
+[data-theme="midnight"] {
+  --bg: #09090b;
+  --bg-grad: linear-gradient(180deg, #111115 0%, #09090b 100%);
+  --surface: #141418;
+  --surface-2: #1c1c22;
+  --surface-hover: #272730;
+  --border: rgba(255,255,255,0.12);
+  --border-strong: rgba(255,255,255,0.35);
+  --text: #fafafa;
+  --text-muted: #a1a1aa;
+  --primary: #e4e4e7;
+  --primary-2: #60a5fa;
+  --primary-text: #09090b;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --shadow: 0 8px 24px rgba(0,0,0,0.45);
+  --radius: 12px;
+}
+[data-theme="daylight"] {
+  --bg: #f1f5f9;
+  --bg-grad: radial-gradient(circle at 10% 0%, rgba(14,165,233,0.12), transparent 40%), #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-hover: #e2e8f0;
+  --border: rgba(15,23,42,0.12);
+  --border-strong: rgba(2,132,199,0.5);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --primary: #0284c7;
+  --primary-2: #6366f1;
+  --primary-text: #ffffff;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --shadow: 0 8px 24px rgba(15,23,42,0.08);
+  --radius: 16px;
+}
+/* A2G:ANCHOR:CSS_THEMES:END */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-grad);
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.55;
+  overflow-x: hidden;
+  padding-bottom: 64px;
+}
+html[dir="ltr"] body { font-family: 'Inter', 'Cairo', system-ui, sans-serif; }
+code, pre, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Header */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.topbar-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-logo {
+  width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: var(--primary-text);
+  display: grid; place-items: center; font-weight: 800; font-size: 16px;
+  letter-spacing: -0.5px;
+}
+.brand-text h1 { font-size: clamp(1rem, 2.2vw, 1.25rem); font-weight: 800; line-height: 1.2; }
+.brand-sub { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+}
+.badge.ok { border-color: rgba(16,185,129,0.45); color: var(--success); }
+.badge.warn { border-color: rgba(245,158,11,0.45); color: var(--warning); }
+.badge.accent { border-color: var(--border-strong); color: var(--primary); }
+
+.top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 9px 14px; border-radius: 11px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text);
+  font-family: inherit; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+  white-space: nowrap; user-select: none; min-height: 38px;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--border-strong); background: var(--surface-hover); }
+.btn:active:not(:disabled) { transform: translateY(0); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: var(--primary-text); border-color: transparent;
+}
+.btn-primary:hover:not(:disabled) { filter: brightness(1.07); background: linear-gradient(135deg, var(--primary), var(--primary-2)); }
+.btn-success { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.45); color: var(--success); }
+.btn-danger { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.45); color: var(--danger); }
+.btn-sm { padding: 6px 11px; font-size: 12px; min-height: 32px; border-radius: 9px; }
+
+/* Main Container */
+.container { max-width: 1280px; margin: 0 auto; padding: 18px 16px; display: flex; flex-direction: column; gap: 18px; }
+
+/* Navigation Pills */
+.nav-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 6px; border-radius: 14px;
+}
+.nav-tab {
+  flex: 1 1 140px; padding: 10px 14px; border-radius: 10px; border: none;
+  background: transparent; color: var(--text-muted);
+  font-family: inherit; font-size: 13.5px; font-weight: 700;
+  cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.nav-tab.active { background: var(--surface-2); color: var(--primary); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.tab-panel { display: none; flex-direction: column; gap: 16px; }
+.tab-panel.active { display: flex; }
+
+/* Cards */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px;
+  box-shadow: var(--shadow);
+  contain: layout style;
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.card-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+
+/* Stats Strip */
+.stats-grid {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 13px; padding: 13px 15px;
+}
+.stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+.stat-val { font-size: clamp(1.15rem, 2.5vw, 1.5rem); font-weight: 800; color: var(--primary); margin-top: 2px; }
+
+/* Input Groups */
+.field { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.field label { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+.input, .select, .textarea {
+  width: 100%; padding: 11px 13px; border-radius: 11px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-family: inherit; font-size: 13.5px; outline: none;
+  transition: border-color 0.15s ease;
+}
+.input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+.textarea { min-height: 110px; resize: vertical; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; direction: ltr; text-align: left; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.row-grow > * { flex: 1 1 220px; }
+
+/* Dropzone */
+.dropzone {
+  border: 2px dashed var(--border-strong); border-radius: 14px;
+  padding: 26px 18px; text-align: center;
+  background: var(--surface-2); cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.dropzone.dragover { background: var(--surface-hover); transform: scale(1.005); }
+.dropzone-icon { font-size: 32px; margin-bottom: 6px; }
+.dropzone-title { font-size: 15px; font-weight: 800; }
+.dropzone-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+
+/* Progress Bar (Non-blocking UI feedback) */
+.progress-wrap {
+  display: none; flex-direction: column; gap: 8px;
+  background: var(--surface-2); border: 1px solid var(--border-strong);
+  border-radius: 12px; padding: 13px 15px;
+}
+.progress-wrap.show { display: flex; }
+.progress-track { height: 10px; border-radius: 999px; background: var(--bg); overflow: hidden; }
+.progress-bar {
+  height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  transition: width 0.12s linear;
+}
+.progress-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); }
+
+/* Chips */
+.chip-bar { display: flex; gap: 7px; flex-wrap: wrap; }
+.chip {
+  padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+  cursor: pointer; transition: all 0.14s ease;
+}
+.chip.active { background: var(--primary); color: var(--primary-text); border-color: transparent; }
+
+/* Files Grid / List */
+.items-grid {
+  display: grid; gap: 10px;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+}
+@media (max-width: 760px) { .items-grid { grid-template-columns: 1fr !important; } }
+
+.file-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  contain: layout style paint;
+}
+.file-item.unchecked { opacity: 0.52; }
+.file-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+.file-info { min-width: 0; flex: 1; }
+.file-path { font-size: 12.5px; font-weight: 700; word-break: break-all; direction: ltr; text-align: left; }
+.file-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; font-size: 11px; color: var(--text-muted); }
+.tag {
+  padding: 1px 7px; border-radius: 6px; font-weight: 800; font-size: 10.5px;
+  background: rgba(56,189,248,0.14); color: var(--primary);
+}
+.tag.skill { background: rgba(16,185,129,0.16); color: var(--success); }
+.tag.droid { background: rgba(129,140,248,0.18); color: var(--primary-2); }
+.tag.ref { background: rgba(245,158,11,0.16); color: var(--warning); }
+.tag.code { background: rgba(148,163,184,0.18); color: var(--text-muted); }
+
+/* Export Parts Grid */
+.parts-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.part-card {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 13px; display: flex; flex-direction: column; gap: 9px;
+}
+.part-card.done { border-color: rgba(16,185,129,0.55); }
+
+/* Hub Cards */
+.hub-grid { display: grid; gap: 12px; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); }
+@media (max-width: 760px) { .hub-grid { grid-template-columns: 1fr !important; } }
+.hub-card {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 15px; display: flex; flex-direction: column; gap: 10px;
+}
+
+/* TOP-POSITIONED MODALS (A2G Standard) */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(2,6,23,0.78);
+  display: none; justify-content: center; align-items: flex-start;
+  padding: 20px 14px 40px; overflow-y: auto;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  width: 100%; max-width: 760px;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+  overflow: hidden; animation: modalIn 0.16s ease-out;
+}
+.modal.modal-sm { max-width: 420px; }
+@keyframes modalIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+.modal-head {
+  padding: 15px 18px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--surface-2);
+}
+.modal-body { padding: 18px; display: flex; flex-direction: column; gap: 16px; max-height: 78vh; overflow-y: auto; }
+.settings-tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.s-tab {
+  padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text-muted); font-family: inherit;
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.s-tab.active { background: var(--primary); color: var(--primary-text); border-color: transparent; }
+.s-pane { display: none; flex-direction: column; gap: 14px; }
+.s-pane.active { display: flex; }
+
+.switch-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border);
+}
+.switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
+
+/* Toast */
+.toast-box {
+  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+  z-index: 120; display: flex; flex-direction: column; gap: 8px;
+  width: min(92vw, 440px); pointer-events: none;
+}
+.toast {
+  padding: 11px 15px; border-radius: 12px; font-size: 13px; font-weight: 700;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow); text-align: center;
+}
+.toast.ok { border-color: var(--success); }
+.toast.err { border-color: var(--danger); }
+
+.footer-bar {
+  max-width: 1280px; margin: 22px auto 0; padding: 14px 16px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border);
+}
+/* A2G:ANCHOR:CSS_CUSTOM:START */
+/* Custom patch CSS goes here */
+/* === A2G Patch v1.0.1: Individual Skills, Hub Multi-Bundle & Size Meter === */
+.a2g-detected-bar {
+  display: none; flex-direction: column; gap: 10px;
+  padding: 13px 15px; border-radius: 13px;
+  background: var(--surface-2); border: 1px solid var(--border-strong);
+  margin-bottom: 14px;
+}
+.a2g-detected-bar.show { display: flex; }
+.a2g-skill-pills { display: flex; gap: 6px; flex-wrap: wrap; max-height: 112px; overflow-y: auto; padding-top: 2px; }
+.a2g-skill-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  cursor: pointer; transition: border-color 0.14s ease;
+}
+.a2g-skill-pill:hover { border-color: var(--primary); color: var(--primary); }
+.a2g-size-meter {
+  padding: 10px 13px; border-radius: 11px; font-size: 12.5px; font-weight: 700;
+  border: 1px solid var(--border); background: var(--surface-2);
+  margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.a2g-size-meter.safe { border-color: rgba(16,185,129,0.5); color: var(--success); }
+.a2g-size-meter.warn { border-color: rgba(245,158,11,0.55); color: var(--warning); }
+.a2g-size-meter.danger { border-color: rgba(239,68,68,0.55); color: var(--danger); }
+.a2g-hub-toolbar {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  padding: 11px 13px; border-radius: 12px; background: var(--surface-2);
+  border: 1px solid var(--border-strong); margin-bottom: 14px;
+}
+.hub-card.selected { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.hub-desc {
+  font-size: 12px; color: var(--text-muted); line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.hub-check { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+
+/* === A2G Patch v1.0.2: Mobile Zero-Overlap, Clear Export Cards, Archive Sections & Deep Link Crawler === */
+/* 1. Mobile Zero-Overlap & Clean Responsive Grid */
+@media (max-width: 640px) {
+  .topbar-inner { padding: 10px 12px; gap: 8px; }
+  .brand { flex: 1 1 100%; }
+  .top-actions { width: 100%; justify-content: space-between; }
+  .top-actions .select, .top-actions .btn { flex: 1 1 46%; min-width: 0; }
+  .container { padding: 12px 10px; gap: 14px; }
+  .card { padding: 14px 12px; border-radius: 14px; }
+  .card-head { flex-direction: column; align-items: stretch; gap: 10px; }
+  .card-head > .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; width: 100%; }
+  .card-head > .row > .btn { width: 100%; white-space: normal; text-align: center; line-height: 1.25; padding: 8px 8px; font-size: 12px; }
+  .nav-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 5px; }
+  .nav-tab { padding: 9px 6px; font-size: 12px; flex-direction: column; gap: 4px; text-align: center; line-height: 1.2; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .stat-box { padding: 10px 11px; }
+  .a2g-hub-toolbar { flex-direction: column; align-items: stretch; gap: 10px; padding: 11px; }
+  .a2g-hub-toolbar > .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; width: 100%; }
+  .a2g-hub-toolbar > .row > strong { grid-column: 1 / -1; }
+  .a2g-hub-toolbar .btn { width: 100%; white-space: normal; text-align: center; line-height: 1.25; font-size: 12px; padding: 8px 6px; }
+  .hub-card .row:last-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .hub-card .row:last-child .btn { width: 100%; white-space: normal; text-align: center; line-height: 1.25; font-size: 12px; }
+  .settings-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .s-tab { text-align: center; white-space: normal; line-height: 1.25; font-size: 12px; padding: 8px 6px; }
+  .modal-backdrop { padding: 10px 8px 28px; }
+  .modal-body { padding: 13px 12px; max-height: 82vh; }
+  .btn { white-space: normal; }
+}
+
+/* 2. Clear Visual Export Cards */
+.a2g-export-grid {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  margin-top: 6px;
+}
+.a2g-exp-option {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+}
+.a2g-exp-option.recommended { border-color: var(--border-strong); box-shadow: inset 0 0 0 1px rgba(56,189,248,0.2); }
+.a2g-exp-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+.a2g-exp-desc { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+.a2g-exp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.a2g-exp-actions .btn { flex: 1 1 120px; }
+
+/* 3. Deep Sub-Links Crawler Box */
+.a2g-crawler-card {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+.a2g-links-list {
+  display: grid; gap: 8px;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  max-height: 360px; overflow-y: auto; padding: 2px;
+}
+@media (max-width: 760px) { .a2g-links-list { grid-template-columns: 1fr !important; } }
+.a2g-link-row {
+  display: flex; align-items: flex-start; gap: 9px;
+  padding: 10px 11px; border-radius: 11px;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.a2g-link-row input[type="checkbox"] { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; cursor: pointer; }
+.a2g-link-meta { min-width: 0; flex: 1; }
+.a2g-link-title { font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.a2g-link-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+.a2g-link-url { font-size: 10.5px; color: var(--primary); margin-top: 3px; word-break: break-all; direction: ltr; text-align: left; }
+
+/* 4. Archive Section Card & Inner Skills Drawer in Hub */
+.a2g-inner-skills {
+  display: none; flex-direction: column; gap: 7px;
+  padding: 10px; border-radius: 11px;
+  background: var(--bg); border: 1px solid var(--border);
+  max-height: 300px; overflow-y: auto;
+}
+.a2g-inner-skills.open { display: flex; }
+.a2g-inner-skill-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 7px 9px; border-radius: 9px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 12px;
+}
+.a2g-inner-skill-info { min-width: 0; flex: 1 1 180px; }
+
+/* A2G:ANCHOR:CSS_CUSTOM:END */
+</style>
+</head>
+<body>
+
+<!-- A2G:ANCHOR:HTML_HEADER:START -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo">A2G</div>
+      <div class="brand-text">
+        <h1 data-i18n="appTitle">A2G Skill Hub & Extractor</h1>
+        <div class="brand-sub">
+          <span class="badge accent" id="versionBadge">v1.0.2</span>
+          <span class="badge" id="fbStatusBadge" data-i18n="fbOffline">وضع محلي (بدون Firebase)</span>
+        </div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <select class="select" id="quickLang" style="width:auto;padding:7px 10px;font-size:12.5px;" aria-label="Language">
+        <option value="ar">العربية</option>
+        <option value="de">Deutsch</option>
+        <option value="en">English</option>
+      </select>
+      <button class="btn" id="btnOpenSettings" type="button">
+        <span>🔒</span><span data-i18n="settingsBtn">الإعدادات</span>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- A2G:ANCHOR:HTML_HEADER:END -->
+
+<main class="container">
+  <!-- Real-time Stats -->
+  <section class="stats-grid">
+    <div class="stat-box">
+      <div class="stat-label" data-i18n="statExtracted">ملفات مستخرجة</div>
+      <div class="stat-val" id="statFiles">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label" data-i18n="statSelected">محددة للتصدير</div>
+      <div class="stat-val" id="statSelected">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label" data-i18n="statSize">حجم الحزمة</div>
+      <div class="stat-val" id="statSize">0 KB</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label" data-i18n="statHubCount">المهارات المحفوظة بالمجمع</div>
+      <div class="stat-val" id="statHub">0</div>
+    </div>
+  </section>
+
+  <!-- Main Navigation -->
+  <nav class="nav-tabs" role="tablist">
+    <button class="nav-tab active" data-tab="extractor" type="button">⚡ <span data-i18n="tabExtractor">استخراج مهارة جديدة</span></button>
+    <button class="nav-tab" data-tab="export" type="button">📦 <span data-i18n="tabExport">التصدير والتحميل</span></button>
+    <button class="nav-tab" data-tab="hub" type="button">🏛️ <span data-i18n="tabHub">مجمع السكيلات (Hub)</span></button>
+  </nav>
+
+  <!-- TAB 1: EXTRACTOR -->
+  <section class="tab-panel active" id="panel-extractor">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🔗 <span data-i18n="sourceTitle">جلب من رابط GitHub أو أمر Claude أو ملف ZIP</span></div>
+        <label class="badge" style="cursor:pointer;">
+          <input type="checkbox" id="chkMergeMode" style="accent-color:var(--primary);">
+          <span data-i18n="mergeMode">دمج مع الملفات الحالية</span>
+        </label>
+      </div>
+
+      <div class="row" style="margin-bottom:12px;">
+        <input class="input" id="repoInput" style="flex:1 1 300px;direction:ltr;text-align:left;" placeholder="https://github.com/owner/repo  OR  /plugin marketplace add owner/repo">
+        <button class="btn btn-primary" id="btnFetchGithub" type="button">⚡ <span data-i18n="fetchBtn">جلب الآن</span></button>
+      </div>
+
+      <div class="dropzone" id="dropzone" tabindex="0">
+        <div class="dropzone-icon">📂</div>
+        <div class="dropzone-title" data-i18n="dropTitle">اضغط لاختيار ملف ZIP أو عدة ملفات (.md / .txt) أو اسحبها هنا</div>
+        <div class="dropzone-sub" data-i18n="dropSub">يقرأ تلقائياً المجلدات المخفية (.claude و .factory) بدون تجميد المتصفح</div>
+        <div class="row" style="justify-content:center;margin-top:12px;">
+          <button class="btn btn-sm btn-primary" id="btnPickFiles" type="button">📄 <span data-i18n="pickZipBtn">اختيار ZIP / ملفات</span></button>
+          <button class="btn btn-sm" id="btnPickFolder" type="button">📁 <span data-i18n="pickFolderBtn">اختيار مجلد كامل</span></button>
+        </div>
+        <input type="file" id="fileInput" multiple accept=".zip,.md,.txt,.json,.js,.ts,.css,.html,.py,.yaml,.yml" hidden>
+        <input type="file" id="folderInput" webkitdirectory directory multiple hidden>
+      </div>
+
+      <!-- Non-blocking Progress -->
+      <div class="progress-wrap" id="progressWrap" style="margin-top:14px;">
+        <div class="progress-meta">
+          <strong id="progressStatus">...</strong>
+          <div class="row">
+            <span id="progressPct" class="mono">0%</span>
+            <button class="btn btn-sm btn-danger" id="btnCancelJob" type="button" data-i18n="cancelBtn">إلغاء</button>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="mono" id="progressFile" style="font-size:11px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left;"></div>
+      </div>
+    </div>
+
+    <!-- Extracted Files Browser -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">📑 <span data-i18n="filesListTitle">الملفات المستخرجة</span></div>
+        <div class="row">
+          <button class="btn btn-sm btn-success" id="btnSaveToHub" type="button" disabled>💾 <span data-i18n="saveHubBtn">حفظ في المجمع</span></button>
+          <button class="btn btn-sm" id="btnSelectAll" type="button" data-i18n="selectAll">تحديد الكل</button>
+          <button class="btn btn-sm" id="btnSelectNone" type="button" data-i18n="selectNone">إلغاء الكل</button>
+          <button class="btn btn-sm btn-danger" id="btnClearFiles" type="button" data-i18n="clearBtn">مسح</button>
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:12px;">
+        <input class="input" id="searchFiles" style="flex:1 1 220px;" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث باسم الملف...">
+        <div class="chip-bar" id="filterChips">
+          <button class="chip active" data-filter="all" type="button" data-i18n="fAll">الكل</button>
+          <button class="chip" data-filter="gemini" type="button" data-i18n="fGemini">الأمثل لـ Gemini</button>
+          <button class="chip" data-filter="skill" type="button">SKILL.md</button>
+          <button class="chip" data-filter="droid" type="button">Droids</button>
+          <button class="chip" data-filter="ref" type="button">References</button>
+          <button class="chip" data-filter="code" type="button">Code / Assets</button>
+        </div>
+      </div>
+
+      <div class="items-grid" id="filesGrid"></div>
+      <div id="emptyFiles" style="text-align:center;padding:28px 10px;color:var(--text-muted);font-size:13.5px;" data-i18n="emptyFiles">
+        لا توجد ملفات بعد. ارفع ملف ZIP أو الصق رابط GitHub بالأعلى للبدء.
+      </div>
+      <div class="row" id="loadMoreWrap" style="justify-content:center;margin-top:14px;display:none;">
+        <button class="btn" id="btnLoadMore" type="button" data-i18n="loadMore">عرض المزيد</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: EXPORT & DOWNLOAD -->
+  <section class="tab-panel" id="panel-export">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">📦 <span data-i18n="exportTitle">إعدادات التصدير والتحميل المضمون</span></div>
+        <span class="badge accent" id="exportSummaryBadge">0 files | 0 KB</span>
+      </div>
+
+      <div class="row row-grow" style="margin-bottom:14px;">
+        <div class="field">
+          <label data-i18n="bundleNameLabel">اسم الحزمة / المهارة</label>
+          <input class="input" id="bundleName" placeholder="my-gemini-skill" style="direction:ltr;text-align:left;">
+        </div>
+        <div class="field">
+          <label data-i18n="splitSizeLabel">حجم الجزء للتقسيم الآمن (KB)</label>
+          <select class="select" id="splitLimitKB">
+            <option value="220">220 KB (مثالي لـ Gemini بدون قص)</option>
+            <option value="400">400 KB (متوسط)</option>
+            <option value="800">800 KB (كبير)</option>
+            <option value="0" data-i18n="noSplit">بدون تقسيم (ملف واحد شامل)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="switch-row" style="margin-bottom:14px;">
+        <div>
+          <strong style="font-size:13px;" data-i18n="includePromptHeader">إضافة ترويسة أمر الحفظ التلقائي لـ Gemini</strong>
+          <div style="font-size:11.5px;color:var(--text-muted);" data-i18n="includePromptSub">تخبر Gemini فور رفع الملف بحفظ المحتوى كمهارة دائمة</div>
+        </div>
+        <input type="checkbox" id="chkGeminiHeader" checked>
+      </div>
+
+      <div class="row">
+        <button class="btn btn-primary" id="btnDownloadSingle" type="button" disabled>⬇️ <span data-i18n="dlSingleBtn">تحميل ملف .md واحد شامل</span></button>
+        <button class="btn btn-success" id="btnBuildParts" type="button" disabled>🧩 <span data-i18n="buildPartsBtn">تجهيز أجزاء بدون فقدان</span></button>
+        <button class="btn" id="btnCopyAll" type="button" disabled>📋 <span data-i18n="copyAllBtn">نسخ الحزمة</span></button>
+        <button class="btn" id="btnShareMobile" type="button" disabled>📤 <span data-i18n="shareBtn">مشاركة / حفظ بالهاتف</span></button>
+        <button class="btn" id="btnManualView" type="button" disabled>👁️ <span data-i18n="manualSaveBtn">فتح النص للنسخ اليدوي</span></button>
+      </div>
+    </div>
+
+    <div class="card" id="partsCard" style="display:none;">
+      <div class="card-head">
+        <div class="card-title">🧩 <span data-i18n="partsTitle">مدير الأجزاء (تضمن قراءة 100% في Gemini)</span></div>
+        <button class="btn btn-sm btn-primary" id="btnDownloadAllPartsZip" type="button">🗜️ <span data-i18n="dlPartsZip">تحميل كل الأجزاء كـ ZIP</span></button>
+      </div>
+      <div class="parts-grid" id="partsGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: COMMUNITY / LOCAL SKILL HUB -->
+  <section class="tab-panel" id="panel-hub">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🏛️ <span data-i18n="hubTitle">مجمع السكيلات (المحلي + السحابي مستقبلاً)</span></div>
+        <div class="row">
+          <button class="btn btn-sm btn-primary" id="btnSyncHub" type="button">🔄 <span data-i18n="syncNowBtn">مزامنة السحابة</span></button>
+          <button class="btn btn-sm" id="btnExportHubJson" type="button">📤 <span data-i18n="exportHubBtn">نسخ احتياطي JSON</span></button>
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:14px;">
+        <input class="input" id="searchHub" style="flex:1 1 240px;" data-i18n-placeholder="searchHubPlaceholder" placeholder="ابحث داخل مجمع السكيلات...">
+      </div>
+
+      <div class="hub-grid" id="hubGrid"></div>
+      <div id="emptyHub" style="text-align:center;padding:28px 10px;color:var(--text-muted);font-size:13.5px;" data-i18n="emptyHub">
+        المجمع فارغ حالياً. استخرج أي مهارة واضغط "حفظ في المجمع" لتخزينها ومزامنتها مع Firebase لاحقاً.
+      </div>
+    </div>
+  </section>
+
+  <!-- A2G:ANCHOR:HTML_MAIN_EXTRA:START -->
+  <!-- Future patched sections mount here -->
+  <!-- A2G:ANCHOR:HTML_MAIN_EXTRA:END -->
+</main>
+
+<footer class="footer-bar">
+  <div><strong>A2G Skill Hub</strong> • <span id="footerVersion">v1.0.2</span></div>
+  <div id="footerEngineInfo" data-i18n="footerTag">بنية أحادية الملف • أوفلاين IndexedDB • جاهز للباتش و Firebase</div>
+</footer>
+
+<!-- PIN LOCK MODAL (TOP-POSITIONED) -->
+<div class="modal-backdrop" id="pinModal">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <strong>🔒 <span data-i18n="pinTitle">قفل إعدادات الإدارة</span></strong>
+      <button class="btn btn-sm" data-close="pinModal" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label data-i18n="pinLabel">أدخل الرمز السري للوصول إلى الإعدادات (مثال: 1234)</label>
+        <input class="input mono" id="pinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="1234" style="text-align:center;font-size:20px;letter-spacing:6px;">
+      </div>
+      <div id="pinError" style="color:var(--danger);font-size:12.5px;font-weight:700;display:none;" data-i18n="pinWrong">الرمز السري غير صحيح.</div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-muted);cursor:pointer;">
+        <input type="checkbox" id="chkRememberPin" checked style="accent-color:var(--primary);">
+        <span data-i18n="rememberDevice">تذكّر الجلسة على هذا الجهاز</span>
+      </label>
+      <button class="btn btn-primary" id="btnUnlockPin" type="button" data-i18n="unlockBtn">فتح الإعدادات</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN SETTINGS MODAL (TOP-POSITIONED & GROUPED) -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <div class="modal-head">
+      <strong>⚙️ <span data-i18n="adminSettingsTitle">إعدادات الإدارة — A2G Control Center</span></strong>
+      <div class="row">
+        <button class="btn btn-sm btn-danger" id="btnLockAdmin" type="button">🔒 <span data-i18n="lockNow">قفل</span></button>
+        <button class="btn btn-sm" data-close="settingsModal" type="button">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="settings-tabs">
+        <button class="s-tab active" data-stab="appearance" type="button">🎨 <span data-i18n="sTabUi">المظهر والتخطيط</span></button>
+        <button class="s-tab" data-stab="patch" type="button">🧩 <span data-i18n="sTabPatch">الباتش والتحديث</span></button>
+        <button class="s-tab" data-stab="firebase" type="button">☁️ <span data-i18n="sTabCloud">Firebase والمجمع</span></button>
+        <button class="s-tab" data-stab="security" type="button">🛡️ <span data-i18n="sTabSec">الصلاحيات والنسخ</span></button>
+      </div>
+
+      <!-- Pane 1: Appearance -->
+      <div class="s-pane active" id="spane-appearance">
+        <div class="row row-grow">
+          <div class="field">
+            <label data-i18n="themeLabel">الثيم البصري (6 ثيمات خفيفة)</label>
+            <select class="select" id="setTheme">
+              <option value="crystal">Crystal Dark (كريستال)</option>
+              <option value="neon">Neon Cyber (نيون)</option>
+              <option value="arabic">Royal Arabic Gold (عربي ذهبي)</option>
+              <option value="emerald">Emerald Studio (زمردي)</option>
+              <option value="midnight">Midnight Pro (منتصف الليل)</option>
+              <option value="daylight">Soft Daylight (نهاري ناعم)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="colsLabel">عدد الأعمدة على الشاشات الكبيرة</label>
+            <select class="select" id="setCols">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+        </div>
+        <div class="switch-row">
+          <div>
+            <strong style="font-size:13px;" data-i18n="optSkipNested">تجاهل ملفات .zip المكررة داخل الأرشيف (يمنع التجميد)</strong>
+            <div style="font-size:11.5px;color:var(--text-muted);" data-i18n="optSkipNestedSub">موصى به: مستودعات Claude تضع نسخة zip لكل مهارة بجانب مجلدها</div>
+          </div>
+          <input type="checkbox" id="setSkipNestedZip" checked>
+        </div>
+        <div class="field">
+          <label data-i18n="ghTokenLabel">GitHub Token (اختياري لرفع حد الطلبات إلى 5000/ساعة)</label>
+          <input class="input mono" id="setGhToken" type="password" placeholder="ghp_...">
+        </div>
+      </div>
+
+      <!-- Pane 2: In-App Patcher -->
+      <div class="s-pane" id="spane-patch">
+        <div style="font-size:12.5px;color:var(--text-muted);" data-i18n="patchHelp">
+          الصق كود باتش A2G بصيغة JSON لتحديث الأداة مباشرة من الهاتف وتنزيل النسخة المحدّثة برقم إصدار جديد تلقائياً، بدون إعادة بناء الملف من الصفر.
+        </div>
+        <div class="field">
+          <label data-i18n="patchInputLabel">كود الباتش (A2G Atomic JSON Patch)</label>
+          <textarea class="textarea" id="inAppPatchInput" placeholder='{"version":"1.0.1","notes":"تحديث سريع","ops":[{"type":"append_anchor","anchor":"CSS_CUSTOM","content":"/* custom */"}]}'></textarea>
+        </div>
+        <div class="row">
+          <button class="btn btn-sm" id="btnValidatePatch" type="button">✅ <span data-i18n="validatePatchBtn">فحص الباتش</span></button>
+          <button class="btn btn-sm btn-primary" id="btnApplyInAppPatch" type="button">🚀 <span data-i18n="applyPatchBtn">تطبيق وتنزيل الإصدار الجديد</span></button>
+          <button class="btn btn-sm" id="btnInsertPatchTemplate" type="button">📋 <span data-i18n="samplePatchBtn">قالب جاهز</span></button>
+        </div>
+        <div id="patchReport" class="mono" style="font-size:12px;padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);display:none;white-space:pre-wrap;direction:ltr;text-align:left;"></div>
+        <div class="field">
+          <label data-i18n="patchHistoryLabel">سجل التحديثات ونقاط الاستعادة (Rollback)</label>
+          <div id="patchHistoryList" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </div>
+      </div>
+
+      <!-- Pane 3: Firebase Future Ready -->
+      <div class="s-pane" id="spane-firebase">
+        <div class="field">
+          <label data-i18n="fbUrlLabel">رابط Firebase Realtime Database (اتركه فارغاً حالياً وأضفه مستقبلاً)</label>
+          <input class="input mono" id="setFbUrl" placeholder="https://your-project-default-rtdb.europe-west1.firebasedatabase.app">
+        </div>
+        <div class="row row-grow">
+          <div class="field">
+            <label data-i18n="fbPathLabel">مسار المجمع في قاعدة البيانات</label>
+            <input class="input mono" id="setFbPath" value="a2g_skill_hub">
+          </div>
+          <div class="field">
+            <label data-i18n="fbAuthLabel">مفتاح سري / Auth Token (اختياري)</label>
+            <input class="input mono" id="setFbAuth" type="password" placeholder="Optional auth secret">
+          </div>
+        </div>
+        <div class="switch-row">
+          <div>
+            <strong style="font-size:13px;" data-i18n="fbAutoCollect">مجمع السكيلات الجماعي التلقائي (Community Collector)</strong>
+            <div style="font-size:11.5px;color:var(--text-muted);" data-i18n="fbAutoCollectSub">عند ربط Firebase، أي مهارة يستخرجها المستخدمون تُحفظ تلقائياً في المجمع السحابي للاستفادة منها</div>
+          </div>
+          <input type="checkbox" id="setFbAutoCollect" checked>
+        </div>
+        <div class="row">
+          <button class="btn btn-sm btn-primary" id="btnTestFirebase" type="button">🔌 <span data-i18n="testFbBtn">اختبار الاتصال وحفظ</span></button>
+          <button class="btn btn-sm" id="btnCopyFbRules" type="button">🛡️ <span data-i18n="copyFbRulesBtn">نسخ قواعد أمان Firebase</span></button>
+          <button class="btn btn-sm btn-success" id="btnDownloadCloudLoader" type="button">☁️ <span data-i18n="cloudLoaderBtn">توليد Cloud Shell Loader (~2KB)</span></button>
+        </div>
+        <pre id="fbRulesBox" class="mono" style="display:none;font-size:11.5px;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--border);overflow:auto;direction:ltr;text-align:left;"></pre>
+      </div>
+
+      <!-- Pane 4: Security & Backup -->
+      <div class="s-pane" id="spane-security">
+        <div class="switch-row">
+          <div>
+            <strong style="font-size:13px;" data-i18n="permPublicExport">السماح للزوار بتصدير ملفات السكيلات</strong>
+            <div style="font-size:11.5px;color:var(--text-muted);" data-i18n="permPublicExportSub">النسخ الاحتياطي وتصدير الكود المصدري محصور بالإدارة دائماً</div>
+          </div>
+          <input type="checkbox" id="setAllowPublicExport" checked>
+        </div>
+        <div class="row">
+          <button class="btn btn-sm btn-primary" id="btnExportSourceHtml" type="button">💾 <span data-i18n="exportSrcBtn">تصدير كود الأداة (نسخة احتياطية)</span></button>
+          <button class="btn btn-sm" id="btnImportHubJson" type="button">📥 <span data-i18n="importHubBtn">استيراد نسخة المجمع JSON</span></button>
+          <input type="file" id="hubImportInput" accept=".json" hidden>
+        </div>
+        <div class="field">
+          <label data-i18n="changePinLabel">تغيير رمز الإدارة السري (الافتراضي: 1994)</label>
+          <div class="row">
+            <input class="input mono" id="newPinInput" type="password" inputmode="numeric" placeholder="****" style="max-width:180px;">
+            <button class="btn btn-sm" id="btnChangePin" type="button" data-i18n="savePinBtn">تحديث الرمز</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- A2G:ANCHOR:HTML_SETTINGS_EXTRA:START -->
+      <!-- Extra settings panes from future patches -->
+      <!-- A2G:ANCHOR:HTML_SETTINGS_EXTRA:END -->
+    </div>
+  </div>
+</div>
+
+<!-- MANUAL COPY / FALLBACK VIEW MODAL -->
+<div class="modal-backdrop" id="manualModal">
+  <div class="modal">
+    <div class="modal-head">
+      <strong id="manualModalTitle">Preview / Manual Copy</strong>
+      <div class="row">
+        <button class="btn btn-sm btn-primary" id="btnManualCopy" type="button">📋 <span data-i18n="copyNow">نسخ</span></button>
+        <button class="btn btn-sm" data-close="manualModal" type="button">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <textarea class="textarea" id="manualTextarea" style="min-height:55vh;" readonly></textarea>
+    </div>
+  </div>
+</div>
+
+<div class="toast-box" id="toastBox"></div>
+
+<!-- JSZip with multi-CDN fallback loader -->
+<script>
+(function loadJSZip(){
+  const cdns = [
+    'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+    'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+    'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'
+  ];
+  let idx = 0;
+  function next() {
+    if (window.JSZip || idx >= cdns.length) return;
+    const s = document.createElement('script');
+    s.src = cdns[idx++];
+    s.async = true;
+    s.onerror = next;
+    document.head.appendChild(s);
+  }
+  next();
+})();
+</script>
+
+<script>
+'use strict';
+
+/* A2G:ANCHOR:JS_CONFIG:START */
+const A2G_CONFIG = {
+  appId: 'a2g-skill-hub',
+  version: '1.0.2',
+  defaultPin: '1994',
+  decoyHint: '1234',
+  pageSize: 30,
+  batchSize: 8,
+  defaultFbPath: 'a2g_skill_hub'
+};
+/* A2G:ANCHOR:JS_CONFIG:END */
+
+/* A2G:ANCHOR:JS_I18N:START */
+const I18N = {
+  ar: {
+    dir: 'rtl',
+    appTitle: 'مجمع ومستخرج سكيلات A2G',
+    fbOffline: 'وضع محلي (بدون Firebase)',
+    fbOnline: 'متصل بـ Firebase',
+    settingsBtn: 'الإعدادات',
+    statExtracted: 'ملفات مستخرجة',
+    statSelected: 'محددة للتصدير',
+    statSize: 'حجم الحزمة',
+    statHubCount: 'المهارات بالمجمع',
+    tabExtractor: 'استخراج مهارة',
+    tabExport: 'التصدير والتحميل',
+    tabHub: 'مجمع السكيلات (Hub)',
+    sourceTitle: 'جلب من رابط GitHub أو أمر Claude أو ملف ZIP',
+    mergeMode: 'دمج مع الملفات الحالية',
+    fetchBtn: 'جلب الآن',
+    dropTitle: 'اضغط لاختيار ملف ZIP أو ملفات (.md / .txt) أو اسحبها هنا',
+    dropSub: 'يقرأ تلقائياً المجلدات المخفية (.claude و .factory) بسلاسة وبدون تجميد',
+    pickZipBtn: 'اختيار ZIP / ملفات',
+    pickFolderBtn: 'اختيار مجلد كامل',
+    cancelBtn: 'إلغاء',
+    filesListTitle: 'الملفات المستخرجة',
+    saveHubBtn: 'حفظ في المجمع',
+    selectAll: 'تحديد الكل',
+    selectNone: 'إلغاء الكل',
+    clearBtn: 'مسح',
+    searchPlaceholder: 'ابحث باسم الملف...',
+    fAll: 'الكل',
+    fGemini: 'الأمثل لـ Gemini',
+    emptyFiles: 'لا توجد ملفات بعد. ارفع ملف ZIP أو الصق رابط GitHub بالأعلى للبدء.',
+    loadMore: 'عرض المزيد',
+    exportTitle: 'إعدادات التصدير والتحميل المضمون',
+    bundleNameLabel: 'اسم الحزمة / المهارة',
+    splitSizeLabel: 'حجم الجزء للتقسيم الآمن (KB)',
+    noSplit: 'بدون تقسيم (ملف واحد شامل)',
+    includePromptHeader: 'إضافة ترويسة أمر الحفظ التلقائي لـ Gemini',
+    includePromptSub: 'تخبر Gemini فور رفع الملف بحفظ المحتوى كمهارة دائمة',
+    dlSingleBtn: 'تحميل ملف .md واحد شامل',
+    buildPartsBtn: 'تجهيز أجزاء بدون فقدان',
+    copyAllBtn: 'نسخ الحزمة',
+    shareBtn: 'مشاركة / حفظ بالهاتف',
+    manualSaveBtn: 'فتح النص للنسخ اليدوي',
+    partsTitle: 'مدير الأجزاء (تضمن قراءة 100% في Gemini)',
+    dlPartsZip: 'تحميل كل الأجزاء كـ ZIP',
+    hubTitle: 'مجمع السكيلات (المحلي + السحابي مستقبلاً)',
+    syncNowBtn: 'مزامنة السحابة',
+    exportHubBtn: 'نسخ احتياطي JSON',
+    searchHubPlaceholder: 'ابحث داخل مجمع السكيلات...',
+    emptyHub: 'المجمع فارغ حالياً. استخرج أي مهارة واضغط "حفظ في المجمع" لتخزينها ومزامنتها لاحقاً.',
+    footerTag: 'بنية أحادية الملف • أوفلاين IndexedDB • جاهز للباتش و Firebase',
+    pinTitle: 'قفل إعدادات الإدارة',
+    pinLabel: 'أدخل الرمز السري للوصول إلى الإعدادات (مثال: 1234)',
+    pinWrong: 'الرمز السري غير صحيح.',
+    rememberDevice: 'تذكّر الجلسة على هذا الجهاز',
+    unlockBtn: 'فتح الإعدادات',
+    adminSettingsTitle: 'إعدادات الإدارة — مركز تحكم A2G',
+    lockNow: 'قفل',
+    sTabUi: 'المظهر والتخطيط',
+    sTabPatch: 'الباتش والتحديث',
+    sTabCloud: 'Firebase والمجمع',
+    sTabSec: 'الصلاحيات والنسخ',
+    themeLabel: 'الثيم البصري (6 ثيمات خفيفة)',
+    colsLabel: 'عدد الأعمدة على الشاشات الكبيرة',
+    optSkipNested: 'تجاهل ملفات .zip المكررة داخل الأرشيف (يمنع التجميد)',
+    optSkipNestedSub: 'موصى به: مستودعات Claude تضع نسخة zip لكل مهارة بجانب مجلدها',
+    ghTokenLabel: 'GitHub Token (اختياري لرفع حد الطلبات)',
+    patchHelp: 'الصق كود باتش A2G بصيغة JSON لتحديث الأداة مباشرة من الهاتف وتنزيل النسخة المحدّثة برقم إصدار جديد تلقائياً.',
+    patchInputLabel: 'كود الباتش (A2G Atomic JSON Patch)',
+    validatePatchBtn: 'فحص الباتش',
+    applyPatchBtn: 'تطبيق وتنزيل الإصدار الجديد',
+    samplePatchBtn: 'قالب جاهز',
+    patchHistoryLabel: 'سجل التحديثات ونقاط الاستعادة (Rollback)',
+    fbUrlLabel: 'رابط Firebase Realtime Database (أضفه الآن أو مستقبلاً)',
+    fbPathLabel: 'مسار المجمع في قاعدة البيانات',
+    fbAuthLabel: 'مفتاح سري / Auth Token (اختياري)',
+    fbAutoCollect: 'مجمع السكيلات الجماعي التلقائي',
+    fbAutoCollectSub: 'عند ربط Firebase، تُحفظ أي مهارة يستخرجها المستخدمون تلقائياً في المجمع السحابي',
+    testFbBtn: 'اختبار الاتصال وحفظ',
+    copyFbRulesBtn: 'نسخ قواعد أمان Firebase',
+    cloudLoaderBtn: 'توليد Cloud Shell Loader (~2KB)',
+    permPublicExport: 'السماح للزوار بتصدير ملفات السكيلات',
+    permPublicExportSub: 'النسخ الاحتياطي وتصدير الكود المصدري محصور بالإدارة دائماً',
+    exportSrcBtn: 'تصدير كود الأداة (نسخة احتياطية)',
+    importHubBtn: 'استيراد نسخة المجمع JSON',
+    changePinLabel: 'تغيير رمز الإدارة السري',
+    savePinBtn: 'تحديث الرمز',
+    copyNow: 'نسخ',
+    msgReadingZip: 'جاري قراءة الأرشيف بسلاسة...',
+    msgFetchingGh: 'جاري جلب شجرة المستودع من GitHub...',
+    msgDone: 'اكتمل الاستخراج بنجاح!',
+    msgSavedHub: 'تم الحفظ في مجمع السكيلات!',
+    msgCopied: 'تم النسخ إلى الحافظة بنجاح',
+    msgDownloadStarted: 'بدأ التحميل! إذا لم ينزل الملف استخدم زر النسخ أو المشاركة.',
+    msgNoFb: 'لم يتم ضبط رابط Firebase بعد. يمكنك إضافته من الإعدادات بأي وقت.'
+  },
+  de: {
+    dir: 'ltr',
+    appTitle: 'A2G Skill Hub & Extractor',
+    fbOffline: 'Lokalmodus (Kein Firebase)',
+    fbOnline: 'Firebase verbunden',
+    settingsBtn: 'Einstellungen',
+    statExtracted: 'Extrahierte Dateien',
+    statSelected: 'Zum Export gewählt',
+    statSize: 'Paketgröße',
+    statHubCount: 'Skills im Hub',
+    tabExtractor: 'Skill extrahieren',
+    tabExport: 'Export & Download',
+    tabHub: 'Skill-Hub',
+    sourceTitle: 'Aus GitHub-Link, Claude-Befehl oder ZIP laden',
+    mergeMode: 'Mit aktuellen Dateien zusammenführen',
+    fetchBtn: 'Jetzt laden',
+    dropTitle: 'ZIP oder Dateien (.md / .txt) auswählen oder hier ablegen',
+    dropSub: 'Liest versteckte Ordner (.claude & .factory) automatisch und ohne Ruckeln',
+    pickZipBtn: 'ZIP / Dateien wählen',
+    pickFolderBtn: 'Ordner wählen',
+    cancelBtn: 'Abbrechen',
+    filesListTitle: 'Extrahierte Dateien',
+    saveHubBtn: 'Im Hub speichern',
+    selectAll: 'Alle wählen',
+    selectNone: 'Keine',
+    clearBtn: 'Leeren',
+    searchPlaceholder: 'Dateiname suchen...',
+    fAll: 'Alle',
+    fGemini: 'Optimal für Gemini',
+    emptyFiles: 'Noch keine Dateien. Laden Sie eine ZIP-Datei hoch oder fügen Sie einen GitHub-Link ein.',
+    loadMore: 'Mehr anzeigen',
+    exportTitle: 'Export & sicherer Download',
+    bundleNameLabel: 'Paket- / Skill-Name',
+    splitSizeLabel: 'Teilgröße für sicheres Teilen (KB)',
+    noSplit: 'Nicht teilen (eine Gesamtdatei)',
+    includePromptHeader: 'Automatischen Gemini-Speicherbefehl hinzufügen',
+    includePromptSub: 'Weist Gemini an, die Datei direkt als dauerhaften Skill zu speichern',
+    dlSingleBtn: 'Als einzelne .md-Datei laden',
+    buildPartsBtn: 'Verlustfreie Teile erstellen',
+    copyAllBtn: 'Paket kopieren',
+    shareBtn: 'Teilen / Mobil speichern',
+    manualSaveBtn: 'Text manuell öffnen',
+    partsTitle: 'Teile-Manager (100% lesbar in Gemini)',
+    dlPartsZip: 'Alle Teile als ZIP laden',
+    hubTitle: 'Skill-Hub (Lokal + Cloud-bereit)',
+    syncNowBtn: 'Cloud synchronisieren',
+    exportHubBtn: 'JSON-Backup',
+    searchHubPlaceholder: 'Im Skill-Hub suchen...',
+    emptyHub: 'Hub ist noch leer. Extrahieren Sie einen Skill und klicken Sie auf "Im Hub speichern".',
+    footerTag: 'Einzeldatei-HTML5 • Offline IndexedDB • Patch- & Firebase-bereit',
+    pinTitle: 'Admin-Einstellungen gesperrt',
+    pinLabel: 'Admin-PIN eingeben (z. B. 1234)',
+    pinWrong: 'Falsche PIN.',
+    rememberDevice: 'Sitzung auf diesem Gerät merken',
+    unlockBtn: 'Entsperren',
+    adminSettingsTitle: 'Admin-Einstellungen — A2G Control Center',
+    lockNow: 'Sperren',
+    sTabUi: 'Design & Layout',
+    sTabPatch: 'Patch & Updates',
+    sTabCloud: 'Firebase & Hub',
+    sTabSec: 'Rechte & Backup',
+    themeLabel: 'Visuelles Design (6 Themes)',
+    colsLabel: 'Spaltenanzahl auf großen Bildschirmen',
+    optSkipNested: 'Verschachtelte .zip-Dateien überspringen (verhindert Einfrieren)',
+    optSkipNestedSub: 'Empfohlen: Vermeidet doppelte Dateien in Claude-Skill-Repos',
+    ghTokenLabel: 'GitHub Token (Optional, erhöht Limit)',
+    patchHelp: 'Fügen Sie einen A2G JSON-Patch ein, um diese App direkt zu aktualisieren und versioniert herunterzuladen.',
+    patchInputLabel: 'Patch-Code (A2G Atomic JSON Patch)',
+    validatePatchBtn: 'Patch prüfen',
+    applyPatchBtn: 'Anwenden & neue Version laden',
+    samplePatchBtn: 'Beispiel-Vorlage',
+    patchHistoryLabel: 'Update-Verlauf & Rollback',
+    fbUrlLabel: 'Firebase Realtime Database URL (jetzt oder später eintragen)',
+    fbPathLabel: 'Datenbank-Pfad',
+    fbAuthLabel: 'Auth Secret / Token (Optional)',
+    fbAutoCollect: 'Automatischer Community-Skill-Sammler',
+    fbAutoCollectSub: 'Speichert extrahierte Skills bei aktiver Firebase-Verbindung automatisch im Cloud-Hub',
+    testFbBtn: 'Verbindung testen & speichern',
+    copyFbRulesBtn: 'Firebase-Regeln kopieren',
+    cloudLoaderBtn: 'Cloud Shell Loader (~2KB) erzeugen',
+    permPublicExport: 'Besuchern Skill-Export erlauben',
+    permPublicExportSub: 'Quellcode-Export und Backups bleiben stets Admin-exklusiv',
+    exportSrcBtn: 'App-Quellcode exportieren',
+    importHubBtn: 'Hub-JSON importieren',
+    changePinLabel: 'Admin-PIN ändern',
+    savePinBtn: 'PIN speichern',
+    copyNow: 'Kopieren',
+    msgReadingZip: 'Archiv wird flüssig verarbeitet...',
+    msgFetchingGh: 'Lade Repository-Struktur von GitHub...',
+    msgDone: 'Extraktion abgeschlossen!',
+    msgSavedHub: 'Im Skill-Hub gespeichert!',
+    msgCopied: 'In die Zwischenablage kopiert',
+    msgDownloadStarted: 'Download gestartet! Falls blockiert, Kopieren oder Teilen nutzen.',
+    msgNoFb: 'Noch keine Firebase-URL konfiguriert. Jederzeit in den Einstellungen hinzufügbar.'
+  },
+  en: {
+    dir: 'ltr',
+    appTitle: 'A2G Skill Hub & Extractor',
+    fbOffline: 'Local Mode (No Firebase)',
+    fbOnline: 'Firebase Connected',
+    settingsBtn: 'Settings',
+    statExtracted: 'Extracted Files',
+    statSelected: 'Selected to Export',
+    statSize: 'Bundle Size',
+    statHubCount: 'Saved in Hub',
+    tabExtractor: 'Extract Skill',
+    tabExport: 'Export & Download',
+    tabHub: 'Skill Hub',
+    sourceTitle: 'Fetch from GitHub URL, Claude Command, or ZIP',
+    mergeMode: 'Merge with current files',
+    fetchBtn: 'Fetch Now',
+    dropTitle: 'Tap to choose ZIP or files (.md / .txt) or drag & drop here',
+    dropSub: 'Auto-reads hidden folders (.claude & .factory) smoothly without freezing',
+    pickZipBtn: 'Pick ZIP / Files',
+    pickFolderBtn: 'Pick Folder',
+    cancelBtn: 'Cancel',
+    filesListTitle: 'Extracted Files',
+    saveHubBtn: 'Save to Hub',
+    selectAll: 'Select All',
+    selectNone: 'Clear Selection',
+    clearBtn: 'Reset',
+    searchPlaceholder: 'Search filename...',
+    fAll: 'All',
+    fGemini: 'Best for Gemini',
+    emptyFiles: 'No files yet. Upload a ZIP archive or paste a GitHub URL above to begin.',
+    loadMore: 'Load More',
+    exportTitle: 'Export & Reliable Download Engine',
+    bundleNameLabel: 'Bundle / Skill Name',
+    splitSizeLabel: 'Safe Split Size (KB)',
+    noSplit: 'No split (single unified file)',
+    includePromptHeader: 'Include Gemini auto-save instruction header',
+    includePromptSub: 'Tells Gemini to save the uploaded bundle as a permanent custom skill',
+    dlSingleBtn: 'Download Single .md File',
+    buildPartsBtn: 'Build Lossless Parts',
+    copyAllBtn: 'Copy Bundle',
+    shareBtn: 'Share / Save on Mobile',
+    manualSaveBtn: 'Open Text for Manual Copy',
+    partsTitle: 'Parts Manager (100% readable in Gemini)',
+    dlPartsZip: 'Download All Parts as ZIP',
+    hubTitle: 'Skill Hub (Local + Future Cloud Sync)',
+    syncNowBtn: 'Sync Cloud',
+    exportHubBtn: 'Backup JSON',
+    searchHubPlaceholder: 'Search inside Skill Hub...',
+    emptyHub: 'Hub is empty. Extract any skill and click "Save to Hub" to archive & sync later.',
+    footerTag: 'Single-File HTML5 • Offline IndexedDB • Patch & Firebase Ready',
+    pinTitle: 'Admin Settings Locked',
+    pinLabel: 'Enter Admin PIN (e.g. 1234)',
+    pinWrong: 'Incorrect PIN.',
+    rememberDevice: 'Keep unlocked on this device',
+    unlockBtn: 'Unlock Settings',
+    adminSettingsTitle: 'Admin Settings — A2G Control Center',
+    lockNow: 'Lock',
+    sTabUi: 'Appearance',
+    sTabPatch: 'In-App Patcher',
+    sTabCloud: 'Firebase & Hub',
+    sTabSec: 'Permissions & Backup',
+    themeLabel: 'Visual Theme (6 Fast Themes)',
+    colsLabel: 'Grid Columns on Large Screens',
+    optSkipNested: 'Skip nested .zip files inside archive (prevents freezing)',
+    optSkipNestedSub: 'Recommended: Claude skill repos duplicate skills inside nested .zip files',
+    ghTokenLabel: 'GitHub Token (Optional for higher rate limit)',
+    patchHelp: 'Paste an A2G Atomic JSON Patch to update this tool directly from mobile and download a new versioned HTML file.',
+    patchInputLabel: 'Patch Code (A2G Atomic JSON Patch)',
+    validatePatchBtn: 'Validate Patch',
+    applyPatchBtn: 'Apply & Download New Version',
+    samplePatchBtn: 'Sample Template',
+    patchHistoryLabel: 'Patch History & Rollback Points',
+    fbUrlLabel: 'Firebase Realtime Database URL (add now or later)',
+    fbPathLabel: 'Database Node Path',
+    fbAuthLabel: 'Auth Secret / Token (Optional)',
+    fbAutoCollect: 'Automatic Community Skill Collector',
+    fbAutoCollectSub: 'When Firebase is linked, extracted skills are archived into your shared cloud hub',
+    testFbBtn: 'Test Connection & Save',
+    copyFbRulesBtn: 'Copy Firebase Security Rules',
+    cloudLoaderBtn: 'Generate Cloud Shell Loader (~2KB)',
+    permPublicExport: 'Allow visitors to export skill files',
+    permPublicExportSub: 'Source code exports and backups always remain admin-only',
+    exportSrcBtn: 'Export App Source (Backup)',
+    importHubBtn: 'Import Hub JSON Backup',
+    changePinLabel: 'Change Admin PIN',
+    savePinBtn: 'Update PIN',
+    copyNow: 'Copy',
+    msgReadingZip: 'Reading archive smoothly...',
+    msgFetchingGh: 'Fetching repository tree from GitHub...',
+    msgDone: 'Extraction complete!',
+    msgSavedHub: 'Saved to Skill Hub!',
+    msgCopied: 'Copied to clipboard!',
+    msgDownloadStarted: 'Download triggered! If blocked by WebView, use Share or Copy.',
+    msgNoFb: 'No Firebase URL configured yet. Add it anytime in Admin Settings.'
+  }
+};
+/* A2G:ANCHOR:JS_I18N:END */
+
+/* =========================================================
+   STATE & INDEXEDDB ENGINE (OFFLINE-FIRST, ZERO LAG)
+   ========================================================= */
+const DB_NAME = 'A2G_SkillHub_DB_v1';
+const DB_VER = 1;
+let db = null;
+
+const state = {
+  lang: 'ar',
+  theme: 'crystal',
+  cols: 2,
+  skipNestedZip: true,
+  ghToken: '',
+  fbUrl: '',
+  fbPath: A2G_CONFIG.defaultFbPath,
+  fbAuth: '',
+  fbAutoCollect: true,
+  allowPublicExport: true,
+  adminPin: A2G_CONFIG.defaultPin,
+  adminUnlocked: false,
+  files: [],       // { id, path, cat, size, text, checked, hash }
+  filter: 'all',
+  search: '',
+  visibleCount: A2G_CONFIG.pageSize,
+  parts: [],       // { index, total, filename, text, size, done }
+  hubItems: [],    // saved bundles from IndexedDB / Firebase
+  sourceLabel: '',
+  cancelJob: false
+};
+
+const $ = id => document.getElementById(id);
+const yieldUI = () => new Promise(r => setTimeout(r, 0));
+
+function t(key) {
+  return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key;
+}
+
+function toast(msg, type = '') {
+  const box = $('toastBox');
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 3200);
+}
+
+function fmtSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / 1048576).toFixed(2) + ' MB';
+}
+
+function fastHash(str) {
+  let h = 2166136261;
+  const step = Math.max(1, Math.floor(str.length / 2000));
+  for (let i = 0; i < str.length; i += step) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(36) + '_' + str.length;
+}
+
+function slugify(str) {
+  return (str || 'a2g-skill').toLowerCase().replace(/[^a-z0-9\-_]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'a2g-skill';
+}
+
+function openDB() {
+  return new Promise((resolve) => {
+    if (!window.indexedDB) return resolve(null);
+    const req = indexedDB.open(DB_NAME, DB_VER);
+    req.onupgradeneeded = (e) => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('hub')) d.createObjectStore('hub', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('patches')) d.createObjectStore('patches', { keyPath: 'id' });
+    };
+    req.onsuccess = () => { db = req.result; resolve(db); };
+    req.onerror = () => resolve(null);
+  });
+}
+
+function dbGetAll(store) {
+  return new Promise(resolve => {
+    if (!db) return resolve([]);
+    const tx = db.transaction(store, 'readonly').objectStore(store).getAll();
+    tx.onsuccess = () => resolve(tx.result || []);
+    tx.onerror = () => resolve([]);
+  });
+}
+
+function dbPut(store, item) {
+  return new Promise(resolve => {
+    if (!db) return resolve(false);
+    const tx = db.transaction(store, 'readwrite').objectStore(store).put(item);
+    tx.onsuccess = () => resolve(true);
+    tx.onerror = () => resolve(false);
+  });
+}
+
+function dbDelete(store, id) {
+  return new Promise(resolve => {
+    if (!db) return resolve(false);
+    const tx = db.transaction(store, 'readwrite').objectStore(store).delete(id);
+    tx.onsuccess = () => resolve(true);
+    tx.onerror = () => resolve(false);
+  });
+}
+
+/* =========================================================
+   SETTINGS PERSISTENCE & I18N
+   ========================================================= */
+function loadSettings() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('a2g_skillhub_prefs') || '{}');
+    if (raw.lang && I18N[raw.lang]) state.lang = raw.lang;
+    if (raw.theme) state.theme = raw.theme;
+    if (raw.cols) state.cols = Number(raw.cols) || 2;
+    if (typeof raw.skipNestedZip === 'boolean') state.skipNestedZip = raw.skipNestedZip;
+    if (raw.ghToken) state.ghToken = raw.ghToken;
+    if (raw.fbUrl) state.fbUrl = raw.fbUrl;
+    if (raw.fbPath) state.fbPath = raw.fbPath;
+    if (raw.fbAuth) state.fbAuth = raw.fbAuth;
+    if (typeof raw.fbAutoCollect === 'boolean') state.fbAutoCollect = raw.fbAutoCollect;
+    if (typeof raw.allowPublicExport === 'boolean') state.allowPublicExport = raw.allowPublicExport;
+    if (raw.adminPin) state.adminPin = raw.adminPin;
+    state.adminUnlocked = localStorage.getItem('a2g_skillhub_admin_session') === '1';
+  } catch (e) {}
+}
+
+function saveSettings() {
+  try {
+    localStorage.setItem('a2g_skillhub_prefs', JSON.stringify({
+      lang: state.lang,
+      theme: state.theme,
+      cols: state.cols,
+      skipNestedZip: state.skipNestedZip,
+      ghToken: state.ghToken,
+      fbUrl: state.fbUrl,
+      fbPath: state.fbPath,
+      fbAuth: state.fbAuth,
+      fbAutoCollect: state.fbAutoCollect,
+      allowPublicExport: state.allowPublicExport,
+      adminPin: state.adminPin
+    }));
+  } catch (e) {}
+}
+
+function applyUI() {
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = I18N[state.lang].dir;
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.documentElement.style.setProperty('--cols', state.cols);
+
+  $('quickLang').value = state.lang;
+  $('setTheme').value = state.theme;
+  $('setCols').value = String(state.cols);
+  $('setSkipNestedZip').checked = state.skipNestedZip;
+  $('setGhToken').value = state.ghToken;
+  $('setFbUrl').value = state.fbUrl;
+  $('setFbPath').value = state.fbPath;
+  $('setFbAuth').value = state.fbAuth;
+  $('setFbAutoCollect').checked = state.fbAutoCollect;
+  $('setAllowPublicExport').checked = state.allowPublicExport;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (I18N[state.lang][k]) el.textContent = I18N[state.lang][k];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const k = el.getAttribute('data-i18n-placeholder');
+    if (I18N[state.lang][k]) el.placeholder = I18N[state.lang][k];
+  });
+
+  const fbBadge = $('fbStatusBadge');
+  if (state.fbUrl.trim()) {
+    fbBadge.textContent = t('fbOnline');
+    fbBadge.className = 'badge ok';
+  } else {
+    fbBadge.textContent = t('fbOffline');
+    fbBadge.className = 'badge';
+  }
+}
+
+/* =========================================================
+   SMART FILE CLASSIFIER & PRIORITY ENGINE
+   ========================================================= */
+const TEXT_EXTS = new Set(['md','txt','json','js','jsx','ts','tsx','css','scss','html','htm','xml','yaml','yml','toml','py','sh','bash','sql','vue','svelte','csv','env','mdc','prompt']);
+const SKIP_DIRS = ['node_modules/', '.git/', '__pycache__/', 'dist/', 'build/', '.next/', '.venv/'];
+
+function isTextFile(path) {
+  const low = path.toLowerCase();
+  for (const d of SKIP_DIRS) if (low.includes(d)) return false;
+  if (low.endsWith('.ds_store') || low.endsWith('.pyc') || low.endsWith('.zip')) return false;
+  const base = low.split('/').pop();
+  if (base === 'license' || base === 'dockerfile' || base === 'makefile') return true;
+  const parts = base.split('.');
+  if (parts.length < 2) return false;
+  return TEXT_EXTS.has(parts.pop());
+}
+
+function classifyFile(path) {
+  const low = path.toLowerCase();
+  const base = low.split('/').pop();
+  if (base === 'skill.md' || base === 'claude.md' || base === 'agents.md' || base === 'cursorrules' || base.endsWith('.mdc')) return { cat: 'skill', priority: 1 };
+  if (low.includes('/droids/') || low.includes('/agents/') || low.includes('/commands/')) return { cat: 'droid', priority: 2 };
+  if (low.includes('/references/') || low.includes('/docs/')) return { cat: 'ref', priority: 3 };
+  if (base === 'readme.md' && !low.includes('/assets/') && !low.includes('/examples/')) return { cat: 'skill', priority: 4 };
+  return { cat: 'code', priority: 5 };
+}
+
+function stripRootFolder(paths) {
+  if (paths.length < 2) return paths;
+  const first = paths[0].split('/')[0];
+  if (first && paths.every(p => p.startsWith(first + '/'))) {
+    return paths.map(p => p.slice(first.length + 1));
+  }
+  return paths;
+}
+
+/* =========================================================
+   NON-BLOCKING PROGRESS & EXTRACTION ENGINE
+   ========================================================= */
+function setProgress(show, pct = 0, status = '', file = '') {
+  const wrap = $('progressWrap');
+  wrap.classList.toggle('show', show);
+  $('progressBar').style.width = Math.min(100, Math.max(0, pct)) + '%';
+  $('progressPct').textContent = Math.round(pct) + '%';
+  if (status) $('progressStatus').textContent = status;
+  $('progressFile').textContent = file || '';
+}
+
+function ingestFilesList(newItems, label) {
+  const merge = $('chkMergeMode').checked;
+  const existingHashes = new Set(merge ? state.files.map(f => f.hash) : []);
+  const combined = merge ? [...state.files] : [];
+
+  for (const item of newItems) {
+    if (existingHashes.has(item.hash)) continue;
+    existingHashes.add(item.hash);
+    combined.push(item);
+  }
+
+  combined.sort((a, b) => a.priority - b.priority || a.path.localeCompare(b.path));
+  state.files = combined;
+  state.visibleCount = A2G_CONFIG.pageSize;
+  state.parts = [];
+  $('partsCard').style.display = 'none';
+
+  if (label && (!merge || !state.sourceLabel)) {
+    state.sourceLabel = label;
+    $('bundleName').value = slugify(label);
+  }
+
+  updateStatsAndRender();
+  if (state.fbUrl.trim() && state.fbAutoCollect && state.files.length > 0) {
+    autoArchiveToHub(true);
+  }
+}
+
+async function processZipFile(file) {
+  if (!window.JSZip) {
+    toast('JSZip library still loading — please wait 2 seconds or check internet.', 'err');
+    return;
+  }
+  state.cancelJob = false;
+  setProgress(true, 4, t('msgReadingZip'), file.name);
+  await yieldUI();
+
+  try {
+    const zip = await JSZip.loadAsync(file);
+    const rawEntries = [];
+    zip.forEach((relPath, entry) => {
+      if (entry.dir) return;
+      if (state.skipNestedZip && relPath.toLowerCase().endsWith('.zip')) return;
+      if (isTextFile(relPath)) rawEntries.push({ relPath, entry });
+    });
+
+    const cleanPaths = stripRootFolder(rawEntries.map(e => e.relPath));
+    const collected = [];
+    const total = rawEntries.length || 1;
+
+    for (let i = 0; i < rawEntries.length; i++) {
+      if (state.cancelJob) { setProgress(false); toast('Cancelled', 'err'); return; }
+      const p = cleanPaths[i];
+      const text = await rawEntries[i].entry.async('string');
+      const { cat, priority } = classifyFile(p);
+      const size = new Blob([text]).size;
+      collected.push({
+        id: 'f_' + i + '_' + Date.now(),
+        path: p,
+        cat,
+        priority,
+        size,
+        text,
+        checked: true,
+        hash: fastHash(text)
+      });
+
+      if (i % A2G_CONFIG.batchSize === 0 || i === rawEntries.length - 1) {
+        setProgress(true, 8 + ((i + 1) / total) * 90, t('msgReadingZip') + ` (${i + 1}/${total})`, p);
+        await yieldUI();
+      }
+    }
+
+    ingestFilesList(collected, file.name.replace(/\.zip$/i, ''));
+    setProgress(false);
+    toast(t('msgDone') + ` (${collected.length})`, 'ok');
+  } catch (err) {
+    setProgress(false);
+    toast('ZIP Error: ' + err.message, 'err');
+  }
+}
+
+async function processLocalFiles(fileList) {
+  const arr = Array.from(fileList || []);
+  if (!arr.length) return;
+  const zips = arr.filter(f => f.name.toLowerCase().endsWith('.zip'));
+  const regulars = arr.filter(f => !f.name.toLowerCase().endsWith('.zip') && isTextFile(f.webkitRelativePath || f.name));
+
+  for (const z of zips) {
+    await processZipFile(z);
+    if (zips.length > 1) $('chkMergeMode').checked = true;
+  }
+
+  if (regulars.length) {
+    state.cancelJob = false;
+    const collected = [];
+    const total = regulars.length;
+    for (let i = 0; i < total; i++) {
+      if (state.cancelJob) { setProgress(false); return; }
+      const f = regulars[i];
+      const p = f.webkitRelativePath || f.name;
+      const text = await f.text();
+      const { cat, priority } = classifyFile(p);
+      collected.push({
+        id: 'loc_' + i + '_' + Date.now(),
+        path: p, cat, priority, size: f.size, text, checked: true, hash: fastHash(text)
+      });
+      if (i % A2G_CONFIG.batchSize === 0 || i === total - 1) {
+        setProgress(true, ((i + 1) / total) * 100, t('msgReadingZip') + ` (${i + 1}/${total})`, p);
+        await yieldUI();
+      }
+    }
+    ingestFilesList(collected, regulars[0].webkitRelativePath ? regulars[0].webkitRelativePath.split('/')[0] : 'uploaded-skills');
+    setProgress(false);
+    toast(t('msgDone') + ` (${collected.length})`, 'ok');
+  }
+}
+
+function parseRepoInput(raw) {
+  let s = (raw || '').trim();
+  if (!s) return null;
+  // Support "/plugin marketplace add owner/repo" or "/plugin install x@owner/repo"
+  const ghMatch = s.match(/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/i);
+  if (ghMatch) return { owner: ghMatch[1], repo: ghMatch[2].replace(/\.git$/, '') };
+  const slashMatch = s.match(/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/);
+  if (slashMatch) return { owner: slashMatch[1], repo: slashMatch[2].replace(/\.git$/, '') };
+  return null;
+}
+
+async function fetchFromGithub() {
+  const parsed = parseRepoInput($('repoInput').value);
+  if (!parsed) { toast('Invalid GitHub URL or owner/repo format', 'err'); return; }
+  state.cancelJob = false;
+  setProgress(true, 5, t('msgFetchingGh'), `${parsed.owner}/${parsed.repo}`);
+
+  const headers = { 'Accept': 'application/vnd.github+json' };
+  if (state.ghToken.trim()) headers['Authorization'] = 'Bearer ' + state.ghToken.trim();
+
+  try {
+    const repoRes = await fetch(`https://api.github.com/repos/${parsed.owner}/${parsed.repo}`, { headers });
+    if (!repoRes.ok) throw new Error(`GitHub API ${repoRes.status}`);
+    const repoMeta = await repoRes.json();
+    const branch = repoMeta.default_branch || 'main';
+
+    const treeRes = await fetch(`https://api.github.com/repos/${parsed.owner}/${parsed.repo}/git/trees/${branch}?recursive=1`, { headers });
+    if (!treeRes.ok) throw new Error(`GitHub Tree ${treeRes.status}`);
+    const treeData = await treeRes.json();
+
+    const blobs = (treeData.tree || []).filter(n => n.type === 'blob' && isTextFile(n.path));
+    if (!blobs.length) throw new Error('No readable text/markdown skill files found');
+
+    // Sort priority first so key skills arrive first
+    blobs.sort((a, b) => classifyFile(a.path).priority - classifyFile(b.path).priority);
+
+    const collected = [];
+    const total = blobs.length;
+    const concurrency = 6;
+
+    for (let i = 0; i < total; i += concurrency) {
+      if (state.cancelJob) { setProgress(false); toast('Cancelled', 'err'); return; }
+      const chunk = blobs.slice(i, i + concurrency);
+      const results = await Promise.all(chunk.map(async (node, idx) => {
+        const rawUrl = `https://raw.githubusercontent.com/${parsed.owner}/${parsed.repo}/${branch}/${node.path}`;
+        const r = await fetch(rawUrl);
+        if (!r.ok) return null;
+        const text = await r.text();
+        const { cat, priority } = classifyFile(node.path);
+        return {
+          id: 'gh_' + (i + idx) + '_' + Date.now(),
+          path: node.path, cat, priority, size: new Blob([text]).size, text, checked: true, hash: fastHash(text)
+        };
+      }));
+      results.filter(Boolean).forEach(x => collected.push(x));
+      setProgress(true, 10 + (Math.min(i + concurrency, total) / total) * 88, t('msgFetchingGh') + ` (${collected.length}/${total})`, chunk[0].path);
+      await yieldUI();
+    }
+
+    ingestFilesList(collected, parsed.repo);
+    setProgress(false);
+    toast(t('msgDone') + ` (${collected.length})`, 'ok');
+  } catch (err) {
+    setProgress(false);
+    toast('GitHub Fetch Error: ' + err.message + ' — Tip: Download ZIP and drop it below.', 'err');
+  }
+}
+
+/* =========================================================
+   RENDERING FILES (PAGINATED FOR ZERO LAG)
+   ========================================================= */
+function getFilteredFiles() {
+  const q = state.search.trim().toLowerCase();
+  return state.files.filter(f => {
+    if (q && !f.path.toLowerCase().includes(q)) return false;
+    if (state.filter === 'all') return true;
+    if (state.filter === 'gemini') return f.cat === 'skill' || f.cat === 'droid' || f.cat === 'ref';
+    return f.cat === state.filter;
+  });
+}
+
+function updateStatsAndRender() {
+  const selected = state.files.filter(f => f.checked);
+  const totalBytes = selected.reduce((s, f) => s + f.size, 0);
+
+  $('statFiles').textContent = state.files.length;
+  $('statSelected').textContent = selected.length;
+  $('statSize').textContent = fmtSize(totalBytes);
+  $('statHub').textContent = state.hubItems.length;
+  $('exportSummaryBadge').textContent = `${selected.length} files | ${fmtSize(totalBytes)}`;
+
+  const hasSel = selected.length > 0 && (state.allowPublicExport || state.adminUnlocked);
+  $('btnSaveToHub').disabled = selected.length === 0;
+  $('btnDownloadSingle').disabled = !hasSel;
+  $('btnBuildParts').disabled = !hasSel;
+  $('btnCopyAll').disabled = !hasSel;
+  $('btnShareMobile').disabled = !hasSel;
+  $('btnManualView').disabled = !hasSel;
+
+  renderFilesGrid();
+}
+
+function renderFilesGrid() {
+  const grid = $('filesGrid');
+  const list = getFilteredFiles();
+  $('emptyFiles').style.display = list.length ? 'none' : 'block';
+
+  const slice = list.slice(0, state.visibleCount);
+  const frag = document.createDocumentFragment();
+
+  for (const f of slice) {
+    const div = document.createElement('div');
+    div.className = 'file-item' + (f.checked ? '' : ' unchecked');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = f.checked;
+    cb.addEventListener('change', () => {
+      f.checked = cb.checked;
+      div.classList.toggle('unchecked', !f.checked);
+      updateStatsOnly();
+    });
+
+    const info = document.createElement('div');
+    info.className = 'file-info';
+    const pathEl = document.createElement('div');
+    pathEl.className = 'file-path mono';
+    pathEl.textContent = f.path;
+
+    const meta = document.createElement('div');
+    meta.className = 'file-meta';
+    const tag = document.createElement('span');
+    tag.className = 'tag ' + f.cat;
+    tag.textContent = f.cat.toUpperCase();
+    const sz = document.createElement('span');
+    sz.textContent = fmtSize(f.size);
+    const previewBtn = document.createElement('button');
+    previewBtn.className = 'btn btn-sm';
+    previewBtn.style.padding = '2px 8px';
+    previewBtn.style.minHeight = '22px';
+    previewBtn.style.fontSize = '11px';
+    previewBtn.textContent = '👁️';
+    previewBtn.addEventListener('click', () => openManualModal(f.path, f.text));
+
+    meta.append(tag, sz, previewBtn);
+    info.append(pathEl, meta);
+    div.append(cb, info);
+    frag.appendChild(div);
+  }
+
+  grid.innerHTML = '';
+  grid.appendChild(frag);
+  $('loadMoreWrap').style.display = list.length > state.visibleCount ? 'flex' : 'none';
+}
+
+function updateStatsOnly() {
+  const selected = state.files.filter(f => f.checked);
+  const totalBytes = selected.reduce((s, f) => s + f.size, 0);
+  $('statSelected').textContent = selected.length;
+  $('statSize').textContent = fmtSize(totalBytes);
+  $('exportSummaryBadge').textContent = `${selected.length} files | ${fmtSize(totalBytes)}`;
+  const hasSel = selected.length > 0 && (state.allowPublicExport || state.adminUnlocked);
+  ['btnDownloadSingle','btnBuildParts','btnCopyAll','btnShareMobile','btnManualView'].forEach(id => $(id).disabled = !hasSel);
+  $('btnSaveToHub').disabled = selected.length === 0;
+}
+
+/* =========================================================
+   ROCK-SOLID MULTI-STRATEGY DOWNLOAD & EXPORT ENGINE
+   ========================================================= */
+function buildHeaderText(name, count, partInfo = '') {
+  if (!$('chkGeminiHeader').checked) return '';
+  return `# طلب حفظ مهارة دائمة في Gemini (${name}${partInfo})\n\n` +
+    `يرجى قراءة هذه الحزمة المستخرجة عبر **A2G Skill Hub v${A2G_CONFIG.version}** (تحتوي على **${count}** ملفاً منظماً حسب الأولوية: SKILL.md ثم Droids ثم References) وحفظها **كمهارة مخصصة دائمة (Custom Skill)** في حسابي للعمل تلقائياً في المحادثات القادمة.\n\n---\n\n`;
+}
+
+function buildBundleString(items, name, partInfo = '') {
+  const chunks = [buildHeaderText(name, items.length, partInfo)];
+  chunks.push(`# ${name}${partInfo} — A2G Unified Skill Bundle\n\n## Table of Contents\n`);
+  items.forEach((f, idx) => {
+    chunks.push(`${idx + 1}. \`${f.path}\` [${f.cat.toUpperCase()} | ${fmtSize(f.size)}]\n`);
+  });
+  chunks.push('\n');
+  for (const f of items) {
+    chunks.push(`\n--- FILE: ${f.path} [${f.cat.toUpperCase()} | ${fmtSize(f.size)}] ---\n\n`);
+    chunks.push(f.text);
+    chunks.push('\n');
+  }
+  return chunks.join('');
+}
+
+function triggerSafeDownload(content, filename, mime = 'text/markdown;charset=utf-8') {
+  try {
+    const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      a.remove();
+      URL.revokeObjectURL(url);
+    }, 60000); // Keep URL alive 60s so mobile OS download managers never fail!
+    toast(t('msgDownloadStarted') + ` (${filename})`, 'ok');
+    return true;
+  } catch (e) {
+    toast('Download fallback opened — copy manually.', 'err');
+    if (typeof content === 'string') openManualModal(filename, content);
+    return false;
+  }
+}
+
+async function shareOnMobile(text, filename) {
+  try {
+    const file = new File([text], filename, { type: 'text/markdown' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: filename });
+      toast(t('msgDone'), 'ok');
+      return;
+    }
+    if (navigator.share) {
+      await navigator.share({ title: filename, text: text.slice(0, 50000) });
+      return;
+    }
+  } catch (e) {
+    if (e.name === 'AbortError') return;
+  }
+  triggerSafeDownload(text, filename);
+}
+
+async function copyText(str) {
+  try {
+    await navigator.clipboard.writeText(str);
+    toast(t('msgCopied'), 'ok');
+  } catch (e) {
+    openManualModal('Copy Manually', str);
+  }
+}
+
+function openManualModal(title, text) {
+  $('manualModalTitle').textContent = title;
+  $('manualTextarea').value = text;
+  $('manualModal').classList.add('open');
+}
+
+function buildLosslessParts() {
+  const selected = state.files.filter(f => f.checked);
+  if (!selected.length) return;
+  const name = slugify($('bundleName').value || state.sourceLabel || 'a2g-skill');
+  const limitKB = Number($('splitLimitKB').value);
+  const limitBytes = limitKB > 0 ? limitKB * 1024 : Infinity;
+
+  const groups = [];
+  let cur = [], curSize = 0;
+
+  for (const f of selected) {
+    if (cur.length > 0 && (curSize + f.size) > limitBytes) {
+      groups.push(cur);
+      cur = [];
+      curSize = 0;
+    }
+    cur.push(f);
+    curSize += f.size;
+  }
+  if (cur.length) groups.push(cur);
+
+  state.parts = groups.map((grp, i) => {
+    const label = groups.length > 1 ? ` — Part ${i + 1}/${groups.length}` : '';
+    const text = buildBundleString(grp, name, label);
+    return {
+      index: i + 1,
+      total: groups.length,
+      count: grp.length,
+      filename: groups.length > 1 ? `${name}-part${i + 1}-of-${groups.length}.md` : `${name}-v${A2G_CONFIG.version}.md`,
+      text,
+      size: new Blob([text]).size,
+      done: false
+    };
+  });
+
+  renderParts();
+  $('partsCard').style.display = 'block';
+  toast(`${state.parts.length} part(s) ready!`, 'ok');
+}
+
+function renderParts() {
+  const grid = $('partsGrid');
+  grid.innerHTML = '';
+  for (const p of state.parts) {
+    const card = document.createElement('div');
+    card.className = 'part-card' + (p.done ? ' done' : '');
+    card.innerHTML = `
+      <div class="row" style="justify-content:space-between;">
+        <strong>Part ${p.index} / ${p.total}</strong>
+        <span class="badge ${p.done ? 'ok' : 'accent'}">${fmtSize(p.size)}</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--text-muted);" class="mono">${p.filename} (${p.count} files)</div>
+      <div class="row">
+        <button class="btn btn-sm btn-primary" data-act="dl">⬇️ Download</button>
+        <button class="btn btn-sm" data-act="cp">📋 Copy</button>
+        <button class="btn btn-sm ${p.done ? 'btn-success' : ''}" data-act="done">${p.done ? '✓ Done' : 'Mark ✓'}</button>
+      </div>
+    `;
+    card.querySelector('[data-act="dl"]').onclick = () => {
+      triggerSafeDownload(p.text, p.filename);
+      p.done = true; renderParts();
+    };
+    card.querySelector('[data-act="cp"]').onclick = () => copyText(p.text);
+    card.querySelector('[data-act="done"]').onclick = () => { p.done = !p.done; renderParts(); };
+    grid.appendChild(card);
+  }
+}
+
+/* =========================================================
+   HUB & FIREBASE COMMUNITY COLLECTOR (FUTURE-READY)
+   ========================================================= */
+/* A2G:ANCHOR:JS_FIREBASE:START */
+function buildFbEndpoint(subPath) {
+  const base = state.fbUrl.trim().replace(/\/+$/, '');
+  if (!base) return null;
+  const node = (state.fbPath || A2G_CONFIG.defaultFbPath).replace(/^\/+|\/+$/g, '');
+  const authQ = state.fbAuth.trim() ? `?auth=${encodeURIComponent(state.fbAuth.trim())}` : '';
+  return `${base}/${node}/${subPath}.json${authQ}`;
+}
+
+async function pushItemToFirebase(item) {
+  const url = buildFbEndpoint('skills/' + item.id);
+  if (!url) return false;
+  try {
+    const res = await fetch(url, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(item)
+    });
+    return res.ok;
+  } catch (e) { return false; }
+}
+
+async function syncHubWithFirebase() {
+  const url = buildFbEndpoint('skills');
+  if (!url) { toast(t('msgNoFb'), 'err'); return; }
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    let added = 0;
+    if (data && typeof data === 'object') {
+      for (const k of Object.keys(data)) {
+        const remote = data[k];
+        if (remote && remote.id) {
+          await dbPut('hub', remote);
+          added++;
+        }
+      }
+    }
+    // Also push local unsynced items
+    const locals = await dbGetAll('hub');
+    for (const item of locals) {
+      if (!item.synced) {
+        const ok = await pushItemToFirebase(item);
+        if (ok) { item.synced = true; await dbPut('hub', item); }
+      }
+    }
+    state.hubItems = await dbGetAll('hub');
+    renderHub();
+    updateStatsOnly();
+    $('statHub').textContent = state.hubItems.length;
+    toast(`Firebase Sync OK (${added} cloud records)`, 'ok');
+  } catch (err) {
+    toast('Firebase Sync Error: ' + err.message, 'err');
+  }
+}
+
+async function autoArchiveToHub(silent = false) {
+  const selected = state.files.filter(f => f.checked);
+  if (!selected.length) return;
+  const name = slugify($('bundleName').value || state.sourceLabel || 'a2g-skill');
+  const summaryText = buildBundleString(selected, name);
+  const item = {
+    id: name + '_' + fastHash(summaryText).slice(0, 6),
+    name,
+    filesCount: selected.length,
+    size: new Blob([summaryText]).size,
+    createdAt: new Date().toISOString(),
+    source: $('repoInput').value.trim() || state.sourceLabel || 'local-upload',
+    content: summaryText,
+    synced: false
+  };
+  await dbPut('hub', item);
+  if (state.fbUrl.trim()) {
+    const ok = await pushItemToFirebase(item);
+    if (ok) { item.synced = true; await dbPut('hub', item); }
+  }
+  state.hubItems = await dbGetAll('hub');
+  $('statHub').textContent = state.hubItems.length;
+  renderHub();
+  if (!silent) toast(t('msgSavedHub') + (item.synced ? ' (+ Cloud ☁️)' : ''), 'ok');
+}
+/* A2G:ANCHOR:JS_FIREBASE:END */
+
+function renderHub() {
+  const grid = $('hubGrid');
+  const q = ($('searchHub').value || '').trim().toLowerCase();
+  const list = state.hubItems
+    .filter(x => !q || x.name.toLowerCase().includes(q) || (x.source || '').toLowerCase().includes(q))
+    .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+  $('emptyHub').style.display = list.length ? 'none' : 'block';
+  grid.innerHTML = '';
+
+  for (const item of list) {
+    const card = document.createElement('div');
+    card.className = 'hub-card';
+    const dt = (item.createdAt || '').slice(0, 10);
+    card.innerHTML = `
+      <div class="row" style="justify-content:space-between;">
+        <strong class="mono">${item.name}</strong>
+        <span class="badge ${item.synced ? 'ok' : ''}">${item.synced ? '☁️ Cloud' : '💾 Local'}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);">${item.filesCount} files • ${fmtSize(item.size)} • ${dt}</div>
+      <div class="row">
+        <button class="btn btn-sm btn-primary" data-h="dl">⬇️ .md</button>
+        <button class="btn btn-sm" data-h="cp">📋 Copy</button>
+        <button class="btn btn-sm btn-danger" data-h="del">🗑️</button>
+      </div>
+    `;
+    card.querySelector('[data-h="dl"]').onclick = () => triggerSafeDownload(item.content, `${item.name}.md`);
+    card.querySelector('[data-h="cp"]').onclick = () => copyText(item.content);
+    card.querySelector('[data-h="del"]').onclick = async () => {
+      await dbDelete('hub', item.id);
+      state.hubItems = await dbGetAll('hub');
+      $('statHub').textContent = state.hubItems.length;
+      renderHub();
+    };
+    grid.appendChild(card);
+  }
+}
+
+/* =========================================================
+   IN-APP ATOMIC PATCH ENGINE (A2G STANDARD)
+   ========================================================= */
+function getCurrentDocumentSource() {
+  return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+}
+
+function applyAtomicPatch(sourceHtml, patchObj) {
+  let out = sourceHtml;
+  const log = [];
+  if (!patchObj || !Array.isArray(patchObj.ops)) {
+    return { ok: false, error: 'Patch JSON must contain an "ops" array.', log };
+  }
+
+  for (let i = 0; i < patchObj.ops.length; i++) {
+    const op = patchObj.ops[i];
+    const type = op.type;
+    if (type === 'replace_anchor' || type === 'append_anchor' || type === 'prepend_anchor') {
+      const startTag = `A2G:ANCHOR:${op.anchor}:START`;
+      const endTag = `A2G:ANCHOR:${op.anchor}:END`;
+      const sIdx = out.indexOf(startTag);
+      const eIdx = out.indexOf(endTag);
+      if (sIdx === -1 || eIdx === -1 || eIdx <= sIdx) {
+        return { ok: false, error: `Op #${i + 1}: Anchor "${op.anchor}" not found.`, log };
+      }
+      const lineEndAfterStart = out.indexOf('\n', sIdx);
+      const lineStartBeforeEnd = out.lastIndexOf('\n', eIdx);
+      if (lineEndAfterStart === -1 || lineStartBeforeEnd === -1) {
+        return { ok: false, error: `Op #${i + 1}: Malformed anchor lines for "${op.anchor}".`, log };
+      }
+      const existingInner = out.slice(lineEndAfterStart + 1, lineStartBeforeEnd);
+      let nextInner = op.content || '';
+      if (type === 'append_anchor') nextInner = existingInner + '\n' + (op.content || '');
+      if (type === 'prepend_anchor') nextInner = (op.content || '') + '\n' + existingInner;
+      out = out.slice(0, lineEndAfterStart + 1) + nextInner + out.slice(lineStartBeforeEnd);
+      log.push(`✅ Op #${i + 1} (${type}) -> ${op.anchor}`);
+    } else if (type === 'replace_exact') {
+      if (!op.find || out.indexOf(op.find) === -1) {
+        return { ok: false, error: `Op #${i + 1}: Exact match string not found.`, log };
+      }
+      out = out.replace(op.find, op.replace || '');
+      log.push(`✅ Op #${i + 1} (replace_exact)`);
+    } else {
+      return { ok: false, error: `Op #${i + 1}: Unknown operation "${type}".`, log };
+    }
+  }
+
+  if (patchObj.version) {
+    const v = String(patchObj.version).replace(/^v/i, '');
+    out = out.replace(/(<meta name="a2g-version" content=")[^"]+(")/, `$1${v}$2`);
+    out = out.replace(/(<title>A2G Skill Hub & Extractor v)[^<]+(<\/title>)/, `$1${v}$2`);
+    out = out.replace(/(version:\s*')[^']+(')/, `$1${v}$2`);
+    out = out.replace(/(id="versionBadge">)v[^<]+(<\/span>)/, `$1v${v}$2`);
+    out = out.replace(/(id="footerVersion">)v[^<]+(<\/span>)/, `$1v${v}$2`);
+    log.push(`🏷️ Version bumped to v${v}`);
+  }
+  return { ok: true, html: out, log };
+}
+
+async function renderPatchHistory() {
+  const list = await dbGetAll('patches');
+  list.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const box = $('patchHistoryList');
+  box.innerHTML = '';
+  if (!list.length) {
+    box.innerHTML = '<div style="font-size:12px;color:var(--text-muted);">No patches applied yet.</div>';
+    return;
+  }
+  for (const p of list.slice(0, 10)) {
+    const row = document.createElement('div');
+    row.className = 'switch-row';
+    row.innerHTML = `
+      <div style="font-size:12px;">
+        <strong class="mono">v${p.version}</strong> — ${p.notes || 'Patch'}
+        <div style="font-size:11px;color:var(--text-muted);">${(p.date || '').slice(0, 16).replace('T', ' ')}</div>
+      </div>
+      <button class="btn btn-sm">⬇️ Rollback</button>
+    `;
+    row.querySelector('button').onclick = () => triggerSafeDownload(p.snapshot, `${A2G_CONFIG.appId}-v${p.version}.html`, 'text/html;charset=utf-8');
+    box.appendChild(row);
+  }
+}
+
+function generateCloudShellLoader() {
+  const fb = state.fbUrl.trim() || 'https://YOUR-PROJECT-default-rtdb.europe-west1.firebasedatabase.app';
+  const node = (state.fbPath || A2G_CONFIG.defaultFbPath).replace(/^\/+|\/+$/g, '');
+  const shell = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A2G Cloud Loader</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070b14;color:#f8fafc;font-family:system-ui,sans-serif}.box{padding:24px;border:1px solid #38bdf844;border-radius:16px;background:#0f172a;text-align:center;max-width:340px}.sp{width:32px;height:32px;border:3px solid #38bdf833;border-top-color:#38bdf8;border-radius:50%;margin:0 auto 12px;animation:s .8s linear infinite}@keyframes s{to{transform:rotate(360deg)}}</style></head><body><div class="box"><div class="sp"></div><div id="st">A2G Cloud Loader...</div></div>${"<"+"script>"}(async()=>{const U="${fb.replace(/\/+$/,'')}/${node}/app_release.json",K="a2g_shell_cache_v1",st=document.getElementById("st");try{const r=await fetch(U,{cache:"no-store"});if(r.ok){const d=await r.json();if(d&&d.html){localStorage.setItem(K,d.html);document.open();document.write(d.html);document.close();return}}}catch(e){}const c=localStorage.getItem(K);if(c){document.open();document.write(c);document.close()}else{st.textContent="Offline: Push your first release to Firebase via A2G Patcher."}})();${"<"+"/script>"}</body></html>`;
+  triggerSafeDownload(shell, 'index-a2g-cloud-loader.html', 'text/html;charset=utf-8');
+}
+
+/* A2G:ANCHOR:JS_PLUGINS:START */
+// Future patched JS modules load cleanly here
+/* === A2G Patch v1.0.1: Smart Skill Splitter, Auto-Naming, Hub Multi-Bundle & Clean Patcher === */
+(function initA2GPatch101() {
+  // 1. Add localized strings for v1.0.1 across ar, de, en
+  const extraI18n = {
+    ar: {
+      filterOnlyBtn: 'تحديد الفلتر فقط',
+      exportFilterBtn: 'تصدير الفلتر فقط',
+      saveEachSkillBtn: 'حفظ كل سكل لوحدها',
+      detectedSkillsTitle: 'المهارات المكتشفة تلقائياً',
+      sizeSafe: 'الحجم مثالي لـ Gemini — ملف واحد يكفي لقراءة 100%',
+      sizeWarn: 'حجم متوسط — يفضّل الفلتر الذكي أو التقسيم لأجزاء',
+      sizeDanger: 'حجم كبير! نافذة الدردشة قد تقص الملف الواحد — استخدم التقسيم لأجزاء أو صدّر كل سكل لوحدها',
+      hubSelAll: 'تحديد الكل',
+      hubSelNone: 'إلغاء التحديد',
+      hubCombineBtn: 'تجميع المحدد بملف واحد (.md)',
+      hubSplitBtn: 'تقسيم المحدد لأجزاء',
+      hubZipEachBtn: 'كل سكل بملف مستقل (ZIP)',
+      hubSelectedCount: 'المحدد:',
+      msgSavedSeparate: 'تم حفظ كل سكل لوحدها في المجمع:',
+      msgSelectSkillFirst: 'حدد سكل واحدة على الأقل أولاً',
+      dlOneSkill: 'تحميل وحده'
+    },
+    de: {
+      filterOnlyBtn: 'Nur Filter wählen',
+      exportFilterBtn: 'Nur Filter exportieren',
+      saveEachSkillBtn: 'Jeden Skill einzeln speichern',
+      detectedSkillsTitle: 'Automatisch erkannte Skills',
+      sizeSafe: 'Ideal für Gemini — eine Datei wird zu 100% gelesen',
+      sizeWarn: 'Mittlere Größe — Filter oder Aufteilen empfohlen',
+      sizeDanger: 'Sehr groß! Chat könnte kürzen — Teile-Manager oder Einzel-Export nutzen',
+      hubSelAll: 'Alle wählen',
+      hubSelNone: 'Keine',
+      hubCombineBtn: 'Auswahl in 1 .md bündeln',
+      hubSplitBtn: 'Auswahl aufteilen',
+      hubZipEachBtn: 'Einzeln als ZIP',
+      hubSelectedCount: 'Gewählt:',
+      msgSavedSeparate: 'Einzelne Skills im Hub gespeichert:',
+      msgSelectSkillFirst: 'Bitte mindestens einen Skill auswählen',
+      dlOneSkill: 'Einzeln laden'
+    },
+    en: {
+      filterOnlyBtn: 'Select Filter Only',
+      exportFilterBtn: 'Export Filter Only',
+      saveEachSkillBtn: 'Save Each Skill Separately',
+      detectedSkillsTitle: 'Auto-Detected Skills',
+      sizeSafe: 'Ideal for Gemini — single file will be read 100%',
+      sizeWarn: 'Medium size — smart filter or splitting recommended',
+      sizeDanger: 'Large bundle! Chat may truncate single file — use Lossless Parts or export each skill individually',
+      hubSelAll: 'Select All',
+      hubSelNone: 'Deselect',
+      hubCombineBtn: 'Combine Selected (1 .md)',
+      hubSplitBtn: 'Split Selected to Parts',
+      hubZipEachBtn: 'Each Skill Separate (ZIP)',
+      hubSelectedCount: 'Selected:',
+      msgSavedSeparate: 'Saved individual skills to Hub:',
+      msgSelectSkillFirst: 'Select at least one skill first',
+      dlOneSkill: 'Download Alone'
+    }
+  };
+  Object.keys(extraI18n).forEach(lang => {
+    if (I18N[lang]) Object.assign(I18N[lang], extraI18n[lang]);
+  });
+
+  // 2. Fix In-App Patcher clean DOM serialization (prevents open modals / live cards from leaking into patched HTML)
+  getCurrentDocumentSource = function cleanDocumentSource() {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+    ['filesGrid', 'hubGrid', 'partsGrid', 'toastBox', 'patchHistoryList'].forEach(id => {
+      const el = clone.querySelector('#' + id);
+      if (el) el.innerHTML = '';
+    });
+    const pw = clone.querySelector('#progressWrap');
+    if (pw) pw.classList.remove('show');
+    const pc = clone.querySelector('#partsCard');
+    if (pc) pc.style.display = 'none';
+    const pr = clone.querySelector('#patchReport');
+    if (pr) { pr.style.display = 'none'; pr.textContent = ''; }
+    const pi = clone.querySelector('#inAppPatchInput');
+    if (pi) pi.textContent = '';
+    const dbBar = clone.querySelector('#a2gDetectedBar');
+    if (dbBar) dbBar.remove();
+    const smBar = clone.querySelector('#a2gSizeMeter');
+    if (smBar) smBar.remove();
+    const htBar = clone.querySelector('#a2gHubToolbar');
+    if (htBar) htBar.remove();
+    clone.querySelectorAll('[data-v101-injected="1"]').forEach(n => n.remove());
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  };
+
+  // 3. Extract Skill Name & Description from YAML frontmatter, Markdown H1, Path, or URL
+  function parseFrontmatter(text) {
+    const m = (text || '').match(/^---\s*\r?\n([\s\S]*?)\r?\n---/);
+    if (!m) return {};
+    const out = {};
+    m[1].split(/\r?\n/).forEach(line => {
+      const idx = line.indexOf(':');
+      if (idx > 0) {
+        const k = line.slice(0, idx).trim().toLowerCase();
+        const v = line.slice(idx + 1).trim().replace(/^["']|["']$/g, '');
+        if (k && v) out[k] = v;
+      }
+    });
+    return out;
+  }
+
+  function extractHeading(text) {
+    const m = (text || '').match(/^#\s+(.+)$/m);
+    return m ? m[1].trim().replace(/[*_`#]/g, '') : '';
+  }
+
+  function extractFirstParagraph(text) {
+    const clean = (text || '').replace(/^---\s*\r?\n[\s\S]*?\r?\n---/, '').trim();
+    const lines = clean.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#') && !l.startsWith('```') && !l.startsWith('!'));
+    return (lines[0] || '').slice(0, 180);
+  }
+
+  function extractSkillSlugFromPath(path) {
+    const p = path.replace(/^\/+/, '');
+    if (/(?:^|\/)plugins\/bundles\//i.test(p)) return null;
+    let m = p.match(/(?:^|\/)(?:\.claude|\.factory)?\/?skills\/([^\/]+)\//i);
+    if (m) return slugify(m[1]);
+    m = p.match(/(?:^|\/)plugins\/individual\/([^\/]+)\//i);
+    if (m) return slugify(m[1]);
+    m = p.match(/(?:^|\/)(?:\.factory\/)?droids\/([^\/]+)\.md$/i);
+    if (m) return slugify(m[1]);
+    return null;
+  }
+
+  function extractRepoNameFromUrl(urlStr) {
+    const parsed = parseRepoInput(urlStr || '');
+    return parsed ? slugify(parsed.repo) : '';
+  }
+
+  function detectIndividualSkills(files) {
+    if (!files || !files.length) return [];
+    const groups = new Map();
+    const ungrouped = [];
+
+    for (const f of files) {
+      const slug = extractSkillSlugFromPath(f.path);
+      if (slug && slug !== 'skill-creator') {
+        if (!groups.has(slug)) groups.set(slug, []);
+        groups.get(slug).push(f);
+      } else {
+        ungrouped.push(f);
+      }
+    }
+
+    // If no sub-skill folders were detected, treat all files as ONE skill (extracting name from content or URL)
+    if (groups.size === 0) {
+      const primary = files.find(f => /skill\.md$/i.test(f.path)) || files.find(f => /\.md$/i.test(f.path)) || files[0];
+      const fm = parseFrontmatter(primary ? primary.text : '');
+      const h1 = extractHeading(primary ? primary.text : '');
+      const urlName = extractRepoNameFromUrl($('repoInput') ? $('repoInput').value : '');
+      const rawName = fm.name || h1 || urlName || state.sourceLabel || 'custom-skill';
+      const slug = slugify(rawName);
+      return [{
+        slug,
+        title: fm.name || h1 || rawName,
+        description: fm.description || extractFirstParagraph(primary ? primary.text : ''),
+        files: [...files]
+      }];
+    }
+
+    const result = [];
+    for (const [slug, grpFiles] of groups.entries()) {
+      grpFiles.sort((a, b) => a.priority - b.priority || a.path.localeCompare(b.path));
+      const primary = grpFiles.find(f => /skill\.md$/i.test(f.path)) || grpFiles.find(f => /\.md$/i.test(f.path)) || grpFiles[0];
+      const fm = parseFrontmatter(primary ? primary.text : '');
+      const h1 = extractHeading(primary ? primary.text : '');
+      const finalSlug = slugify(fm.name || slug);
+      result.push({
+        slug: finalSlug,
+        title: fm.name || h1 || slug,
+        description: fm.description || extractFirstParagraph(primary ? primary.text : ''),
+        files: grpFiles
+      });
+    }
+    result.sort((a, b) => a.slug.localeCompare(b.slug));
+    return result;
+  }
+
+  // Filter files inside a skill to prefer clean Gemini docs (SKILL.md + droids + references) unless user selected all
+  function pickCleanSkillFiles(skillFiles) {
+    const clean = skillFiles.filter(f => f.cat === 'skill' || f.cat === 'droid' || f.cat === 'ref');
+    return clean.length ? clean : skillFiles;
+  }
+
+  // 4. Hub Selection State
+  const hubSelectedIds = new Set();
+
+  function getSelectedHubItems() {
+    return state.hubItems.filter(it => hubSelectedIds.has(it.id));
+  }
+
+  function buildCombinedHubMarkdown(items) {
+    const names = items.map(i => i.name).join(', ');
+    const header = $('chkGeminiHeader').checked
+      ? `# طلب حفظ مجموعة مهارات دائمة في Gemini (${items.length} Skills)\n\n` +
+        `يرجى قراءة هذه المهارات المجمّعة من **A2G Skill Hub v${A2G_CONFIG.version}** (${names}) وحفظها كمهارة/مهارات دائمة في حسابي للعمل تلقائياً في المحادثات القادمة.\n\n---\n\n`
+      : '';
+    const toc = items.map((it, idx) => `${idx + 1}. **${it.title || it.name}** (\`${it.name}\` | ${it.filesCount || 1} files | ${fmtSize(it.size || 0)})`).join('\n');
+    const body = items.map(it => `\n\n==================== SKILL: ${it.name} ====================\n\n${it.content || ''}`).join('\n');
+    return `${header}# A2G Combined Skill Collection (${items.length} Skills)\n\n## Included Skills\n${toc}\n${body}`;
+  }
+
+  function splitHubSelectionIntoParts(items) {
+    const limitKB = Number($('splitLimitKB').value) || 220;
+    const limitBytes = limitKB > 0 ? limitKB * 1024 : Infinity;
+    const groups = [];
+    let cur = [], curSize = 0;
+
+    for (const it of items) {
+      const sz = it.size || new Blob([it.content || '']).size;
+      if (cur.length > 0 && (curSize + sz) > limitBytes) {
+        groups.push(cur);
+        cur = [];
+        curSize = 0;
+      }
+      cur.push(it);
+      curSize += sz;
+    }
+    if (cur.length) groups.push(cur);
+
+    const bundleBase = items.length === 1 ? slugify(items[0].name) : `a2g-hub-${items.length}-skills`;
+    state.parts = groups.map((grp, i) => {
+      const txt = buildCombinedHubMarkdown(grp);
+      return {
+        index: i + 1,
+        total: groups.length,
+        count: grp.length,
+        filename: groups.length > 1 ? `${bundleBase}-part${i + 1}-of-${groups.length}.md` : `${bundleBase}.md`,
+        text: txt,
+        size: new Blob([txt]).size,
+        done: false
+      };
+    });
+    renderParts();
+    $('partsCard').style.display = 'block';
+    const exportTab = document.querySelector('.nav-tab[data-tab="export"]');
+    if (exportTab) exportTab.click();
+    toast(`${state.parts.length} part(s) ready from Hub!`, 'ok');
+  }
+
+  async function saveEachDetectedSkillSeparately() {
+    const detected = detectIndividualSkills(state.files);
+    if (!detected.length) { toast(t('msgSelectSkillFirst'), 'err'); return; }
+    let saved = 0;
+    const srcLabel = $('repoInput').value.trim() || state.sourceLabel || 'local-upload';
+
+    for (const sk of detected) {
+      const targetFiles = pickCleanSkillFiles(sk.files);
+      const mdContent = buildBundleString(targetFiles, sk.slug);
+      const item = {
+        id: 'sk_' + sk.slug + '_' + fastHash(mdContent).slice(0, 6),
+        name: sk.slug,
+        title: sk.title,
+        description: sk.description || '',
+        filesCount: targetFiles.length,
+        size: new Blob([mdContent]).size,
+        createdAt: new Date().toISOString(),
+        source: srcLabel,
+        content: mdContent,
+        synced: false
+      };
+      await dbPut('hub', item);
+      if (state.fbUrl.trim()) {
+        const ok = await pushItemToFirebase(item);
+        if (ok) { item.synced = true; await dbPut('hub', item); }
+      }
+      saved++;
+      if (saved % 5 === 0) await yieldUI();
+    }
+
+    state.hubItems = await dbGetAll('hub');
+    $('statHub').textContent = state.hubItems.length;
+    renderHub();
+    toast(`${t('msgSavedSeparate')} ${saved}`, 'ok');
+  }
+
+  // 5. Inject UI Enhancements cleanly after DOM is wired
+  function injectV101UI() {
+    // A) Extractor: Filter-Only Select + Save Each Skill Separately buttons + Detected Skills Bar
+    const saveBtn = $('btnSaveToHub');
+    if (saveBtn && !$('btnSaveEachSkill')) {
+      const btnEach = document.createElement('button');
+      btnEach.id = 'btnSaveEachSkill';
+      btnEach.type = 'button';
+      btnEach.className = 'btn btn-sm btn-primary';
+      btnEach.setAttribute('data-v101-injected', '1');
+      btnEach.disabled = true;
+      btnEach.innerHTML = '🧩 <span data-i18n="saveEachSkillBtn"></span>';
+      btnEach.onclick = saveEachDetectedSkillSeparately;
+      saveBtn.parentNode.insertBefore(btnEach, saveBtn);
+
+      const btnFilterOnly = document.createElement('button');
+      btnFilterOnly.id = 'btnSelectFilterOnly';
+      btnFilterOnly.type = 'button';
+      btnFilterOnly.className = 'btn btn-sm';
+      btnFilterOnly.setAttribute('data-v101-injected', '1');
+      btnFilterOnly.innerHTML = '🎯 <span data-i18n="filterOnlyBtn"></span>';
+      btnFilterOnly.onclick = () => {
+        const visibleSet = new Set(getFilteredFiles().map(f => f.id));
+        state.files.forEach(f => { f.checked = visibleSet.has(f.id); });
+        updateStatsAndRender();
+        toast(`${visibleSet.size} files isolated ✓`, 'ok');
+      };
+      $('btnSelectAll').parentNode.insertBefore(btnFilterOnly, $('btnSelectAll'));
+    }
+
+    const filesGrid = $('filesGrid');
+    if (filesGrid && !$('a2gDetectedBar')) {
+      const bar = document.createElement('div');
+      bar.id = 'a2gDetectedBar';
+      bar.className = 'a2g-detected-bar';
+      bar.innerHTML = `
+        <div class="row" style="justify-content:space-between;">
+          <strong style="font-size:13px;">🎯 <span data-i18n="detectedSkillsTitle"></span>: <span id="a2gDetectedCount" class="badge accent">0</span></strong>
+          <button class="btn btn-sm btn-success" id="btnBarSaveEach" type="button">💾 <span data-i18n="saveEachSkillBtn"></span></button>
+        </div>
+        <div class="a2g-skill-pills" id="a2gSkillPills"></div>
+      `;
+      filesGrid.parentNode.insertBefore(bar, filesGrid);
+      $('btnBarSaveEach').onclick = saveEachDetectedSkillSeparately;
+    }
+
+    // B) Export Tab: Live Gemini Size Safety Meter + Export Current Filter button
+    const dlSingle = $('btnDownloadSingle');
+    if (dlSingle && !$('a2gSizeMeter')) {
+      const meter = document.createElement('div');
+      meter.id = 'a2gSizeMeter';
+      meter.className = 'a2g-size-meter safe';
+      meter.innerHTML = `<span id="a2gSizeMeterText"></span><span class="mono" id="a2gSizeMeterVal">0 KB</span>`;
+      dlSingle.parentNode.parentNode.insertBefore(meter, dlSingle.parentNode);
+
+      const btnExpFilter = document.createElement('button');
+      btnExpFilter.id = 'btnExportFilterQuick';
+      btnExpFilter.type = 'button';
+      btnExpFilter.className = 'btn';
+      btnExpFilter.setAttribute('data-v101-injected', '1');
+      btnExpFilter.innerHTML = '🎯 <span data-i18n="exportFilterBtn"></span>';
+      btnExpFilter.onclick = () => {
+        const filtered = getFilteredFiles();
+        if (!filtered.length) return;
+        const name = slugify(($('bundleName').value || state.sourceLabel || 'a2g-skill') + '-' + state.filter);
+        triggerSafeDownload(buildBundleString(filtered, name), `${name}.md`);
+      };
+      dlSingle.parentNode.appendChild(btnExpFilter);
+    }
+
+    // C) Hub Tab: Multi-Select Combine / Split / Separate ZIP Toolbar
+    const hubGrid = $('hubGrid');
+    if (hubGrid && !$('a2gHubToolbar')) {
+      const tb = document.createElement('div');
+      tb.id = 'a2gHubToolbar';
+      tb.className = 'a2g-hub-toolbar';
+      tb.innerHTML = `
+        <div class="row">
+          <strong style="font-size:12.5px;"><span data-i18n="hubSelectedCount"></span> <span id="hubSelBadge" class="badge accent">0</span></strong>
+          <button class="btn btn-sm" id="btnHubSelAll" type="button" data-i18n="hubSelAll"></button>
+          <button class="btn btn-sm" id="btnHubSelNone" type="button" data-i18n="hubSelNone"></button>
+        </div>
+        <div class="row">
+          <button class="btn btn-sm btn-primary" id="btnHubCombine" type="button" disabled>📦 <span data-i18n="hubCombineBtn"></span></button>
+          <button class="btn btn-sm btn-success" id="btnHubSplit" type="button" disabled>🧩 <span data-i18n="hubSplitBtn"></span></button>
+          <button class="btn btn-sm" id="btnHubZipEach" type="button" disabled>🗜️ <span data-i18n="hubZipEachBtn"></span></button>
+        </div>
+      `;
+      hubGrid.parentNode.insertBefore(tb, hubGrid);
+
+      $('btnHubSelAll').onclick = () => {
+        state.hubItems.forEach(it => hubSelectedIds.add(it.id));
+        renderHub();
+      };
+      $('btnHubSelNone').onclick = () => {
+        hubSelectedIds.clear();
+        renderHub();
+      };
+      $('btnHubCombine').onclick = () => {
+        const sel = getSelectedHubItems();
+        if (!sel.length) { toast(t('msgSelectSkillFirst'), 'err'); return; }
+        const md = buildCombinedHubMarkdown(sel);
+        const fname = sel.length === 1 ? `${slugify(sel[0].name)}.md` : `a2g-combined-${sel.length}-skills.md`;
+        triggerSafeDownload(md, fname);
+      };
+      $('btnHubSplit').onclick = () => {
+        const sel = getSelectedHubItems();
+        if (!sel.length) { toast(t('msgSelectSkillFirst'), 'err'); return; }
+        splitHubSelectionIntoParts(sel);
+      };
+      $('btnHubZipEach').onclick = async () => {
+        const sel = getSelectedHubItems();
+        if (!sel.length) { toast(t('msgSelectSkillFirst'), 'err'); return; }
+        if (!window.JSZip) { toast('JSZip loading...', 'err'); return; }
+        const z = new JSZip();
+        sel.forEach(it => z.file(`${slugify(it.name)}.md`, it.content || ''));
+        const blob = await z.generateAsync({ type: 'blob' });
+        triggerSafeDownload(blob, `a2g-${sel.length}-skills-separate.zip`, 'application/zip');
+      };
+    }
+  }
+
+  function refreshV101UI() {
+    // Update Size Safety Meter
+    const selected = state.files.filter(f => f.checked);
+    const totalBytes = selected.reduce((s, f) => s + f.size, 0);
+    const meter = $('a2gSizeMeter');
+    if (meter) {
+      const kb = totalBytes / 1024;
+      meter.classList.remove('safe', 'warn', 'danger');
+      if (kb <= 250) {
+        meter.classList.add('safe');
+        $('a2gSizeMeterText').textContent = '✅ ' + t('sizeSafe');
+      } else if (kb <= 450) {
+        meter.classList.add('warn');
+        $('a2gSizeMeterText').textContent = '⚠️ ' + t('sizeWarn');
+      } else {
+        meter.classList.add('danger');
+        $('a2gSizeMeterText').textContent = '🚨 ' + t('sizeDanger');
+      }
+      $('a2gSizeMeterVal').textContent = fmtSize(totalBytes);
+    }
+
+    const expFilterBtn = $('btnExportFilterQuick');
+    if (expFilterBtn) expFilterBtn.disabled = getFilteredFiles().length === 0;
+
+    // Update Detected Skills Bar
+    const detected = detectIndividualSkills(state.files);
+    const bar = $('a2gDetectedBar');
+    const btnEach = $('btnSaveEachSkill');
+    if (btnEach) btnEach.disabled = detected.length === 0;
+    if (bar) {
+      bar.classList.toggle('show', detected.length > 0);
+      $('a2gDetectedCount').textContent = detected.length;
+      const pills = $('a2gSkillPills');
+      pills.innerHTML = '';
+      for (const sk of detected) {
+        const clean = pickCleanSkillFiles(sk.files);
+        const sz = clean.reduce((s, f) => s + f.size, 0);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'a2g-skill-pill mono';
+        btn.title = sk.description || sk.title;
+        btn.textContent = `⬇️ ${sk.slug} (${fmtSize(sz)})`;
+        btn.onclick = () => {
+          triggerSafeDownload(buildBundleString(clean, sk.slug), `${sk.slug}.md`);
+        };
+        pills.appendChild(btn);
+      }
+    }
+
+    // Auto-smart bundle name if single skill detected
+    if (detected.length === 1 && $('bundleName')) {
+      $('bundleName').value = detected[0].slug;
+    }
+  }
+
+  // 6. Hook existing core functions cleanly
+  const _origUpdateAll = updateStatsAndRender;
+  updateStatsAndRender = function patchedUpdateStatsAndRender() {
+    _origUpdateAll();
+    refreshV101UI();
+  };
+
+  const _origUpdateOnly = updateStatsOnly;
+  updateStatsOnly = function patchedUpdateStatsOnly() {
+    _origUpdateOnly();
+    refreshV101UI();
+  };
+
+  const _origApplyUI = applyUI;
+  applyUI = function patchedApplyUI() {
+    injectV101UI();
+    _origApplyUI();
+    refreshV101UI();
+  };
+
+  // Override renderHub with Multi-Select + Individual Download + Description
+  renderHub = function patchedRenderHub() {
+    injectV101UI();
+    const grid = $('hubGrid');
+    const q = ($('searchHub').value || '').trim().toLowerCase();
+    const list = state.hubItems
+      .filter(x => !q || (x.name || '').toLowerCase().includes(q) || (x.title || '').toLowerCase().includes(q) || (x.description || '').toLowerCase().includes(q) || (x.source || '').toLowerCase().includes(q))
+      .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+    // Prune stale selected IDs
+    const validIds = new Set(state.hubItems.map(x => x.id));
+    for (const id of Array.from(hubSelectedIds)) if (!validIds.has(id)) hubSelectedIds.delete(id);
+
+    const selItems = getSelectedHubItems();
+    const selSize = selItems.reduce((s, x) => s + (x.size || 0), 0);
+    if ($('hubSelBadge')) $('hubSelBadge').textContent = `${selItems.length} (${fmtSize(selSize)})`;
+    ['btnHubCombine', 'btnHubSplit', 'btnHubZipEach'].forEach(id => { if ($(id)) $(id).disabled = selItems.length === 0; });
+
+    $('emptyHub').style.display = list.length ? 'none' : 'block';
+    grid.innerHTML = '';
+
+    for (const item of list) {
+      const isSel = hubSelectedIds.has(item.id);
+      const card = document.createElement('div');
+      card.className = 'hub-card' + (isSel ? ' selected' : '');
+      const dt = (item.createdAt || '').slice(0, 10);
+
+      const head = document.createElement('div');
+      head.className = 'row';
+      head.style.justifyContent = 'space-between';
+
+      const left = document.createElement('label');
+      left.style.cssText = 'display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0;flex:1;';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.className = 'hub-check';
+      cb.checked = isSel;
+      cb.onchange = () => {
+        if (cb.checked) hubSelectedIds.add(item.id);
+        else hubSelectedIds.delete(item.id);
+        renderHub();
+      };
+      const titleEl = document.createElement('strong');
+      titleEl.className = 'mono';
+      titleEl.style.wordBreak = 'break-all';
+      titleEl.textContent = item.title || item.name;
+      left.append(cb, titleEl);
+
+      const statusBadge = document.createElement('span');
+      statusBadge.className = 'badge ' + (item.synced ? 'ok' : '');
+      statusBadge.textContent = item.synced ? '☁️ Cloud' : '💾 Local';
+      head.append(left, statusBadge);
+
+      const meta = document.createElement('div');
+      meta.style.cssText = 'font-size:11.5px;color:var(--text-muted);';
+      meta.textContent = `${item.name} • ${item.filesCount || 1} files • ${fmtSize(item.size || 0)} • ${dt}`;
+
+      card.append(head, meta);
+      if (item.description) {
+        const desc = document.createElement('div');
+        desc.className = 'hub-desc';
+        desc.textContent = item.description;
+        card.appendChild(desc);
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'row';
+      actions.innerHTML = `
+        <button class="btn btn-sm btn-primary" data-h="dl">⬇️ ${t('dlOneSkill')}</button>
+        <button class="btn btn-sm" data-h="cp">📋</button>
+        <button class="btn btn-sm" data-h="view">👁️</button>
+        <button class="btn btn-sm btn-danger" data-h="del">🗑️</button>
+      `;
+      actions.querySelector('[data-h="dl"]').onclick = () => triggerSafeDownload(item.content, `${slugify(item.name)}.md`);
+      actions.querySelector('[data-h="cp"]').onclick = () => copyText(item.content);
+      actions.querySelector('[data-h="view"]').onclick = () => openManualModal(`${item.name}.md`, item.content);
+      actions.querySelector('[data-h="del"]').onclick = async () => {
+        hubSelectedIds.delete(item.id);
+        await dbDelete('hub', item.id);
+        state.hubItems = await dbGetAll('hub');
+        $('statHub').textContent = state.hubItems.length;
+        renderHub();
+      };
+      card.appendChild(actions);
+      grid.appendChild(card);
+    }
+  };
+
+  // Override autoArchiveToHub so saving extracts smart title/description automatically
+  autoArchiveToHub = async function patchedAutoArchiveToHub(silent = false) {
+    const selected = state.files.filter(f => f.checked);
+    if (!selected.length) return;
+    const detected = detectIndividualSkills(selected);
+    const meta = detected.length === 1 ? detected[0] : null;
+    const name = slugify($('bundleName').value || (meta && meta.slug) || state.sourceLabel || 'a2g-skill');
+    const summaryText = buildBundleString(selected, name);
+    const item = {
+      id: 'sk_' + name + '_' + fastHash(summaryText).slice(0, 6),
+      name,
+      title: (meta && meta.title) || name,
+      description: (meta && meta.description) || `${detected.length} skill(s) extracted from ${state.sourceLabel || 'upload'}`,
+      filesCount: selected.length,
+      size: new Blob([summaryText]).size,
+      createdAt: new Date().toISOString(),
+      source: $('repoInput').value.trim() || state.sourceLabel || 'local-upload',
+      content: summaryText,
+      synced: false
+    };
+    await dbPut('hub', item);
+    if (state.fbUrl.trim()) {
+      const ok = await pushItemToFirebase(item);
+      if (ok) { item.synced = true; await dbPut('hub', item); }
+    }
+    state.hubItems = await dbGetAll('hub');
+    $('statHub').textContent = state.hubItems.length;
+    renderHub();
+    if (!silent) toast(t('msgSavedHub') + (item.synced ? ' (+ Cloud ☁️)' : ''), 'ok');
+  };
+})();
+
+/* === A2G Patch v1.0.2: Deep Sub-Link Crawler, Archive-Per-Section Hub, Clear Export UX & Mobile Fix === */
+(function initA2GPatch102() {
+  // 1. Add v1.0.2 translations across ar, de, en
+  const i18n102 = {
+    ar: {
+      crawlerTitle: 'مكتشف الروابط الفرعية للسكلات (Deep Link Crawler)',
+      crawlerSub: 'تم العثور على روابط سكلات فرعية داخل الملفات. حدد السكلات التي تريد سحب محتواها الفعلي وتجميعها بملف واحد أو حفظها كقسم بالمجمع:',
+      crawlSelBtn: 'سحب الروابط المحددة وتجميعها',
+      crawlFilterBtn: 'تحديد الظاهر بالفلتر',
+      crawlAllCat: 'كل التصنيفات',
+      crawlSearchPh: 'ابحث في الروابط الفرعية...',
+      expStep1Title: '1. ملخص الحزمة وفحص التوافق مع Gemini',
+      expOpt1Title: 'ملف واحد شامل (.md)',
+      expOpt1Desc: 'يجمع كل الملفات/السكلات المحددة في ملف Markdown واحد. مثالي للحزم الصغيرة والمتوسطة (أقل من 250 KB).',
+      expOpt2Title: 'تقسيم تلقائي لأجزاء آمنة',
+      expOpt2Desc: 'يقسّم الحزم الكبيرة إلى أجزاء متساوية (220 KB) حتى يقرأها Gemini بنسبة 100% بدون أي اقتطاع.',
+      expOpt3Title: 'تصدير مخصص / حفظ للهاتف',
+      expOpt3Desc: 'صدّر الفلتر المعروض حالياً فقط، أو شارك الملف مباشرة عبر تطبيقات الهاتف، أو افتحه للنسخ اليدوي.',
+      hubSectionBadge: 'قسم / أرشيف',
+      hubShowInner: 'عرض السكلات بداخل القسم',
+      hubHideInner: 'إخفاء القائمة',
+      hubSplitToCards: 'فصل السكلات لخانات مستقلة',
+      hubDlSectionZip: 'كل سكل بملف (ZIP)',
+      hubDlSectionOne: 'تحميل القسم كامل (.md)',
+      hubSplitSection: 'تقسيم القسم لأجزاء',
+      msgCrawlingLinks: 'جاري سحب محتوى السكلات من الروابط الفرعية...',
+      msgCrawlDone: 'تم سحب وتجميع السكلات من الروابط بنجاح:',
+      msgSectionSaved: 'تم حفظ الأرشيف كقسم مستقل في المجمع!',
+      msgPromotedCards: 'تم فصل السكلات إلى خانات مستقلة في المجمع:'
+    },
+    de: {
+      crawlerTitle: 'Deep Sub-Link Crawler (Erkannte Skill-Links)',
+      crawlerSub: 'In den Dateien wurden Unter-Links zu Skills gefunden. Wählen Sie Skills aus, um deren echten Inhalt abzurufen und zu bündeln:',
+      crawlSelBtn: 'Ausgewählte Links abrufen & bündeln',
+      crawlFilterBtn: 'Gefilterte wählen',
+      crawlAllCat: 'Alle Kategorien',
+      crawlSearchPh: 'Unter-Links durchsuchen...',
+      expStep1Title: '1. Paketübersicht & Gemini-Größenprüfung',
+      expOpt1Title: 'Eine Gesamtdatei (.md)',
+      expOpt1Desc: 'Bündelt alle gewählten Skills in einer Markdown-Datei. Ideal für kleine/mittlere Pakete (< 250 KB).',
+      expOpt2Title: 'Verlustfrei in Teile aufteilen',
+      expOpt2Desc: 'Teilt große Pakete in sichere 220-KB-Teile, damit Gemini 100% ohne Abschneiden liest.',
+      expOpt3Title: 'Filter-Export & Mobil-Teilen',
+      expOpt3Desc: 'Nur aktuellen Filter exportieren, per Smartphone teilen oder manuell kopieren.',
+      hubSectionBadge: 'Archiv-Sektion',
+      hubShowInner: 'Enthaltene Skills anzeigen',
+      hubHideInner: 'Liste ausblenden',
+      hubSplitToCards: 'In Einzelkarten aufteilen',
+      hubDlSectionZip: 'Einzeln als ZIP',
+      hubDlSectionOne: 'Sektion als 1 .md',
+      hubSplitSection: 'Sektion teilen',
+      msgCrawlingLinks: 'Rufe Skill-Inhalte aus Unter-Links ab...',
+      msgCrawlDone: 'Skills erfolgreich aus Links abgerufen:',
+      msgSectionSaved: 'Archiv als eigene Sektion im Hub gespeichert!',
+      msgPromotedCards: 'Skills in eigene Hub-Karten aufgeteilt:'
+    },
+    en: {
+      crawlerTitle: 'Deep Sub-Link Crawler (Detected Skill Links)',
+      crawlerSub: 'Sub-links to individual skills were found inside your files. Select skills to fetch their actual SKILL.md content into one bundle or Hub section:',
+      crawlSelBtn: 'Fetch & Bundle Selected Links',
+      crawlFilterBtn: 'Select Filtered',
+      crawlAllCat: 'All Categories',
+      crawlSearchPh: 'Search sub-skill links...',
+      expStep1Title: '1. Bundle Summary & Gemini Size Check',
+      expOpt1Title: 'Single Unified File (.md)',
+      expOpt1Desc: 'Combines all selected skills into one Markdown file. Best for small/medium bundles (< 250 KB).',
+      expOpt2Title: 'Lossless Auto-Split Parts',
+      expOpt2Desc: 'Splits large bundles into safe 220 KB parts so Gemini reads 100% with zero truncation.',
+      expOpt3Title: 'Filtered Export & Mobile Share',
+      expOpt3Desc: 'Export only the active filter, share directly on mobile, or open text for manual copy.',
+      hubSectionBadge: 'Archive Section',
+      hubShowInner: 'Show Included Skills',
+      hubHideInner: 'Hide Skills',
+      hubSplitToCards: 'Split into Separate Cards',
+      hubDlSectionZip: 'Each Skill ZIP',
+      hubDlSectionOne: 'Download Section (.md)',
+      hubSplitSection: 'Split Section Parts',
+      msgCrawlingLinks: 'Fetching skill contents from sub-links...',
+      msgCrawlDone: 'Fetched & bundled skills from links:',
+      msgSectionSaved: 'Archive saved as a dedicated section in Hub!',
+      msgPromotedCards: 'Split skills into separate Hub cards:'
+    }
+  };
+  Object.keys(i18n102).forEach(lang => {
+    if (I18N[lang]) Object.assign(I18N[lang], i18n102[lang]);
+  });
+
+  // 2. Extend clean DOM serializer so v1.0.2 injected elements never duplicate when patching future versions
+  const _prevCleanDoc = getCurrentDocumentSource;
+  getCurrentDocumentSource = function cleanDocV102() {
+    const raw = _prevCleanDoc();
+    const doc = new DOMParser().parseFromString(raw, 'text/html');
+    ['a2gCrawlerCard', 'a2gClearExportWrap'].forEach(id => {
+      const el = doc.getElementById(id);
+      if (el) el.remove();
+    });
+    doc.querySelectorAll('[data-v102-injected="1"]').forEach(n => n.remove());
+    return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+  };
+
+  // 3. Helper parsers for frontmatter, headings, and skill grouping
+  function parseFm(text) {
+    const m = (text || '').match(/^---\s*\r?\n([\s\S]*?)\r?\n---/);
+    if (!m) return {};
+    const out = {};
+    m[1].split(/\r?\n/).forEach(line => {
+      const idx = line.indexOf(':');
+      if (idx > 0) {
+        const k = line.slice(0, idx).trim().toLowerCase();
+        const v = line.slice(idx + 1).trim().replace(/^["']|["']$/g, '');
+        if (k && v) out[k] = v;
+      }
+    });
+    return out;
+  }
+
+  function firstH1(text) {
+    const m = (text || '').match(/^#\s+(.+)$/m);
+    return m ? m[1].trim().replace(/[*_`#]/g, '') : '';
+  }
+
+  function firstDesc(text) {
+    const clean = (text || '').replace(/^---\s*\r?\n[\s\S]*?\r?\n---/, '').trim();
+    const lines = clean.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#') && !l.startsWith('```') && !l.startsWith('!') && !l.startsWith('|'));
+    return (lines[0] || '').slice(0, 170);
+  }
+
+  function slugFromPath(path) {
+    const p = path.replace(/^\/+/, '');
+    if (/(?:^|\/)plugins\/bundles\//i.test(p)) return null;
+    let m = p.match(/(?:^|\/)(?:\.claude|\.factory)?\/?skills\/([^\/]+)\//i);
+    if (m) return slugify(m[1]);
+    m = p.match(/(?:^|\/)crawled-skills\/([^\/]+)\//i);
+    if (m) return slugify(m[1]);
+    m = p.match(/(?:^|\/)plugins\/individual\/([^\/]+)\//i);
+    if (m) return slugify(m[1]);
+    m = p.match(/(?:^|\/)(?:\.factory\/)?droids\/([^\/]+)\.md$/i);
+    if (m) return slugify(m[1]);
+    return null;
+  }
+
+  function groupSkillsFromFiles(files) {
+    if (!files || !files.length) return [];
+    const groups = new Map();
+    for (const f of files) {
+      const sl = slugFromPath(f.path);
+      if (sl && sl !== 'skill-creator') {
+        if (!groups.has(sl)) groups.set(sl, []);
+        groups.get(sl).push(f);
+      }
+    }
+    if (groups.size === 0) {
+      const primary = files.find(f => /skill\.md$/i.test(f.path)) || files.find(f => /\.md$/i.test(f.path)) || files[0];
+      const fm = parseFm(primary ? primary.text : '');
+      const h1 = firstH1(primary ? primary.text : '');
+      const urlParsed = parseRepoInput($('repoInput') ? $('repoInput').value : '');
+      const rawName = fm.name || h1 || (urlParsed && urlParsed.repo) || state.sourceLabel || 'custom-skill';
+      const sl = slugify(rawName);
+      return [{
+        slug: sl,
+        title: fm.name || h1 || rawName,
+        description: fm.description || firstDesc(primary ? primary.text : ''),
+        files: [...files]
+      }];
+    }
+    const res = [];
+    for (const [sl, grp] of groups.entries()) {
+      grp.sort((a, b) => a.priority - b.priority || a.path.localeCompare(b.path));
+      const primary = grp.find(f => /skill\.md$/i.test(f.path)) || grp.find(f => /\.md$/i.test(f.path)) || grp[0];
+      const fm = parseFm(primary ? primary.text : '');
+      const h1 = firstH1(primary ? primary.text : '');
+      const finalSlug = slugify(fm.name || sl);
+      res.push({
+        slug: finalSlug,
+        title: fm.name || h1 || sl,
+        description: fm.description || firstDesc(primary ? primary.text : ''),
+        files: grp
+      });
+    }
+    res.sort((a, b) => a.slug.localeCompare(b.slug));
+    return res;
+  }
+
+  function cleanSkillDocs(skillFiles) {
+    const clean = skillFiles.filter(f => f.cat === 'skill' || f.cat === 'droid' || f.cat === 'ref');
+    return clean.length ? clean : skillFiles;
+  }
+
+  // 4. Deep Sub-Link Extractor & Crawler
+  let detectedSubLinks = []; // { id, name, desc, cat, url, owner, repo, branch, subpath, checked }
+  let subLinkCatFilter = 'all';
+  let subLinkSearch = '';
+
+  function scanSubLinksFromFiles(files) {
+    const found = [];
+    const seen = new Set();
+    const skipCats = new Set(['table of contents', 'overview', 'popular picks', 'what are claude skills?', 'getting started', 'skill quality standards & template', 'contributing', 'license', 'included skills']);
+
+    for (const f of files) {
+      if (!/\.(md|txt|html?)$/i.test(f.path)) continue;
+      let curCat = 'General';
+      const lines = (f.text || '').split(/\r?\n/);
+      for (const line of lines) {
+        const hm = line.trim().match(/^##+\s+(.+)$/);
+        if (hm) {
+          const c = hm[1].replace(/[*`#]/g, '').trim();
+          if (!skipCats.has(c.toLowerCase())) curCat = c;
+        }
+        const linkRe = /\[([^\]]+)\]\((https?:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)(?:\/(?:tree|blob)\/([^\/\s\)]+)(?:\/([^\s\)]+))?)?)\)/g;
+        let m;
+        while ((m = linkRe.exec(line)) !== null) {
+          const label = m[1], url = m[2].replace(/\/+$/, ''), owner = m[3], repo = m[4].replace(/\.git$/, ''), branch = m[5] || '', subpath = (m[6] || '').replace(/\/+$/, '');
+          if (seen.has(url)) continue;
+          // Skip index repository's own root/manager links
+          if (owner.toLowerCase() === 'abubakarsiddik31' && (repo.toLowerCase() === 'claude-skills-collection' || repo.toLowerCase() === 'skill-manager')) continue;
+          seen.add(url);
+
+          let skName = '', skDesc = '';
+          const tm = line.trim().match(/^\|\s*\*?\*?([^*|]+?)\*?\*?\s*\|\s*([^|]+)\|/);
+          if (tm) {
+            skName = tm[1].trim();
+            skDesc = tm[2].trim();
+          } else {
+            if (subpath) {
+              const segs = subpath.split('/').filter(s => s && s.toLowerCase() !== 'skill.md');
+              skName = segs[segs.length - 1] || repo;
+            } else {
+              skName = repo;
+            }
+            skDesc = label.toLowerCase() === 'source' ? `${owner}/${repo}` : label;
+          }
+
+          found.push({
+            id: 'lnk_' + found.length + '_' + slugify(skName),
+            name: skName,
+            slug: slugify(skName),
+            desc: skDesc,
+            cat: curCat,
+            url,
+            owner,
+            repo,
+            branch,
+            subpath,
+            checked: false
+          });
+        }
+      }
+    }
+    return found;
+  }
+
+  function renderSubLinksBox() {
+    const card = $('a2gCrawlerCard');
+    if (!card) return;
+    if (!detectedSubLinks.length) {
+      card.style.display = 'none';
+      return;
+    }
+    card.style.display = 'flex';
+    $('a2gCrawlerCount').textContent = detectedSubLinks.length;
+
+    // Populate categories dropdown
+    const catSel = $('a2gCrawlCatSel');
+    const prevCat = catSel.value || 'all';
+    const cats = Array.from(new Set(detectedSubLinks.map(x => x.cat)));
+    catSel.innerHTML = `<option value="all">${t('crawlAllCat')} (${detectedSubLinks.length})</option>` +
+      cats.map(c => `<option value="${c.replace(/"/g, '&quot;')}">${c}</option>`).join('');
+    if (cats.includes(prevCat) || prevCat === 'all') catSel.value = prevCat;
+    subLinkCatFilter = catSel.value;
+
+    const q = subLinkSearch.trim().toLowerCase();
+    const visible = detectedSubLinks.filter(x => {
+      if (subLinkCatFilter !== 'all' && x.cat !== subLinkCatFilter) return false;
+      if (q && !x.name.toLowerCase().includes(q) && !x.desc.toLowerCase().includes(q) && !x.url.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const selCount = detectedSubLinks.filter(x => x.checked).length;
+    $('a2gCrawlSelBadge').textContent = selCount;
+    $('btnCrawlSelected').disabled = selCount === 0;
+
+    const listEl = $('a2gLinksList');
+    const frag = document.createDocumentFragment();
+    for (const item of visible.slice(0, 120)) {
+      const row = document.createElement('div');
+      row.className = 'a2g-link-row';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = item.checked;
+      cb.onchange = () => {
+        item.checked = cb.checked;
+        const sc = detectedSubLinks.filter(x => x.checked).length;
+        $('a2gCrawlSelBadge').textContent = sc;
+        $('btnCrawlSelected').disabled = sc === 0;
+      };
+      const meta = document.createElement('div');
+      meta.className = 'a2g-link-meta';
+      meta.innerHTML = `
+        <div class="a2g-link-title"><span>${item.name}</span><span class="tag skill">${item.cat}</span></div>
+        <div class="a2g-link-desc">${item.desc}</div>
+        <div class="a2g-link-url mono">${item.url}</div>
+      `;
+      row.append(cb, meta);
+      frag.appendChild(row);
+    }
+    listEl.innerHTML = '';
+    listEl.appendChild(frag);
+  }
+
+  async function fetchSingleSubLink(link) {
+    const branches = link.branch ? [link.branch] : ['main', 'master'];
+    const candidates = [];
+
+    for (const br of branches) {
+      if (link.subpath) {
+        if (/\.md$/i.test(link.subpath)) {
+          candidates.push({ url: `https://raw.githubusercontent.com/${link.owner}/${link.repo}/${br}/${link.subpath}`, rel: `${link.slug}/SKILL.md` });
+        } else {
+          candidates.push({ url: `https://raw.githubusercontent.com/${link.owner}/${link.repo}/${br}/${link.subpath}/SKILL.md`, rel: `${link.slug}/SKILL.md` });
+          candidates.push({ url: `https://raw.githubusercontent.com/${link.owner}/${link.repo}/${br}/${link.subpath}/README.md`, rel: `${link.slug}/README.md` });
+        }
+      } else {
+        candidates.push({ url: `https://raw.githubusercontent.com/${link.owner}/${link.repo}/${br}/SKILL.md`, rel: `${link.slug}/SKILL.md` });
+        candidates.push({ url: `https://raw.githubusercontent.com/${link.owner}/${link.repo}/${br}/skills/${link.slug}/SKILL.md`, rel: `${link.slug}/SKILL.md` });
+        candidates.push({ url: `https://raw.githubusercontent.com/${link.owner}/${link.repo}/${br}/README.md`, rel: `${link.slug}/README.md` });
+      }
+    }
+
+    for (const c of candidates) {
+      try {
+        const res = await fetch(c.url);
+        if (res.ok) {
+          const text = await res.text();
+          if (text && text.trim().length > 20) {
+            return [{
+              id: 'cr_' + link.slug + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              path: `crawled-skills/${c.rel}`,
+              cat: 'skill',
+              priority: 1,
+              size: new Blob([text]).size,
+              text,
+              checked: true,
+              hash: fastHash(text)
+            }];
+          }
+        }
+      } catch (e) {}
+    }
+
+    // Fallback: record metadata stub if remote repo is private or non-standard structure
+    const stub = `---\nname: ${link.slug}\ndescription: ${link.desc}\n---\n\n# ${link.name}\n\n- **Category:** ${link.cat}\n- **Source URL:** ${link.url}\n- **Summary:** ${link.desc}\n`;
+    return [{
+      id: 'cr_stub_' + link.slug + '_' + Date.now(),
+      path: `crawled-skills/${link.slug}/SKILL.md`,
+      cat: 'skill',
+      priority: 1,
+      size: new Blob([stub]).size,
+      text: stub,
+      checked: true,
+      hash: fastHash(stub)
+    }];
+  }
+
+  async function crawlSelectedSubLinks() {
+    const targets = detectedSubLinks.filter(x => x.checked);
+    if (!targets.length) { toast(t('msgSelectSkillFirst'), 'err'); return; }
+    state.cancelJob = false;
+    setProgress(true, 3, t('msgCrawlingLinks'), `0 / ${targets.length}`);
+
+    const collected = [];
+    const concurrency = 5;
+    for (let i = 0; i < targets.length; i += concurrency) {
+      if (state.cancelJob) { setProgress(false); toast('Cancelled', 'err'); return; }
+      const batch = targets.slice(i, i + concurrency);
+      const resArr = await Promise.all(batch.map(lk => fetchSingleSubLink(lk)));
+      resArr.forEach(items => items.forEach(it => collected.push(it)));
+      const doneCount = Math.min(i + concurrency, targets.length);
+      setProgress(true, 5 + (doneCount / targets.length) * 93, `${t('msgCrawlingLinks')} (${doneCount}/${targets.length})`, batch[0].url);
+      await yieldUI();
+    }
+
+    const bundleTitle = targets.length === 1 ? targets[0].slug : `crawled-${targets.length}-skills`;
+    $('chkMergeMode').checked = false;
+    ingestFilesList(collected, bundleTitle);
+    setProgress(false);
+    toast(`${t('msgCrawlDone')} ${targets.length}`, 'ok');
+  }
+
+  // 5. Archive-Per-Section Hub Architecture (Every uploaded ZIP/Repo is saved as ONE dedicated Section Card with inner skills!)
+  const hubSelectedIds = new Set();
+
+  function buildArchiveSectionRecord(filesList, sectionTitle, sourceInfo) {
+    const cleanFiles = filesList.filter(f => f.checked);
+    const useFiles = cleanFiles.length ? cleanFiles : filesList;
+    const skills = groupSkillsFromFiles(useFiles);
+    const secSlug = slugify(sectionTitle || (skills.length === 1 ? skills[0].slug : 'a2g-archive'));
+    const fullContent = buildBundleString(useFiles, secSlug);
+
+    const innerSkills = skills.map(sk => {
+      const skClean = cleanSkillDocs(sk.files);
+      const skMd = buildBundleString(skClean, sk.slug);
+      return {
+        slug: sk.slug,
+        title: sk.title,
+        description: sk.description || '',
+        filesCount: skClean.length,
+        size: new Blob([skMd]).size,
+        content: skMd
+      };
+    });
+
+    return {
+      id: 'sec_' + secSlug + '_' + fastHash(fullContent).slice(0, 6),
+      name: secSlug,
+      title: sectionTitle || secSlug,
+      description: innerSkills.length > 1
+        ? `${innerSkills.slice(0, 4).map(s => s.slug).join(', ')}${innerSkills.length > 4 ? ` (+${innerSkills.length - 4})` : ''}`
+        : (innerSkills[0] ? innerSkills[0].description : ''),
+      filesCount: useFiles.length,
+      skillsCount: innerSkills.length,
+      innerSkills,
+      size: new Blob([fullContent]).size,
+      createdAt: new Date().toISOString(),
+      source: sourceInfo || 'local-upload',
+      content: fullContent,
+      synced: false
+    };
+  }
+
+  autoArchiveToHub = async function archiveSectionToHub(silent = false) {
+    const selected = state.files.filter(f => f.checked);
+    if (!selected.length) return;
+    const secName = $('bundleName').value.trim() || state.sourceLabel || 'a2g-archive';
+    const srcInfo = $('repoInput').value.trim() || state.sourceLabel || 'local-upload';
+    const sectionItem = buildArchiveSectionRecord(selected, secName, srcInfo);
+
+    await dbPut('hub', sectionItem);
+    if (state.fbUrl.trim()) {
+      const ok = await pushItemToFirebase(sectionItem);
+      if (ok) { sectionItem.synced = true; await dbPut('hub', sectionItem); }
+    }
+    state.hubItems = await dbGetAll('hub');
+    $('statHub').textContent = state.hubItems.length;
+    renderHub();
+    if (!silent) toast(t('msgSectionSaved') + (sectionItem.synced ? ' (+ Cloud ☁️)' : ''), 'ok');
+  };
+
+  async function promoteSectionToIndividualCards(sectionItem) {
+    const inner = sectionItem.innerSkills || [];
+    if (inner.length <= 1) {
+      toast('This section already contains 1 skill.', 'err');
+      return;
+    }
+    let count = 0;
+    for (const sk of inner) {
+      const cardItem = {
+        id: 'sk_' + sk.slug + '_' + fastHash(sk.content).slice(0, 6),
+        name: sk.slug,
+        title: sk.title || sk.slug,
+        description: sk.description || '',
+        filesCount: sk.filesCount || 1,
+        skillsCount: 1,
+        innerSkills: [sk],
+        size: sk.size || new Blob([sk.content]).size,
+        createdAt: new Date().toISOString(),
+        source: sectionItem.title || sectionItem.name,
+        content: sk.content,
+        synced: false
+      };
+      await dbPut('hub', cardItem);
+      count++;
+      if (count % 6 === 0) await yieldUI();
+    }
+    state.hubItems = await dbGetAll('hub');
+    $('statHub').textContent = state.hubItems.length;
+    renderHub();
+    toast(`${t('msgPromotedCards')} ${count}`, 'ok');
+  }
+
+  // 6. Hook ingestFilesList so every uploaded file/ZIP auto-scans sub-links & auto-saves as its own Hub Section!
+  const _prevIngest = ingestFilesList;
+  ingestFilesList = function patchedIngestV102(newItems, label) {
+    _prevIngest(newItems, label);
+    // Scan for sub-links (catalog repositories like claude-skills-collection)
+    detectedSubLinks = scanSubLinksFromFiles(state.files);
+    renderSubLinksBox();
+    // Automatically preserve each uploaded archive/repo in its own dedicated Hub section!
+    if (state.files.length > 0 && !$('chkMergeMode').checked) {
+      autoArchiveToHub(true);
+    }
+  };
+
+  // 7. Build Clear, Overlap-Free Export UI & Crawler Card
+  function injectV102UI() {
+    // A) Crawler Card inside Extractor Tab (right above Files Browser)
+    const filesBrowserCard = $('filesGrid') ? $('filesGrid').closest('.card') : null;
+    if (filesBrowserCard && !$('a2gCrawlerCard')) {
+      const cc = document.createElement('div');
+      cc.id = 'a2gCrawlerCard';
+      cc.className = 'card a2g-crawler-card';
+      cc.style.display = 'none';
+      cc.innerHTML = `
+        <div class="card-head">
+          <div class="card-title">🌐 <span data-i18n="crawlerTitle"></span> <span class="badge accent" id="a2gCrawlerCount">0</span></div>
+          <div class="row">
+            <button class="btn btn-sm btn-primary" id="btnCrawlSelected" type="button" disabled>⚡ <span data-i18n="crawlSelBtn"></span> (<span id="a2gCrawlSelBadge">0</span>)</button>
+            <button class="btn btn-sm" id="btnCrawlSelFiltered" type="button">🎯 <span data-i18n="crawlFilterBtn"></span></button>
+            <button class="btn btn-sm" id="btnCrawlSelNone" type="button" data-i18n="selectNone"></button>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;" data-i18n="crawlerSub"></div>
+        <div class="row row-grow" style="margin-bottom:10px;">
+          <select class="select" id="a2gCrawlCatSel"></select>
+          <input class="input" id="a2gCrawlSearch" data-i18n-placeholder="crawlSearchPh" placeholder="Search sub-links...">
+        </div>
+        <div class="a2g-links-list" id="a2gLinksList"></div>
+      `;
+      filesBrowserCard.parentNode.insertBefore(cc, filesBrowserCard);
+
+      $('a2gCrawlCatSel').onchange = () => { subLinkCatFilter = $('a2gCrawlCatSel').value; renderSubLinksBox(); };
+      $('a2gCrawlSearch').oninput = e => { subLinkSearch = e.target.value; renderSubLinksBox(); };
+      $('btnCrawlSelFiltered').onclick = () => {
+        const q = subLinkSearch.trim().toLowerCase();
+        detectedSubLinks.forEach(x => {
+          const matchCat = subLinkCatFilter === 'all' || x.cat === subLinkCatFilter;
+          const matchQ = !q || x.name.toLowerCase().includes(q) || x.desc.toLowerCase().includes(q);
+          if (matchCat && matchQ) x.checked = true;
+        });
+        renderSubLinksBox();
+      };
+      $('btnCrawlSelNone').onclick = () => {
+        detectedSubLinks.forEach(x => { x.checked = false; });
+        renderSubLinksBox();
+      };
+      $('btnCrawlSelected').onclick = crawlSelectedSubLinks;
+    }
+
+    // B) Re-organize Export Tab into 3 Crystal-Clear Visual Option Cards
+    const dlSingle = $('btnDownloadSingle');
+    if (dlSingle && !$('a2gClearExportWrap')) {
+      const btnRow = dlSingle.parentNode;
+      btnRow.style.display = 'none'; // Hide cramped legacy row cleanly while keeping button IDs functional
+
+      const wrap = document.createElement('div');
+      wrap.id = 'a2gClearExportWrap';
+      wrap.className = 'a2g-export-grid';
+      wrap.innerHTML = `
+        <div class="a2g-exp-option recommended">
+          <div>
+            <div class="a2g-exp-title">📄 <span data-i18n="expOpt1Title"></span></div>
+            <div class="a2g-exp-desc" style="margin-top:5px;" data-i18n="expOpt1Desc"></div>
+          </div>
+          <div class="a2g-exp-actions">
+            <button class="btn btn-primary" id="v102DlSingle" type="button">⬇️ <span data-i18n="dlSingleBtn"></span></button>
+          </div>
+        </div>
+        <div class="a2g-exp-option recommended">
+          <div>
+            <div class="a2g-exp-title">🧩 <span data-i18n="expOpt2Title"></span></div>
+            <div class="a2g-exp-desc" style="margin-top:5px;" data-i18n="expOpt2Desc"></div>
+          </div>
+          <div class="a2g-exp-actions">
+            <button class="btn btn-success" id="v102BuildParts" type="button">🧩 <span data-i18n="buildPartsBtn"></span></button>
+          </div>
+        </div>
+        <div class="a2g-exp-option">
+          <div>
+            <div class="a2g-exp-title">📱 <span data-i18n="expOpt3Title"></span></div>
+            <div class="a2g-exp-desc" style="margin-top:5px;" data-i18n="expOpt3Desc"></div>
+          </div>
+          <div class="a2g-exp-actions">
+            <button class="btn btn-sm" id="v102ExpFilter" type="button">🎯 <span data-i18n="exportFilterBtn"></span></button>
+            <button class="btn btn-sm" id="v102CopyAll" type="button">📋 <span data-i18n="copyAllBtn"></span></button>
+            <button class="btn btn-sm" id="v102Share" type="button">📤 <span data-i18n="shareBtn"></span></button>
+            <button class="btn btn-sm" id="v102Manual" type="button">👁️ <span data-i18n="manualSaveBtn"></span></button>
+          </div>
+        </div>
+      `;
+      btnRow.parentNode.insertBefore(wrap, btnRow);
+
+      $('v102DlSingle').onclick = () => $('btnDownloadSingle').click();
+      $('v102BuildParts').onclick = () => $('btnBuildParts').click();
+      $('v102ExpFilter').onclick = () => { if ($('btnExportFilterQuick')) $('btnExportFilterQuick').click(); };
+      $('v102CopyAll').onclick = () => $('btnCopyAll').click();
+      $('v102Share').onclick = () => $('btnShareMobile').click();
+      $('v102Manual').onclick = () => $('btnManualView').click();
+    }
+  }
+
+  function syncV102ExportButtons() {
+    const dis = $('btnDownloadSingle') ? $('btnDownloadSingle').disabled : true;
+    ['v102DlSingle', 'v102BuildParts', 'v102CopyAll', 'v102Share', 'v102Manual'].forEach(id => {
+      if ($(id)) $(id).disabled = dis;
+    });
+    if ($('v102ExpFilter')) $('v102ExpFilter').disabled = getFilteredFiles().length === 0;
+  }
+
+  const _prevApply101 = applyUI;
+  applyUI = function patchedApply102() {
+    injectV102UI();
+    _prevApply101();
+    renderSubLinksBox();
+    syncV102ExportButtons();
+  };
+
+  const _prevUpdAll101 = updateStatsAndRender;
+  updateStatsAndRender = function patchedUpdAll102() {
+    _prevUpdAll101();
+    syncV102ExportButtons();
+  };
+
+  const _prevUpdOnly101 = updateStatsOnly;
+  updateStatsOnly = function patchedUpdOnly102() {
+    _prevUpdOnly101();
+    syncV102ExportButtons();
+  };
+
+  // 8. Upgrade Hub Renderer: Each uploaded file/ZIP is a clear Section Card with expandable inner skills!
+  renderHub = function renderArchiveSectionsHub() {
+    injectV102UI();
+    const grid = $('hubGrid');
+    const q = ($('searchHub').value || '').trim().toLowerCase();
+    const list = state.hubItems
+      .filter(x => {
+        if (!q) return true;
+        if ((x.name || '').toLowerCase().includes(q) || (x.title || '').toLowerCase().includes(q) || (x.description || '').toLowerCase().includes(q)) return true;
+        return (x.innerSkills || []).some(s => (s.slug || '').toLowerCase().includes(q) || (s.title || '').toLowerCase().includes(q));
+      })
+      .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+    const validIds = new Set(state.hubItems.map(x => x.id));
+    for (const id of Array.from(hubSelectedIds)) if (!validIds.has(id)) hubSelectedIds.delete(id);
+
+    const selItems = state.hubItems.filter(it => hubSelectedIds.has(it.id));
+    const selSize = selItems.reduce((s, x) => s + (x.size || 0), 0);
+    if ($('hubSelBadge')) $('hubSelBadge').textContent = `${selItems.length} (${fmtSize(selSize)})`;
+    ['btnHubCombine', 'btnHubSplit', 'btnHubZipEach'].forEach(id => { if ($(id)) $(id).disabled = selItems.length === 0; });
+
+    $('emptyHub').style.display = list.length ? 'none' : 'block';
+    grid.innerHTML = '';
+
+    for (const item of list) {
+      const isSel = hubSelectedIds.has(item.id);
+      const inner = Array.isArray(item.innerSkills) ? item.innerSkills : [];
+      const skCount = item.skillsCount || inner.length || 1;
+      const card = document.createElement('div');
+      card.className = 'hub-card' + (isSel ? ' selected' : '');
+      const dt = (item.createdAt || '').slice(0, 10);
+
+      const head = document.createElement('div');
+      head.className = 'row';
+      head.style.justifyContent = 'space-between';
+
+      const left = document.createElement('label');
+      left.style.cssText = 'display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0;flex:1;';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.className = 'hub-check';
+      cb.checked = isSel;
+      cb.onchange = () => {
+        if (cb.checked) hubSelectedIds.add(item.id);
+        else hubSelectedIds.delete(item.id);
+        renderHub();
+      };
+      const titleEl = document.createElement('strong');
+      titleEl.className = 'mono';
+      titleEl.style.wordBreak = 'break-all';
+      titleEl.textContent = item.title || item.name;
+      left.append(cb, titleEl);
+
+      const badges = document.createElement('div');
+      badges.className = 'row';
+      badges.style.gap = '5px';
+      badges.innerHTML = `<span class="badge accent">${skCount} Skills</span><span class="badge ${item.synced ? 'ok' : ''}">${item.synced ? '☁️' : '💾'}</span>`;
+      head.append(left, badges);
+
+      const meta = document.createElement('div');
+      meta.style.cssText = 'font-size:11.5px;color:var(--text-muted);';
+      meta.textContent = `${item.filesCount || 1} files • ${fmtSize(item.size || 0)} • ${dt}`;
+
+      card.append(head, meta);
+      if (item.description) {
+        const desc = document.createElement('div');
+        desc.className = 'hub-desc';
+        desc.textContent = item.description;
+        card.appendChild(desc);
+      }
+
+      // Expandable Inner Skills List inside this Archive Section
+      let innerBox = null;
+      if (inner.length > 0) {
+        innerBox = document.createElement('div');
+        innerBox.className = 'a2g-inner-skills';
+        for (const sk of inner) {
+          const r = document.createElement('div');
+          r.className = 'a2g-inner-skill-row';
+          r.innerHTML = `
+            <div class="a2g-inner-skill-info">
+              <strong class="mono">${sk.slug}</strong> <span style="color:var(--text-muted);font-size:11px;">(${fmtSize(sk.size || 0)})</span>
+              <div style="font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${sk.description || ''}</div>
+            </div>
+            <div class="row" style="gap:5px;">
+              <button class="btn btn-sm btn-primary" data-s="dl">⬇️</button>
+              <button class="btn btn-sm" data-s="cp">📋</button>
+            </div>
+          `;
+          r.querySelector('[data-s="dl"]').onclick = () => triggerSafeDownload(sk.content, `${sk.slug}.md`);
+          r.querySelector('[data-s="cp"]').onclick = () => copyText(sk.content);
+          innerBox.appendChild(r);
+        }
+        card.appendChild(innerBox);
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'row';
+      actions.innerHTML = `
+        <button class="btn btn-sm btn-primary" data-h="dl">⬇️ ${t('hubDlSectionOne')}</button>
+        <button class="btn btn-sm btn-success" data-h="split">🧩 ${t('hubSplitSection')}</button>
+        ${inner.length > 1 ? `<button class="btn btn-sm" data-h="toggle">📂 ${t('hubShowInner')} (${inner.length})</button>` : ''}
+        ${inner.length > 1 ? `<button class="btn btn-sm" data-h="promote">✂️ ${t('hubSplitToCards')}</button>` : ''}
+        <button class="btn btn-sm" data-h="view">👁️</button>
+        <button class="btn btn-sm btn-danger" data-h="del">🗑️</button>
+      `;
+      actions.querySelector('[data-h="dl"]').onclick = () => triggerSafeDownload(item.content, `${slugify(item.name)}.md`);
+      actions.querySelector('[data-h="split"]').onclick = () => {
+        const limitKB = Number($('splitLimitKB').value) || 220;
+        const limitBytes = limitKB * 1024;
+        const txt = item.content || '';
+        const totalParts = Math.max(1, Math.ceil(txt.length / limitBytes));
+        state.parts = [];
+        for (let i = 0; i < totalParts; i++) {
+          const slice = txt.slice(i * limitBytes, (i + 1) * limitBytes);
+          const partTxt = (i === 0 ? '' : `# ${item.name} — Part ${i + 1}/${totalParts}\n\n`) + slice;
+          state.parts.push({
+            index: i + 1, total: totalParts, count: 1,
+            filename: `${slugify(item.name)}-part${i + 1}-of-${totalParts}.md`,
+            text: partTxt, size: new Blob([partTxt]).size, done: false
+          });
+        }
+        renderParts();
+        $('partsCard').style.display = 'block';
+        const expTab = document.querySelector('.nav-tab[data-tab="export"]');
+        if (expTab) expTab.click();
+      };
+      if (actions.querySelector('[data-h="toggle"]') && innerBox) {
+        const tBtn = actions.querySelector('[data-h="toggle"]');
+        tBtn.onclick = () => {
+          const open = innerBox.classList.toggle('open');
+          tBtn.textContent = open ? `🔼 ${t('hubHideInner')}` : `📂 ${t('hubShowInner')} (${inner.length})`;
+        };
+      }
+      if (actions.querySelector('[data-h="promote"]')) {
+        actions.querySelector('[data-h="promote"]').onclick = () => promoteSectionToIndividualCards(item);
+      }
+      actions.querySelector('[data-h="view"]').onclick = () => openManualModal(`${item.name}.md`, item.content);
+      actions.querySelector('[data-h="del"]').onclick = async () => {
+        hubSelectedIds.delete(item.id);
+        await dbDelete('hub', item.id);
+        state.hubItems = await dbGetAll('hub');
+        $('statHub').textContent = state.hubItems.length;
+        renderHub();
+      };
+      card.appendChild(actions);
+      grid.appendChild(card);
+    }
+  };
+})();
+
+/* A2G:ANCHOR:JS_PLUGINS:END */
+
+/* =========================================================
+   EVENT WIRING
+   ========================================================= */
+function wireEvents() {
+  // Tabs
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      $('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Settings Subtabs
+  document.querySelectorAll('.s-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.s-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.s-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      $('spane-' + btn.dataset.stab).classList.add('active');
+    });
+  });
+
+  // Close modals
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => $(btn.dataset.close).classList.remove('open'));
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(bg => {
+    bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); });
+  });
+
+  // Quick Lang
+  $('quickLang').addEventListener('change', e => { state.lang = e.target.value; saveSettings(); applyUI(); });
+
+  // Open Settings (PIN Protected: real=1994, decoy hint=1234)
+  $('btnOpenSettings').addEventListener('click', () => {
+    if (state.adminUnlocked) {
+      renderPatchHistory();
+      $('settingsModal').classList.add('open');
+    } else {
+      $('pinInput').value = '';
+      $('pinError').style.display = 'none';
+      $('pinModal').classList.add('open');
+      setTimeout(() => $('pinInput').focus(), 60);
+    }
+  });
+
+  function tryUnlock() {
+    if ($('pinInput').value.trim() === state.adminPin) {
+      state.adminUnlocked = true;
+      if ($('chkRememberPin').checked) localStorage.setItem('a2g_skillhub_admin_session', '1');
+      $('pinModal').classList.remove('open');
+      renderPatchHistory();
+      $('settingsModal').classList.add('open');
+      updateStatsOnly();
+    } else {
+      $('pinError').style.display = 'block';
+      $('pinInput').value = '';
+      $('pinInput').focus();
+    }
+  }
+  $('btnUnlockPin').addEventListener('click', tryUnlock);
+  $('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+
+  $('btnLockAdmin').addEventListener('click', () => {
+    state.adminUnlocked = false;
+    localStorage.removeItem('a2g_skillhub_admin_session');
+    $('settingsModal').classList.remove('open');
+    updateStatsOnly();
+    toast('Admin Locked 🔒');
+  });
+
+  // Settings Controls
+  $('setTheme').addEventListener('change', e => { state.theme = e.target.value; saveSettings(); applyUI(); });
+  $('setCols').addEventListener('change', e => { state.cols = Number(e.target.value); saveSettings(); applyUI(); });
+  $('setSkipNestedZip').addEventListener('change', e => { state.skipNestedZip = e.target.checked; saveSettings(); });
+  $('setGhToken').addEventListener('change', e => { state.ghToken = e.target.value; saveSettings(); });
+  $('setFbAutoCollect').addEventListener('change', e => { state.fbAutoCollect = e.target.checked; saveSettings(); });
+  $('setAllowPublicExport').addEventListener('change', e => { state.allowPublicExport = e.target.checked; saveSettings(); updateStatsOnly(); });
+
+  $('btnChangePin').addEventListener('click', () => {
+    const np = $('newPinInput').value.trim();
+    if (np.length < 4) { toast('PIN must be 4+ digits', 'err'); return; }
+    state.adminPin = np;
+    saveSettings();
+    $('newPinInput').value = '';
+    toast('Admin PIN Updated ✓', 'ok');
+  });
+
+  // Dropzone & Pickers
+  const dz = $('dropzone');
+  $('btnPickFiles').addEventListener('click', e => { e.stopPropagation(); $('fileInput').click(); });
+  $('btnPickFolder').addEventListener('click', e => { e.stopPropagation(); $('folderInput').click(); });
+  dz.addEventListener('click', () => $('fileInput').click());
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+  dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragover'); processLocalFiles(e.dataTransfer.files); });
+  $('fileInput').addEventListener('change', e => { processLocalFiles(e.target.files); e.target.value = ''; });
+  $('folderInput').addEventListener('change', e => { processLocalFiles(e.target.files); e.target.value = ''; });
+
+  $('btnFetchGithub').addEventListener('click', fetchFromGithub);
+  $('btnCancelJob').addEventListener('click', () => { state.cancelJob = true; });
+
+  // Filter & Search
+  $('searchFiles').addEventListener('input', e => { state.search = e.target.value; state.visibleCount = A2G_CONFIG.pageSize; renderFilesGrid(); });
+  $('filterChips').addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    document.querySelectorAll('#filterChips .chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    state.filter = chip.dataset.filter;
+    state.visibleCount = A2G_CONFIG.pageSize;
+    renderFilesGrid();
+  });
+  $('btnLoadMore').addEventListener('click', () => { state.visibleCount += A2G_CONFIG.pageSize; renderFilesGrid(); });
+
+  $('btnSelectAll').addEventListener('click', () => { getFilteredFiles().forEach(f => f.checked = true); updateStatsAndRender(); });
+  $('btnSelectNone').addEventListener('click', () => { getFilteredFiles().forEach(f => f.checked = false); updateStatsAndRender(); });
+  $('btnClearFiles').addEventListener('click', () => { state.files = []; state.parts = []; $('partsCard').style.display = 'none'; updateStatsAndRender(); });
+  $('btnSaveToHub').addEventListener('click', () => autoArchiveToHub(false));
+
+  // Export Actions
+  $('btnDownloadSingle').addEventListener('click', () => {
+    const selected = state.files.filter(f => f.checked);
+    const name = slugify($('bundleName').value || state.sourceLabel || 'a2g-skill');
+    const txt = buildBundleString(selected, name);
+    triggerSafeDownload(txt, `${name}-v${A2G_CONFIG.version}.md`);
+  });
+  $('btnBuildParts').addEventListener('click', buildLosslessParts);
+  $('btnCopyAll').addEventListener('click', () => {
+    const selected = state.files.filter(f => f.checked);
+    const name = slugify($('bundleName').value || state.sourceLabel || 'a2g-skill');
+    copyText(buildBundleString(selected, name));
+  });
+  $('btnShareMobile').addEventListener('click', () => {
+    const selected = state.files.filter(f => f.checked);
+    const name = slugify($('bundleName').value || state.sourceLabel || 'a2g-skill');
+    shareOnMobile(buildBundleString(selected, name), `${name}-v${A2G_CONFIG.version}.md`);
+  });
+  $('btnManualView').addEventListener('click', () => {
+    const selected = state.files.filter(f => f.checked);
+    const name = slugify($('bundleName').value || state.sourceLabel || 'a2g-skill');
+    openManualModal(`${name}.md`, buildBundleString(selected, name));
+  });
+  $('btnManualCopy').addEventListener('click', () => copyText($('manualTextarea').value));
+
+  $('btnDownloadAllPartsZip').addEventListener('click', async () => {
+    if (!window.JSZip || !state.parts.length) return;
+    const z = new JSZip();
+    for (const p of state.parts) z.file(p.filename, p.text);
+    const blob = await z.generateAsync({ type: 'blob' });
+    const name = slugify($('bundleName').value || 'a2g-skill-parts');
+    triggerSafeDownload(blob, `${name}-parts.zip`, 'application/zip');
+  });
+
+  // Hub Actions
+  $('searchHub').addEventListener('input', renderHub);
+  $('btnSyncHub').addEventListener('click', syncHubWithFirebase);
+  $('btnExportHubJson').addEventListener('click', () => {
+    if (!state.adminUnlocked) { toast('Admin PIN required for backup export', 'err'); $('btnOpenSettings').click(); return; }
+    triggerSafeDownload(JSON.stringify(state.hubItems, null, 2), `a2g-hub-backup-${Date.now()}.json`, 'application/json');
+  });
+  $('btnImportHubJson').addEventListener('click', () => $('hubImportInput').click());
+  $('hubImportInput').addEventListener('change', async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      const arr = JSON.parse(await f.text());
+      if (!Array.isArray(arr)) throw new Error('Invalid JSON array');
+      for (const item of arr) if (item && item.id) await dbPut('hub', item);
+      state.hubItems = await dbGetAll('hub');
+      $('statHub').textContent = state.hubItems.length;
+      renderHub();
+      toast(`Imported ${arr.length} skills!`, 'ok');
+    } catch (err) { toast('Import failed: ' + err.message, 'err'); }
+    e.target.value = '';
+  });
+
+  // Firebase Controls
+  $('btnTestFirebase').addEventListener('click', async () => {
+    state.fbUrl = $('setFbUrl').value.trim();
+    state.fbPath = $('setFbPath').value.trim() || A2G_CONFIG.defaultFbPath;
+    state.fbAuth = $('setFbAuth').value.trim();
+    saveSettings();
+    applyUI();
+    if (!state.fbUrl) { toast('Cleared Firebase URL (Local Mode)', 'ok'); return; }
+    const url = buildFbEndpoint('ping');
+    try {
+      const r = await fetch(url);
+      if (r.ok) toast('Firebase Connected Successfully! ☁️', 'ok');
+      else toast('Firebase HTTP ' + r.status + ' — Check Rules', 'err');
+    } catch (err) { toast('Connection Error: ' + err.message, 'err'); }
+  });
+
+  $('btnCopyFbRules').addEventListener('click', () => {
+    const node = (state.fbPath || A2G_CONFIG.defaultFbPath).replace(/^\/+|\/+$/g, '');
+    const rules = JSON.stringify({
+      rules: {
+        [node]: {
+          skills: { ".read": true, "$skillId": { ".write": "!data.exists() || newData.exists()" } },
+          app_release: { ".read": true, ".write": "auth != null" }
+        }
+      }
+    }, null, 2);
+    $('fbRulesBox').textContent = rules;
+    $('fbRulesBox').style.display = 'block';
+    copyText(rules);
+  });
+
+  $('btnDownloadCloudLoader').addEventListener('click', generateCloudShellLoader);
+
+  // In-App Patcher Controls
+  $('btnInsertPatchTemplate').addEventListener('click', () => {
+    $('inAppPatchInput').value = JSON.stringify({
+      version: '1.0.1',
+      notes: 'Custom update via A2G In-App Patcher',
+      ops: [
+        { type: 'append_anchor', anchor: 'CSS_CUSTOM', content: '/* Custom CSS enhancement */' }
+      ]
+    }, null, 2);
+  });
+
+  $('btnValidatePatch').addEventListener('click', () => {
+    const rep = $('patchReport');
+    rep.style.display = 'block';
+    try {
+      const patchObj = JSON.parse($('inAppPatchInput').value);
+      const res = applyAtomicPatch(getCurrentDocumentSource(), patchObj);
+      if (res.ok) {
+        rep.style.borderColor = 'var(--success)';
+        rep.textContent = 'VALIDATION PASSED ✓\n' + res.log.join('\n');
+      } else {
+        rep.style.borderColor = 'var(--danger)';
+        rep.textContent = 'VALIDATION FAILED ✕\n' + res.error;
+      }
+    } catch (err) {
+      rep.style.borderColor = 'var(--danger)';
+      rep.textContent = 'JSON SYNTAX ERROR: ' + err.message;
+    }
+  });
+
+  $('btnApplyInAppPatch').addEventListener('click', async () => {
+    const rep = $('patchReport');
+    rep.style.display = 'block';
+    try {
+      const patchObj = JSON.parse($('inAppPatchInput').value);
+      const beforeSrc = getCurrentDocumentSource();
+      const res = applyAtomicPatch(beforeSrc, patchObj);
+      if (!res.ok) {
+        rep.style.borderColor = 'var(--danger)';
+        rep.textContent = 'PATCH ABORTED ✕\n' + res.error;
+        return;
+      }
+      const nextVer = String(patchObj.version || A2G_CONFIG.version).replace(/^v/i, '');
+      await dbPut('patches', {
+        id: 'p_' + Date.now(),
+        version: A2G_CONFIG.version,
+        notes: 'Backup before v' + nextVer + ': ' + (patchObj.notes || ''),
+        date: new Date().toISOString(),
+        snapshot: beforeSrc
+      });
+      renderPatchHistory();
+      rep.style.borderColor = 'var(--success)';
+      rep.textContent = 'PATCH APPLIED ✓\n' + res.log.join('\n');
+      triggerSafeDownload(res.html, `${A2G_CONFIG.appId}-v${nextVer}.html`, 'text/html;charset=utf-8');
+    } catch (err) {
+      rep.style.borderColor = 'var(--danger)';
+      rep.textContent = 'ERROR: ' + err.message;
+    }
+  });
+
+  $('btnExportSourceHtml').addEventListener('click', () => {
+    triggerSafeDownload(getCurrentDocumentSource(), `${A2G_CONFIG.appId}-v${A2G_CONFIG.version}-backup.html`, 'text/html;charset=utf-8');
+  });
+}
+
+/* INIT */
+(async function init() {
+  loadSettings();
+  await openDB();
+  state.hubItems = await dbGetAll('hub');
+  applyUI();
+  wireEvents();
+  updateStatsAndRender();
+  renderHub();
+})();
+</script>
+</body>
+</html>
