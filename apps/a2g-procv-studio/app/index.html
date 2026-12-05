@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <!-- A2G-META: {"appId":"a2g-procv-studio","appName":"ProCV & Bewerbung Studio","currentVersion":"1.3.0","appliedPatches":["p001-templates","p002-hd-pdf","p003-bewerbung"]} -->
+  <!-- A2G-META: {"appId":"a2g-procv-studio","appName":"ProCV & Bewerbung Studio","currentVersion":"1.6.0","appliedPatches":["p001-templates","p002-hd-pdf","p003-bewerbung","p004-ai-engine","p005-vip-vault","p006-json-backup"]} -->
   <meta charset="UTF-8">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -689,6 +689,176 @@
       justify-content: space-between;
       gap: 10px;
     }
+    /* P004_AI_CSS */
+    .btn-ai {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.35);
+    }
+    .btn-ai:hover { opacity: 0.94; }
+    .ai-promo-card {
+      background: linear-gradient(135deg, #1e1b4b, #1e3a8a);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ai-promo-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 2px; }
+    .ai-promo-card p { font-size: 0.75rem; color: #cbd5e1; }
+    .post-ai-banner {
+      background: linear-gradient(135deg, #ecfdf5, #eff6ff);
+      border: 1.5px solid #10b981;
+      border-radius: 11px;
+      padding: 11px 15px;
+      margin-bottom: 14px;
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .post-ai-banner.show { display: flex; }
+    .post-ai-info { display: flex; align-items: center; gap: 8px; font-size: 0.83rem; font-weight: 700; color: #065f46; }
+    .post-ai-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-quick-photo {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+    .ai-modal-wide { max-width: 700px !important; }
+    .ai-mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 10px;
+    }
+    .ai-tab-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 8px 6px;
+      border: none;
+      background: transparent;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      text-align: center;
+    }
+    .ai-tab-btn.active {
+      background: #ffffff;
+      color: #1e40af;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .ai-auth-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 13px;
+    }
+    .upload-dropzone {
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .upload-dropzone:hover { border-color: #2563eb; background: #eff6ff; }
+    .thumbs-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .thumb-card {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+    .thumb-card img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb-del {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      background: rgba(220, 38, 38, 0.9);
+      color: #ffffff;
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ai-status-msg {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      display: none;
+      line-height: 1.45;
+    }
+    .ai-status-msg.info { display: block; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .ai-status-msg.success { display: block; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .ai-status-msg.error { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .ai-modal-footer {
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    @media print { .post-ai-banner { display: none !important; } }
+    /* P005_VIP_CSS */
+    .pin-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+    .pin-status-badge.unlocked { background: #dcfce7; color: #15803d; }
+    .pin-status-badge.locked { background: #fef3c7; color: #b45309; }
+    .owner-setup-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      display: none;
+    }
+    .owner-setup-box.show { display: block; }
+    .owner-drawer {
+      display: none;
+      background: #eff6ff;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+      margin-top: 6px;
+    }
+    /* P006_BACKUP_CSS */
+    .btn-backup { background: #0f766e; color: #ffffff; }
+    .btn-backup:hover { background: #115e59; }
+    .backup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 500px) { .backup-grid { grid-template-columns: 1fr; } }
     /* @ANCHOR:CSS */
   </style>
 </head>
@@ -703,7 +873,7 @@
         <span>&#128196;</span>
         <span data-i18n="appTitle">ProCV Studio</span>
       </div>
-      <span class="ver-pill" id="a2gTopVer">v1.3.0</span>
+      <span class="ver-pill" id="a2gTopVer">v1.6.0</span>
       <button type="button" class="asm-badge" id="openCopyrightModalBtn">
         <span>&#128081;</span>
         <span>&copy; Ahmed Salah Mezaal</span>
@@ -859,7 +1029,7 @@
   </main>
 
   <footer class="app-footer">
-    <span>&#128081; ProCV &amp; Bewerbung Studio &mdash; <strong>Ahmed Salah Mezaal</strong> &copy; 2026 &bull; <span id="a2gAppVer">v1.3.0</span></span>
+    <span>&#128081; ProCV &amp; Bewerbung Studio &mdash; <strong>Ahmed Salah Mezaal</strong> &copy; 2026 &bull; <span id="a2gAppVer">v1.6.0</span></span>
   </footer>
 
   <!-- HISTORY & ROLLBACK MODAL (IndexedDB) -->
@@ -892,6 +1062,118 @@
     </div>
   </div>
 
+  <!-- P004_AI_MODAL -->
+  <div class="modal-backdrop" id="aiModal">
+    <div class="modal-card ai-modal-wide">
+      <div class="modal-header">
+        <h3 style="font-size:0.98rem;">&#10024; <span data-i18n="aiModalTitle">AI Smart Builder (Photos &amp; Notes)</span></h3>
+        <button type="button" class="modal-close" data-close-modal="aiModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="ai-mode-tabs" id="aiModeTabs">
+          <button type="button" class="ai-tab-btn active" data-aimode="apikey" data-i18n="tabApiKeyMode">&#128272; Custom API Key</button>
+          <button type="button" class="ai-tab-btn" data-aimode="bridge" data-i18n="tabBridgeMode">&#128279; Connect Gemini App</button>
+        </div>
+
+        <div id="aiExtraAuthSlot"></div>
+
+        <div class="ai-auth-box" id="aiBoxApiKey">
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <label for="inpUserApiKey" data-i18n="lblUserApiKey">Your Google Gemini API Key</label>
+              <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="font-size:0.75rem; color:#2563eb; font-weight:700;" data-i18n="lnkGetFreeKey">Get Free Key &rarr;</a>
+            </div>
+            <input type="password" id="inpUserApiKey" placeholder="AIzaSy..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="ai-auth-box" id="aiBoxBridge" style="display:none;">
+          <p style="font-size:0.79rem; color:#334155; margin-bottom:8px;" data-i18n="bridgeInstructions">
+            No API Key? Click Step 1 to copy a smart command and open Gemini. Upload your photos there, then paste Gemini's reply in Step 2!
+          </p>
+          <button type="button" class="btn btn-print" id="copyBridgePromptBtn" style="margin-bottom:8px;">
+            <span>1&#65039;&#8419;</span> <span data-i18n="btnCopyOpenGemini">Copy Smart Prompt &amp; Open Gemini</span>
+          </button>
+          <div class="form-group">
+            <label for="inpBridgeJson" data-i18n="lblPasteBridgeJson">2&#65039;&#8419; Paste Gemini's Response Here:</label>
+            <textarea id="inpBridgeJson" rows="3" placeholder="{ &quot;fullName&quot;: &quot;...&quot; }"></textarea>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="aiTargetLang" data-i18n="lblTargetCvLang">Target Output Language</label>
+            <select id="aiTargetLang">
+              <option value="en">English (LTR)</option>
+              <option value="de">Deutsch / German (LTR)</option>
+              <option value="ar">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577; / Arabic (RTL)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="aiTargetTemplate" data-i18n="lblTargetTemplate">Preferred Design Template</label>
+            <select id="aiTargetTemplate">
+              <option value="modern">1. Modern (Sidebar)</option>
+              <option value="minimal">2. Corporate / Classic</option>
+              <option value="creative">3. Creative Cards</option>
+              <option value="executive">4. Executive Centered</option>
+              <option value="swiss">5. Swiss Grid</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" id="aiImageUploadGroup">
+          <label data-i18n="lblUploadDocs">Upload Certificates, ID Card, or Old CV Photos (Multiple Allowed)</label>
+          <div class="upload-dropzone" id="docDropzone">
+            <input type="file" id="inpAiDocs" accept="image/*" multiple style="display:none;">
+            <div style="font-size:1.35rem;">&#128248; &#128195;</div>
+            <div style="font-size:0.83rem; font-weight:700; color:#1e40af;" data-i18n="dropzoneTitle">Click to select photos of certificates, ID, or documents</div>
+          </div>
+          <div class="thumbs-grid" id="aiDocsThumbs"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="inpAiNotes" data-i18n="lblAiTextNotes">Or Write Your Specialty, Experience &amp; Notes (Any Language)</label>
+          <textarea id="inpAiNotes" rows="3" data-i18n-placeholder="phAiNotes" placeholder="Specialty, jobs, education, skills, phone, city..."></textarea>
+        </div>
+
+        <div class="ai-status-msg" id="aiStatusMsg"></div>
+      </div>
+      <div class="ai-modal-footer">
+        <button type="button" class="btn btn-demo" data-close-modal="aiModal" data-i18n="btnCancel">Cancel</button>
+        <button type="button" class="btn btn-ai" id="runAiBuildBtn">
+          <span>&#10024;</span> <span data-i18n="btnGenerateNow">Generate CV &amp; Bewerbung Now</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- P006_BACKUP_MODAL -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size:0.98rem;">&#128190; <span data-i18n="backupModalTitle">JSON Backup &amp; Auto-Save</span></h3>
+        <button type="button" class="modal-close" data-close-modal="backupModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.82rem; color:#475569;" data-i18n="backupDesc">
+          Export your complete CV &amp; Bewerbung data as a portable JSON file, or import a previously saved file anytime. Your changes are also auto-saved locally in this browser.
+        </p>
+        <div class="backup-grid">
+          <button type="button" class="btn btn-backup" id="btnExportJsonData">
+            <span>&#128228;</span> <span data-i18n="btnExportJson">Export JSON File</span>
+          </button>
+          <label class="btn btn-print" for="inpImportJsonFile" style="cursor:pointer;">
+            <span>&#128229;</span> <span data-i18n="btnImportJson">Import JSON File</span>
+          </label>
+          <input type="file" id="inpImportJsonFile" accept=".json,application/json" style="display:none;">
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border-color); margin:4px 0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:0.79rem; color:#15803d; font-weight:700;" id="autoSaveStatusLbl" data-i18n="autoSaveActive">&#9989; Browser Auto-Save Active</span>
+          <button type="button" class="btn-remove" id="btnClearLocalSession" data-i18n="btnClearSession">Clear Saved Session</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <!-- @ANCHOR:HTML_MODALS -->
 
   <script>
@@ -1185,6 +1467,15 @@
       const docRendererRegistry = {};
       const onLanguageHooks = [];
       let autoSnapTimer = null;
+      /* P004_AI_STATE */
+      state.aiMode = 'apikey';
+      const aiUploadedDocs = [];
+      const aiAuthResolvers = {};
+      /* P005_VIP_VAULT_CONFIG */
+      const VIP_HASH_CHECK = "MTk5NA==";
+      /*__ENCRYPTED_OWNER_KEY_START__*/
+      const ENCRYPTED_OWNER_KEY = "";
+      /*__ENCRYPTED_OWNER_KEY_END__*/
       /* @ANCHOR:JS_STATE */
 
       /* --- 3. SAFE UTILITIES --- */
@@ -2131,6 +2422,809 @@
         autoPopulateBewerbung(S.lang, true);
         P.setLanguage(S.lang, true);
       }
+      /* P004_AI_DEF */
+      function initP004AiEngine() {
+        var P = window.ProCV;
+        if (!P) return;
+        var S = P.state;
+
+        Object.assign(P.I18N.en, {
+          btnAiBuilder: 'AI Builder',
+          aiCardTitle: '\u2728 Build CV & Bewerbung with AI',
+          aiCardDesc: 'Upload certificates, ID, or write your details in any language.',
+          btnStartAi: 'Open AI',
+          btnAiGenBew: 'AI Polish',
+          aiModalTitle: 'AI Smart Builder (Photos & Notes to CV + Bewerbung)',
+          tabApiKeyMode: '\ud83d\udd10 Custom API Key',
+          tabBridgeMode: '\ud83d\udd17 Connect Gemini App',
+          lblUserApiKey: 'Your Google Gemini API Key',
+          lnkGetFreeKey: 'Get Free Key \u2192',
+          bridgeInstructions: 'No API Key? Click Step 1 to copy a smart prompt and open Gemini. Upload your photos there, then paste the reply in Step 2!',
+          btnCopyOpenGemini: '1. Copy Smart Prompt & Open Gemini',
+          lblPasteBridgeJson: '2. Paste Gemini Response Here:',
+          lblTargetCvLang: 'Target Output Language',
+          lblTargetTemplate: 'Preferred Design Template',
+          lblUploadDocs: 'Upload Certificates, ID, or Old CV Photos (Multiple Allowed)',
+          dropzoneTitle: 'Click to select photos of certificates, ID, or documents',
+          lblAiTextNotes: 'Or Write Your Specialty, Experience & Notes (Any Language)',
+          phAiNotes: 'Write specialty, jobs, education, skills, phone, city...',
+          btnCancel: 'Cancel',
+          btnGenerateNow: 'Generate CV & Bewerbung Now',
+          postAiReadyMsg: 'Your AI document is ready! Add your photo or switch templates:',
+          btnQuickAddPhoto: 'Upload Photo'
+        });
+
+        Object.assign(P.I18N.de, {
+          btnAiBuilder: 'KI-Assistent',
+          aiCardTitle: '\u2728 Lebenslauf & Bewerbung per KI',
+          aiCardDesc: 'Zertifikate, Ausweis oder Notizen hochladen & automatisch ausf\u00fcllen.',
+          btnStartAi: 'KI Starten',
+          btnAiGenBew: 'KI-Optimierung',
+          aiModalTitle: 'KI-Generator (Fotos & Notizen zu CV + Bewerbung)',
+          tabApiKeyMode: '\ud83d\udd10 Eigener API-Key',
+          tabBridgeMode: '\ud83d\udd17 Mit Gemini verbinden',
+          lblUserApiKey: 'Ihr Google Gemini API-Schl\u00fcssel',
+          lnkGetFreeKey: 'Kostenlosen Key holen \u2192',
+          bridgeInstructions: 'Kein API-Key? Klicken Sie auf Schritt 1, laden Sie Ihre Fotos in Gemini hoch und f\u00fcgen Sie die Antwort in Schritt 2 ein!',
+          btnCopyOpenGemini: '1. Befehl kopieren & Gemini \u00f6ffnen',
+          lblPasteBridgeJson: '2. Antwort von Gemini hier einf\u00fcgen:',
+          lblTargetCvLang: 'Gew\u00fcnschte Ausgabesprache',
+          lblTargetTemplate: 'Gew\u00fcnschte Vorlage',
+          lblUploadDocs: 'Fotos von Zeugnissen, Zertifikaten oder Ausweis hochladen',
+          dropzoneTitle: 'Klicken, um Dokumentenfotos auszuw\u00e4hlen',
+          lblAiTextNotes: 'Oder Beruf, Erfahrungen & Notizen als Text eingeben',
+          phAiNotes: 'Beruf, bisherige Praxen/Firmen, Ausbildung, Kenntnisse...',
+          btnCancel: 'Abbrechen',
+          btnGenerateNow: 'Jetzt per KI erstellen',
+          postAiReadyMsg: 'Fertig! F\u00fcgen Sie jetzt Ihr Bewerbungsfoto hinzu oder w\u00e4hlen Sie ein Design:',
+          btnQuickAddPhoto: 'Foto hochladen'
+        });
+
+        Object.assign(P.I18N.ar, {
+          btnAiBuilder: '\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a',
+          aiCardTitle: '\u2728 \u0627\u0635\u0646\u0639 \u0633\u064a\u0631\u062a\u0643 \u0648\u0627\u0644\u0628\u064a\u0641\u064a\u0631\u0628\u0648\u0646\u063a \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a',
+          aiCardDesc: '\u0627\u0631\u0641\u0639 \u0635\u0648\u0631 \u0634\u0647\u0627\u062f\u0627\u062a\u0643 \u0648\u0647\u0648\u064a\u062a\u0643 \u0623\u0648 \u0627\u0643\u062a\u0628 \u062a\u0641\u0627\u0635\u064a\u0644\u0643 \u0628\u0623\u064a \u0644\u063a\u0629.',
+          btnStartAi: '\u0627\u0628\u062f\u0623 \u0627\u0644\u0622\u0646',
+          btnAiGenBew: '\u0635\u064a\u0627\u063a\u0629 \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a',
+          aiModalTitle: '\u0627\u0644\u0628\u0646\u0627\u0621 \u0627\u0644\u0630\u0643\u064a \u0644\u0644\u0633\u064a\u0631\u0629 \u0648\u0627\u0644\u0640 Bewerbung (\u0645\u0646 \u0627\u0644\u0635\u0648\u0631 \u0648\u0627\u0644\u0646\u0635\u0648\u0635)',
+          tabApiKeyMode: '\ud83d\udd10 \u0645\u0641\u062a\u0627\u062d API \u062e\u0627\u0635',
+          tabBridgeMode: '\ud83d\udd17 \u0631\u0628\u0637 \u0645\u0628\u0627\u0634\u0631 \u0645\u0639 Gemini',
+          lblUserApiKey: '\u0645\u0641\u062a\u0627\u062d Google Gemini API \u0627\u0644\u062e\u0627\u0635 \u0628\u0643',
+          lnkGetFreeKey: '\u0627\u062d\u0635\u0644 \u0639\u0644\u0649 \u0645\u0641\u062a\u0627\u062d \u0645\u062c\u0627\u0646\u064a \u2190',
+          bridgeInstructions: '\u0644\u0627 \u062a\u0645\u0644\u0643 API\u061f \u0627\u0636\u063a\u0637 (1) \u0644\u0646\u0633\u062e \u0627\u0644\u0623\u0645\u0631 \u0648\u0641\u062a\u062d Gemini\u060c \u0627\u0631\u0641\u0639 \u0635\u0648\u0631\u0643 \u0647\u0646\u0627\u0643 \u062b\u0645 \u0627\u0644\u0635\u0642 \u0627\u0644\u0646\u062a\u064a\u062c\u0629 \u0641\u064a (2)!',
+          btnCopyOpenGemini: '1. \u0646\u0633\u062e \u0627\u0644\u0623\u0645\u0631 \u0648\u0641\u062a\u062d Gemini',
+          lblPasteBridgeJson: '2. \u0627\u0644\u0635\u0642 \u0625\u062c\u0627\u0628\u0629 Gemini \u0647\u0646\u0627:',
+          lblTargetCvLang: '\u0644\u063a\u0629 \u0627\u0644\u0633\u064a\u0631\u0629 \u0648\u0627\u0644\u062e\u0637\u0627\u0628 \u0627\u0644\u0645\u0637\u0644\u0648\u0628\u0629',
+          lblTargetTemplate: '\u0627\u0644\u0642\u0627\u0644\u0628 \u0627\u0644\u0645\u0641\u0636\u0644',
+          lblUploadDocs: '\u0627\u0631\u0641\u0639 \u0635\u0648\u0631 \u0627\u0644\u0634\u0647\u0627\u062f\u0627\u062a \u0648\u0627\u0644\u0647\u0648\u064a\u0629 \u0648\u0627\u0644\u062e\u0628\u0631\u0627\u062a',
+          dropzoneTitle: '\u0627\u0636\u063a\u0637 \u0644\u0627\u062e\u062a\u064a\u0627\u0631 \u0635\u0648\u0631 \u0627\u0644\u0634\u0647\u0627\u062f\u0627\u062a \u0648\u0627\u0644\u0648\u062b\u0627\u0626\u0642',
+          lblAiTextNotes: '\u0623\u0648 \u0627\u0643\u062a\u0628 \u0627\u062e\u062a\u0635\u0627\u0635\u0643 \u0648\u062a\u0641\u0627\u0635\u064a\u0644\u0643 \u0646\u0635\u064a\u0627\u064b (\u0628\u0623\u064a \u0644\u063a\u0629)',
+          phAiNotes: '\u0627\u0643\u062a\u0628 \u0627\u0644\u0627\u062e\u062a\u0635\u0627\u0635\u060c \u0627\u0644\u062e\u0628\u0631\u0627\u062a\u060c \u0627\u0644\u0645\u0647\u0627\u0631\u0627\u062a\u060c \u0627\u0644\u0645\u062f\u064a\u0646\u0629...',
+          btnCancel: '\u0625\u0644\u063a\u0627\u0621',
+          btnGenerateNow: '\u062a\u0643\u0648\u064a\u0646 \u0627\u0644\u0633\u064a\u0631\u0629 \u0648\u0627\u0644\u0640 Bewerbung \u0627\u0644\u0622\u0646',
+          postAiReadyMsg: '\u062a\u0645 \u0627\u0644\u062a\u0643\u0648\u064a\u0646 \u0628\u0646\u062c\u0627\u062d! \u0623\u0636\u0641 \u0635\u0648\u0631\u062a\u0643 \u0623\u0648 \u0628\u062f\u0651\u0644 \u0627\u0644\u0642\u0627\u0644\u0628:',
+          btnQuickAddPhoto: '\u0625\u0636\u0627\u0641\u0629 \u0635\u0648\u0631\u0629'
+        });
+
+        function showAiStatus(msg, type) {
+          var box = document.getElementById('aiStatusMsg');
+          if (!box) return;
+          box.className = 'ai-status-msg ' + (type || 'info');
+          box.textContent = msg;
+        }
+
+        function setAiMode(mode) {
+          S.aiMode = mode;
+          document.querySelectorAll('#aiModeTabs .ai-tab-btn').forEach(function (t) {
+            t.classList.toggle('active', t.getAttribute('data-aimode') === mode);
+          });
+          document.querySelectorAll('#aiModal .ai-auth-box').forEach(function (b) { b.style.display = 'none'; });
+          var targetBox = document.getElementById(mode === 'apikey' ? 'aiBoxApiKey' : (mode === 'bridge' ? 'aiBoxBridge' : ('aiBox_' + mode)));
+          if (targetBox) targetBox.style.display = 'block';
+          var upGrp = document.getElementById('aiImageUploadGroup');
+          if (upGrp) upGrp.style.display = (mode === 'bridge') ? 'none' : 'flex';
+        }
+
+        function buildAiSystemPrompt(targetLangCode, userNotes) {
+          var langNames = {
+            en: 'English',
+            de: 'German (Standard High German / Lebenslauf & Bewerbung)',
+            ar: 'Modern Standard Arabic'
+          };
+          var tLang = langNames[targetLangCode] || 'English';
+          return 'You are an expert Multilingual Career Consultant. Analyze all provided images (certificates, diplomas, ID cards, old CVs) and user notes:\n---\n' +
+            (userNotes || 'Rely on the attached images.') +
+            '\n---\nExtract and write a complete CV AND a universal Cover Letter (Bewerbungsschreiben valid for any clinic or company without needing a specific company name) strictly in ' + tLang + '.\n' +
+            'Return ONLY valid JSON with keys: fullName, jobTitle, email, phone, location, linkedin, summary, experiences ([{role,company,period,details}]), educations ([{degree,school,period}]), skillsTech, skillsSoft, skillsLang, languages ([{name,level}]), certifications, projects, hobbies, bewerbungSubject, bewerbungBody.';
+        }
+
+        function processImageFileForAi(file) {
+          return new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+              var img = new Image();
+              img.onload = function () {
+                var maxDim = 1500, w = img.width, h = img.height;
+                if (w > maxDim || h > maxDim) {
+                  if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                  else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                }
+                var canvas = document.createElement('canvas');
+                canvas.width = w; canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                var dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                resolve({ name: file.name, mimeType: 'image/jpeg', base64Data: dataUrl.split(',')[1], previewUrl: dataUrl });
+              };
+              img.onerror = reject;
+              img.src = e.target.result;
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+          });
+        }
+
+        function renderAiDocThumbnails() {
+          var box = document.getElementById('aiDocsThumbs');
+          if (!box) return;
+          box.innerHTML = '';
+          aiUploadedDocs.forEach(function (doc, idx) {
+            var card = document.createElement('div');
+            card.className = 'thumb-card';
+            card.innerHTML = '<img src="' + doc.previewUrl + '" alt=""><button type="button" class="thumb-del" data-del-doc="' + idx + '">&times;</button>';
+            box.appendChild(card);
+          });
+          box.querySelectorAll('[data-del-doc]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+              aiUploadedDocs.splice(Number(e.currentTarget.getAttribute('data-del-doc')), 1);
+              renderAiDocThumbnails();
+            });
+          });
+        }
+
+        function parseAiJsonResponse(rawText) {
+          if (!rawText) throw new Error('Empty AI response');
+          var cleaned = String(rawText).trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+          var s = cleaned.indexOf('{'), e = cleaned.lastIndexOf('}');
+          if (s !== -1 && e !== -1) cleaned = cleaned.substring(s, e + 1);
+          return JSON.parse(cleaned);
+        }
+
+        async function getAvailableGeminiModels(apiKey) {
+          var preferred = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-pro'];
+          try {
+            var res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(apiKey.trim()));
+            if (!res.ok) return preferred;
+            var data = await res.json();
+            var supported = (data.models || [])
+              .filter(function (m) {
+                return Array.isArray(m.supportedGenerationMethods) &&
+                  m.supportedGenerationMethods.indexOf('generateContent') !== -1 &&
+                  m.name && m.name.indexOf('gemini') !== -1 &&
+                  !/tts|image|embedding|audio|robotics|computer-use/.test(m.name);
+              })
+              .map(function (m) { return m.name.replace(/^models\//, ''); });
+            if (!supported.length) return preferred;
+            var ordered = [];
+            preferred.forEach(function (p) { if (supported.indexOf(p) !== -1) ordered.push(p); });
+            supported.forEach(function (m) { if (ordered.indexOf(m) === -1) ordered.push(m); });
+            return ordered;
+          } catch (e) { return preferred; }
+        }
+
+        async function callGeminiVisionApi(apiKey, targetLang, userNotes, docs) {
+          var cleanKey = apiKey.trim();
+          var parts = [{ text: buildAiSystemPrompt(targetLang, userNotes) }];
+          docs.forEach(function (d) {
+            parts.push({ inlineData: { mimeType: d.mimeType, data: d.base64Data } });
+          });
+          var models = await getAvailableGeminiModels(cleanKey);
+          var firstErr = null;
+          for (var i = 0; i < models.length; i++) {
+            var m = models[i];
+            try {
+              var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent?key=' + encodeURIComponent(cleanKey);
+              var res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{ parts: parts }],
+                  generationConfig: { temperature: 0.25, responseMimeType: 'application/json' }
+                })
+              });
+              var data = await res.json();
+              if (!res.ok) {
+                if (!firstErr && res.status !== 404) firstErr = new Error('(' + m + ') ' + ((data && data.error && data.error.message) || ('HTTP ' + res.status)));
+                continue;
+              }
+              var txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+              if (txt) return parseAiJsonResponse(txt);
+            } catch (err) {
+              if (!firstErr) firstErr = err;
+            }
+          }
+          throw firstErr || new Error('Could not connect to an active Gemini model. Check your API key.');
+        }
+
+        function applyAiGeneratedResult(parsed, targetLang, targetTpl) {
+          S.isUsingDemoData = false;
+          P.setLanguage(targetLang, true);
+          P.selectTemplate(targetTpl);
+          P.applyData(parsed, false);
+
+          if (S.bewSpecialty !== undefined) {
+            S.bewSpecialty = parsed.jobTitle || S.jobTitle || '';
+            if (parsed.bewerbungBody) {
+              S.bewCustomEdited = true;
+              if (parsed.bewerbungSubject) S.bewSubject = parsed.bewerbungSubject;
+              S.bewBody = parsed.bewerbungBody;
+              if (typeof P.syncBewInputs === 'function') P.syncBewInputs();
+            } else if (typeof P.autoPopulateBewerbung === 'function') {
+              S.bewCustomEdited = false;
+              P.autoPopulateBewerbung(targetLang, true);
+            }
+          }
+
+          P.render();
+          P.saveSnapshot('AI Generated (' + targetLang.toUpperCase() + ')');
+          var banner = document.getElementById('postAiBanner');
+          if (banner) banner.classList.add('show');
+          P.closeModal('aiModal');
+          P.showToast('AI Generation Complete!', 'success');
+        }
+
+        function openAiBuilderModal() {
+          var tl = document.getElementById('aiTargetLang');
+          var tt = document.getElementById('aiTargetTemplate');
+          if (tl) tl.value = S.lang;
+          if (tt) tt.value = S.template;
+          P.openModal('aiModal');
+        }
+
+        var actionsBar = document.getElementById('topbarActions');
+        if (actionsBar && !document.getElementById('openAiModalBtn')) {
+          var aiTopBtn = document.createElement('button');
+          aiTopBtn.type = 'button';
+          aiTopBtn.id = 'openAiModalBtn';
+          aiTopBtn.className = 'btn btn-ai';
+          aiTopBtn.setAttribute('data-a2g-runtime', '1');
+          aiTopBtn.innerHTML = '<span>&#10024;</span> <span data-i18n="btnAiBuilder">AI Builder</span>';
+          aiTopBtn.addEventListener('click', openAiBuilderModal);
+          actionsBar.insertBefore(aiTopBtn, actionsBar.firstChild);
+        }
+
+        var topSlot = document.getElementById('editorTopSlot');
+        if (topSlot && !document.getElementById('aiPromoCard')) {
+          var promo = document.createElement('div');
+          promo.id = 'aiPromoCard';
+          promo.className = 'ai-promo-card';
+          promo.setAttribute('data-a2g-runtime', '1');
+          promo.innerHTML = '<div><h4 data-i18n="aiCardTitle">&#10024; Build with AI</h4><p data-i18n="aiCardDesc">Upload certificates, ID, or write notes.</p></div><button type="button" class="btn btn-ai" id="openAiModalBtnSide" data-i18n="btnStartAi">Open AI</button>';
+          topSlot.appendChild(promo);
+          document.getElementById('openAiModalBtnSide').addEventListener('click', openAiBuilderModal);
+        }
+
+        var previewSlot = document.getElementById('previewTopSlot');
+        if (previewSlot && !document.getElementById('postAiBanner')) {
+          var banner = document.createElement('div');
+          banner.id = 'postAiBanner';
+          banner.className = 'post-ai-banner';
+          banner.setAttribute('data-a2g-runtime', '1');
+          banner.innerHTML =
+            '<div class="post-ai-info"><span>&#9989;</span> <span data-i18n="postAiReadyMsg">Your AI document is ready!</span></div>' +
+            '<div class="post-ai-actions">' +
+              '<label class="btn-quick-photo" for="inpPhoto"><span>&#128247;</span> <span data-i18n="btnQuickAddPhoto">Upload Photo</span></label>' +
+              '<button type="button" class="btn btn-print" id="quickBannerPdfBtn" style="padding:7px 12px;font-size:0.78rem;"><span>&#128229;</span> <span data-i18n="btnExportPdf">PDF</span></button>' +
+            '</div>';
+          previewSlot.appendChild(banner);
+          document.getElementById('quickBannerPdfBtn').addEventListener('click', function () {
+            if (typeof P.exportPdf === 'function') P.exportPdf();
+            else window.print();
+          });
+        }
+
+        var bewRow = document.getElementById('bewActionRow');
+        if (bewRow && !document.getElementById('btnAiGenerateBew')) {
+          var bewAiBtn = document.createElement('button');
+          bewAiBtn.type = 'button';
+          bewAiBtn.id = 'btnAiGenerateBew';
+          bewAiBtn.className = 'btn btn-ai';
+          bewAiBtn.style.flex = '1';
+          bewAiBtn.setAttribute('data-a2g-runtime', '1');
+          bewAiBtn.innerHTML = '<span>&#10024;</span> <span data-i18n="btnAiGenBew">AI Polish</span>';
+          bewAiBtn.addEventListener('click', openAiBuilderModal);
+          bewRow.appendChild(bewAiBtn);
+        }
+
+        var tabsBox = document.getElementById('aiModeTabs');
+        if (tabsBox) {
+          tabsBox.addEventListener('click', function (e) {
+            var btn = e.target.closest('.ai-tab-btn');
+            if (btn) setAiMode(btn.getAttribute('data-aimode'));
+          });
+        }
+
+        document.querySelectorAll('#aiModal [data-close-modal="aiModal"]').forEach(function (b) {
+          b.addEventListener('click', function () { P.closeModal('aiModal'); });
+        });
+
+        var dz = document.getElementById('docDropzone');
+        var inpDocs = document.getElementById('inpAiDocs');
+        if (dz && inpDocs) {
+          dz.addEventListener('click', function () { inpDocs.click(); });
+          inpDocs.addEventListener('change', async function (e) {
+            var files = Array.from(e.target.files || []);
+            for (var i = 0; i < files.length; i++) {
+              try { aiUploadedDocs.push(await processImageFileForAi(files[i])); } catch (err) {}
+            }
+            inpDocs.value = '';
+            renderAiDocThumbnails();
+          });
+        }
+
+        var copyBtn = document.getElementById('copyBridgePromptBtn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', async function () {
+            var tLang = document.getElementById('aiTargetLang').value;
+            var notes = document.getElementById('inpAiNotes').value.trim();
+            var promptText = buildAiSystemPrompt(tLang, notes);
+            try { if (navigator.clipboard) await navigator.clipboard.writeText(promptText); } catch (e) {}
+            showAiStatus('Smart prompt copied! Opening Gemini... Paste it with your photos, then paste the JSON reply in Step 2.', 'info');
+            window.open('https://gemini.google.com/app', '_blank', 'noopener');
+          });
+        }
+
+        var runBtn = document.getElementById('runAiBuildBtn');
+        if (runBtn) {
+          runBtn.addEventListener('click', async function () {
+            var tLang = document.getElementById('aiTargetLang').value;
+            var tTpl = document.getElementById('aiTargetTemplate').value;
+            var notes = document.getElementById('inpAiNotes').value.trim();
+
+            try {
+              runBtn.disabled = true;
+
+              if (S.aiMode === 'bridge') {
+                var rawBridge = document.getElementById('inpBridgeJson').value.trim();
+                if (!rawBridge) { showAiStatus('Paste Gemini response in Step 2 first.', 'error'); return; }
+                applyAiGeneratedResult(parseAiJsonResponse(rawBridge), tLang, tTpl);
+                return;
+              }
+
+              var activeKey = '';
+              if (typeof aiAuthResolvers[S.aiMode] === 'function') {
+                activeKey = await aiAuthResolvers[S.aiMode]();
+                if (!activeKey) return;
+              } else {
+                activeKey = (document.getElementById('inpUserApiKey').value || '').trim();
+                if (!activeKey) {
+                  showAiStatus('Enter your Gemini API Key or switch to Connect Gemini App.', 'error');
+                  return;
+                }
+              }
+
+              if (!aiUploadedDocs.length && !notes) {
+                showAiStatus('Upload at least one photo (certificate/ID) or write your details.', 'error');
+                return;
+              }
+
+              showAiStatus('Auto-detecting active Gemini model & generating CV + Bewerbung...', 'info');
+              var cvData = await callGeminiVisionApi(activeKey, tLang, notes, aiUploadedDocs);
+              applyAiGeneratedResult(cvData, tLang, tTpl);
+            } catch (err) {
+              showAiStatus('AI Error: ' + err.message, 'error');
+            } finally {
+              runBtn.disabled = false;
+            }
+          });
+        }
+
+        P.ai = {
+          openModal: openAiBuilderModal,
+          setMode: setAiMode,
+          showStatus: showAiStatus,
+          registerAuthMode: function (modeKey, resolverFn) { aiAuthResolvers[modeKey] = resolverFn; }
+        };
+
+        P.setLanguage(S.lang, true);
+      }
+      /* P005_VIP_DEF */
+      function initP005VipVault() {
+        var P = window.ProCV;
+        if (!P || !P.ai) return;
+        var S = P.state;
+        var H = P.helpers;
+
+        Object.assign(P.I18N.en, {
+          tabPinMode: '\ud83d\udd11 Secret VIP Password',
+          lblSecretPin: 'Enter Secret VIP Password (Hidden)',
+          pinLockedStatus: '\ud83d\udd12 Locked \u2014 Enter secret password',
+          pinUnlockedStatus: '\u2705 VIP Access Unlocked!',
+          lblOwnerVault: 'Owner Subscription Key Vault (One-Time Setup)',
+          btnConfigureOwnerKey: 'Setup / Embed Key Once',
+          ownerVaultHint: 'Paste your Gemini API Key once. Click "Save & Download Ready HTML" to bake it encrypted into your HTML file so it works automatically on any device with your secret password!',
+          btnSaveOwnerKey: 'Save in Browser',
+          btnDownloadEmbedded: '\ud83d\udcbe Save & Download Ready HTML'
+        });
+
+        Object.assign(P.I18N.de, {
+          tabPinMode: '\ud83d\udd11 Geheim-Passwort (VIP)',
+          lblSecretPin: 'Geheimes VIP-Passwort eingeben (Verdeckt)',
+          pinLockedStatus: '\ud83d\udd12 Gesperrt \u2014 Passwort eingeben',
+          pinUnlockedStatus: '\u2705 VIP-Zugang aktiv!',
+          lblOwnerVault: 'Inhaber API-Key Tresor (Einmalige Einrichtung)',
+          btnConfigureOwnerKey: 'Key einmalig einbetten',
+          ownerVaultHint: 'F\u00fcgen Sie Ihren Gemini API-Key einmal ein und laden Sie die fertige HTML herunter \u2013 dauerhaft verschl\u00fcsselt eingebettet!',
+          btnSaveOwnerKey: 'Im Browser speichern',
+          btnDownloadEmbedded: '\ud83d\udcbe Fertige HTML herunterladen'
+        });
+
+        Object.assign(P.I18N.ar, {
+          tabPinMode: '\ud83d\udd11 \u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u0627\u0644\u062e\u0641\u064a\u0629 (VIP)',
+          lblSecretPin: '\u0623\u062f\u062e\u0644 \u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u0627\u0644\u062e\u0641\u064a\u0629 \u0644\u0644\u062a\u0646\u0641\u064a\u0630 \u0627\u0644\u0641\u0648\u0631\u064a',
+          pinLockedStatus: '\ud83d\udd12 \u0645\u0642\u0641\u0644 \u2014 \u0623\u062f\u062e\u0644 \u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631',
+          pinUnlockedStatus: '\u2705 \u062a\u0645 \u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u0627\u0634\u062a\u0631\u0627\u0643 \u0627\u0644\u062e\u0627\u0635!',
+          lblOwnerVault: '\u062e\u0632\u0646\u0629 \u0645\u0641\u062a\u0627\u062d \u0627\u0644\u0645\u0627\u0644\u0643 (\u062a\u064f\u0636\u0628\u0637 \u0645\u0631\u0629 \u0648\u0627\u062d\u062f\u0629)',
+          btnConfigureOwnerKey: '\u0625\u062f\u062e\u0627\u0644 \u0648\u062f\u0645\u062c \u0627\u0644\u0645\u0641\u062a\u0627\u062d \u0645\u0631\u0629 \u0648\u0627\u062d\u062f\u0629',
+          ownerVaultHint: '\u0636\u0639 \u0645\u0641\u062a\u0627\u062d Gemini API \u0645\u0631\u0629 \u0648\u0627\u062d\u062f\u0629 \u0648\u0627\u0636\u063a\u0637 "\u062d\u0641\u0638 \u0648\u062a\u062d\u0645\u064a\u0644 \u0645\u0644\u0641 HTML \u0627\u0644\u062c\u0627\u0647\u0632" \u0644\u064a\u062a\u0645 \u062f\u0645\u062c\u0647 \u0645\u0634\u0641\u0631\u0627\u064b \u062f\u0627\u062e\u0644 \u0627\u0644\u0645\u0644\u0641 \u0648\u0644\u0627 \u064a\u0637\u0644\u0628\u0647 \u0623\u0628\u062f\u0627\u064b!',
+          btnSaveOwnerKey: '\u062d\u0641\u0638 \u0628\u0627\u0644\u0645\u062a\u0635\u0641\u062d',
+          btnDownloadEmbedded: '\ud83d\udcbe \u062d\u0641\u0638 \u0648\u062a\u062d\u0645\u064a\u0644 \u0645\u0644\u0641 HTML \u0627\u0644\u062c\u0627\u0647\u0632'
+        });
+
+        function isVipPasswordValid(inputStr) {
+          var clean = H.normalizeDigits(inputStr);
+          if (!clean) return false;
+          try { return btoa(clean) === VIP_HASH_CHECK; } catch (e) { return false; }
+        }
+
+        function encryptWithPin(plainText, pinKey) {
+          if (!plainText || !pinKey) return '';
+          var key = H.normalizeDigits(pinKey);
+          var xorBytes = '';
+          for (var i = 0; i < plainText.length; i++) {
+            xorBytes += String.fromCharCode(plainText.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+          }
+          return btoa(xorBytes);
+        }
+
+        function decryptWithPin(cipherBase64, pinKey) {
+          if (!cipherBase64 || !pinKey) return '';
+          try {
+            var key = H.normalizeDigits(pinKey);
+            var raw = atob(cipherBase64.trim());
+            var out = '';
+            for (var i = 0; i < raw.length; i++) {
+              out += String.fromCharCode(raw.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+            }
+            return out;
+          } catch (e) { return ''; }
+        }
+
+        function getUnlockedOwnerKey(enteredPin) {
+          var cleanPin = H.normalizeDigits(enteredPin);
+          if (!isVipPasswordValid(cleanPin)) return '';
+          if (ENCRYPTED_OWNER_KEY && ENCRYPTED_OWNER_KEY.trim()) {
+            var dec = decryptWithPin(ENCRYPTED_OWNER_KEY, cleanPin);
+            if (dec && dec.length > 10) return dec;
+          }
+          try {
+            var savedCipher = localStorage.getItem('procv_owner_vault_v2');
+            if (savedCipher) {
+              var dec2 = decryptWithPin(savedCipher, cleanPin);
+              if (dec2 && dec2.length > 10) return dec2;
+            }
+          } catch (e) {}
+          return '';
+        }
+
+        function buildPristineEmbeddedHtml(encryptedToken) {
+          var cloneDoc = document.documentElement.cloneNode(true);
+          cloneDoc.querySelectorAll('.modal-backdrop.open').forEach(function (m) { m.classList.remove('open'); });
+          cloneDoc.querySelectorAll('[data-a2g-runtime="1"], .color-swatch, #exportPdfBtn, #a2gHtml2PdfCdn').forEach(function (el) { el.remove(); });
+          ['topbarModeSlot', 'altEditorSlot', 'editorTopSlot', 'previewTopSlot', 'cvPaper', 'toastBox', 'historyListContainer', 'experienceListContainer', 'educationListContainer', 'languageListContainer', 'aiExtraAuthSlot', 'aiDocsThumbs'].forEach(function (id) {
+            var el = cloneDoc.querySelector('#' + id);
+            if (el) el.innerHTML = '';
+          });
+          var pills = cloneDoc.querySelector('#templatePills');
+          if (pills) pills.innerHTML = '<button type="button" class="tpl-btn active" data-tpl="modern" data-i18n="tplModern">Modern</button>';
+          cloneDoc.querySelectorAll('#aiModal input, #aiModal textarea').forEach(function (inp) {
+            inp.value = '';
+            inp.removeAttribute('value');
+          });
+          var stMsg = cloneDoc.querySelector('#aiStatusMsg');
+          if (stMsg) { stMsg.className = 'ai-status-msg'; stMsg.textContent = ''; }
+
+          var fullHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+          fullHtml = fullHtml.replace(
+            /\/\*__ENCRYPTED_OWNER_KEY_START__\*\/[\s\S]*?\/\*__ENCRYPTED_OWNER_KEY_END__\*\//,
+            '/*__ENCRYPTED_OWNER_KEY_START__*/\n      const ENCRYPTED_OWNER_KEY = "' + encryptedToken + '";\n      /*__ENCRYPTED_OWNER_KEY_END__*/'
+          );
+          return fullHtml;
+        }
+
+        var tabsBox = document.getElementById('aiModeTabs');
+        if (tabsBox && !document.getElementById('tabPinBtn')) {
+          var pinTab = document.createElement('button');
+          pinTab.type = 'button';
+          pinTab.id = 'tabPinBtn';
+          pinTab.className = 'ai-tab-btn';
+          pinTab.setAttribute('data-aimode', 'pin');
+          pinTab.setAttribute('data-i18n', 'tabPinMode');
+          pinTab.setAttribute('data-a2g-runtime', '1');
+          pinTab.textContent = 'Secret VIP Password';
+          tabsBox.insertBefore(pinTab, tabsBox.firstChild);
+        }
+
+        var extraSlot = document.getElementById('aiExtraAuthSlot');
+        if (extraSlot && !document.getElementById('aiBox_pin')) {
+          var pinBox = document.createElement('div');
+          pinBox.id = 'aiBox_pin';
+          pinBox.className = 'ai-auth-box';
+          pinBox.setAttribute('data-a2g-runtime', '1');
+          pinBox.innerHTML =
+            '<div class="form-grid" style="align-items:end;">' +
+              '<div class="form-group">' +
+                '<label for="inpSecretPin" data-i18n="lblSecretPin">Enter Secret VIP Password (Hidden)</label>' +
+                '<input type="password" id="inpSecretPin" placeholder="&#8226;&#8226;&#8226;&#8226;" maxlength="12" autocomplete="new-password" style="letter-spacing:4px;font-weight:700;">' +
+              '</div>' +
+              '<div><span class="pin-status-badge locked" id="pinStatusBadge" data-i18n="pinLockedStatus">Locked</span></div>' +
+            '</div>' +
+            '<div class="owner-setup-box" id="ownerSetupBox">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                '<label style="color:#1e40af;font-weight:700;" data-i18n="lblOwnerVault">Owner API Key Vault</label>' +
+                '<button type="button" id="toggleOwnerVaultBtn" style="background:none;border:none;color:#2563eb;font-size:0.75rem;cursor:pointer;font-weight:700;text-decoration:underline;" data-i18n="btnConfigureOwnerKey">Setup / Embed Key</button>' +
+              '</div>' +
+              '<div class="owner-drawer" id="ownerVaultDrawer">' +
+                '<p style="font-size:0.75rem;color:#1e3a8a;margin-bottom:8px;" data-i18n="ownerVaultHint"></p>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:7px;">' +
+                  '<input type="password" id="inpOwnerRawKey" placeholder="AIzaSy..." style="flex:1;min-width:180px;">' +
+                  '<button type="button" class="btn btn-print" id="saveOwnerKeyBtn" data-i18n="btnSaveOwnerKey">Save</button>' +
+                  '<button type="button" class="btn btn-pdf" id="downloadEmbeddedHtmlBtn" data-i18n="btnDownloadEmbedded">Download Ready HTML</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          extraSlot.appendChild(pinBox);
+
+          var inpPin = document.getElementById('inpSecretPin');
+          var badge = document.getElementById('pinStatusBadge');
+          var ownerBox = document.getElementById('ownerSetupBox');
+          var drawer = document.getElementById('ownerVaultDrawer');
+
+          inpPin.addEventListener('input', function () {
+            var d = P.I18N[S.lang] || P.I18N.en;
+            if (isVipPasswordValid(inpPin.value)) {
+              badge.className = 'pin-status-badge unlocked';
+              badge.textContent = d.pinUnlockedStatus;
+              ownerBox.classList.add('show');
+            } else {
+              badge.className = 'pin-status-badge locked';
+              badge.textContent = d.pinLockedStatus;
+              ownerBox.classList.remove('show');
+            }
+          });
+
+          document.getElementById('toggleOwnerVaultBtn').addEventListener('click', function () {
+            drawer.style.display = (drawer.style.display === 'block') ? 'none' : 'block';
+          });
+
+          document.getElementById('saveOwnerKeyBtn').addEventListener('click', function () {
+            var rawKey = document.getElementById('inpOwnerRawKey').value.trim();
+            var pinVal = H.normalizeDigits(inpPin.value);
+            if (!rawKey || !isVipPasswordValid(pinVal)) return;
+            var enc = encryptWithPin(rawKey, pinVal);
+            try { localStorage.setItem('procv_owner_vault_v2', enc); } catch (e) {}
+            drawer.style.display = 'none';
+            P.ai.showStatus('Encrypted key saved in this browser! Ready to generate with secret password.', 'success');
+          });
+
+          document.getElementById('downloadEmbeddedHtmlBtn').addEventListener('click', function () {
+            var rawKey = document.getElementById('inpOwnerRawKey').value.trim();
+            var pinVal = H.normalizeDigits(inpPin.value);
+            if (!rawKey || !isVipPasswordValid(pinVal)) {
+              P.ai.showStatus('Paste your Gemini API Key first.', 'error');
+              return;
+            }
+            var enc = encryptWithPin(rawKey, pinVal);
+            try { localStorage.setItem('procv_owner_vault_v2', enc); } catch (e) {}
+            var readyHtml = buildPristineEmbeddedHtml(enc);
+            var verEl = document.getElementById('a2gAppVer');
+            var verTxt = verEl ? verEl.textContent.trim().replace(/^v/i, '') : '1.5.0';
+            var blob = new Blob([readyHtml], { type: 'text/html;charset=utf-8' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'a2g-procv-studio_v' + verTxt + '_VIP_Ready.html';
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            P.ai.showStatus('Downloaded ready HTML file with your encrypted API key embedded permanently!', 'success');
+          });
+        }
+
+        P.ai.registerAuthMode('pin', async function () {
+          var inpPin = document.getElementById('inpSecretPin');
+          var entered = inpPin ? H.normalizeDigits(inpPin.value) : '';
+          if (!isVipPasswordValid(entered)) {
+            P.ai.showStatus('Invalid Secret Password!', 'error');
+            return '';
+          }
+          var unlocked = getUnlockedOwnerKey(entered);
+          if (!unlocked) {
+            var dr = document.getElementById('ownerVaultDrawer');
+            if (dr) dr.style.display = 'block';
+            P.ai.showStatus('Password verified! Owner: Paste your Gemini API Key once above and click Save or Download Ready HTML.', 'info');
+            return '';
+          }
+          return unlocked;
+        });
+
+        P.ai.setMode('pin');
+        P.setLanguage(S.lang, true);
+      }
+      /* P006_BACKUP_DEF */
+      function initP006JsonBackup() {
+        var P = window.ProCV;
+        if (!P) return;
+        var S = P.state;
+        var SESSION_KEY = 'a2g_procv_autosave_v1';
+
+        Object.assign(P.I18N.en, {
+          btnBackup: 'Backup',
+          backupModalTitle: 'JSON Backup & Auto-Save',
+          backupDesc: 'Export your complete CV & Bewerbung data as a portable JSON file, or import a saved file anytime. Edits are automatically saved in this browser.',
+          btnExportJson: 'Export JSON File',
+          btnImportJson: 'Import JSON File',
+          autoSaveActive: '\u2705 Browser Auto-Save Active',
+          btnClearSession: 'Clear Saved Session',
+          jsonExported: 'JSON backup downloaded!',
+          jsonImported: 'Data restored from JSON!',
+          jsonInvalid: 'Invalid JSON backup file.',
+          sessionCleared: 'Saved browser session cleared.'
+        });
+
+        Object.assign(P.I18N.de, {
+          btnBackup: 'Sicherung',
+          backupModalTitle: 'JSON-Sicherung & Auto-Speichern',
+          backupDesc: 'Exportieren Sie alle Lebenslauf- & Bewerbungsdaten als JSON-Datei oder importieren Sie eine Sicherung. \u00c4nderungen werden automatisch lokal gespeichert.',
+          btnExportJson: 'JSON exportieren',
+          btnImportJson: 'JSON importieren',
+          autoSaveActive: '\u2705 Automatisches Speichern aktiv',
+          btnClearSession: 'Gespeicherte Sitzung l\u00f6schen',
+          jsonExported: 'JSON-Sicherung heruntergeladen!',
+          jsonImported: 'Daten aus JSON wiederhergestellt!',
+          jsonInvalid: 'Ung\u00fcltige JSON-Datei.',
+          sessionCleared: 'Gespeicherte Sitzung gel\u00f6scht.'
+        });
+
+        Object.assign(P.I18N.ar, {
+          btnBackup: '\u062d\u0641\u0638 JSON',
+          backupModalTitle: '\u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a JSON \u0648\u0627\u0644\u062d\u0641\u0638 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a',
+          backupDesc: '\u0635\u062f\u0651\u0631 \u062c\u0645\u064a\u0639 \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0633\u064a\u0631\u0629 \u0627\u0644\u0630\u0627\u062a\u064a\u0629 \u0648\u0627\u0644\u0640 Bewerbung \u0643\u0645\u0644\u0641 JSON \u0623\u0648 \u0627\u0633\u062a\u0648\u0631\u062f\u0647 \u0641\u064a \u0623\u064a \u0648\u0642\u062a. \u064a\u062a\u0645 \u0623\u064a\u0636\u0627\u064b \u062d\u0641\u0638 \u062a\u0639\u062f\u064a\u0644\u0627\u062a\u0643 \u062a\u0644\u0642\u0627\u0626\u064a\u0627\u064b \u0641\u064a \u0627\u0644\u0645\u062a\u0635\u0641\u062d.',
+          btnExportJson: '\u062a\u0635\u062f\u064a\u0631 \u0645\u0644\u0641 JSON',
+          btnImportJson: '\u0627\u0633\u062a\u064a\u0631\u0627\u062f \u0645\u0644\u0641 JSON',
+          autoSaveActive: '\u2705 \u0627\u0644\u062d\u0641\u0638 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a \u0641\u064a \u0627\u0644\u0645\u062a\u0635\u0641\u062d \u0645\u0641\u0639\u0651\u0644',
+          btnClearSession: '\u0645\u0633\u062d \u0627\u0644\u062c\u0644\u0633\u0629 \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629',
+          jsonExported: '\u062a\u0645 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629 JSON!',
+          jsonImported: '\u062a\u0645 \u0627\u0633\u062a\u064a\u0631\u0627\u062f \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0628\u0646\u062c\u0627\u062d!',
+          jsonInvalid: '\u0645\u0644\u0641 JSON \u063a\u064a\u0631 \u0635\u0627\u0644\u062d.',
+          sessionCleared: '\u062a\u0645 \u0645\u0633\u062d \u0627\u0644\u062c\u0644\u0633\u0629 \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'
+        });
+
+        function buildExportPayload() {
+          var copy = JSON.parse(JSON.stringify(S));
+          return {
+            schema: 'a2g-procv-backup-v1',
+            exportedAt: new Date().toISOString(),
+            data: copy
+          };
+        }
+
+        function saveSessionAuto() {
+          if (S.isUsingDemoData) return;
+          try {
+            localStorage.setItem(SESSION_KEY, JSON.stringify(S));
+          } catch (e) {}
+        }
+
+        function restoreSessionIfSaved() {
+          try {
+            var raw = localStorage.getItem(SESSION_KEY);
+            if (!raw) return false;
+            var saved = JSON.parse(raw);
+            if (!saved || typeof saved !== 'object' || saved.isUsingDemoData) return false;
+            Object.assign(S, saved);
+            P.applyTheme();
+            P.syncInputs();
+            if (typeof P.syncBewInputs === 'function') P.syncBewInputs();
+            P.selectTemplate(S.template || 'modern');
+            P.setLanguage(S.lang || 'en', true);
+            if (typeof P.setDocMode === 'function' && S.docMode) P.setDocMode(S.docMode);
+            return true;
+          } catch (e) { return false; }
+        }
+
+        var origRender = P.render;
+        var saveTimer = null;
+        P.render = function () {
+          origRender.apply(this, arguments);
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(saveSessionAuto, 700);
+        };
+
+        var actionsBar = document.getElementById('topbarActions');
+        if (actionsBar && !document.getElementById('openBackupBtn')) {
+          var bBtn = document.createElement('button');
+          bBtn.type = 'button';
+          bBtn.id = 'openBackupBtn';
+          bBtn.className = 'btn btn-backup';
+          bBtn.setAttribute('data-a2g-runtime', '1');
+          bBtn.innerHTML = '<span>&#128190;</span> <span data-i18n="btnBackup">Backup</span>';
+          bBtn.addEventListener('click', function () { P.openModal('backupModal'); });
+          actionsBar.appendChild(bBtn);
+        }
+
+        document.querySelectorAll('#backupModal [data-close-modal="backupModal"]').forEach(function (b) {
+          b.addEventListener('click', function () { P.closeModal('backupModal'); });
+        });
+
+        var expBtn = document.getElementById('btnExportJsonData');
+        if (expBtn) {
+          expBtn.addEventListener('click', function () {
+            var d = P.I18N[S.lang] || P.I18N.en;
+            var payload = buildExportPayload();
+            var cleanName = (S.fullName || 'ProCV').trim().replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_\u0600-\u06FF-]/g, '');
+            var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = (cleanName || 'ProCV') + '_Backup.json';
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            P.showToast(d.jsonExported, 'success');
+          });
+        }
+
+        var impInp = document.getElementById('inpImportJsonFile');
+        if (impInp) {
+          impInp.addEventListener('change', function (e) {
+            var f = e.target.files && e.target.files[0];
+            if (!f) return;
+            var d = P.I18N[S.lang] || P.I18N.en;
+            var r = new FileReader();
+            r.onload = function (ev) {
+              try {
+                var parsed = JSON.parse(ev.target.result);
+                var dataObj = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+                if (!dataObj || typeof dataObj !== 'object') throw new Error('Invalid');
+                P.saveSnapshot('[Safety Backup before JSON Import]');
+                Object.assign(S, dataObj);
+                S.isUsingDemoData = false;
+                P.applyTheme();
+                P.syncInputs();
+                if (typeof P.syncBewInputs === 'function') P.syncBewInputs();
+                P.selectTemplate(S.template || 'modern');
+                P.setLanguage(S.lang || 'en', true);
+                if (typeof P.setDocMode === 'function' && S.docMode) P.setDocMode(S.docMode);
+                saveSessionAuto();
+                P.closeModal('backupModal');
+                P.showToast(d.jsonImported, 'success');
+              } catch (err) {
+                P.showToast(d.jsonInvalid, 'error');
+              }
+            };
+            r.readAsText(f, 'UTF-8');
+            e.target.value = '';
+          });
+        }
+
+        var clrBtn = document.getElementById('btnClearLocalSession');
+        if (clrBtn) {
+          clrBtn.addEventListener('click', function () {
+            var d = P.I18N[S.lang] || P.I18N.en;
+            try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+            P.showToast(d.sessionCleared, 'success');
+          });
+        }
+
+        restoreSessionIfSaved();
+        P.setLanguage(S.lang, true);
+      }
       /* @ANCHOR:JS_FEATURES */
 
       /* --- 8. CENTRALIZED IDEMPOTENT BOOTLOADER --- */
@@ -2266,6 +3360,36 @@
         }
         if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', runP003); }
         else { runP003(); }
+      })();
+      /* P004_AI_BOOT */
+      (function () {
+        function runP004() {
+          if (window.__p004AiBooted) return;
+          window.__p004AiBooted = true;
+          if (typeof initP004AiEngine === 'function') initP004AiEngine();
+        }
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', runP004); }
+        else { runP004(); }
+      })();
+      /* P005_VIP_BOOT */
+      (function () {
+        function runP005() {
+          if (window.__p005VipBooted) return;
+          window.__p005VipBooted = true;
+          if (typeof initP005VipVault === 'function') initP005VipVault();
+        }
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', runP005); }
+        else { runP005(); }
+      })();
+      /* P006_BACKUP_BOOT */
+      (function () {
+        function runP006() {
+          if (window.__p006BackupBooted) return;
+          window.__p006BackupBooted = true;
+          if (typeof initP006JsonBackup === 'function') initP006JsonBackup();
+        }
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', runP006); }
+        else { runP006(); }
       })();
       /* @ANCHOR:JS_AFTER_BOOT */
     })();
