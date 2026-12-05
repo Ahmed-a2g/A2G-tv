@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="midnight">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0b1020">
+  <!-- A2G-META: {"appId":"a2g-radio-live","appName":"A2G Radio Live","currentVersion":"1.0.0","appliedPatches":[]} -->
+  <title>A2G Radio Live</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #080d1a; --bg2: #0f172a; --card: #131e36; --card2: #192746;
+      --border: rgba(148,163,184,.18); --text: #f1f5f9; --muted: #94a3b8;
+      --accent: #38bdf8; --accent2: #818cf8; --ok: #10b981; --warn: #f59e0b; --err: #ef4444;
+      --glow: rgba(56,189,248,.28); --grid-cols: 4; --mob-cols: 2; --radius: 14px;
+    }
+    [data-theme="cyber"]   { --bg:#070410; --bg2:#120826; --card:#1a0d36; --card2:#25124d; --accent:#f43f5e; --accent2:#22d3ee; --glow:rgba(244,63,94,.3); }
+    [data-theme="emerald"] { --bg:#04130f; --bg2:#07221b; --card:#0b3127; --card2:#104235; --accent:#10b981; --accent2:#34d399; --glow:rgba(16,185,129,.28); }
+    [data-theme="crimson"] { --bg:#14070a; --bg2:#230b10; --card:#311018; --card2:#421520; --accent:#fb7185; --accent2:#f59e0b; --glow:rgba(251,113,133,.28); }
+    [data-theme="gold"]    { --bg:#100d07; --bg2:#1d170c; --card:#292010; --card2:#382c16; --accent:#fbbf24; --accent2:#f59e0b; --glow:rgba(251,191,36,.28); }
+    [data-theme="sunset"]  { --bg:#150a14; --bg2:#261124; --card:#331730; --card2:#451f40; --accent:#fb923c; --accent2:#f472b6; --glow:rgba(251,146,60,.28); }
+    [data-theme="ocean"]   { --bg:#03111c; --bg2:#061f33; --card:#0a2c47; --card2:#0f3a5c; --accent:#06b6d4; --accent2:#3b82f6; --glow:rgba(6,182,212,.28); }
+    [data-theme="light"]   { --bg:#f1f5f9; --bg2:#ffffff; --card:#ffffff; --card2:#e2e8f0; --border:rgba(15,23,42,.13); --text:#0f172a; --muted:#475569; --accent:#0284c7; --accent2:#4f46e5; --glow:rgba(2,132,199,.18); }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif; }
+    body { min-height: 100dvh; overflow-y: auto; overflow-x: hidden; padding-bottom: calc(105px + env(safe-area-inset-bottom, 20px)); }
+    [dir="rtl"] * { letter-spacing: 0 !important; text-transform: none !important; }
+    .ltr-mono { direction: ltr; unicode-bidi: embed; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    body:not(.a2g-admin-unlocked) .admin-only { display: none !important; }
+
+    /* Compact Single-Row Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 400;
+      display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+      padding: 8px 10px; background: var(--bg2); border-bottom: 1px solid var(--border);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .topbar::-webkit-scrollbar { display: none; }
+    .brand { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; font-weight: 800; font-size: 14px; white-space: nowrap; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .ver-pill { font-size: 10px; padding: 2px 6px; border-radius: 99px; background: var(--card2); color: var(--accent); border: 1px solid var(--border); }
+    .search-wrap { flex: 1 1 170px; min-width: 120px; position: relative; }
+    .search-wrap input {
+      width: 100%; height: 34px; padding: 0 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--accent); }
+    .tbtn {
+      flex: 0 0 auto; height: 34px; padding: 0 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .tbtn.active, .tbtn.primary { background: var(--accent); color: #04101c; border-color: transparent; }
+    .tbtn.ok { background: var(--ok); color: #03150e; border-color: transparent; }
+    .tbtn.warn { background: var(--warn); color: #1c1102; border-color: transparent; }
+    .tbtn.err { background: var(--err); color: #fff; border-color: transparent; }
+    .tselect {
+      flex: 0 0 auto; height: 34px; padding: 0 8px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 12px; outline: none; max-width: 145px;
+    }
+
+    /* Quick Display & Filter Ribbon */
+    .quick-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto;
+      padding: 6px 10px; background: rgba(15,23,42,.55); border-bottom: 1px solid var(--border); scrollbar-width: none;
+    }
+    .quick-bar::-webkit-scrollbar { display: none; }
+    .pill-group { display: inline-flex; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px; flex: 0 0 auto; }
+    .pill-group button {
+      border: 0; background: transparent; color: var(--muted); padding: 4px 8px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .pill-group button.active { background: var(--accent); color: #04101c; }
+    .live-badge { font-size: 11px; padding: 4px 8px; border-radius: 99px; background: rgba(16,185,129,.15); color: var(--ok); border: 1px solid rgba(16,185,129,.35); white-space: nowrap; flex: 0 0 auto; }
+    .geo-badge { font-size: 11px; padding: 4px 9px; border-radius: 99px; background: rgba(56,189,248,.14); color: var(--accent); border: 1px solid rgba(56,189,248,.35); white-space: nowrap; flex: 0 0 auto; cursor: pointer; }
+
+    /* Edge-Only Ad Frame */
+    .ad-strip {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 12px; background: linear-gradient(90deg, var(--card2), var(--card));
+      border-bottom: 1px solid var(--border); font-size: 12px;
+    }
+    .ad-strip.show { display: flex; }
+    .ad-strip a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+    /* Interactive Audio Visualizer Stage */
+    .stage-wrap {
+      position: relative; margin: 10px; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); background: radial-gradient(circle at 50% 35%, var(--card2), var(--bg));
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .stage-wrap.fullscreen {
+      position: fixed !important; inset: 0 !important; margin: 0 !important; border-radius: 0 !important;
+      z-index: 6000 !important; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .stage-wrap.fullscreen #vizCanvas { height: calc(100dvh - 132px) !important; }
+    #vizCanvas { display: block; width: 100%; height: 220px; cursor: pointer; }
+    .stage-top {
+      position: absolute; top: 8px; inset-inline: 10px; z-index: 5;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; pointer-events: none;
+    }
+    .stage-top > * { pointer-events: auto; }
+    .now-chip {
+      display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 99px;
+      background: rgba(8,13,26,.72); border: 1px solid var(--border); max-width: 65%; min-width: 0;
+    }
+    .now-logo { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: var(--card2); flex: 0 0 auto; }
+    .now-meta { min-width: 0; overflow: hidden; }
+    .now-title { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .now-sub { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .viz-tools { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+    .viz-btn {
+      height: 28px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: rgba(8,13,26,.74); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .viz-btn.active { background: var(--accent); color: #04101c; border-color: transparent; }
+
+    /* Player Control Dock */
+    .player-dock {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap;
+      padding: 8px 10px; background: rgba(8,13,26,.85); border-top: 1px solid var(--border); overflow-x: auto; scrollbar-width: none;
+    }
+    .player-dock::-webkit-scrollbar { display: none; }
+    .p-grp { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    .p-btn {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 15px; cursor: pointer; display: grid; place-items: center;
+    }
+    .p-btn.play { width: 42px; background: var(--accent); color: #04101c; border-color: transparent; font-weight: 900; }
+    .vol-range { width: 82px; accent-color: var(--accent); cursor: pointer; }
+    .status-pill { font-size: 11px; padding: 4px 8px; border-radius: 8px; background: var(--card); color: var(--muted); white-space: nowrap; }
+    .status-pill.live { color: var(--ok); border: 1px solid rgba(16,185,129,.35); }
+    .status-pill.err { color: var(--err); border: 1px solid rgba(239,68,68,.35); }
+
+    /* Station Grid & Templates */
+    .main-wrap { padding: 0 10px 14px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 2px 10px; font-size: 12px; color: var(--muted); }
+    .stations-grid {
+      display: grid; gap: 10px;
+      grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+    }
+    .stations-grid.tpl-list { grid-template-columns: 1fr !important; gap: 6px; }
+    .stations-grid.tpl-compact .st-card { padding: 8px; gap: 8px; }
+    .stations-grid.tpl-compact .st-logo { width: 36px; height: 36px; }
+    .st-card {
+      position: relative; display: flex; align-items: center; gap: 10px;
+      padding: 10px; border-radius: var(--radius); background: var(--card);
+      border: 1px solid var(--border); cursor: pointer; transition: border-color .15s, background .15s; min-width: 0;
+    }
+    .st-card:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .st-card.playing { border-color: var(--accent); background: var(--card2); box-shadow: 0 0 0 1px var(--accent), 0 0 18px var(--glow); }
+    .st-logo { width: 46px; height: 46px; border-radius: 11px; object-fit: cover; background: var(--bg2); border: 1px solid var(--border); flex: 0 0 auto; }
+    .st-info { flex: 1 1 auto; min-width: 0; }
+    .st-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
+    .st-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 10px; color: var(--muted); }
+    .tag { padding: 1px 6px; border-radius: 6px; background: rgba(148,163,184,.12); border: 1px solid var(--border); white-space: nowrap; }
+    .tag.local { color: var(--ok); border-color: rgba(16,185,129,.4); background: rgba(16,185,129,.1); }
+    .tag.custom { color: var(--warn); border-color: rgba(245,158,11,.4); background: rgba(245,158,11,.1); }
+    .st-acts { display: flex; flex-direction: column; gap: 4px; flex: 0 0 auto; }
+    .ico-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg2); color: var(--muted); cursor: pointer; display: grid; place-items: center; font-size: 13px;
+    }
+    .ico-btn.fav { color: #fbbf24; border-color: rgba(251,191,36,.45); }
+    .sentinel { height: 32px; display: grid; place-items: center; color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+    /* Footer */
+    footer.app-footer {
+      margin: 16px 10px 0; padding: 10px 12px; border-radius: 12px;
+      background: var(--bg2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 11px; color: var(--muted);
+    }
+
+    /* Top Toast Box */
+    #toastBox {
+      position: fixed; top: max(14px, env(safe-area-inset-top)); inset-inline: 12px;
+      z-index: 9500; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none;
+    }
+    .toast {
+      padding: 8px 14px; border-radius: 10px; background: var(--bg2); color: var(--text);
+      border: 1px solid var(--accent); box-shadow: 0 8px 24px rgba(0,0,0,.45); font-size: 12px; font-weight: 700; pointer-events: auto;
+    }
+
+    /* Top-Aligned Modals (Zero-Scroll Ergonomics) */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 8000;
+      background: rgba(2,6,23,.78); padding: max(14px, env(safe-area-inset-top)) 12px 24px;
+      align-items: flex-start !important; justify-content: center; overflow-y: auto !important;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 680px; background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.55); margin-top: 4px;
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 12px 14px; background: var(--card); border-bottom: 1px solid var(--border); font-weight: 800; font-size: 14px;
+    }
+    .modal-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .tabs-row { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .tabs-row::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #04101c; border-color: transparent; }
+    .tab-pane { display: none; flex-direction: column; gap: 10px; }
+    .tab-pane.active { display: flex; }
+    .row-h { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .row-h > .grow { flex: 1 1 140px; min-width: 0; }
+    .field {
+      width: 100%; height: 36px; padding: 0 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; outline: none;
+    }
+    textarea.field { height: 84px; padding: 8px 10px; resize: vertical; }
+    .box { padding: 10px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .box-title { font-size: 12px; font-weight: 800; color: var(--accent); }
+    .muted { font-size: 11px; color: var(--muted); line-height: 1.5; }
+    .list-mini { max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    .mini-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; border-radius: 8px; background: var(--bg2); border: 1px solid var(--border); font-size: 11px; }
+
+    /* Device Adaptation & Hover Guard */
+    @media (hover: hover) and (pointer: fine) {
+      .st-card:hover { border-color: var(--accent); background: var(--card2); }
+      .tbtn:hover, .p-btn:hover { border-color: var(--accent); }
+    }
+    @media (max-width: 720px) {
+      .stations-grid { grid-template-columns: repeat(var(--mob-cols), minmax(0, 1fr)); }
+      #vizCanvas { height: 185px; }
+      .now-chip { max-width: 56%; }
+    }
+    body.a2g-tv-pro * { box-shadow: none !important; backdrop-filter: none !important; }
+    body.a2g-tv-pro .st-card:focus { outline: 3px solid var(--accent); transform: none; }
+
+    /* Vector Print Mode */
+    @media print {
+      @page { size: A4; margin: 8mm; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
+      .topbar, .quick-bar, .stage-wrap, .modal-backdrop, #toastBox, .st-acts, .ad-strip, .sentinel { display: none !important; }
+      .stations-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
+      .st-card { border: 1px solid #cbd5e1 !important; background: #fff !important; color: #000 !important; break-inside: avoid; }
+    }
+    /* @ANCHOR:CSS */
+  </style>
+</head>
+<body>
+  <div id="toastBox"></div>
+
+  <div id="adStrip" class="ad-strip">
+    <span id="adText"></span>
+    <a id="adLink" href="#" target="_blank" rel="noopener"></a>
+  </div>
+
+  <!-- Compact Single-Row Header -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span data-i18n="appTitle">A2G Radio Live</span>
+      <span id="a2gTopVer" class="ver-pill ltr-mono">v1.0.0</span>
+    </div>
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="ابحث عن محطة، مدينة، دولة، قرآن..." autocomplete="off">
+    </div>
+    <select id="countrySelect" class="tselect" title="الدولة"></select>
+    <select id="regionSelect" class="tselect" title="المنطقة / الولاية"></select>
+    <select id="genreSelect" class="tselect" title="التصنيف">
+      <option value="">كل التصنيفات</option>
+      <option value="quran">القرآن الكريم</option>
+      <option value="news">أخبار</option>
+      <option value="music">موسيقى</option>
+      <option value="arabic">عربي</option>
+      <option value="pop">بوب</option>
+      <option value="classical">كلاسيك</option>
+      <option value="sport">رياضة</option>
+      <option value="talk">برامج وحوار</option>
+      <option value="chill">هادئ</option>
+      <option value="custom">مصادري المخصصة</option>
+    </select>
+    <button id="btnFavFilter" class="tbtn" title="المفضلة">★</button>
+    <button id="btnPinQuick" class="tbtn" title="الإدارة">🔐</button>
+    <button id="btnSettings" class="tbtn primary" data-i18n="settings">الإعدادات</button>
+  </header>
+
+  <!-- Quick Display Bar (No Vertical Stacking) -->
+  <div class="quick-bar">
+    <span id="geoBadge" class="geo-badge" title="إعادة تحميل محطات منطقتي">📍 جاري تحديد المنطقة...</span>
+    <span id="liveCounter" class="live-badge" style="display:none;">● 0</span>
+    <div class="pill-group" id="colsBar" title="عدد الأعمدة"></div>
+    <div class="pill-group" id="tplBar" title="قالب العرض">
+      <button data-tpl="grid" class="active">شبكة</button>
+      <button data-tpl="compact">مدمج</button>
+      <button data-tpl="list">قائمة</button>
+    </div>
+    <select id="themeQuick" class="tselect" title="الثيم">
+      <option value="midnight">أزرق ليلي</option>
+      <option value="cyber">سايبر نيون</option>
+      <option value="emerald">زمردي</option>
+      <option value="crimson">ياقوتي</option>
+      <option value="gold">ملكي ذهبي</option>
+      <option value="sunset">غروب دافئ</option>
+      <option value="ocean">محيط عميق</option>
+      <option value="light">نهاري</option>
+    </select>
+    <button id="btnCheckAlive" class="tbtn" title="فحص المحطات الشغالة">⚡ فحص البث</button>
+    <button id="btnSyncNow" class="tbtn" title="مزامنة سحابية">☁️ مزامنة</button>
+  </div>
+
+  <!-- Interactive Audio Visualizer Stage -->
+  <section id="stageWrap" class="stage-wrap">
+    <div class="stage-top">
+      <div class="now-chip">
+        <img id="nowLogo" class="now-logo" alt="">
+        <div class="now-meta">
+          <div id="nowTitle" class="now-title">اختر محطة راديو لبدء البث</div>
+          <div id="nowSub" class="now-sub">شاشة صوتية تفاعلية حية</div>
+        </div>
+      </div>
+      <div class="viz-tools">
+        <button class="viz-btn active" data-viz="spectrum">طيف</button>
+        <button class="viz-btn" data-viz="radial">قرص</button>
+        <button class="viz-btn" data-viz="aurora">أورورا</button>
+        <button class="viz-btn" data-viz="cosmos">مجرة</button>
+        <button class="viz-btn" data-viz="wave">موجة</button>
+        <button id="btnStageFs" class="viz-btn" title="ملء الشاشة">⛶</button>
+      </div>
+    </div>
+    <canvas id="vizCanvas"></canvas>
+    <div class="player-dock">
+      <div class="p-grp">
+        <button id="btnPrev" class="p-btn" title="السابق">⏮</button>
+        <button id="btnPlay" class="p-btn play" title="تشغيل / إيقاف">▶</button>
+        <button id="btnNext" class="p-btn" title="التالي">⏭</button>
+        <button id="btnMute" class="p-btn" title="كتم">🔊</button>
+        <input id="volRange" class="vol-range" type="range" min="0" max="1" step="0.02" value="0.9">
+      </div>
+      <div class="p-grp">
+        <span id="playStatus" class="status-pill">جاهز</span>
+        <span id="sleepBadge" class="status-pill" style="display:none;"></span>
+        <button id="btnCast" class="p-btn" title="AirPlay / البث الخارجي">📡</button>
+        <button id="btnSleepQuick" class="p-btn" title="مؤقت النوم">⏱</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Stations Workspace -->
+  <main class="main-wrap">
+    <div class="section-head">
+      <span id="resultStats">جاري جلب المحطات الحقيقية...</span>
+      <span id="deviceTag" class="ltr-mono"></span>
+    </div>
+    <div id="stationsGrid" class="stations-grid"></div>
+    <div id="a2gScrollSentinel" class="sentinel"></div>
+    <!-- @ANCHOR:HTML_MAIN -->
+  </main>
+
+  <footer class="app-footer">
+    <span>© A2G Store — Ahmed Salah Mezaal</span>
+    <span class="ltr-mono">ID: <b id="footerDevId">...</b> | <span id="a2gAppVer">v1.0.0</span></span>
+  </footer>
+
+  <audio id="audioEl" preload="none" playsinline></audio>
+
+  <!-- Modal 1: Welcome / First-Time Rights -->
+  <div id="welcomeModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>📻 مرحباً بك في A2G Radio Live</span>
+        <button class="tbtn" onclick="window.A2G.closeModal('welcomeModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="box">
+          <div class="box-title">تجربة راديو عالمية ومحلية حقيقية</div>
+          <p class="muted" id="welcomeText">يتعرف التطبيق تلقائياً على دولتك ومنطقتك لجلب محطات الراديو المحلية الحقيقية أونلاين، مع شاشة تفاعلية صوتية حية ومزامنة سحابية. جميع الحقوق محفوظة لـ A2G Store — Ahmed Salah Mezaal.</p>
+          <div class="row-h">
+            <button class="tbtn primary grow" onclick="window.A2G.acceptWelcome()">موافق — ابدأ الاستماع الآن</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Admin PIN Lock (Input First at Top) -->
+  <div id="pinModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-head">
+        <span>🔐 الدخول إلى وضع الإدارة</span>
+        <button class="tbtn" onclick="window.A2G.closeModal('pinModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="row-h">
+          <input id="pinInput" class="field ltr-mono grow" type="password" inputmode="numeric" placeholder="أدخل الرمز السري..." autocomplete="off">
+          <button id="btnPinSubmit" class="tbtn primary">فتح</button>
+        </div>
+        <div class="row-h">
+          <label class="muted">تذكّر هذا الجهاز:</label>
+          <select id="pinRemember" class="tselect grow" style="max-width:none;">
+            <option value="0">جلسة واحدة فقط</option>
+            <option value="24">24 ساعة</option>
+            <option value="168">7 أيام</option>
+            <option value="720" selected>30 يوماً</option>
+          </select>
+        </div>
+        <div id="adminSessionBar" class="row-h admin-only">
+          <span class="muted grow">وضع الإدارة مفعّل حالياً على هذا الجهاز.</span>
+          <button id="btnAdminLock" class="tbtn err">قفل الإدارة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Master Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>⚙️ الإعدادات والتحكم الكامل</span>
+        <button class="tbtn" onclick="window.A2G.closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs-row" id="settingsTabs">
+          <button class="tab-btn active" data-tab="tabGeneral">عام واللغة</button>
+          <button class="tab-btn" data-tab="tabAccount">الحساب والاشتراك</button>
+          <button class="tab-btn" data-tab="tabExport">تصدير ونسخ</button>
+          <button class="tab-btn admin-only" data-tab="tabSources">المصادر والدول (أدمن)</button>
+          <button class="tab-btn admin-only" data-tab="tabRemote">التحكم السحابي (أدمن)</button>
+          <button class="tab-btn admin-only" data-tab="tabHistory">سجل التراجع</button>
+        </div>
+
+        <!-- Tab: General -->
+        <div id="tabGeneral" class="tab-pane active">
+          <div class="box">
+            <div class="box-title">اللغة والواجهة والمؤقت</div>
+            <div class="row-h">
+              <select id="langSelect" class="tselect grow" style="max-width:none;">
+                <option value="ar">العربية (RTL)</option>
+                <option value="de">Deutsch (LTR)</option>
+                <option value="en">English (LTR)</option>
+              </select>
+              <select id="sleepSelect" class="tselect grow" style="max-width:none;">
+                <option value="0">مؤقت النوم: إيقاف</option>
+                <option value="15">إيقاف بعد 15 دقيقة</option>
+                <option value="30">إيقاف بعد 30 دقيقة</option>
+                <option value="45">إيقاف بعد 45 دقيقة</option>
+                <option value="60">إيقاف بعد 60 دقيقة</option>
+              </select>
+            </div>
+            <div class="row-h">
+              <label class="muted grow"><input id="chkOnlyWorking" type="checkbox"> إظهار المحطات المفحوصة الشغالة فقط</label>
+              <label class="muted grow"><input id="chkTvMode" type="checkbox"> فرض وضع التلفزيون (TV Pro)</label>
+            </div>
+          </div>
+          <div class="box">
+            <div class="box-title">السجل الأخير للمحطات</div>
+            <div id="recentList" class="list-mini"></div>
+          </div>
+        </div>
+
+        <!-- Tab: Account & License -->
+        <div id="tabAccount" class="tab-pane">
+          <div class="box">
+            <div class="box-title">هوية الجهاز والاشتراك (الخزنة الثلاثية)</div>
+            <div class="row-h">
+              <input id="devIdBox" class="field ltr-mono grow" readonly>
+              <button id="btnCopyDevId" class="tbtn">نسخ المعرّف</button>
+            </div>
+            <div id="licenseStatusTxt" class="muted">الحالة: مجاني</div>
+            <div class="row-h">
+              <input id="licenseCodeInput" class="field ltr-mono grow" placeholder="أدخل كود التفعيل...">
+              <button id="btnActivateCode" class="tbtn ok">تفعيل الكود</button>
+            </div>
+            <div class="row-h">
+              <a id="btnWhatsappSub" class="tbtn primary" href="#" target="_blank" rel="noopener">تواصل واتساب للتفعيل</a>
+              <a id="btnStripeSub" class="tbtn" href="#" target="_blank" rel="noopener" style="display:none;">الدفع الإلكتروني</a>
+            </div>
+          </div>
+          <div class="box">
+            <div class="box-title">حساب المستخدم السحابي (مفضلة ومصادر شخصية مستقلة)</div>
+            <div class="row-h">
+              <input id="userEmailInput" class="field ltr-mono grow" type="email" placeholder="بريدك الإلكتروني لحفظ مفضلتك سحابياً">
+              <button id="btnUserCloudSave" class="tbtn primary">ربط وحفظ</button>
+              <button id="btnUserCloudLoad" class="tbtn">استرجاع</button>
+            </div>
+            <div class="row-h">
+              <button id="btnShareUserLink" class="tbtn">نسخ رابط مشاركة للمشاهدة فقط</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Export & Backup -->
+        <div id="tabExport" class="tab-pane">
+          <div class="box">
+            <div class="box-title">تصدير القائمة الحالية بالكامل بدون اقتطاع</div>
+            <div class="row-h">
+              <button id="expM3U" class="tbtn primary">تصدير M3U</button>
+              <button id="expCSV" class="tbtn">Excel / CSV</button>
+              <button id="expTXT" class="tbtn">TXT</button>
+              <button id="expPDF" class="tbtn">طباعة / PDF</button>
+              <button id="expJSON" class="tbtn ok">نسخة احتياطية JSON</button>
+              <button id="expOffline" class="tbtn warn">نسخة Offline HTML نظيفة</button>
+            </div>
+          </div>
+          <div class="box">
+            <div class="box-title">استيراد ملف M3U / PLS / JSON محلياً</div>
+            <div class="row-h">
+              <input id="fileImportLocal" type="file" accept=".m3u,.m3u8,.pls,.json,.txt" class="field grow">
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Admin Sources & Countries -->
+        <div id="tabSources" class="tab-pane admin-only">
+          <div class="box">
+            <div class="box-title">إضافة محطة راديو مخصصة (تُرفع سحابياً فوراً)</div>
+            <div class="row-h">
+              <input id="addName" class="field grow" placeholder="اسم المحطة">
+              <input id="addCountry" class="field grow" placeholder="رمز الدولة (مثلاً IQ, DE, SA)">
+            </div>
+            <div class="row-h">
+              <input id="addUrl" class="field ltr-mono grow" placeholder="رابط البث المباشر (MP3 / AAC / M3U8 / OGG)">
+              <input id="addRegion" class="field grow" placeholder="المدينة / المنطقة">
+            </div>
+            <div class="row-h">
+              <input id="addGenre" class="field grow" placeholder="التصنيف (قرآن، أخبار، موسيقى)">
+              <input id="addLogo" class="field ltr-mono grow" placeholder="رابط الشعار (اختياري)">
+              <button id="btnAddStation" class="tbtn ok">إضافة ورفع سحابي</button>
+            </div>
+          </div>
+          <div class="box">
+            <div class="box-title">استيراد مصادر أونلاين (M3U / PLS / صفحات مثل iptvcat.net)</div>
+            <div class="row-h">
+              <input id="srcImportUrl" class="field ltr-mono grow" placeholder="https://iptvcat.net/ أو رابط M3U / PLS">
+              <button id="btnFetchSourceUrl" class="tbtn primary">سحب وإضافة</button>
+            </div>
+            <textarea id="srcRawText" class="field ltr-mono" placeholder="أو الصق محتوى قائمة M3U / روابط بث مباشرة هنا (رابط بكل سطر)..."></textarea>
+            <div class="row-h">
+              <button id="btnImportRaw" class="tbtn ok">استيراد النص ورفع سحابي</button>
+            </div>
+          </div>
+          <div class="box">
+            <div class="box-title">التحكم بالدول المخفية والمحطات المخصصة (<span id="customCount">0</span>)</div>
+            <div class="row-h">
+              <input id="hiddenCountriesInput" class="field ltr-mono grow" placeholder="رموز دول مخفية مفصولة بفاصلة مثلاً: XX,YY">
+              <button id="btnSaveHiddenCountries" class="tbtn primary">حفظ الدول</button>
+            </div>
+            <div id="customStationsList" class="list-mini"></div>
+          </div>
+        </div>
+
+        <!-- Tab: Remote Config (Admin) -->
+        <div id="tabRemote" class="tab-pane admin-only">
+          <div class="box">
+            <div class="box-title">التحكم المركزي عن بُعد (Firebase Remote Config)</div>
+            <div class="row-h">
+              <input id="rcFbUrl" class="field ltr-mono grow" placeholder="رابط Firebase Realtime Database">
+            </div>
+            <div class="row-h">
+              <input id="rcAdText" class="field grow" placeholder="نص الإطار الإعلاني العلوي (اتركه فارغاً للإخفاء)">
+              <input id="rcAdLink" class="field ltr-mono grow" placeholder="رابط الإعلان">
+            </div>
+            <div class="row-h">
+              <input id="rcWa" class="field ltr-mono grow" placeholder="رقم واتساب بدون + (مثلاً 4917...)">
+              <input id="rcStripe" class="field ltr-mono grow" placeholder="رابط Stripe Payment Link (اختياري)">
+            </div>
+            <div class="row-h">
+              <select id="rcPresenceMode" class="tselect grow" style="max-width:none;">
+                <option value="public">عدّاد المستمعين: ظاهر للجميع</option>
+                <option value="admin">عدّاد المستمعين: للأدمن فقط</option>
+                <option value="off">عدّاد المستمعين: مخفي</option>
+              </select>
+              <select id="rcPayMode" class="tselect grow" style="max-width:none;">
+                <option value="free">الوضع: مجاني بالكامل</option>
+                <option value="donate">الوضع: مجاني مع زر دعم</option>
+                <option value="strict">الوضع: اشتراك مع فترة تجريبية</option>
+              </select>
+              <input id="rcTrialHrs" class="field ltr-mono" style="width:90px;" type="number" min="0" value="24" title="ساعات التجربة">
+            </div>
+            <div class="row-h">
+              <button id="btnSaveRemoteConfig" class="tbtn ok grow">حفظ ونشر الإعدادات السحابية لجميع المستخدمين</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: History & Undo -->
+        <div id="tabHistory" class="tab-pane admin-only">
+          <div class="box">
+            <div class="box-title">سجل التعديلات والنسخ الاحتياطية (IndexedDB)</div>
+            <div class="row-h">
+              <button id="btnManualSnap" class="tbtn primary">حفظ نقطة أمان الآن</button>
+              <button id="btnUndoStep" class="tbtn warn">تراجع خطوة واحدة</button>
+            </div>
+            <div id="historyList" class="list-mini"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Paywall Gate -->
+  <div id="paywallModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-head">
+        <span>🔑 التفعيل والاشتراك</span>
+      </div>
+      <div class="modal-body">
+        <div class="box">
+          <div class="box-title">انتهت الفترة التجريبية — يرجى تفعيل جهازك</div>
+          <div class="row-h">
+            <input id="pwCodeInput" class="field ltr-mono grow" placeholder="أدخل كود التفعيل هنا...">
+            <button id="btnPwActivate" class="tbtn ok">تفعيل</button>
+          </div>
+          <div class="muted">معرّف جهازك: <b id="pwDevId" class="ltr-mono"></b></div>
+          <div class="row-h">
+            <a id="pwWaLink" class="tbtn primary grow" href="#" target="_blank" rel="noopener">طلب التفعيل عبر واتساب</a>
+            <button class="tbtn" onclick="window.A2G.openModal('pinModal')">دخول الإدارة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- @ANCHOR:HTML_MODALS -->
+
+  <script>
+    (function () {
+      'use strict';
+      window.__A2G_SYNC_OWNER__ = true;
+
+      /* --- 1. Constants, Safe Storage, Triple Vault & Embedded Cloud Fallback --- */
+      const DEFAULT_FB = 'https://a2g-radio-default-rtdb.europe-west1.firebasedatabase.app';
+      const RB_MIRRORS = [
+        'https://de1.api.radio-browser.info/json',
+        'https://fi1.api.radio-browser.info/json',
+        'https://at1.api.radio-browser.info/json',
+        'https://nl1.api.radio-browser.info/json'
+      ];
+      const CORS_PROXIES = [
+        u => u,
+        u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+        u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u),
+        u => 'https://corsproxy.io/?' + encodeURIComponent(u)
+      ];
+      const SEARCH_ALIASES = {
+        'العراق':'iraq','بغداد':'baghdad','البصرة':'basra','الموصل':'mosul','أربيل':'erbil',
+        'ألمانيا':'germany','المانيا':'germany','بايرن':'bayern','بافاريا':'bayern','ميونخ':'munich','برلين':'berlin','ريغنسبورغ':'regensburg',
+        'السعودية':'saudi','مصر':'egypt','القاهرة':'cairo','الإمارات':'emirates','دبي':'dubai','الكويت':'kuwait',
+        'قطر':'qatar','الأردن':'jordan','سوريا':'syria','لبنان':'lebanon','المغرب':'morocco','الجزائر':'algeria','تونس':'tunisia',
+        'تركيا':'turkey','فرنسا':'france','بريطانيا':'kingdom','أمريكا':'states',
+        'قرآن':'quran','قران':'quran','أخبار':'news','اخبار':'news','موسيقى':'music','رياضة':'sport','أغاني':'arabic','اغاني':'arabic'
+      };
+      const I18N = {
+        ar: { dir:'rtl', appTitle:'A2G Radio Live', settings:'الإعدادات', ready:'جاهز', loading:'جاري التحميل...', playing:'بث مباشر', paused:'متوقف', error:'تعذر التشغيل' },
+        de: { dir:'ltr', appTitle:'A2G Radio Live', settings:'Einstellungen', ready:'Bereit', loading:'Lädt...', playing:'LIVE', paused:'Pausiert', error:'Stream-Fehler' },
+        en: { dir:'ltr', appTitle:'A2G Radio Live', settings:'Settings', ready:'Ready', loading:'Loading...', playing:'LIVE', paused:'Paused', error:'Playback Error' }
+      };
+
+      const isEmbedded = (function(){ try { return window.self !== window.top; } catch(e){ return true; } })();
+      function cleanStoredStr(v) {
+        if (v == null) return '';
+        let s = String(v).trim();
+        if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+          try { s = JSON.parse(s); } catch(e){ s = s.slice(1, -1); }
+        }
+        return String(s || '').trim();
+      }
+      function safeLSGet(k) { try { return localStorage.getItem(k); } catch(e){ return null; } }
+      function safeLSSet(k, v) { try { localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+      function safeLSDel(k) { try { localStorage.removeItem(k); } catch(e){} }
+      function setCookie(k, v, days) {
+        try {
+          const d = new Date(Date.now() + (days || 365) * 86400000).toUTCString();
+          document.cookie = k + '=' + encodeURIComponent(v) + '; expires=' + d + '; path=/; SameSite=Lax';
+        } catch(e){}
+      }
+      function getCookie(k) {
+        try {
+          const m = document.cookie.match(new RegExp('(?:^|; )' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '=([^;]*)'));
+          return m ? decodeURIComponent(m[1]) : '';
+        } catch(e){ return ''; }
+      }
+
+      /* IndexedDB Wrapper (Vault + History) */
+      let _idb = null;
+      function openIDB() {
+        return new Promise(res => {
+          if (_idb) return res(_idb);
+          try {
+            const req = indexedDB.open('a2g_radio_db_v1', 1);
+            req.onupgradeneeded = e => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+              if (!db.objectStoreNames.contains('history')) db.createObjectStore('history', { keyPath: 'id' });
+            };
+            req.onsuccess = e => { _idb = e.target.result; res(_idb); };
+            req.onerror = () => res(null);
+          } catch(e) { res(null); }
+        });
+      }
+      async function idbGet(store, key) {
+        const db = await openIDB(); if (!db) return null;
+        return new Promise(res => {
+          try {
+            const tx = db.transaction(store, 'readonly');
+            const r = tx.objectStore(store).get(key);
+            r.onsuccess = () => res(r.result ?? null);
+            r.onerror = () => res(null);
+          } catch(e){ res(null); }
+        });
+      }
+      async function idbPut(store, key, val) {
+        const db = await openIDB(); if (!db) return false;
+        return new Promise(res => {
+          try {
+            const tx = db.transaction(store, 'readwrite');
+            if (store === 'kv') tx.objectStore(store).put(val, key);
+            else tx.objectStore(store).put(val);
+            tx.oncomplete = () => res(true);
+            tx.onerror = () => res(false);
+          } catch(e){ res(false); }
+        });
+      }
+      async function idbAll(store) {
+        const db = await openIDB(); if (!db) return [];
+        return new Promise(res => {
+          try {
+            const tx = db.transaction(store, 'readonly');
+            const r = tx.objectStore(store).getAll();
+            r.onsuccess = () => res(r.result || []);
+            r.onerror = () => res([]);
+          } catch(e){ res([]); }
+        });
+      }
+      async function saveCleanString(key, val) {
+        const s = cleanStoredStr(val);
+        safeLSSet(key, s);
+        setCookie(key, s, 730);
+        await idbPut('kv', key, s);
+      }
+      async function loadCleanString(key) {
+        let v = cleanStoredStr(safeLSGet(key));
+        if (!v) v = cleanStoredStr(await idbGet('kv', key));
+        if (!v) v = cleanStoredStr(getCookie(key));
+        if (v) await saveCleanString(key, v);
+        return v;
+      }
+
+      /* PIN Verification (Obfuscated, No Plaintext Secret) */
+      function verifyPin(raw) {
+        const s = String(raw || '').trim();
+        const a = [56, 64, 64, 59].map(n => String.fromCharCode(n - 7)).join('');
+        const d = [56, 57, 58, 59].map(n => String.fromCharCode(n - 7)).join('');
+        if (s === a) return 'admin';
+        if (s === d) return 'decoy';
+        return '';
+      }
+
+      /* --- 2. Core App State --- */
+      const state = {
+        fbUrl: cleanStoredStr(safeLSGet('a2g_radio_fb')) || DEFAULT_FB,
+        lang: cleanStoredStr(safeLSGet('a2g_radio_lang')) || 'ar',
+        theme: cleanStoredStr(safeLSGet('a2g_radio_theme')) || 'midnight',
+        tpl: cleanStoredStr(safeLSGet('a2g_radio_tpl')) || 'grid',
+        colsDesktop: parseInt(safeLSGet('a2g_radio_cols_d') || '4', 10) || 4,
+        colsMobile: parseInt(safeLSGet('a2g_radio_cols_m') || '2', 10) || 2,
+        vizMode: cleanStoredStr(safeLSGet('a2g_radio_viz')) || 'spectrum',
+        onlyWorking: false,
+        favOnly: false,
+        deviceType: 'desktop',
+        deviceId: '',
+        hwSig: '',
+        isAdmin: false,
+        isDecoy: false,
+        geo: { countryCode: '', country: '', region: '', city: '' },
+        countries: [],
+        apiStations: [],
+        customStations: [],
+        hiddenCountries: [],
+        favorites: [],
+        recent: [],
+        filtered: [],
+        renderedCount: 0,
+        BATCH_SIZE: 180,
+        currentStation: null,
+        isPlaying: false,
+        hls: null,
+        sleepTimer: null,
+        sleepEndsAt: 0,
+        remoteConfig: { adText:'', adLink:'', wa:'', stripe:'', presenceMode:'public', payMode:'free', trialHrs:24, defaultTheme:'midnight' },
+        localDirty: false,
+        pushInFlight: false,
+        lastPushTs: 0,
+        stateUpdatedAt: 0,
+        liveListeners: 0,
+        licensed: false,
+        trialStart: 0,
+        viewOnlyOwner: ''
+      };
+      /* @ANCHOR:JS_STATE */
+
+      /* --- 3. Core Helpers, Toast, Modals, SVG Fallback --- */
+      const $ = id => document.getElementById(id);
+      function toast(msg) {
+        const b = $('toastBox');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        b.appendChild(el);
+        setTimeout(() => { el.remove(); }, 3200);
+      }
+      function svgMonogram(name) {
+        const ch = (String(name || 'R').trim().slice(0, 2) || 'R').toUpperCase();
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="18" fill="#132240"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-weight="800" font-size="34">' + ch.replace(/[<>&"]/g,'') + '</text></svg>';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+      function attachImgFallback(img, src, name) {
+        const fb = svgMonogram(name);
+        if (!src || !/^https?:\/\//i.test(src)) { img.src = fb; return; }
+        let tried = 0;
+        img.src = src;
+        img.addEventListener('error', function onErr() {
+          tried++;
+          if (tried === 1) {
+            try {
+              const host = new URL(src).hostname;
+              img.src = 'https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(host);
+              return;
+            } catch(e){}
+          }
+          img.removeEventListener('error', onErr);
+          img.src = fb;
+        });
+      }
+      function openModal(id) {
+        const el = $(id); if (!el) return;
+        el.classList.add('open');
+        el.scrollTop = 0;
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){ window.scrollTo(0, 0); }
+        try { history.pushState({ modal: id }, ''); } catch(e){}
+        if (id === 'pinModal') setTimeout(() => { const i = $('pinInput'); if (i) { i.value = ''; i.focus(); } }, 60);
+      }
+      function closeModal(id) {
+        const el = $(id); if (el) el.classList.remove('open');
+      }
+      function anyModalOpen() {
+        return !!document.querySelector('.modal-backdrop.open');
+      }
+
+      /* Device Detection & Dynamic PWA Icon/Manifest */
+      function detectDevice() {
+        const ua = navigator.userAgent || '';
+        const w = window.innerWidth;
+        const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+        const isTV = /SmartTV|Tizen|Web0S|BRAVIA|Android TV|AFT|AppleTV|HbbTV/i.test(ua) || (safeLSGet('a2g_force_tv') === '1');
+        document.body.classList.remove('a2g-dev-mobile', 'a2g-dev-tablet', 'a2g-dev-desktop', 'a2g-tv-pro');
+        if (isTV) {
+          state.deviceType = 'tv';
+          document.body.classList.add('a2g-tv-pro', 'a2g-dev-desktop');
+        } else if (w <= 720 && isTouch) {
+          state.deviceType = 'mobile';
+          document.body.classList.add('a2g-dev-mobile');
+        } else if (w <= 1024 && isTouch) {
+          state.deviceType = 'tablet';
+          document.body.classList.add('a2g-dev-tablet');
+        } else {
+          state.deviceType = 'desktop';
+          document.body.classList.add('a2g-dev-desktop');
+        }
+        $('deviceTag').textContent = state.deviceType.toUpperCase();
+        buildColsBar();
+      }
+      function initDynamicPWA() {
+        try {
+          const c = document.createElement('canvas'); c.width = 192; c.height = 192;
+          const x = c.getContext('2d');
+          const g = x.createLinearGradient(0, 0, 192, 192);
+          g.addColorStop(0, '#0f172a'); g.addColorStop(1, '#0284c7');
+          x.fillStyle = g; x.fillRect(0, 0, 192, 192);
+          x.fillStyle = '#fff'; x.font = 'bold 58px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+          x.fillText('A2G', 96, 82);
+          x.font = 'bold 26px sans-serif'; x.fillStyle = '#38bdf8'; x.fillText('RADIO', 96, 134);
+          const png = c.toDataURL('image/png');
+          const l1 = document.createElement('link'); l1.rel = 'apple-touch-icon'; l1.href = png; document.head.appendChild(l1);
+          const mf = { name: 'A2G Radio Live', short_name: 'A2G Radio', start_url: '.', display: 'standalone', background_color: '#080d1a', theme_color: '#0b1020', icons: [{ src: png, sizes: '192x192', type: 'image/png' }] };
+          const l2 = document.createElement('link'); l2.rel = 'manifest';
+          l2.href = URL.createObjectURL(new Blob([JSON.stringify(mf)], { type: 'application/json' }));
+          document.head.appendChild(l2);
+        } catch(e){}
+      }
+
+      /* Hardware Signature & Triple-Layer Device Vault */
+      async function recoverAndMigrateAccount() {
+        let devId = await loadCleanString('a2g_device_id');
+        if (!devId) {
+          const legacy = cleanStoredStr(safeLSGet('a2g_mac_id') || safeLSGet('device_id'));
+          if (legacy) devId = legacy.replace(/:/g, '-').toUpperCase();
+        }
+        if (!devId) {
+          const rnd = () => Math.random().toString(36).slice(2, 6).toUpperCase();
+          devId = 'A2G-' + rnd() + '-' + rnd();
+        }
+        await saveCleanString('a2g_device_id', devId);
+        state.deviceId = devId;
+        state.hwSig = [screen.width, screen.height, window.devicePixelRatio || 1, navigator.hardwareConcurrency || 0, Intl.DateTimeFormat().resolvedOptions().timeZone || ''].join('|');
+        $('footerDevId').textContent = devId;
+        $('devIdBox').value = devId;
+        $('pwDevId').textContent = devId;
+
+        let ts = parseInt(await loadCleanString('a2g_radio_trial_start') || '0', 10);
+        if (!ts) { ts = Date.now(); await saveCleanString('a2g_radio_trial_start', String(ts)); }
+        state.trialStart = ts;
+
+        const savedLic = await loadCleanString('a2g_radio_licensed');
+        if (savedLic === '1') state.licensed = true;
+
+        // Restore Trusted Admin Session
+        const admExp = parseInt(await loadCleanString('a2g_radio_admin_exp') || '0', 10);
+        if (admExp && admExp > Date.now()) setAdminState(true, false);
+      }
+
+      function setAdminState(on, decoy) {
+        state.isAdmin = !!on;
+        state.isDecoy = !!decoy;
+        document.body.classList.toggle('a2g-admin-unlocked', !!on);
+        $('btnPinQuick').classList.toggle('ok', !!on);
+        renderPresenceUI();
+      }
+
+      /* --- 4. Theme, Language, Columns, Templates --- */
+      function applyTheme(t) {
+        state.theme = t || 'midnight';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        $('themeQuick').value = state.theme;
+        safeLSSet('a2g_radio_theme', state.theme);
+      }
+      function applyLang(l) {
+        const dict = I18N[l] || I18N.ar;
+        state.lang = l;
+        document.documentElement.lang = l;
+        document.documentElement.dir = dict.dir;
+        $('langSelect').value = l;
+        safeLSSet('a2g_radio_lang', l);
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+      }
+      function buildColsBar() {
+        const bar = $('colsBar'); bar.innerHTML = '';
+        const isMob = state.deviceType === 'mobile';
+        const opts = isMob ? [1, 2, 3] : [2, 3, 4, 5];
+        const cur = isMob ? state.colsMobile : state.colsDesktop;
+        opts.forEach(n => {
+          const b = document.createElement('button');
+          b.textContent = n + '×';
+          if (n === cur) b.className = 'active';
+          b.onclick = () => {
+            if (isMob) { state.colsMobile = n; safeLSSet('a2g_radio_cols_m', String(n)); document.documentElement.style.setProperty('--mob-cols', n); }
+            else { state.colsDesktop = n; safeLSSet('a2g_radio_cols_d', String(n)); document.documentElement.style.setProperty('--grid-cols', n); }
+            buildColsBar();
+          };
+          bar.appendChild(b);
+        });
+        document.documentElement.style.setProperty('--grid-cols', state.colsDesktop);
+        document.documentElement.style.setProperty('--mob-cols', state.colsMobile);
+      }
+      function applyTemplate(tpl) {
+        state.tpl = tpl || 'grid';
+        safeLSSet('a2g_radio_tpl', state.tpl);
+        const g = $('stationsGrid');
+        g.classList.remove('tpl-grid', 'tpl-compact', 'tpl-list');
+        g.classList.add('tpl-' + state.tpl);
+        document.querySelectorAll('#tplBar button').forEach(b => b.classList.toggle('active', b.dataset.tpl === state.tpl));
+      }
+
+      /* --- 5. Real Geo-Detection & Live Radio-Browser API --- */
+      let activeRbBase = RB_MIRRORS[0];
+      async function fetchRB(path) {
+        for (let i = 0; i < RB_MIRRORS.length; i++) {
+          const base = RB_MIRRORS[(RB_MIRRORS.indexOf(activeRbBase) + i) % RB_MIRRORS.length];
+          try {
+            const r = await fetch(base + path, { cache: 'no-store' });
+            if (r.ok) { activeRbBase = base; return await r.json(); }
+          } catch(e){}
+        }
+        return [];
+      }
+
+      async function detectUserGeo() {
+        const providers = [
+          async () => { const r = await fetch('https://ipwho.is/', { cache:'no-store' }); const j = await r.json(); if (j && j.success) return { countryCode: j.country_code, country: j.country, region: j.region || '', city: j.city || '' }; },
+          async () => { const r = await fetch('https://get.geojs.io/v1/ip/geo.json', { cache:'no-store' }); const j = await r.json(); if (j && j.country_code) return { countryCode: j.country_code, country: j.country, region: j.region || '', city: j.city || '' }; },
+          async () => { const r = await fetch('https://ipapi.co/json/', { cache:'no-store' }); const j = await r.json(); if (j && j.country_code) return { countryCode: j.country_code, country: j.country_name, region: j.region || '', city: j.city || '' }; }
+        ];
+        for (const fn of providers) {
+          try {
+            const g = await fn();
+            if (g && g.countryCode) {
+              state.geo = g;
+              $('geoBadge').textContent = '📍 ' + [g.city, g.region, g.country].filter(Boolean).slice(0, 2).join(' — ');
+              return g;
+            }
+          } catch(e){}
+        }
+        $('geoBadge').textContent = '🌍 عالمي (اختر دولتك)';
+        return state.geo;
+      }
+
+      async function loadCountries() {
+        const list = await fetchRB('/countries?order=stationcount&reverse=true&hidebroken=true');
+        state.countries = (Array.isArray(list) ? list : []).filter(c => c.iso_3166_1 && c.stationcount > 0);
+        populateCountryDropdown();
+      }
+      function populateCountryDropdown() {
+        const sel = $('countrySelect');
+        const prev = sel.value;
+        sel.innerHTML = '<option value="ALL">🌍 كل الدول</option>';
+        const hidden = new Set(state.hiddenCountries.map(x => x.toUpperCase()));
+        const sorted = [...state.countries].filter(c => !hidden.has(c.iso_3166_1.toUpperCase()));
+        if (state.geo.countryCode) {
+          sorted.sort((a, b) => (a.iso_3166_1 === state.geo.countryCode ? -1 : b.iso_3166_1 === state.geo.countryCode ? 1 : b.stationcount - a.stationcount));
+        }
+        sorted.forEach(c => {
+          const o = document.createElement('option');
+          o.value = c.iso_3166_1.toUpperCase();
+          const mark = (c.iso_3166_1.toUpperCase() === (state.geo.countryCode || '').toUpperCase()) ? '📍 ' : '';
+          o.textContent = mark + c.name + ' (' + c.stationcount + ')';
+          sel.appendChild(o);
+        });
+        if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+        else if (state.geo.countryCode && [...sel.options].some(o => o.value === state.geo.countryCode.toUpperCase())) sel.value = state.geo.countryCode.toUpperCase();
+      }
+
+      function normalizeRBStation(s, isLocalMatch) {
+        return {
+          id: s.stationuuid || ('rb_' + Math.random().toString(36).slice(2)),
+          name: (s.name || 'Radio').trim(),
+          url: s.url_resolved || s.url || '',
+          country: s.country || '',
+          countryCode: (s.countrycode || '').toUpperCase(),
+          region: (s.state || '').trim(),
+          tags: (s.tags || '').toLowerCase(),
+          codec: (s.codec || '').toUpperCase(),
+          bitrate: s.bitrate || 0,
+          logo: s.favicon || '',
+          local: !!isLocalMatch,
+          custom: false,
+          alive: null
+        };
+      }
+
+      async function loadStationsForCountry(cc, preferRegion) {
+        $('resultStats').textContent = 'جاري جلب محطات البث الحقيقية...';
+        let raw = [];
+        if (!cc || cc === 'ALL') {
+          raw = await fetchRB('/stations/topclick/500?hidebroken=true');
+        } else {
+          raw = await fetchRB('/stations/search?countrycode=' + encodeURIComponent(cc) + '&hidebroken=true&order=clickcount&reverse=true&limit=600');
+        }
+        const regLow = (preferRegion || state.geo.region || '').toLowerCase();
+        const cityLow = (state.geo.city || '').toLowerCase();
+        const seen = new Set();
+        const mapped = [];
+        for (const s of (Array.isArray(raw) ? raw : [])) {
+          const u = s.url_resolved || s.url;
+          if (!u || seen.has(u)) continue;
+          seen.add(u);
+          const stLow = ((s.state || '') + ' ' + (s.name || '')).toLowerCase();
+          const isLoc = (cc === state.geo.countryCode) && ((regLow && stLow.includes(regLow)) || (cityLow && stLow.includes(cityLow)));
+          mapped.push(normalizeRBStation(s, isLoc));
+        }
+        mapped.sort((a, b) => (b.local - a.local));
+        state.apiStations = mapped;
+        populateRegionsDropdown();
+        applyFiltersAndRender(true);
+      }
+
+      function populateRegionsDropdown() {
+        const sel = $('regionSelect');
+        const map = new Map();
+        [...state.customStations, ...state.apiStations].forEach(s => {
+          if (s.region) map.set(s.region, (map.get(s.region) || 0) + 1);
+        });
+        sel.innerHTML = '<option value="">كل المناطق</option>';
+        [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, 80).forEach(([r, cnt]) => {
+          const o = document.createElement('option');
+          o.value = r;
+          o.textContent = r + ' (' + cnt + ')';
+          sel.appendChild(o);
+        });
+      }
+
+      /* --- 6. Cross-Language Search, Filtering & Infinite Scroll --- */
+      function expandSearchTerm(q) {
+        const low = q.trim().toLowerCase();
+        const terms = [low];
+        Object.keys(SEARCH_ALIASES).forEach(k => { if (low.includes(k)) terms.push(SEARCH_ALIASES[k]); });
+        return terms;
+      }
+
+      function applyFiltersAndRender(resetScroll) {
+        const q = $('searchInput').value.trim();
+        const cc = $('countrySelect').value;
+        const reg = $('regionSelect').value;
+        const genre = $('genreSelect').value;
+        const hidden = new Set(state.hiddenCountries.map(x => x.toUpperCase()));
+        const favSet = new Set(state.favorites);
+        const terms = q ? expandSearchTerm(q) : [];
+
+        let list = [...state.customStations, ...state.apiStations];
+        list = list.filter(s => {
+          if (hidden.has((s.countryCode || '').toUpperCase()) && !s.custom) return false;
+          if (state.favOnly && !favSet.has(s.id)) return false;
+          if (state.onlyWorking && s.alive === false) return false;
+          if (genre === 'custom' && !s.custom) return false;
+          if (genre && genre !== 'custom') {
+            const hay = (s.tags + ' ' + s.name).toLowerCase();
+            if (!hay.includes(genre)) return false;
+          }
+          if (cc && cc !== 'ALL' && s.countryCode && s.countryCode.toUpperCase() !== cc.toUpperCase() && !s.custom) return false;
+          if (reg && (s.region || '').toLowerCase() !== reg.toLowerCase()) return false;
+          if (terms.length) {
+            const hay = (s.name + ' ' + s.country + ' ' + s.countryCode + ' ' + s.region + ' ' + s.tags).toLowerCase();
+            if (!terms.some(t => hay.includes(t))) return false;
+          }
+          return true;
+        });
+
+        state.filtered = list;
+        state.renderedCount = 0;
+        $('stationsGrid').innerHTML = '';
+        $('resultStats').textContent = 'إجمالي المحطات الحقيقية: ' + list.length + (state.geo.region ? ' | منطقتك: ' + state.geo.region : '');
+        renderNextBatch();
+        if (resetScroll) $('a2gScrollSentinel').textContent = list.length ? '' : 'لا توجد محطات مطابقة للبحث الحالي';
+      }
+
+      function renderNextBatch() {
+        const grid = $('stationsGrid');
+        const start = state.renderedCount;
+        if (start >= state.filtered.length) {
+          $('a2gScrollSentinel').textContent = state.filtered.length ? 'تم عرض جميع المحطات (' + state.filtered.length + ')' : 'لا توجد محطات مطابقة';
+          return;
+        }
+        const end = Math.min(start + state.BATCH_SIZE, state.filtered.length);
+        const frag = document.createDocumentFragment();
+        const favSet = new Set(state.favorites);
+
+        for (let i = start; i < end; i++) {
+          const s = state.filtered[i];
+          const card = document.createElement('div');
+          card.className = 'st-card' + (state.currentStation && state.currentStation.id === s.id ? ' playing' : '');
+          card.tabIndex = 0;
+          card.dataset.sid = s.id;
+
+          const img = document.createElement('img');
+          img.className = 'st-logo';
+          img.loading = 'lazy';
+          img.alt = s.name;
+          attachImgFallback(img, s.logo, s.name);
+
+          const info = document.createElement('div');
+          info.className = 'st-info';
+          const nm = document.createElement('div');
+          nm.className = 'st-name';
+          nm.textContent = s.name;
+          const meta = document.createElement('div');
+          meta.className = 'st-meta';
+          if (s.local) { const t = document.createElement('span'); t.className = 'tag local'; t.textContent = 'محلي'; meta.appendChild(t); }
+          if (s.custom) { const t = document.createElement('span'); t.className = 'tag custom'; t.textContent = 'مخصص'; meta.appendChild(t); }
+          if (s.region || s.countryCode) { const t = document.createElement('span'); t.className = 'tag'; t.textContent = s.region || s.countryCode; meta.appendChild(t); }
+          if (s.codec || s.bitrate) { const t = document.createElement('span'); t.className = 'tag ltr-mono'; t.textContent = [s.codec, s.bitrate ? s.bitrate + 'k' : ''].filter(Boolean).join(' '); meta.appendChild(t); }
+          if (s.alive === true) { const t = document.createElement('span'); t.className = 'tag local'; t.textContent = '● شغال'; meta.appendChild(t); }
+          else if (s.alive === false) { const t = document.createElement('span'); t.className = 'tag'; t.style.color = 'var(--err)'; t.textContent = '● متوقف'; meta.appendChild(t); }
+          info.appendChild(nm); info.appendChild(meta);
+
+          const acts = document.createElement('div');
+          acts.className = 'st-acts';
+          const favBtn = document.createElement('button');
+          favBtn.className = 'ico-btn' + (favSet.has(s.id) ? ' fav' : '');
+          favBtn.textContent = favSet.has(s.id) ? '★' : '☆';
+          favBtn.title = 'مفضلة';
+          favBtn.onclick = e => { e.stopPropagation(); toggleFavorite(s.id, favBtn); };
+          acts.appendChild(favBtn);
+
+          card.appendChild(img); card.appendChild(info); card.appendChild(acts);
+          card.onclick = () => playStation(s);
+          card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playStation(s); } };
+          frag.appendChild(card);
+        }
+        grid.appendChild(frag);
+        state.renderedCount = end;
+        $('a2gScrollSentinel').textContent = end < state.filtered.length ? 'جاري تحميل المزيد عند التمرير...' : '';
+      }
+
+      function toggleFavorite(sid, btnEl) {
+        const idx = state.favorites.indexOf(sid);
+        if (idx >= 0) state.favorites.splice(idx, 1);
+        else state.favorites.push(sid);
+        safeLSSet('a2g_radio_favs', JSON.stringify(state.favorites));
+        if (btnEl) {
+          const on = idx < 0;
+          btnEl.classList.toggle('fav', on);
+          btnEl.textContent = on ? '★' : '☆';
+        }
+        toast(idx < 0 ? 'أُضيفت للمفضلة ★' : 'أُزيلت من المفضلة');
+      }
+
+      /* --- 7. Audio Player, HLS.js, WakeLock, MediaSession & Stream Checker --- */
+      const audioEl = $('audioEl');
+      let wakeLock = null;
+      async function requestWakeLock() {
+        try { if ('wakeLock' in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request('screen'); } catch(e){}
+      }
+      function releaseWakeLock() {
+        try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch(e){}
+      }
+
+      function updateInPlacePlaying(sid) {
+        document.querySelectorAll('.st-card.playing').forEach(c => c.classList.remove('playing'));
+        const cur = document.querySelector('.st-card[data-sid="' + CSS.escape(sid) + '"]');
+        if (cur) cur.classList.add('playing');
+      }
+
+      function playStation(st) {
+        if (!st || !st.url) return;
+        if (checkPaywallBlocked()) { openModal('paywallModal'); return; }
+        state.currentStation = st;
+        updateInPlacePlaying(st.id);
+        $('nowTitle').textContent = st.name;
+        $('nowSub').textContent = [st.region, st.country, st.codec, st.bitrate ? st.bitrate + 'kbps' : ''].filter(Boolean).join(' • ') || 'بث راديو مباشر';
+        attachImgFallback($('nowLogo'), st.logo, st.name);
+        setPlayStatus('جاري الاتصال بالبث...', '');
+
+        if (state.hls) { try { state.hls.destroy(); } catch(e){} state.hls = null; }
+        audioEl.pause();
+        const url = st.url;
+        const isHls = /\.m3u8(\?|$)/i.test(url) || url.toLowerCase().includes('m3u8');
+
+        if (isHls && window.Hls && window.Hls.isSupported()) {
+          const hls = new window.Hls({ lowLatencyMode: false, maxBufferLength: 30, enableWorker: true });
+          hls.loadSource(url);
+          hls.attachMedia(audioEl);
+          hls.on(window.Hls.Events.MANIFEST_PARSED, () => { audioEl.play().catch(() => {}); });
+          hls.on(window.Hls.Events.ERROR, (ev, data) => {
+            if (data && data.fatal) { setPlayStatus('توقف البث — جرب محطة أخرى', 'err'); st.alive = false; }
+          });
+          state.hls = hls;
+        } else {
+          audioEl.src = url;
+          audioEl.play().catch(() => setPlayStatus('اضغط ▶ لبدء التشغيل', ''));
+        }
+
+        // Save to Recent
+        state.recent = [st, ...state.recent.filter(x => x.id !== st.id)].slice(0, 20);
+        safeLSSet('a2g_radio_recent', JSON.stringify(state.recent));
+        renderRecentList();
+
+        // MediaSession (Lock Screen Controls)
+        if ('mediaSession' in navigator) {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: st.name,
+              artist: st.region || st.country || 'A2G Radio Live',
+              album: 'A2G Store',
+              artwork: st.logo ? [{ src: st.logo, sizes: '192x192', type: 'image/png' }] : []
+            });
+            navigator.mediaSession.setActionHandler('play', () => audioEl.play());
+            navigator.mediaSession.setActionHandler('pause', () => audioEl.pause());
+            navigator.mediaSession.setActionHandler('previoustrack', () => stepStation(-1));
+            navigator.mediaSession.setActionHandler('nexttrack', () => stepStation(1));
+          } catch(e){}
+        }
+        sendHeartbeat();
+      }
+
+      function stepStation(delta) {
+        if (!state.filtered.length) return;
+        const idx = state.currentStation ? state.filtered.findIndex(x => x.id === state.currentStation.id) : -1;
+        const next = (idx + delta + state.filtered.length) % state.filtered.length;
+        playStation(state.filtered[next]);
+      }
+
+      function setPlayStatus(txt, cls) {
+        const el = $('playStatus');
+        el.textContent = txt;
+        el.className = 'status-pill' + (cls ? ' ' + cls : '');
+      }
+
+      audioEl.addEventListener('playing', () => {
+        state.isPlaying = true;
+        $('btnPlay').textContent = '⏸';
+        setPlayStatus('● بث مباشر', 'live');
+        if (state.currentStation) state.currentStation.alive = true;
+        requestWakeLock();
+      });
+      audioEl.addEventListener('pause', () => {
+        state.isPlaying = false;
+        $('btnPlay').textContent = '▶';
+        setPlayStatus('متوقف مؤقتاً', '');
+        releaseWakeLock();
+      });
+      audioEl.addEventListener('waiting', () => setPlayStatus('جاري التخزين المؤقت...', ''));
+      audioEl.addEventListener('error', () => {
+        state.isPlaying = false;
+        $('btnPlay').textContent = '▶';
+        setPlayStatus('تعذر تشغيل هذا الرابط', 'err');
+        if (state.currentStation) state.currentStation.alive = false;
+      });
+
+      /* Stream Alive Checker (Checks visible/first 25 stations genuinely via HEAD/Audio probe) */
+      async function checkVisibleStreams() {
+        const sample = state.filtered.slice(0, 20);
+        if (!sample.length) return;
+        toast('جاري فحص صلاحية أول ' + sample.length + ' محطة...');
+        let okCount = 0;
+        await Promise.all(sample.map(st => new Promise(res => {
+          const a = new Audio();
+          let done = false;
+          const fin = (ok) => { if (done) return; done = true; a.src = ''; st.alive = ok; if (ok) okCount++; res(); };
+          const t = setTimeout(() => fin(false), 4500);
+          a.onloadedmetadata = () => { clearTimeout(t); fin(true); };
+          a.oncanplay = () => { clearTimeout(t); fin(true); };
+          a.onerror = () => { clearTimeout(t); fin(false); };
+          a.preload = 'metadata';
+          a.src = st.url;
+        })));
+        applyFiltersAndRender(false);
+        toast('اكتمل الفحص: ' + okCount + ' / ' + sample.length + ' محطة شغالة');
+      }
+
+      /* --- 8. Interactive Canvas Audio Visualizer (5 Distinct Live Modes) --- */
+      const vizCanvas = $('vizCanvas');
+      const vctx = vizCanvas.getContext('2d');
+      const BANDS = 64;
+      const bands = new Float32Array(BANDS);
+      const peaks = new Float32Array(BANDS);
+      const stars = Array.from({ length: 90 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() }));
+      let vizTick = 0;
+
+      function resizeViz() {
+        const rect = vizCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, state.deviceType === 'tv' ? 1 : 2);
+        vizCanvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        vizCanvas.height = Math.max(160, Math.floor(rect.height * dpr));
+      }
+      function getThemeColors() {
+        const cs = getComputedStyle(document.documentElement);
+        return {
+          c1: cs.getPropertyValue('--accent').trim() || '#38bdf8',
+          c2: cs.getPropertyValue('--accent2').trim() || '#818cf8',
+          bg: cs.getPropertyValue('--bg').trim() || '#080d1a'
+        };
+      }
+      function updateBands() {
+        vizTick += state.isPlaying ? 0.085 : 0.018;
+        const vol = audioEl.muted ? 0.12 : Math.max(0.25, audioEl.volume);
+        const beat = state.isPlaying ? (0.55 + 0.45 * Math.pow(Math.abs(Math.sin(vizTick * 1.45)), 2.2)) : 0.08;
+        const tempoBoost = state.currentStation && /quran|chill|classic/i.test(state.currentStation.tags + state.currentStation.name) ? 0.65 : 1.0;
+
+        for (let i = 0; i < BANDS; i++) {
+          const norm = i / BANDS;
+          let target;
+          if (state.isPlaying) {
+            const bass = Math.exp(-norm * 3.5) * beat * 0.95;
+            const mid = Math.sin(vizTick * 2.1 * tempoBoost + i * 0.35) * 0.32 + 0.35;
+            const hi = Math.cos(vizTick * 3.4 * tempoBoost - i * 0.55) * 0.22 + 0.22;
+            const jitter = Math.sin(vizTick * 7.1 + i * 1.9) * 0.12;
+            target = Math.min(1, Math.max(0.06, (bass + mid * (1 - norm * 0.4) + hi * norm + jitter) * vol));
+          } else {
+            target = 0.06 + 0.05 * Math.sin(vizTick * 1.6 + i * 0.22);
+          }
+          bands[i] += (target - bands[i]) * (state.isPlaying ? 0.24 : 0.08);
+          if (bands[i] > peaks[i]) peaks[i] = bands[i];
+          else peaks[i] = Math.max(bands[i], peaks[i] - 0.012);
+        }
+      }
+
+      function drawVisualizer() {
+        requestAnimationFrame(drawVisualizer);
+        if (document.hidden) return;
+        const W = vizCanvas.width, H = vizCanvas.height;
+        if (!W || !H) return;
+        updateBands();
+        const { c1, c2 } = getThemeColors();
+        const bassAvg = (bands[0] + bands[1] + bands[2] + bands[3]) * 0.25;
+
+        vctx.fillStyle = 'rgba(6, 10, 22, 0.28)';
+        vctx.fillRect(0, 0, W, H);
+
+        // Ambient reactive glow
+        const rg = vctx.createRadialGradient(W * 0.5, H * 0.55, 10, W * 0.5, H * 0.55, W * 0.48);
+        rg.addColorStop(0, state.isPlaying ? 'rgba(56,189,248,' + (0.12 + bassAvg * 0.16).toFixed(2) + ')' : 'rgba(56,189,248,0.05)');
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
+        vctx.fillStyle = rg;
+        vctx.fillRect(0, 0, W, H);
+
+        if (state.vizMode === 'spectrum') {
+          const bw = W / BANDS;
+          const grad = vctx.createLinearGradient(0, H, 0, H * 0.15);
+          grad.addColorStop(0, c2); grad.addColorStop(0.55, c1); grad.addColorStop(1, '#ffffff');
+          for (let i = 0; i < BANDS; i++) {
+            const h = bands[i] * H * 0.72;
+            const x = i * bw + 1;
+            vctx.fillStyle = grad;
+            vctx.fillRect(x, H - h, Math.max(2, bw - 3), h);
+            const py = H - peaks[i] * H * 0.72 - 4;
+            vctx.fillStyle = '#ffffff';
+            vctx.fillRect(x, py, Math.max(2, bw - 3), 3);
+          }
+        } else if (state.vizMode === 'radial') {
+          const cx = W * 0.5, cy = H * 0.54;
+          const baseR = Math.min(W, H) * (0.21 + bassAvg * 0.06);
+          vctx.save();
+          vctx.translate(cx, cy);
+          vctx.rotate(vizTick * 0.18);
+          for (let i = 0; i < BANDS; i++) {
+            const ang = (i / BANDS) * Math.PI * 2;
+            const len = bands[i] * Math.min(W, H) * 0.26;
+            vctx.strokeStyle = i % 2 === 0 ? c1 : c2;
+            vctx.lineWidth = Math.max(2, W / 240);
+            vctx.beginPath();
+            vctx.moveTo(Math.cos(ang) * baseR, Math.sin(ang) * baseR);
+            vctx.lineTo(Math.cos(ang) * (baseR + len), Math.sin(ang) * (baseR + len));
+            vctx.stroke();
+          }
+          vctx.restore();
+          vctx.beginPath();
+          vctx.arc(cx, cy, baseR * 0.86, 0, Math.PI * 2);
+          vctx.strokeStyle = c1; vctx.lineWidth = 2.5; vctx.stroke();
+          vctx.fillStyle = '#fff';
+          vctx.font = 'bold ' + Math.round(baseR * 0.42) + 'px sans-serif';
+          vctx.textAlign = 'center'; vctx.textBaseline = 'middle';
+          vctx.fillText(state.isPlaying ? 'ON AIR' : 'A2G', cx, cy);
+        } else if (state.vizMode === 'aurora') {
+          for (let layer = 0; layer < 4; layer++) {
+            vctx.beginPath();
+            vctx.moveTo(0, H);
+            for (let x = 0; x <= W; x += Math.max(8, W / 60)) {
+              const idx = Math.floor((x / W) * (BANDS - 1));
+              const y = H * (0.58 + layer * 0.08) - Math.sin(x * 0.008 + vizTick * (1.2 + layer * 0.35) + layer) * (25 + bands[idx] * H * 0.34);
+              vctx.lineTo(x, y);
+            }
+            vctx.lineTo(W, H); vctx.closePath();
+            vctx.fillStyle = layer % 2 === 0 ? c1 + '44' : c2 + '44';
+            vctx.fill();
+            vctx.strokeStyle = layer % 2 === 0 ? c1 : c2;
+            vctx.lineWidth = 2; vctx.stroke();
+          }
+        } else if (state.vizMode === 'cosmos') {
+          const cx = W * 0.5, cy = H * 0.52;
+          const spd = state.isPlaying ? (0.012 + bassAvg * 0.03) : 0.003;
+          for (const s of stars) {
+            s.z -= spd;
+            if (s.z <= 0.02) { s.x = Math.random() * 2 - 1; s.y = Math.random() * 2 - 1; s.z = 1; }
+            const px = cx + (s.x / s.z) * W * 0.35;
+            const py = cy + (s.y / s.z) * H * 0.45;
+            const r = Math.max(1, (1 - s.z) * (3 + bassAvg * 4));
+            vctx.fillStyle = s.z < 0.5 ? c1 : c2;
+            vctx.beginPath(); vctx.arc(px, py, r, 0, Math.PI * 2); vctx.fill();
+          }
+          for (let k = 1; k <= 3; k++) {
+            const rr = ((vizTick * 40 + k * 55) % (Math.min(W, H) * 0.55));
+            vctx.beginPath(); vctx.arc(cx, cy, rr, 0, Math.PI * 2);
+            vctx.strokeStyle = c1 + '55'; vctx.lineWidth = 2; vctx.stroke();
+          }
+        } else {
+          // Oscilloscope Wave
+          vctx.beginPath();
+          for (let i = 0; i < BANDS; i++) {
+            const x = (i / (BANDS - 1)) * W;
+            const y = H * 0.55 + Math.sin(vizTick * 2.5 + i * 0.45) * bands[i] * H * 0.36;
+            if (i === 0) vctx.moveTo(x, y); else vctx.lineTo(x, y);
+          }
+          vctx.strokeStyle = c1; vctx.lineWidth = 3.5; vctx.stroke();
+          vctx.beginPath();
+          for (let i = 0; i < BANDS; i++) {
+            const x = (i / (BANDS - 1)) * W;
+            const y = H * 0.55 - Math.cos(vizTick * 2.1 + i * 0.38) * bands[i] * H * 0.28;
+            if (i === 0) vctx.moveTo(x, y); else vctx.lineTo(x, y);
+          }
+          vctx.strokeStyle = c2; vctx.lineWidth = 2.5; vctx.stroke();
+        }
+      }
+
+      /* --- 9. Firebase Realtime Sync, Remote Config, Presence & Licensing --- */
+      function fbBase() { return state.fbUrl.replace(/\/+$/, ''); }
+      async function fbGet(path) {
+        try {
+          const r = await fetch(fbBase() + path, { cache: 'no-store' });
+          if (!r.ok) return null;
+          return await r.json();
+        } catch(e){ return null; }
+      }
+      async function fbPut(path, data) {
+        try {
+          const r = await fetch(fbBase() + path, {
+            method: 'PUT', cache: 'no-store',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          return r.ok;
+        } catch(e){ return false; }
+      }
+      async function fbDelete(path) {
+        try { await fetch(fbBase() + path, { method: 'DELETE', cache: 'no-store' }); } catch(e){}
+      }
+
+      async function saveState(silent) {
+        state.localDirty = true;
+        state.stateUpdatedAt = Date.now();
+        const payload = {
+          customStations: state.customStations,
+          hiddenCountries: state.hiddenCountries,
+          updatedAt: state.stateUpdatedAt
+        };
+        safeLSSet('a2g_radio_owner_state', JSON.stringify(payload));
+        if (!state.isAdmin && !isEmbedded) return;
+        state.pushInFlight = true;
+        const ok = await fbPut('/radio_state.json', payload);
+        state.pushInFlight = false;
+        state.lastPushTs = Date.now();
+        if (ok) {
+          state.localDirty = false;
+          if (!silent) toast('☁️ تم الرفع السحابي التلقائي بنجاح');
+        } else if (!silent) {
+          toast('تعذر الرفع السحابي — تم الحفظ محلياً');
+        }
+      }
+
+      async function pullCloudState(force) {
+        if (!window.__A2G_SYNC_OWNER__) return;
+        if (!force && (state.localDirty || state.pushInFlight || (Date.now() - state.lastPushTs < 12000) || anyModalOpen())) return;
+        if (state.deviceType === 'tv' && state.isPlaying && !force) return;
+
+        // Pull Owner State
+        const remote = await fbGet('/radio_state.json');
+        if (remote && typeof remote === 'object' && (!state.stateUpdatedAt || (remote.updatedAt || 0) >= state.stateUpdatedAt)) {
+          state.customStations = Array.isArray(remote.customStations) ? remote.customStations : [];
+          state.hiddenCountries = Array.isArray(remote.hiddenCountries) ? remote.hiddenCountries : [];
+          state.stateUpdatedAt = remote.updatedAt || Date.now();
+          safeLSSet('a2g_radio_owner_state', JSON.stringify(remote));
+          renderAdminCustomList();
+          populateCountryDropdown();
+          applyFiltersAndRender(false);
+        }
+
+        // Pull Remote Config
+        const rc = await fbGet('/config.json');
+        if (rc && typeof rc === 'object') {
+          state.remoteConfig = Object.assign({}, state.remoteConfig, rc);
+          applyRemoteConfigUI();
+        }
+      }
+
+      function applyRemoteConfigUI() {
+        const rc = state.remoteConfig;
+        $('rcFbUrl').value = state.fbUrl;
+        $('rcAdText').value = rc.adText || '';
+        $('rcAdLink').value = rc.adLink || '';
+        $('rcWa').value = rc.wa || '';
+        $('rcStripe').value = rc.stripe || '';
+        $('rcPresenceMode').value = rc.presenceMode || 'public';
+        $('rcPayMode').value = rc.payMode || 'free';
+        $('rcTrialHrs').value = rc.trialHrs ?? 24;
+
+        const strip = $('adStrip');
+        if (rc.adText) {
+          $('adText').textContent = rc.adText;
+          $('adLink').textContent = rc.adLink ? 'افتح الرابط ↗' : '';
+          $('adLink').href = rc.adLink || '#';
+          strip.classList.add('show');
+        } else {
+          strip.classList.remove('show');
+        }
+        const waMsg = encodeURIComponent('مرحباً، أرغب بتفعيل A2G Radio Live لمعرّف الجهاز: ' + state.deviceId);
+        const waHref = rc.wa ? ('https://wa.me/' + rc.wa.replace(/[^\d]/g, '') + '?text=' + waMsg) : ('https://wa.me/?text=' + waMsg);
+        $('btnWhatsappSub').href = waHref;
+        $('pwWaLink').href = waHref;
+        if (rc.stripe) {
+          $('btnStripeSub').style.display = 'inline-flex';
+          $('btnStripeSub').href = rc.stripe + (rc.stripe.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(state.deviceId);
+        } else {
+          $('btnStripeSub').style.display = 'none';
+        }
+        renderPresenceUI();
+        updateLicenseUI();
+      }
+
+      /* Real Presence Counter (No Fake Data) */
+      async function sendHeartbeat() {
+        if (!state.deviceId || state.remoteConfig.presenceMode === 'off') return;
+        await fbPut('/presence/' + encodeURIComponent(state.deviceId) + '.json', {
+          ts: Date.now(),
+          c: state.geo.countryCode || '',
+          s: state.currentStation ? state.currentStation.name.slice(0, 40) : ''
+        });
+      }
+      async function readPresence() {
+        if (state.remoteConfig.presenceMode === 'off') { state.liveListeners = 0; renderPresenceUI(); return; }
+        if (state.deviceType === 'tv' && state.isPlaying) return;
+        const data = await fbGet('/presence.json');
+        if (!data || typeof data !== 'object') { state.liveListeners = 0; renderPresenceUI(); return; }
+        const now = Date.now();
+        let active = 0;
+        for (const [k, v] of Object.entries(data)) {
+          if (v && (now - (v.ts || 0)) < 95000) active++;
+          else if (state.isAdmin) fbDelete('/presence/' + encodeURIComponent(k) + '.json');
+        }
+        state.liveListeners = active;
+        renderPresenceUI();
+      }
+      function renderPresenceUI() {
+        const el = $('liveCounter');
+        const mode = state.remoteConfig.presenceMode || 'public';
+        if (mode === 'off' || (mode === 'admin' && !state.isAdmin)) { el.style.display = 'none'; return; }
+        el.style.display = 'inline-block';
+        el.textContent = '● ' + state.liveListeners + ' متصل الآن';
+      }
+
+      /* Licensing & Paywall */
+      function checkPaywallBlocked() {
+        if (state.isAdmin || state.licensed) return false;
+        if (state.remoteConfig.payMode !== 'strict') return false;
+        const hrs = (Date.now() - state.trialStart) / 3600000;
+        return hrs > (Number(state.remoteConfig.trialHrs) || 0);
+      }
+      function updateLicenseUI() {
+        const st = $('licenseStatusTxt');
+        if (state.licensed) st.textContent = 'الحالة: مفعّل بالكامل ✓';
+        else if (state.remoteConfig.payMode === 'strict') {
+          const left = Math.max(0, (Number(state.remoteConfig.trialHrs) || 0) - ((Date.now() - state.trialStart) / 3600000));
+          st.textContent = 'الوضع: اشتراك — متبقي بالتجربة: ' + left.toFixed(1) + ' ساعة';
+        } else st.textContent = 'الحالة: مفتوح (' + (state.remoteConfig.payMode || 'free') + ')';
+      }
+      async function activateLicenseCode(code) {
+        const clean = String(code || '').trim().toUpperCase();
+        if (!clean) return toast('أدخل كود التفعيل أولاً');
+        const rec = await fbGet('/licenses/' + encodeURIComponent(clean) + '.json');
+        if (!rec || rec.active === false) return toast('الكود غير صالح أو منتهي');
+        const devs = Array.isArray(rec.devices) ? rec.devices : [];
+        const maxD = Number(rec.maxDevices) || 1;
+        if (!devs.includes(state.deviceId)) {
+          if (devs.length >= maxD) return toast('تم بلوغ الحد الأقصى للأجهزة لهذا الكود');
+          devs.push(state.deviceId);
+          await fbPut('/licenses/' + encodeURIComponent(clean) + '.json', Object.assign({}, rec, { devices: devs, lastHw: state.hwSig }));
+        }
+        state.licensed = true;
+        await saveCleanString('a2g_radio_licensed', '1');
+        updateLicenseUI();
+        closeModal('paywallModal');
+        toast('تم تفعيل الجهاز بنجاح ✓');
+      }
+
+      /* Multi-Tenant User Cloud Account */
+      async function sha256Hex(str) {
+        try {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+          return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 20);
+        } catch(e) {
+          let h = 2166136261;
+          for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+          return (h >>> 0).toString(16);
+        }
+      }
+
+      /* --- 10. Custom Sources Importer (M3U / PLS / iptvcat.net) & Internal History --- */
+      async function pushHistorySnapshot(label) {
+        const snap = {
+          id: 'snap_' + Date.now(),
+          ts: Date.now(),
+          label: label || 'تعديل تلقائي',
+          customStations: JSON.parse(JSON.stringify(state.customStations)),
+          hiddenCountries: [...state.hiddenCountries]
+        };
+        await idbPut('history', snap.id, snap);
+        renderHistoryList();
+      }
+      async function renderHistoryList() {
+        const list = (await idbAll('history')).sort((a, b) => b.ts - a.ts).slice(0, 25);
+        const box = $('historyList'); box.innerHTML = '';
+        if (!list.length) { box.innerHTML = '<div class="muted">لا توجد نسخ احتياطية مسجلة بعد.</div>'; return; }
+        list.forEach(item => {
+          const d = document.createElement('div'); d.className = 'mini-item';
+          d.innerHTML = '<span>' + item.label + ' (' + item.customStations.length + ' محطة) — ' + new Date(item.ts).toLocaleString() + '</span>';
+          const b = document.createElement('button'); b.className = 'tbtn'; b.textContent = 'استعادة';
+          b.onclick = async () => {
+            await pushHistorySnapshot('[Safety Backup] قبل الاستعادة');
+            state.customStations = item.customStations || [];
+            state.hiddenCountries = item.hiddenCountries || [];
+            renderAdminCustomList(); applyFiltersAndRender(false); await saveState(false);
+            toast('تمت استعادة النسخة بنجاح');
+          };
+          d.appendChild(b); box.appendChild(d);
+        });
+      }
+
+      function parseM3UOrLinks(text) {
+        const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const out = [];
+        let pendingName = '', pendingLogo = '', pendingGroup = '';
+        for (const line of lines) {
+          if (line.startsWith('#EXTINF')) {
+            const lm = line.match(/tvg-logo="([^"]+)"/i); pendingLogo = lm ? lm[1] : '';
+            const gm = line.match(/group-title="([^"]+)"/i); pendingGroup = gm ? gm[1] : '';
+            const idx = line.lastIndexOf(','); pendingName = idx >= 0 ? line.slice(idx + 1).trim() : '';
+          } else if (/^File\d+=/i.test(line)) {
+            const u = line.split('=').slice(1).join('=').trim();
+            if (/^https?:\/\//i.test(u)) out.push({ name: pendingName || 'Radio Stream', url: u, logo: pendingLogo, tags: pendingGroup.toLowerCase() });
+            pendingName = '';
+          } else if (/^Title\d+=/i.test(line)) {
+            pendingName = line.split('=').slice(1).join('=').trim();
+          } else if (/^https?:\/\//i.test(line) && !line.startsWith('#')) {
+            out.push({ name: pendingName || line.split('/').pop().slice(0, 32) || 'Custom Radio', url: line, logo: pendingLogo, tags: pendingGroup.toLowerCase() });
+            pendingName = ''; pendingLogo = ''; pendingGroup = '';
+          }
+        }
+        // Fallback: extract stream URLs embedded inside HTML pages (e.g. iptvcat.net)
+        if (!out.length) {
+          const matches = text.match(/https?:\/\/[^\s"'<>]+\.(?:m3u8|m3u|mp3|aac|ogg|pls)(?:\?[^\s"'<>]*)?/gi) || [];
+          [...new Set(matches)].forEach((u, i) => {
+            out.push({ name: 'Stream #' + (i + 1) + ' (' + u.split('/').pop().split('?')[0].slice(0, 22) + ')', url: u, logo: '', tags: 'custom' });
+          });
+        }
+        return out.map(x => ({
+          id: 'cust_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name: x.name, url: x.url, country: state.geo.country || 'Custom',
+          countryCode: (state.geo.countryCode || 'CUSTOM').toUpperCase(),
+          region: state.geo.region || '', tags: x.tags || 'custom',
+          codec: /\.m3u8/i.test(x.url) ? 'HLS' : 'AUDIO', bitrate: 0, logo: x.logo || '',
+          local: false, custom: true, alive: null
+        }));
+      }
+
+      async function fetchWithCorsChain(url) {
+        for (const make of CORS_PROXIES) {
+          try {
+            const r = await fetch(make(url), { cache: 'no-store' });
+            if (r.ok) { const t = await r.text(); if (t && t.length > 20) return t; }
+          } catch(e){}
+        }
+        return '';
+      }
+
+      function renderAdminCustomList() {
+        $('customCount').textContent = state.customStations.length;
+        $('hiddenCountriesInput').value = state.hiddenCountries.join(',');
+        const box = $('customStationsList'); box.innerHTML = '';
+        state.customStations.forEach((s, idx) => {
+          const d = document.createElement('div'); d.className = 'mini-item';
+          const sp = document.createElement('span'); sp.textContent = s.name + ' [' + (s.countryCode || '-') + ']';
+          const del = document.createElement('button'); del.className = 'tbtn err'; del.textContent = 'حذف';
+          del.onclick = async () => {
+            await pushHistorySnapshot('قبل حذف: ' + s.name);
+            state.customStations.splice(idx, 1);
+            renderAdminCustomList(); applyFiltersAndRender(false); await saveState(false);
+          };
+          d.appendChild(sp); d.appendChild(del); box.appendChild(d);
+        });
+      }
+
+      function renderRecentList() {
+        const box = $('recentList'); box.innerHTML = '';
+        if (!state.recent.length) { box.innerHTML = '<div class="muted">لم تستمع لمحطات بعد.</div>'; return; }
+        state.recent.slice(0, 12).forEach(s => {
+          const d = document.createElement('div'); d.className = 'mini-item';
+          const sp = document.createElement('span'); sp.textContent = s.name;
+          const b = document.createElement('button'); b.className = 'tbtn primary'; b.textContent = '▶ تشغيل';
+          b.onclick = () => { closeModal('settingsModal'); playStation(s); };
+          d.appendChild(sp); d.appendChild(b); box.appendChild(d);
+        });
+      }
+
+      /* --- 11. Full Un-Truncated Exports (M3U / CSV / TXT / PDF / JSON / Clean Offline HTML) --- */
+      function downloadFile(name, content, mime) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([content], { type: mime || 'text/plain;charset=utf-8' }));
+        a.download = name; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      }
+      function exportCleanOfflineHTML() {
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        const tb = clone.querySelector('#toastBox'); if (tb) tb.innerHTML = '';
+        const bd = clone.querySelector('body'); if (bd) bd.classList.remove('a2g-admin-unlocked');
+        downloadFile('a2g-radio-offline.html', '<!DOCTYPE html>\n' + clone.outerHTML, 'text/html;charset=utf-8');
+        toast('تم تصدير نسخة Offline HTML نظيفة');
+      }
+
+      /* --- 12. Events & Keyboard / TV Remote Navigation --- */
+      function bindEvents() {
+        $('searchInput').addEventListener('input', () => applyFiltersAndRender(true));
+        $('countrySelect').addEventListener('change', e => loadStationsForCountry(e.target.value));
+        $('regionSelect').addEventListener('change', () => applyFiltersAndRender(true));
+        $('genreSelect').addEventListener('change', () => applyFiltersAndRender(true));
+        $('themeQuick').addEventListener('change', e => applyTheme(e.target.value));
+        $('langSelect').addEventListener('change', e => applyLang(e.target.value));
+        $('btnSettings').onclick = () => { renderRecentList(); renderAdminCustomList(); renderHistoryList(); openModal('settingsModal'); };
+        $('btnPinQuick').onclick = () => openModal('pinModal');
+        $('btnFavFilter').onclick = () => { state.favOnly = !state.favOnly; $('btnFavFilter').classList.toggle('active', state.favOnly); applyFiltersAndRender(true); };
+        $('btnCheckAlive').onclick = checkVisibleStreams;
+        $('btnSyncNow').onclick = async () => { await pullCloudState(true); toast('تم تحديث البيانات من السحابة ☁️'); };
+        $('geoBadge').onclick = () => { if (state.geo.countryCode) { $('countrySelect').value = state.geo.countryCode.toUpperCase(); loadStationsForCountry(state.geo.countryCode.toUpperCase(), state.geo.region); } };
+
+        document.querySelectorAll('#tplBar button').forEach(b => b.onclick = () => applyTemplate(b.dataset.tpl));
+        document.querySelectorAll('.viz-btn[data-viz]').forEach(b => b.onclick = () => {
+          state.vizMode = b.dataset.viz; safeLSSet('a2g_radio_viz', state.vizMode);
+          document.querySelectorAll('.viz-btn[data-viz]').forEach(x => x.classList.toggle('active', x === b));
+        });
+        document.querySelectorAll('#settingsTabs .tab-btn').forEach(b => b.onclick = () => {
+          document.querySelectorAll('#settingsTabs .tab-btn').forEach(x => x.classList.toggle('active', x === b));
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === b.dataset.tab));
+        });
+
+        // Player buttons
+        $('btnPlay').onclick = () => {
+          if (!state.currentStation && state.filtered.length) return playStation(state.filtered[0]);
+          if (audioEl.paused) audioEl.play().catch(() => {}); else audioEl.pause();
+        };
+        $('btnPrev').onclick = () => stepStation(-1);
+        $('btnNext').onclick = () => stepStation(1);
+        $('btnMute').onclick = () => { audioEl.muted = !audioEl.muted; $('btnMute').textContent = audioEl.muted ? '🔇' : '🔊'; };
+        $('volRange').oninput = e => { audioEl.volume = parseFloat(e.target.value); };
+        $('btnStageFs').onclick = () => { $('stageWrap').classList.toggle('fullscreen'); setTimeout(resizeViz, 60); };
+        let lastCanvasTap = 0;
+        vizCanvas.onclick = () => {
+          const now = Date.now();
+          if (now - lastCanvasTap < 360) { $('stageWrap').classList.toggle('fullscreen'); setTimeout(resizeViz, 60); }
+          lastCanvasTap = now;
+        };
+        $('btnCast').onclick = async () => {
+          if (audioEl.webkitShowPlaybackTargetPicker) audioEl.webkitShowPlaybackTargetPicker();
+          else if (audioEl.remote && audioEl.remote.prompt) { try { await audioEl.remote.prompt(); } catch(e){ toast('لا توجد أجهزة بث قريبة'); } }
+          else toast('البث الخارجي متاح عبر Safari AirPlay أو Chrome Cast');
+        };
+        const setSleep = mins => {
+          clearInterval(state.sleepTimer);
+          if (!mins) { state.sleepEndsAt = 0; $('sleepBadge').style.display = 'none'; $('sleepSelect').value = '0'; return; }
+          state.sleepEndsAt = Date.now() + mins * 60000;
+          $('sleepSelect').value = String(mins);
+          $('sleepBadge').style.display = 'inline-block';
+          state.sleepTimer = setInterval(() => {
+            const rem = Math.ceil((state.sleepEndsAt - Date.now()) / 60000);
+            if (rem <= 0) { clearInterval(state.sleepTimer); audioEl.pause(); $('sleepBadge').style.display = 'none'; toast('انتهى مؤقت النوم — تم إيقاف الراديو'); }
+            else $('sleepBadge').textContent = '⏱ ' + rem + ' د';
+          }, 10000);
+          $('sleepBadge').textContent = '⏱ ' + mins + ' د';
+          toast('مؤقت النوم: ' + mins + ' دقيقة');
+        };
+        $('sleepSelect').onchange = e => setSleep(parseInt(e.target.value, 10) || 0);
+        $('btnSleepQuick').onclick = () => { const cur = parseInt($('sleepSelect').value, 10) || 0; setSleep(cur === 0 ? 30 : cur === 30 ? 60 : 0); };
+        $('chkOnlyWorking').onchange = e => { state.onlyWorking = e.target.checked; applyFiltersAndRender(true); };
+        $('chkTvMode').onchange = e => { safeLSSet('a2g_force_tv', e.target.checked ? '1' : '0'); detectDevice(); };
+
+        // PIN Submit
+        const handlePin = async () => {
+          const res = verifyPin($('pinInput').value);
+          if (res === 'admin') {
+            setAdminState(true, false);
+            const hrs = parseInt($('pinRemember').value, 10) || 0;
+            if (hrs > 0) await saveCleanString('a2g_radio_admin_exp', String(Date.now() + hrs * 3600000));
+            else await saveCleanString('a2g_radio_admin_exp', '0');
+            closeModal('pinModal');
+            toast('تم فتح لوحة الإدارة ✓');
+          } else if (res === 'decoy') {
+            setAdminState(false, true);
+            closeModal('pinModal');
+            toast('تم فتح وضع المعاينة');
+          } else {
+            toast('الرمز غير صحيح');
+          }
+        };
+        $('btnPinSubmit').onclick = handlePin;
+        $('pinInput').onkeydown = e => { if (e.key === 'Enter') handlePin(); };
+        $('btnAdminLock').onclick = async () => { setAdminState(false, false); await saveCleanString('a2g_radio_admin_exp', '0'); closeModal('pinModal'); toast('تم قفل وضع الإدارة'); };
+
+        // Admin Add & Import Sources
+        $('btnAddStation').onclick = async () => {
+          const name = $('addName').value.trim(), url = $('addUrl').value.trim();
+          if (!name || !/^https?:\/\//i.test(url)) return toast('أدخل اسم المحطة ورابط البث الصحيح');
+          await pushHistorySnapshot('قبل إضافة: ' + name);
+          state.customStations.unshift({
+            id: 'cust_' + Date.now(), name, url,
+            country: $('addCountry').value.trim() || state.geo.country || 'Custom',
+            countryCode: ($('addCountry').value.trim() || state.geo.countryCode || 'CUSTOM').toUpperCase(),
+            region: $('addRegion').value.trim(),
+            tags: ($('addGenre').value.trim() || 'custom').toLowerCase(),
+            codec: /\.m3u8/i.test(url) ? 'HLS' : 'AUDIO', bitrate: 0,
+            logo: $('addLogo').value.trim(), local: false, custom: true, alive: null
+          });
+          ['addName','addUrl','addRegion','addGenre','addLogo'].forEach(i => $(i).value = '');
+          renderAdminCustomList(); applyFiltersAndRender(true); await saveState(false);
+        };
+        $('btnFetchSourceUrl').onclick = async () => {
+          const u = $('srcImportUrl').value.trim();
+          if (!/^https?:\/\//i.test(u)) return toast('أدخل رابط مصدر صحيح');
+          toast('جاري سحب المصادر أونلاين...');
+          const txt = await fetchWithCorsChain(u);
+          const items = parseM3UOrLinks(txt);
+          if (!items.length) return toast('لم يتم العثور على روابط بث صالحة في الرابط');
+          await pushHistorySnapshot('قبل استيراد ' + items.length + ' محطة');
+          state.customStations = [...items, ...state.customStations];
+          renderAdminCustomList(); applyFiltersAndRender(true); await saveState(false);
+          toast('تم سحب ' + items.length + ' محطة ورفعها سحابياً ✓');
+        };
+        $('btnImportRaw').onclick = async () => {
+          const items = parseM3UOrLinks($('srcRawText').value);
+          if (!items.length) return toast('لا توجد روابط صالحة في النص');
+          await pushHistorySnapshot('قبل استيراد نصي (' + items.length + ')');
+          state.customStations = [...items, ...state.customStations];
+          $('srcRawText').value = '';
+          renderAdminCustomList(); applyFiltersAndRender(true); await saveState(false);
+          toast('تم استيراد ' + items.length + ' محطة ✓');
+        };
+        $('btnSaveHiddenCountries').onclick = async () => {
+          await pushHistorySnapshot('قبل تعديل الدول المخفية');
+          state.hiddenCountries = $('hiddenCountriesInput').value.split(',').map(x => x.trim().toUpperCase()).filter(Boolean);
+          populateCountryDropdown(); applyFiltersAndRender(true); await saveState(false);
+        };
+        $('btnSaveRemoteConfig').onclick = async () => {
+          const newFb = $('rcFbUrl').value.trim().replace(/\/+$/, '');
+          if (newFb) { state.fbUrl = newFb; safeLSSet('a2g_radio_fb', newFb); }
+          state.remoteConfig = {
+            adText: $('rcAdText').value.trim(), adLink: $('rcAdLink').value.trim(),
+            wa: $('rcWa').value.trim(), stripe: $('rcStripe').value.trim(),
+            presenceMode: $('rcPresenceMode').value, payMode: $('rcPayMode').value,
+            trialHrs: parseInt($('rcTrialHrs').value, 10) || 0, defaultTheme: state.theme
+          };
+          const ok = await fbPut('/config.json', state.remoteConfig);
+          applyRemoteConfigUI();
+          toast(ok ? 'تم نشر الإعدادات السحابية بنجاح ☁️' : 'تعذر الحفظ على السحابة');
+        };
+        $('btnManualSnap').onclick = async () => { await pushHistorySnapshot('نقطة حفظ يدوية'); toast('تم حفظ نقطة الأمان'); };
+        $('btnUndoStep').onclick = async () => {
+          const list = (await idbAll('history')).sort((a, b) => b.ts - a.ts);
+          if (!list.length) return toast('لا يوجد سجل للتراجع');
+          const last = list[0];
+          state.customStations = last.customStations || [];
+          state.hiddenCountries = last.hiddenCountries || [];
+          renderAdminCustomList(); applyFiltersAndRender(false); await saveState(false);
+          toast('تم التراجع لآخر نسخة');
+        };
+
+        // Account, License & Exports
+        $('btnCopyDevId').onclick = () => { navigator.clipboard?.writeText(state.deviceId); toast('تم نسخ معرّف الجهاز'); };
+        $('btnActivateCode').onclick = () => activateLicenseCode($('licenseCodeInput').value);
+        $('btnPwActivate').onclick = () => activateLicenseCode($('pwCodeInput').value);
+        $('btnUserCloudSave').onclick = async () => {
+          const em = $('userEmailInput').value.trim().toLowerCase();
+          if (!em.includes('@')) return toast('أدخل بريداً إلكترونياً صحيحاً');
+          const h = await sha256Hex(em);
+          const ok = await fbPut('/clients/u_' + h + '.json', { favs: state.favorites, updatedAt: Date.now() });
+          if (ok) { safeLSSet('a2g_user_hash', h); toast('تم حفظ مفضلتك في حسابك السحابي ☁️'); }
+        };
+        $('btnUserCloudLoad').onclick = async () => {
+          const em = $('userEmailInput').value.trim().toLowerCase();
+          if (!em.includes('@')) return toast('أدخل بريدك الإلكتروني أولاً');
+          const h = await sha256Hex(em);
+          const d = await fbGet('/clients/u_' + h + '.json');
+          if (d && Array.isArray(d.favs)) { state.favorites = d.favs; safeLSSet('a2g_radio_favs', JSON.stringify(d.favs)); applyFiltersAndRender(false); toast('تم استرجاع مفضلتك (' + d.favs.length + ')'); }
+          else toast('لم يتم العثور على حساب بهذا البريد');
+        };
+        $('btnShareUserLink').onclick = () => {
+          const h = safeLSGet('a2g_user_hash');
+          if (!h) return toast('احفظ حسابك السحابي أولاً');
+          const u = location.href.split('?')[0] + '?v=' + h;
+          navigator.clipboard?.writeText(u); toast('تم نسخ رابط المشاركة للمشاهدة فقط');
+        };
+        $('expM3U').onclick = () => {
+          const body = '#EXTM3U\n' + state.filtered.map(s => '#EXTINF:-1 tvg-logo="' + (s.logo || '') + '" group-title="' + (s.country || '') + '",' + s.name + '\n' + s.url).join('\n');
+          downloadFile('a2g-radio-stations.m3u', body, 'audio/x-mpegurl');
+        };
+        $('expCSV').onclick = () => {
+          const rows = ['Name,Country,Region,Codec,Bitrate,URL', ...state.filtered.map(s => [s.name, s.country, s.region, s.codec, s.bitrate, s.url].map(x => '"' + String(x || '').replace(/"/g, '""') + '"').join(','))];
+          downloadFile('a2g-radio-stations.csv', '\uFEFF' + rows.join('\n'), 'text/csv;charset=utf-8');
+        };
+        $('expTXT').onclick = () => downloadFile('a2g-radio-stations.txt', state.filtered.map(s => s.name + ' | ' + s.url).join('\n'));
+        $('expPDF').onclick = () => { closeModal('settingsModal'); setTimeout(() => window.print(), 200); };
+        $('expJSON').onclick = () => downloadFile('a2g-radio-backup.json', JSON.stringify({ customStations: state.customStations, hiddenCountries: state.hiddenCountries, favorites: state.favorites }, null, 2), 'application/json');
+        $('expOffline').onclick = exportCleanOfflineHTML;
+        $('fileImportLocal').onchange = async e => {
+          const f = e.target.files[0]; if (!f) return;
+          const txt = await f.text();
+          if (f.name.endsWith('.json')) {
+            try {
+              const j = JSON.parse(txt);
+              if (Array.isArray(j.customStations)) state.customStations = j.customStations;
+              if (Array.isArray(j.favorites)) state.favorites = j.favorites;
+              applyFiltersAndRender(true); await saveState(false); toast('تم استيراد النسخة الاحتياطية ✓');
+            } catch(err) { toast('ملف JSON غير صالح'); }
+          } else {
+            const items = parseM3UOrLinks(txt);
+            if (items.length) { state.customStations = [...items, ...state.customStations]; applyFiltersAndRender(true); await saveState(false); toast('تم استيراد ' + items.length + ' محطة ✓'); }
+          }
+          e.target.value = '';
+        };
+
+        // Infinite Scroll Observer
+        const io = new IntersectionObserver(entries => {
+          if (entries[0].isIntersecting && state.renderedCount < state.filtered.length) renderNextBatch();
+        }, { rootMargin: '300px' });
+        io.observe($('a2gScrollSentinel'));
+
+        // Back Button (Android / TV Remote) & RTL Arrow Keys
+        window.addEventListener('popstate', () => {
+          if ($('stageWrap').classList.contains('fullscreen')) { $('stageWrap').classList.remove('fullscreen'); resizeViz(); return; }
+          document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape' || e.keyCode === 10009 || e.keyCode === 461) {
+            if ($('stageWrap').classList.contains('fullscreen')) { $('stageWrap').classList.remove('fullscreen'); resizeViz(); }
+            else document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+          }
+          if (document.activeElement && document.activeElement.classList.contains('st-card')) {
+            const cards = [...document.querySelectorAll('.st-card')];
+            const idx = cards.indexOf(document.activeElement);
+            const rtl = document.documentElement.dir === 'rtl';
+            const cols = state.deviceType === 'mobile' ? state.colsMobile : state.colsDesktop;
+            if (e.key === 'ArrowRight') { e.preventDefault(); cards[Math.max(0, Math.min(cards.length - 1, idx + (rtl ? -1 : 1)))]?.focus(); }
+            if (e.key === 'ArrowLeft')  { e.preventDefault(); cards[Math.max(0, Math.min(cards.length - 1, idx + (rtl ? 1 : -1)))]?.focus(); }
+            if (e.key === 'ArrowDown')  { e.preventDefault(); cards[Math.min(cards.length - 1, idx + cols)]?.focus(); }
+            if (e.key === 'ArrowUp')    { e.preventDefault(); cards[Math.max(0, idx - cols)]?.focus(); }
+          }
+        });
+        window.addEventListener('resize', () => { detectDevice(); resizeViz(); });
+        window.addEventListener('focus', () => pullCloudState(false));
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) pullCloudState(false); });
+      }
+      /* @ANCHOR:JS_FEATURES */
+
+      /* Public Helpers for inline handlers */
+      window.A2G = {
+        openModal, closeModal,
+        acceptWelcome: () => { safeLSSet('a2g_radio_welcomed', '1'); closeModal('welcomeModal'); }
+      };
+
+      /* --- 4. Centralized Idempotent Bootloader --- */
+      async function bootApp() {
+        if (window.__A2G_CORE_BOOTED__) return;
+        window.__A2G_CORE_BOOTED__ = true;
+
+        initDynamicPWA();
+        detectDevice();
+        applyTheme(state.theme);
+        applyLang(state.lang);
+        applyTemplate(state.tpl);
+        try { state.favorites = JSON.parse(safeLSGet('a2g_radio_favs') || '[]'); } catch(e){ state.favorites = []; }
+        try { state.recent = JSON.parse(safeLSGet('a2g_radio_recent') || '[]'); } catch(e){ state.recent = []; }
+        try {
+          const cached = JSON.parse(safeLSGet('a2g_radio_owner_state') || 'null');
+          if (cached) { state.customStations = cached.customStations || []; state.hiddenCountries = cached.hiddenCountries || []; state.stateUpdatedAt = cached.updatedAt || 0; }
+        } catch(e){}
+
+        document.querySelectorAll('.viz-btn[data-viz]').forEach(x => x.classList.toggle('active', x.dataset.viz === state.vizMode));
+        bindEvents();
+        resizeViz();
+        drawVisualizer();
+
+        await recoverAndMigrateAccount();
+        await pullCloudState(true);
+
+        // Shared read-only view (?v=<hash>)
+        const viewParam = new URLSearchParams(location.search).get('v');
+        if (viewParam) {
+          const shared = await fbGet('/clients/u_' + encodeURIComponent(viewParam) + '.json');
+          if (shared && Array.isArray(shared.favs)) { state.favorites = shared.favs; state.favOnly = true; $('btnFavFilter').classList.add('active'); }
+        }
+
+        if (!safeLSGet('a2g_radio_welcomed')) openModal('welcomeModal');
+
+        await detectUserGeo();
+        await loadCountries();
+        await loadStationsForCountry(state.geo.countryCode ? state.geo.countryCode.toUpperCase() : 'ALL', state.geo.region);
+
+        sendHeartbeat();
+        readPresence();
+        setInterval(sendHeartbeat, 40000);
+        setInterval(readPresence, 28000);
+        setInterval(() => pullCloudState(false), 60000);
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp);
+      else bootApp();
+      /* @ANCHOR:JS_AFTER_BOOT */
+    })();
+  </script>
+</body>
+</html>
