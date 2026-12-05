@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<!-- A2G-META: {"appId":"a2g-contact-extractor","appName":"A2G Contact Extractor","currentVersion":"1.0.1","appliedPatches":[]} -->
+<!-- A2G-META: {"appId":"a2g-contact-extractor","appName":"A2G Contact Extractor","currentVersion":"1.4.0","appliedPatches":["p001-live-extraction-engine","p002-export-viewer-engine","p003-cloud-sync-maker-checker","p004-progressive-plz-grid-crawler"]} -->
 <title>A2G Contact Extractor</title>
 <style>
 /* ===== 1. SEVEN DISTINCT THEMES (CSS VARIABLES) ===== */
@@ -766,6 +766,178 @@ textarea.patch-box {
   body { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; background: #fff; color: #000; }
   .app-header, .search-panel-hide-print, .wa-float, #toastBox, .modal-backdrop { display: none !important; }
 }
+/* P001_CSS */
+.p001-sources-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  align-items: center;
+}
+.p001-src-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--elev);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+.p001-custom-src-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+}
+.p001-src-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+/* P002_CSS */
+.p002-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background: #04070f;
+  display: none;
+  flex-direction: column;
+}
+.p002-viewer.open { display: flex; }
+.p002-vbar {
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.p002-viewer.auto-hide .p002-vbar {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-100%);
+}
+.p002-stage {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.p002-stage.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  align-items: start;
+}
+.p002-stage.mode-landscape {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.p002-stage.mode-flipbook {
+  justify-content: center;
+  perspective: 1200px;
+}
+.p002-page {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  max-width: 840px;
+  width: 100%;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+}
+.p002-stage.mode-flipbook .p002-page { max-width: 560px; }
+.p002-page img { width: 100%; height: auto; display: block; }
+.biz-title { cursor: pointer; }
+@media (max-width: 640px) {
+  .p002-stage.mode-landscape { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* P003_CSS */
+.p003-sync-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.p003-sync-pill.online { color: var(--ok); border-color: var(--ok); }
+.p003-sync-pill.offline { color: var(--warn); border-color: var(--warn); }
+.p003-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.p003-perm-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text);
+}
+.p003-perm-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+/* P004_CSS */
+.p004-crawl-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 11px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 12px;
+}
+.p004-crawl-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+  color: var(--text);
+  font-weight: 700;
+}
+.p004-zone-badge {
+  background: var(--elev);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
 /* @ANCHOR:CSS */
 </style>
 </head>
@@ -784,7 +956,7 @@ textarea.patch-box {
       <div class="brand-text">
         <div class="brand-name-row">
           <span class="brand-title" id="lblAppTitle">A2G Contact Extractor</span>
-          <span class="ver-pill ltr-mono" id="a2gTopVer">v1.0.1</span>
+          <span class="ver-pill ltr-mono" id="a2gTopVer">v1.4.0</span>
         </div>
         <span class="brand-sub" id="lblBrandSub">A2G Store</span>
       </div>
@@ -898,7 +1070,7 @@ textarea.patch-box {
 </main>
 
 <footer class="app-footer">
-  <span>&#128081; &copy; Ahmed Salah Mezaal | A2G Store</span> &mdash; <span class="ltr-mono" id="a2gAppVer">v1.0.1</span>
+  <span>&#128081; &copy; Ahmed Salah Mezaal | A2G Store</span> &mdash; <span class="ltr-mono" id="a2gAppVer">v1.4.0</span>
 </footer>
 
 <!-- Floating WhatsApp Direct Contact -->
@@ -991,6 +1163,38 @@ textarea.patch-box {
     </div>
   </div>
 </div>
+<!-- P002_MODALS -->
+<div class="modal-backdrop" id="p002ContactModal">
+  <div class="modal-card" style="max-width:480px;">
+    <div class="modal-head">
+      <span class="modal-title" id="p002ContactTitle"></span>
+      <button class="btn btn-sm" onclick="A2G_CE.closeModal('p002ContactModal')">&#10005;</button>
+    </div>
+    <div id="p002ContactBody" style="display:flex;flex-direction:column;gap:10px;font-size:13px;"></div>
+  </div>
+</div>
+
+<div class="p002-viewer" id="p002Viewer">
+  <div class="p002-vbar">
+    <div class="quick-group">
+      <strong style="color:var(--accent);">A2G Store</strong>
+      <span id="p002PageInfo" class="ltr-mono" style="font-size:12px;color:var(--muted);"></span>
+    </div>
+    <div class="quick-group">
+      <button class="btn btn-sm" id="btnVScroll" onclick="A2G_CE.setViewerMode('scroll')"></button>
+      <button class="btn btn-sm" id="btnVFlip" onclick="A2G_CE.setViewerMode('flipbook')"></button>
+      <button class="btn btn-sm" id="btnVLand" onclick="A2G_CE.setViewerMode('landscape')"></button>
+      <button class="btn btn-sm" id="btnVGrid" onclick="A2G_CE.setViewerMode('grid')"></button>
+      <button class="btn btn-sm" id="btnVPrev" style="display:none;" onclick="A2G_CE.flipStep(-1)">&#9664;</button>
+      <button class="btn btn-sm" id="btnVNext" style="display:none;" onclick="A2G_CE.flipStep(1)">&#9654;</button>
+      <button class="btn btn-sm btn-accent" id="btnVDlPdf" onclick="A2G_CE.exportData('pdf')"></button>
+      <button class="btn btn-sm btn-ok" id="btnVPrint" onclick="window.print()"></button>
+      <button class="btn btn-sm btn-danger" onclick="A2G_CE.closeViewer()">&#10005;</button>
+    </div>
+  </div>
+  <div class="p002-stage" id="p002Stage"></div>
+</div>
+
 <!-- @ANCHOR:HTML_MODALS -->
 
 <script>
@@ -1672,6 +1876,9 @@ textarea.patch-box {
       if (!it || !it.name) continue;
       if (cat !== 'all' && it.category !== cat && !kw) continue;
       if (qual === 'phone' && !it.phone) continue;
+/* P001_RADIUS_FILTER */
+if (typeof window.__p001RecalcDist === 'function') window.__p001RecalcDist(it);
+if (STATE.scopeMode !== 'EU' && STATE.scopeMode !== 'DE' && typeof it._distKm === 'number' && it.lat && it.lon && it._distKm > (STATE.radiusKm + 15)) continue;
       if (kw) {
         var hay = ((it.name || '') + ' ' + (it.address || '') + ' ' + (it.city || '') + ' ' + (it.plz || '') + ' ' + (it.phone || '') + ' ' + (it.email || '') + ' ' + (it.category || '') + ' ' + (it.matchedQueries || '')).toLowerCase();
         var toks = kw.split(/\s+/).filter(function (w) { return w.length >= 2; });
@@ -2216,7 +2423,2423 @@ textarea.patch-box {
     stopExtract: function () {},
     exportData: function () { showToast(t().needPatch2); }
   };
-  /* @ANCHOR:JS_FEATURES */
+  /* P001_EXTRACT_ENGINE */
+(function initP001Module() {
+  if (window.__P001_LOADED__) return;
+  window.__P001_LOADED__ = true;
+
+  var P001_I18N = {
+    ar: {
+      geoFound: '\u062a\u0645 \u0627\u0644\u062a\u0639\u0631\u0641 \u0639\u0644\u0649 \u0627\u0644\u0645\u0646\u0637\u0642\u0629: ',
+      gpsDenied: '\u062a\u0639\u0630\u0631 \u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0645\u0648\u0642\u0639 \u062a\u0644\u0642\u0627\u0626\u064a\u0627\u064b.',
+      scanning: '\u062c\u0627\u0631\u064a \u0627\u0644\u0627\u0633\u062a\u062e\u0631\u0627\u062c \u0627\u0644\u062d\u064a',
+      doneMsg: '\u0627\u0643\u062a\u0645\u0644 \u0627\u0644\u0627\u0633\u062a\u062e\u0631\u0627\u062c \u2014 \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0645\u0637\u0627\u0628\u0642\u0629: ',
+      paused: '\u062a\u0645 \u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u0627\u0633\u062a\u062e\u0631\u0627\u062c \u0648\u062d\u0641\u0638 \u0627\u0644\u062a\u0642\u062f\u0645.',
+      srcTitle: '\u0645\u0635\u0627\u062f\u0631 \u0627\u0644\u0632\u062d\u0641 \u0627\u0644\u0645\u062e\u0635\u0635\u0629 (\u0645\u062a\u0639\u062f\u062f \u0627\u0644\u0635\u0641\u062d\u0627\u062a)',
+      srcNamePh: '\u0627\u0633\u0645 \u0627\u0644\u062f\u0644\u064a\u0644 \u0623\u0648 \u0627\u0644\u0645\u0635\u062f\u0631',
+      srcUrlPh: 'https://www.gelbeseiten.de/suche/...',
+      srcCatPh: '\u0627\u0644\u0642\u0633\u0645 (\u0645\u062b\u0644 dentist \u0623\u0648 \u0642\u0633\u0645 \u062c\u062f\u064a\u062f)',
+      srcAddBtn: '\u0625\u0636\u0627\u0641\u0629 \u0648\u0632\u062d\u0641 \u0627\u0644\u0645\u0635\u062f\u0631',
+      srcCrawled: '\u062a\u0645 \u0632\u062d\u0641 \u0627\u0644\u0645\u0635\u062f\u0631 \u0648\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0646\u062a\u0627\u0626\u062c: '
+    },
+    de: {
+      geoFound: 'Ort erkannt: ',
+      gpsDenied: 'GPS-Standort nicht verf\u00fcgbar.',
+      scanning: 'Live-Extraktion l\u00e4uft',
+      doneMsg: 'Extraktion abgeschlossen \u2014 Treffer: ',
+      paused: 'Extraktion pausiert und Fortschritt gespeichert.',
+      srcTitle: 'Benutzerdefinierte Verzeichnisquellen (Mehrseitig)',
+      srcNamePh: 'Quellenname',
+      srcUrlPh: 'https://www.gelbeseiten.de/suche/...',
+      srcCatPh: 'Branche (z.B. dentist oder neu)',
+      srcAddBtn: 'Quelle hinzuf\u00fcgen & crawlen',
+      srcCrawled: 'Quelle gecrawlt \u2014 neue Eintr\u00e4ge: '
+    },
+    en: {
+      geoFound: 'Area detected: ',
+      gpsDenied: 'Unable to access GPS location.',
+      scanning: 'Live extraction running',
+      doneMsg: 'Extraction complete \u2014 matching records: ',
+      paused: 'Extraction paused and progress saved.',
+      srcTitle: 'Custom Directory Sources (Multi-Page)',
+      srcNamePh: 'Source name',
+      srcUrlPh: 'https://www.gelbeseiten.de/suche/...',
+      srcCatPh: 'Section (e.g. dentist or custom)',
+      srcAddBtn: 'Add & Crawl Source',
+      srcCrawled: 'Source crawled \u2014 records added: '
+    }
+  };
+
+  function p1t() { return P001_I18N[STATE.lang] || P001_I18N.ar; }
+
+  /* Real Geographic Coordinates & Area Vorwahl Reference Hubs (Germany + Europe) */
+  var GEO_HUBS = [
+    { city: 'Regensburg', plz: '93047', vw: '941', cc: 'DE', lat: 49.0134, lon: 12.1016, pre: ['93047','93049','93051','93053','93055','93057','93059'] },
+    { city: 'Neutraubling', plz: '93073', vw: '9401', cc: 'DE', lat: 48.9881, lon: 12.1969, pre: ['93073'] },
+    { city: 'Lappersdorf', plz: '93138', vw: '941', cc: 'DE', lat: 49.0531, lon: 12.0886, pre: ['93138'] },
+    { city: 'Kelheim', plz: '93309', vw: '9441', cc: 'DE', lat: 48.9183, lon: 11.8736, pre: ['933'] },
+    { city: 'Schwandorf', plz: '92421', vw: '9431', cc: 'DE', lat: 49.3275, lon: 12.1083, pre: ['924'] },
+    { city: 'Straubing', plz: '94315', vw: '9421', cc: 'DE', lat: 48.8813, lon: 12.5739, pre: ['943'] },
+    { city: 'Cham', plz: '93413', vw: '9971', cc: 'DE', lat: 49.2189, lon: 12.6631, pre: ['934'] },
+    { city: 'Neumarkt in der Oberpfalz', plz: '92318', vw: '9181', cc: 'DE', lat: 49.2803, lon: 11.4628, pre: ['923'] },
+    { city: 'Amberg', plz: '92224', vw: '9621', cc: 'DE', lat: 49.4428, lon: 11.8627, pre: ['922'] },
+    { city: 'Weiden in der Oberpfalz', plz: '92637', vw: '961', cc: 'DE', lat: 49.6745, lon: 12.1636, pre: ['926'] },
+    { city: 'Landshut', plz: '84028', vw: '871', cc: 'DE', lat: 48.5442, lon: 12.1469, pre: ['840'] },
+    { city: 'Deggendorf', plz: '94469', vw: '991', cc: 'DE', lat: 48.8414, lon: 12.9606, pre: ['944'] },
+    { city: 'Ingolstadt', plz: '85049', vw: '841', cc: 'DE', lat: 48.7665, lon: 11.4257, pre: ['850'] },
+    { city: 'N\u00fcrnberg', plz: '90402', vw: '911', cc: 'DE', lat: 49.4521, lon: 11.0767, pre: ['904','905'] },
+    { city: 'Erlangen', plz: '91052', vw: '9131', cc: 'DE', lat: 49.5897, lon: 11.0120, pre: ['910'] },
+    { city: 'Passau', plz: '94032', vw: '851', cc: 'DE', lat: 48.5667, lon: 13.4319, pre: ['940'] },
+    { city: 'M\u00fcnchen', plz: '80331', vw: '89', cc: 'DE', lat: 48.1351, lon: 11.5820, pre: ['80','81'] },
+    { city: 'Augsburg', plz: '86150', vw: '821', cc: 'DE', lat: 48.3705, lon: 10.8978, pre: ['861'] },
+    { city: 'W\u00fcrzburg', plz: '97070', vw: '931', cc: 'DE', lat: 49.7913, lon: 9.9534, pre: ['970'] },
+    { city: 'Berlin', plz: '10115', vw: '30', cc: 'DE', lat: 52.5200, lon: 13.4050, pre: ['10','12','13'] },
+    { city: 'Hamburg', plz: '20095', vw: '40', cc: 'DE', lat: 53.5511, lon: 9.9937, pre: ['20','22'] },
+    { city: 'Frankfurt am Main', plz: '60311', vw: '69', cc: 'DE', lat: 50.1109, lon: 8.6821, pre: ['60'] },
+    { city: 'Stuttgart', plz: '70173', vw: '711', cc: 'DE', lat: 48.7758, lon: 9.1829, pre: ['70'] },
+    { city: 'K\u00f6ln', plz: '50667', vw: '221', cc: 'DE', lat: 50.9375, lon: 6.9603, pre: ['50','51'] },
+    { city: 'D\u00fcsseldorf', plz: '40213', vw: '211', cc: 'DE', lat: 51.2277, lon: 6.7735, pre: ['40'] },
+    { city: 'Leipzig', plz: '04109', vw: '341', cc: 'DE', lat: 51.3397, lon: 12.3731, pre: ['04'] },
+    { city: 'Dresden', plz: '01067', vw: '351', cc: 'DE', lat: 51.0504, lon: 13.7373, pre: ['01'] },
+    { city: 'Hannover', plz: '30159', vw: '511', cc: 'DE', lat: 52.3759, lon: 9.7320, pre: ['30'] },
+    { city: 'Bremen', plz: '28195', vw: '421', cc: 'DE', lat: 53.0793, lon: 8.8017, pre: ['28'] },
+    { city: 'Dortmund', plz: '44135', vw: '231', cc: 'DE', lat: 51.5136, lon: 7.4653, pre: ['44'] },
+    { city: 'Wien', plz: '1010', vw: '431', cc: 'AT', lat: 48.2082, lon: 16.3738, pre: ['1010'] },
+    { city: 'Salzburg', plz: '5020', vw: '43662', cc: 'AT', lat: 47.8095, lon: 13.0550, pre: ['5020'] },
+    { city: 'Z\u00fcrich', plz: '8001', vw: '4144', cc: 'CH', lat: 47.3769, lon: 8.5417, pre: ['8001'] },
+    { city: 'Basel', plz: '4001', vw: '4161', cc: 'CH', lat: 47.5596, lon: 7.5886, pre: ['4001'] },
+    { city: 'Amsterdam', plz: '1012', vw: '3120', cc: 'NL', lat: 52.3676, lon: 4.9041, pre: ['1012'] },
+    { city: 'Prag', plz: '11000', vw: '4202', cc: 'CZ', lat: 50.0755, lon: 14.4378, pre: ['11000'] },
+    { city: 'Paris', plz: '75001', vw: '331', cc: 'FR', lat: 48.8566, lon: 2.3522, pre: ['750'] },
+    { city: 'Mailand', plz: '20121', vw: '3902', cc: 'IT', lat: 45.4642, lon: 9.1900, pre: ['201'] },
+    { city: 'Br\u00fcssel', plz: '1000', vw: '322', cc: 'BE', lat: 50.8503, lon: 4.3517, pre: ['1000'] },
+    { city: 'Warschau', plz: '00-001', vw: '4822', cc: 'PL', lat: 52.2297, lon: 21.0122, pre: ['00-'] }
+  ];
+
+  var activeRunId = 0;
+  var stopFlag = false;
+  var kwDebounce = null;
+  var customSources = [];
+  try {
+    var savedSrc = lsGet('a2g_ce_custom_sources_v1', '');
+    if (savedSrc) customSources = JSON.parse(savedSrc);
+  } catch (e) { customSources = []; }
+
+  function calcDistanceKm(lat1, lon1, lat2, lon2) {
+    if (!lat1 || !lon1 || !lat2 || !lon2) return 0;
+    var R = 6371;
+    var dLat = (lat2 - lat1) * Math.PI / 180;
+    var dLon = (lon2 - lon1) * Math.PI / 180;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
+  }
+
+  window.__p001RecalcDist = function (it) {
+    if (it && it.lat && it.lon) {
+      it._distKm = calcDistanceKm(STATE.centerLat, STATE.centerLon, it.lat, it.lon);
+    }
+  };
+
+  function getBbox(lat, lon, rKm) {
+    var dLat = rKm / 111.0;
+    var dLon = rKm / (111.0 * Math.max(0.2, Math.cos(lat * Math.PI / 180)));
+    return {
+      s: (lat - dLat).toFixed(4),
+      w: (lon - dLon).toFixed(4),
+      n: (lat + dLat).toFixed(4),
+      e: (lon + dLon).toFixed(4)
+    };
+  }
+
+  async function fetchJsonFast(url, ms) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, ms || 4200);
+    try {
+      var res = await fetch(url, { signal: ctrl.signal, headers: { 'Accept': 'application/json' } });
+      clearTimeout(timer);
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) {
+      clearTimeout(timer);
+      return null;
+    }
+  }
+
+  /* 4-Gateway Raced Multi-Proxy (AllOrigins -> CodeTabs -> CorsProxy -> Jina Reader) */
+  var PROXIES = [
+    function (u) { return 'https://api.allorigins.win/get?url=' + encodeURIComponent(u); },
+    function (u) { return 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u); },
+    function (u) { return 'https://corsproxy.io/?' + encodeURIComponent(u); },
+    function (u) { return 'https://r.jina.ai/' + u; }
+  ];
+
+  async function hopProxy(idx, url, ms) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, ms || 4800);
+    try {
+      var res = await fetch(PROXIES[idx](url), { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var txt = await res.text();
+      if (idx === 0) {
+        try {
+          var j = JSON.parse(txt);
+          if (j && j.contents) txt = j.contents;
+        } catch (e) {}
+      }
+      if (txt && txt.length > 90) return txt;
+      throw new Error('Empty');
+    } catch (err) {
+      clearTimeout(timer);
+      throw err;
+    }
+  }
+
+  async function fetchMultiProxy(url) {
+    var racers = [
+      hopProxy(0, url, 4800),
+      hopProxy(1, url, 4800),
+      hopProxy(2, url, 4800),
+      hopProxy(3, url, 5200)
+    ];
+    try {
+      if (typeof Promise.any === 'function') return await Promise.any(racers);
+      for (var i = 0; i < racers.length; i++) {
+        try { return await racers[i]; } catch (e) {}
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  /* Sanitizer & Strict Phone Validator (Rejects Image IDs & Garbage) */
+  function cleanTitle(raw) {
+    if (!raw) return '';
+    var s = String(raw)
+      .replace(/!\[[^\]]*\]\([^\)]*\)/g, '')
+      .replace(/!\[Image[^\n]*/gi, '')
+      .replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1')
+      .replace(/^#+\s*/, '')
+      .replace(/\*\*/g, '')
+      .replace(/\b\d[,\.]\d\s+\d[,\.]\d\s+\d+\s*Bewertung[a-z]*/gi, '')
+      .replace(/\b\d+\s*Bewertung(en)?\b/gi, '')
+      .replace(/(Offizieller Partner|Weihnachtsmarkt|erneut ausgezeichnet|Jetzt ge\u00f6ffnet|Geschlossen|Mehr Infos|Details|Kontakt|Impressum|Gelbe Seiten|Das \u00d6rtliche|11880|GoYellow|Route berechnen|Webseite|PDF|Download)/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (s.indexOf('![') !== -1 || s.indexOf('http') === 0 || s.length < 3 || /^\d+$/.test(s)) return '';
+    return s.slice(0, 95);
+  }
+
+  function getAreaVw(city, plz) {
+    var z = String(plz || '').trim();
+    var c = String(city || '').toLowerCase();
+    for (var i = 0; i < GEO_HUBS.length; i++) {
+      var h = GEO_HUBS[i];
+      if (h.plz === z || h.city.toLowerCase() === c) return h.vw;
+      for (var p = 0; p < h.pre.length; p++) {
+        if (z.indexOf(h.pre[p]) === 0) return h.vw;
+      }
+    }
+    return '';
+  }
+
+  function cleanPhone(raw, city, plz) {
+    if (!raw) return '';
+    var s = String(raw).trim();
+    if (s === 'N/A' || s === '---') return '';
+    s = s.replace(/\(0\)/g, '').replace(/[^\d\+]/g, '');
+    if (s.indexOf('0049') === 0) s = '+49' + s.slice(4);
+    if (s.indexOf('0043') === 0) s = '+43' + s.slice(4);
+    if (s.indexOf('0041') === 0) s = '+41' + s.slice(4);
+    var d = s.replace(/\D+/g, '');
+    if (d.length < 8 || d.length > 15) return '';
+    if (/^0[12]\d{5}$/.test(d)) return '';
+    if (s.charAt(0) === '+') {
+      if (s.indexOf('+49') === 0) {
+        var r = s.slice(3).replace(/^0+/, '');
+        var vw = getAreaVw(city, plz);
+        if (vw && r.indexOf(vw) === 0) return '+49 ' + vw + ' ' + r.slice(vw.length);
+        return '+49 ' + r.slice(0, 3) + ' ' + r.slice(3);
+      }
+      return s.slice(0, 3) + ' ' + s.slice(3, 6) + ' ' + s.slice(6);
+    }
+    if (s.charAt(0) === '0') {
+      var wz = s.slice(1);
+      var vw2 = getAreaVw(city, plz);
+      if (vw2 && wz.indexOf(vw2) === 0) return '+49 ' + vw2 + ' ' + wz.slice(vw2.length);
+      return '+49 ' + wz.slice(0, 3) + ' ' + wz.slice(3);
+    }
+    return '';
+  }
+
+  function inferCat(txt, fallback) {
+    var s = String(txt || '').toLowerCase();
+    if (/(versicherung|zahnzusatz|krankenkasse|allianz|barmenia|arag|ergo|debeka|huk|aok|dak|barmer|axa|generali|signal iduna)/i.test(s)) return 'insurance';
+    if (/(fitness|gym|mcfit|fitx|clever fit|kieser|jumpers|sportstudio|crossfit)/i.test(s)) return 'fitness';
+    if (/(zahnarzt|zahn\u00e4rzt|zahnklinik|dental|kieferorthop|oralchirurg)/i.test(s)) return 'dentist';
+    if (/(apotheke|pharmacy|sanit\u00e4tshaus)/i.test(s)) return 'pharmacy';
+    if (/(arzt|klinik|mvz|orthop\u00e4d|kinderarzt|hautarzt|augenarzt|hno|hospital|doctor)/i.test(s)) return 'doctors';
+    if (/(restaurant|pizzeria|cafe|caf\u00e9|bistro|wirtshaus|brauhaus|biergarten|sushi|d\u00f6ner|b\u00e4ckerei)/i.test(s)) return 'restaurant';
+    if (/(edeka|rewe|lidl|aldi|kaufland|netto|supermarkt|drogerie|rossmann|biomarkt)/i.test(s)) return 'supermarket';
+    if (/(hotel|pension|gasthof|hostel|aparthotel)/i.test(s)) return 'hotel';
+    if (/(rechtsanwalt|kanzlei|steuerberater|notar|anw\u00e4lt|lawyer)/i.test(s)) return 'lawyer';
+    if (/(autowerkstatt|kfz|autohaus|reifen|werkstatt|car_repair)/i.test(s)) return 'car_repair';
+    return (fallback && fallback !== 'all') ? fallback : 'company';
+  }
+
+  /* Semantic Query Analyzer (Handles Arabic, German, English & Compound Terms) */
+  function analyzeQuery(rawKw, selCat) {
+    var kw = String(rawKw || '').trim();
+    var low = kw.toLowerCase();
+    var res = { original: kw, cat: selCat !== 'all' ? selCat : 'all', terms: [], synonyms: '', osmRegex: '' };
+
+    var defaults = {
+      dentist: ['Zahnarzt', 'Zahnarztpraxis', 'Zahnklinik', 'Kieferorthop\u00e4de'],
+      insurance: ['Versicherung', 'Krankenkasse', 'Zahnzusatzversicherung', 'Allianz', 'Barmenia', 'ARAG', 'ERGO', 'AOK', 'DAK', 'Debeka', 'HUK-COBURG'],
+      doctors: ['Arztpraxis', 'Hausarzt', 'Klinik', 'MVZ', 'Facharzt'],
+      pharmacy: ['Apotheke', 'Stadtapotheke', 'Sanit\u00e4tshaus'],
+      fitness: ['Fitnessstudio', 'Fitness', 'Gym', 'McFIT', 'Clever fit', 'FitX'],
+      restaurant: ['Restaurant', 'Gasthof', 'Pizzeria', 'Cafe', 'Bistro'],
+      company: ['GmbH', 'IT', 'Software', 'Ingenieurb\u00fcro', 'Service'],
+      supermarket: ['Supermarkt', 'EDEKA', 'REWE', 'Lidl', 'ALDI', 'Kaufland'],
+      hotel: ['Hotel', 'Pension', 'Gasthaus', 'Aparthotel'],
+      lawyer: ['Rechtsanwalt', 'Kanzlei', 'Steuerberater', 'Notar'],
+      car_repair: ['Autowerkstatt', 'KFZ-Werkstatt', 'Autohaus', 'Reifenservice'],
+      all: ['Zahnarzt', 'Apotheke', 'Versicherung', 'Fitnessstudio', 'Restaurant', 'Arztpraxis']
+    };
+
+    if (!kw) {
+      res.terms = defaults[selCat] || defaults.all;
+      return res;
+    }
+
+    var words = low.split(/[\s\-_,\/]+/).filter(function (w) { return w.length >= 2; });
+    if (/versicherung|zahnzusatz|krankenkasse|\u062a\u0623\u0645\u064a\u0646|insurance/i.test(low)) {
+      res.cat = 'insurance';
+      res.terms = defaults.insurance;
+      res.synonyms = 'versicherung zahnzusatz krankenkasse insurance ' + low;
+      res.osmRegex = 'Versicherung|Krankenkasse|Allianz|Barmenia|ARAG|ERGO|Debeka|HUK|AOK|DAK|AXA|Generali|Signal';
+    } else if (/fitness|gym|sport|\u0644\u064a\u0627\u0642\u0629|\u062c\u064a\u0645/i.test(low)) {
+      res.cat = 'fitness';
+      res.terms = defaults.fitness;
+      res.synonyms = 'fitness gym sport fitnessstudio ' + low;
+      res.osmRegex = 'Fitness|Gym|McFIT|FitX|Clever|Kieser|Jumpers';
+    } else if (/zahn|dental|\u0623\u0633\u0646\u0627\u0646|\u0627\u0633\u0646\u0627\u0646|dentist/i.test(low)) {
+      res.cat = 'dentist';
+      res.terms = defaults.dentist;
+      res.synonyms = 'zahnarzt dental dentist ' + low;
+      res.osmRegex = 'Zahn|Dental|Kiefer';
+    } else if (/apotheke|pharm|\u0635\u064a\u062f\u0644\u064a/i.test(low)) {
+      res.cat = 'pharmacy';
+      res.terms = defaults.pharmacy;
+      res.synonyms = 'apotheke pharmacy ' + low;
+      res.osmRegex = 'Apotheke';
+    } else if (/restaurant|pizza|d\u00f6ner|\u0645\u0637\u0639\u0645/i.test(low)) {
+      res.cat = 'restaurant';
+      res.terms = [kw].concat(defaults.restaurant.slice(0, 4));
+      res.synonyms = 'restaurant cafe ' + low;
+      res.osmRegex = words.join('|');
+    } else {
+      res.terms = [kw].concat(words.map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }));
+      res.synonyms = low;
+      res.osmRegex = words.join('|');
+    }
+    return res;
+  }
+
+  /* Zero-Fabrication Deduplicating Merger (100% Real Data Only) */
+  function makeKey(it) {
+    var n = String(it.name || '').toLowerCase()
+      .replace(/(zahnarztpraxis|zahn\u00e4rzte|zahnarzt|praxis|dr|med|dent|mvz|gmbh)/g, '')
+      .replace(/[^a-z0-9\u00e4\u00f6\u00fc\u00df\u0600-\u06ff]/g, '');
+    if (n.length < 3) n = String(it.name || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g, '');
+    var c = String(it.city || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 6);
+    var s = String(it.address || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
+    return n.slice(0, 22) + '_' + c + '_' + s;
+  }
+
+  function mergeRealItems(list, queryTag) {
+    if (!Array.isArray(list) || !list.length) return 0;
+    var count = 0;
+    var qTag = String(queryTag || '').toLowerCase().trim();
+
+    for (var i = 0; i < list.length; i++) {
+      var raw = list[i];
+      if (!raw || !raw.name) continue;
+      var nm = cleanTitle(raw.name);
+      if (!nm) continue;
+
+      var city = String(raw.city || STATE.centerCity || '').trim();
+      var plz = String(raw.plz || '').trim();
+      var ph = cleanPhone(raw.phone, city, plz);
+      var em = (raw.email && String(raw.email).indexOf('@') !== -1) ? String(raw.email).trim() : '';
+      var web = (raw.website && String(raw.website).indexOf('http') === 0) ? String(raw.website).trim() : '';
+      var addr = String(raw.address || '').trim();
+      var lat = parseFloat(raw.lat) || STATE.centerLat;
+      var lon = parseFloat(raw.lon) || STATE.centerLon;
+      var cat = inferCat(nm + ' ' + (raw.category || '') + ' ' + qTag, raw.category);
+
+      var item = {
+        name: nm,
+        category: cat,
+        plz: plz,
+        city: city,
+        address: addr,
+        phone: ph,
+        email: em,
+        website: web,
+        hours: String(raw.hours || '').trim(),
+        lat: lat,
+        lon: lon,
+        _distKm: calcDistanceKm(STATE.centerLat, STATE.centerLon, lat, lon),
+        matchedQueries: qTag
+      };
+      var key = makeKey(item);
+      item._key = key;
+
+      var ex = STATE.byKey[key];
+      if (ex) {
+        if (!ex.phone && item.phone) ex.phone = item.phone;
+        if ((!ex.address || ex.address.length < 4) && item.address.length >= 4) ex.address = item.address;
+        if (!ex.plz && item.plz) ex.plz = item.plz;
+        if (!ex.email && item.email) ex.email = item.email;
+        if (!ex.website && item.website) ex.website = item.website;
+        if (!ex.hours && item.hours) ex.hours = item.hours;
+        if (qTag && (!ex.matchedQueries || ex.matchedQueries.indexOf(qTag) === -1)) {
+          ex.matchedQueries = ((ex.matchedQueries || '') + ' ' + qTag).trim();
+        }
+        count++;
+      } else {
+        STATE.byKey[key] = item;
+        STATE.items.push(item);
+        count++;
+      }
+    }
+    return count;
+  }
+
+  /* Engine 1: Nominatim Extratags */
+  async function fetchNominatim(terms, city, bbox, cat) {
+    var vb = bbox.w + ',' + bbox.n + ',' + bbox.e + ',' + bbox.s;
+    var jobs = terms.slice(0, 5).map(function (term) {
+      var u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&namedetails=1&limit=40&viewbox=' + encodeURIComponent(vb) + '&q=' + encodeURIComponent(term + ' ' + city);
+      return fetchJsonFast(u, 4500);
+    });
+    var settled = await Promise.allSettled(jobs);
+    var out = [];
+    for (var i = 0; i < settled.length; i++) {
+      var arr = settled[i].status === 'fulfilled' ? settled[i].value : null;
+      if (!Array.isArray(arr)) continue;
+      for (var j = 0; j < arr.length; j++) {
+        var p = arr[j], a = p.address || {}, ex = p.extratags || {};
+        var nm = p.name || (p.namedetails && p.namedetails.name) || (p.display_name ? p.display_name.split(',')[0] : '');
+        if (!nm) continue;
+        out.push({
+          name: nm,
+          category: inferCat(nm + ' ' + (p.type || '') + ' ' + (p.category || ''), cat),
+          plz: a.postcode || '',
+          city: a.city || a.town || a.village || a.municipality || city,
+          address: ((a.road || a.pedestrian || '') + ' ' + (a.house_number || '')).trim(),
+          phone: ex.phone || ex['contact:phone'] || ex['contact:mobile'] || ex.telephone || '',
+          email: ex.email || ex['contact:email'] || '',
+          website: ex.website || ex['contact:website'] || ex.url || '',
+          hours: ex.opening_hours || '',
+          lat: p.lat,
+          lon: p.lon
+        });
+      }
+    }
+    return out;
+  }
+
+  /* Engine 2: Photon Komoot Geo-Radar (Fixed bbox-only query) */
+  async function fetchPhoton(terms, lat, lon, rKm, cat) {
+    var bbox = getBbox(lat, lon, rKm);
+    var bp = bbox.w + ',' + bbox.s + ',' + bbox.e + ',' + bbox.n;
+    var jobs = terms.slice(0, 6).map(function (term) {
+      return fetchJsonFast('https://photon.komoot.io/api/?q=' + encodeURIComponent(term) + '&bbox=' + bp + '&limit=45', 4200);
+    });
+    var settled = await Promise.allSettled(jobs);
+    var out = [];
+    for (var i = 0; i < settled.length; i++) {
+      var data = settled[i].status === 'fulfilled' ? settled[i].value : null;
+      if (!data || !Array.isArray(data.features)) continue;
+      for (var j = 0; j < data.features.length; j++) {
+        var f = data.features[j], pr = f.properties || {}, co = (f.geometry && f.geometry.coordinates) || [lon, lat];
+        if (!pr.name) continue;
+        out.push({
+          name: pr.name,
+          category: inferCat(pr.name + ' ' + (pr.osm_value || ''), cat),
+          plz: pr.postcode || '',
+          city: pr.city || pr.town || pr.county || STATE.centerCity,
+          address: ((pr.street || '') + ' ' + (pr.housenumber || '')).trim() || (pr.district || ''),
+          phone: '',
+          email: '',
+          website: '',
+          hours: '',
+          lat: co[1],
+          lon: co[0]
+        });
+      }
+    }
+    return out;
+  }
+
+  /* Engine 3: Overpass Multi-Mirror Bounding Box */
+  async function fetchOverpass(cat, sem, bbox, fallbackCity) {
+    var b = '(' + bbox.s + ',' + bbox.w + ',' + bbox.n + ',' + bbox.e + ')';
+    var body = '';
+    if (sem && sem.osmRegex) {
+      var safeRx = sem.osmRegex.replace(/["\\]/g, '');
+      body += 'nwr["name"~"' + safeRx + '",i]' + b + ';';
+    }
+    var ec = (sem && sem.cat !== 'all') ? sem.cat : cat;
+    if (ec === 'insurance') body += 'nwr["office"~"insurance|health_insurance"]' + b + ';';
+    else if (ec === 'dentist') body += 'nwr["amenity"="dentist"]' + b + ';nwr["healthcare"="dentist"]' + b + ';';
+    else if (ec === 'doctors') body += 'nwr["amenity"~"doctors|clinic|hospital"]' + b + ';nwr["healthcare"~"doctor|clinic"]' + b + ';';
+    else if (ec === 'pharmacy') body += 'nwr["amenity"="pharmacy"]' + b + ';nwr["healthcare"="pharmacy"]' + b + ';';
+    else if (ec === 'fitness') body += 'nwr["leisure"="fitness_centre"]' + b + ';nwr["sport"~"fitness|gym",i]' + b + ';';
+    else if (ec === 'restaurant') body += 'nwr["amenity"~"restaurant|cafe|fast_food|biergarten"]' + b + ';';
+    else if (ec === 'company') body += 'nwr["office"]' + b + ';nwr["craft"]' + b + ';';
+    else if (ec === 'supermarket') body += 'nwr["shop"~"supermarket|convenience|mall|chemist"]' + b + ';';
+    else if (ec === 'hotel') body += 'nwr["tourism"~"hotel|guest_house|hostel|apartment"]' + b + ';';
+    else if (ec === 'lawyer') body += 'nwr["office"~"lawyer|notary|tax_advisor"]' + b + ';';
+    else if (ec === 'car_repair') body += 'nwr["shop"~"car_repair|car|tyres"]' + b + ';';
+    else if (!body) body += 'nwr["amenity"~"dentist|pharmacy|doctors|restaurant"]' + b + ';nwr["office"~"insurance|lawyer|company"]' + b + ';nwr["leisure"="fitness_centre"]' + b + ';';
+
+    var ql = '[out:json][timeout:16];(' + body + ');out center 750;';
+    var mirrors = [
+      'https://overpass-api.de/api/interpreter',
+      'https://overpass.kumi.systems/api/interpreter',
+      'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
+    ];
+    var data = null;
+    for (var m = 0; m < mirrors.length; m++) {
+      var ctrl = new AbortController();
+      var tm = setTimeout(function () { ctrl.abort(); }, 7000);
+      try {
+        var r = await fetch(mirrors[m], {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+          body: 'data=' + encodeURIComponent(ql),
+          signal: ctrl.signal
+        });
+        clearTimeout(tm);
+        if (r.ok) {
+          data = await r.json();
+          if (data && Array.isArray(data.elements) && data.elements.length) break;
+        }
+      } catch (e) { clearTimeout(tm); }
+    }
+    var out = [];
+    if (data && Array.isArray(data.elements)) {
+      for (var i = 0; i < data.elements.length; i++) {
+        var el = data.elements[i], tg = el.tags || {};
+        if (!tg.name) continue;
+        out.push({
+          name: tg.name,
+          category: inferCat(tg.name + ' ' + (tg.amenity || tg.office || tg.leisure || tg.shop || ''), ec),
+          plz: tg['addr:postcode'] || '',
+          city: tg['addr:city'] || tg['addr:municipality'] || fallbackCity,
+          address: ((tg['addr:street'] || '') + ' ' + (tg['addr:housenumber'] || '')).trim(),
+          phone: tg.phone || tg['contact:phone'] || tg['contact:mobile'] || tg.telephone || '',
+          email: tg.email || tg['contact:email'] || '',
+          website: tg.website || tg['contact:website'] || tg.url || '',
+          hours: tg.opening_hours || '',
+          lat: el.lat || (el.center && el.center.lat) || STATE.centerLat,
+          lon: el.lon || (el.center && el.center.lon) || STATE.centerLon
+        });
+      }
+    }
+    return out;
+  }
+
+  /* Engine 4: Directory HTML / JSON-LD / Markdown Parser (Parent Card Traversal) */
+  function parseDirectory(raw, fallbackCity, fallbackPlz, cat, hubLat, hubLon) {
+    var out = [];
+    if (!raw) return out;
+    try {
+      var doc = new DOMParser().parseFromString(raw, 'text/html');
+      var lds = doc.querySelectorAll('script[type="application/ld+json"]');
+      for (var s = 0; s < lds.length; s++) {
+        try {
+          var j = JSON.parse(lds[s].textContent || '');
+          var q = Array.isArray(j) ? j.slice() : [j];
+          while (q.length) {
+            var o = q.shift();
+            if (!o || typeof o !== 'object') continue;
+            if (Array.isArray(o['@graph'])) q = q.concat(o['@graph']);
+            if (Array.isArray(o.itemListElement)) q = q.concat(o.itemListElement);
+            if (o.item && typeof o.item === 'object') q.push(o.item);
+            if (o.name && (o.telephone || o.address || o.email)) {
+              var ad = o.address || {}, ge = o.geo || {};
+              out.push({
+                name: o.name,
+                category: cat,
+                plz: ad.postalCode || fallbackPlz,
+                city: ad.addressLocality || fallbackCity,
+                address: ad.streetAddress || '',
+                phone: o.telephone || '',
+                email: o.email ? String(o.email).replace(/^mailto:/i, '') : '',
+                website: o.url || '',
+                hours: Array.isArray(o.openingHours) ? o.openingHours.join(', ') : (o.openingHours || ''),
+                lat: ge.latitude || hubLat,
+                lon: ge.longitude || hubLon
+              });
+            }
+          }
+        } catch (e) {}
+      }
+
+      var cards = doc.querySelectorAll('article, .mod-Treffer, .result-list-entry, .hit, .entry, [itemtype*="LocalBusiness"]');
+      for (var i = 0; i < cards.length; i++) {
+        var c = cards[i];
+        for (var up = 0; up < 3; up++) {
+          if (!c.parentElement || c.tagName === 'BODY' || c.tagName === 'ARTICLE') break;
+          var ln = (c.textContent || '').length;
+          if (ln > 80 && ln < 1500) break;
+          c = c.parentElement;
+        }
+        var hEl = c.querySelector('h1,h2,h3,h4,[itemprop="name"],.mod-Treffer__name,.result-list-entry-title__headline');
+        var nm = hEl ? cleanTitle(hEl.textContent) : '';
+        if (!nm) continue;
+        var txt = (c.textContent || '').replace(/\s+/g, ' ').trim();
+        var tEl = c.querySelector('a[href^="tel:"],[data-phone],[itemprop="telephone"]');
+        var rTel = tEl ? (tEl.getAttribute('href') ? tEl.getAttribute('href').replace(/^tel:/i, '') : (tEl.getAttribute('data-phone') || tEl.textContent)) : '';
+        if (!rTel) {
+          var pm = txt.match(/(?:\+49|0049|\(0\s*\d{2,4}\)|0\d{2,4})[\s\/\-()]*\d{2,5}[\s\/\-]*\d{2,6}(?:[\s\-]*\d{1,4})?/);
+          if (pm) rTel = pm[0];
+        }
+        var st = txt.match(/([A-Z\u00c4\u00d6\u00dc][a-z\u00e4\u00f6\u00fc\u00dfA-Z\-\.\s]{2,36}(?:stra\u00dfe|str\.|gasse|weg|platz|allee|ring|markt|hof|damm)\s*\d+\s*[a-zA-Z]?)/i);
+        var pz = txt.match(/\b(0[1-9]\d{3}|[1-9]\d{4})\b/);
+        var mEl = c.querySelector('a[href^="mailto:"]');
+        var rMail = mEl ? mEl.getAttribute('href').replace(/^mailto:/i, '').split('?')[0] : ((txt.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/) || [''])[0]);
+        var wEl = c.querySelector('a[href^="http"]:not([href*="gelbeseiten"]):not([href*="dasoertliche"]):not([href*="11880"])');
+        if (rTel || st || rMail) {
+          out.push({
+            name: nm,
+            category: cat,
+            plz: pz ? pz[1] : fallbackPlz,
+            city: fallbackCity,
+            address: st ? st[1].trim() : '',
+            phone: rTel,
+            email: rMail,
+            website: wEl ? wEl.getAttribute('href') : '',
+            lat: hubLat,
+            lon: hubLon
+          });
+        }
+      }
+    } catch (e) {}
+
+    /* Safe Line-Window Parser for Jina Markdown */
+    try {
+      var lines = raw.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+      for (var k = 0; k < lines.length; k++) {
+        if (lines[k].indexOf('![') !== -1) continue;
+        var phHit = lines[k].match(/\b(0[1-9]\d{3}|[1-9]\d{4})\s+([A-Z\u00c4\u00d6\u00dc][a-z\u00e4\u00f6\u00fc\u00dfA-Z\-\s]{2,24})/);
+        if (!phHit) continue;
+        var ws = Math.max(0, k - 3), we = Math.min(lines.length - 1, k + 3);
+        var win = lines.slice(ws, we + 1).join(' | ');
+        var cand = '';
+        for (var ti = k - 1; ti >= ws; ti--) {
+          var ct = cleanTitle(lines[ti]);
+          if (ct && ct.length >= 4 && !/^\d/.test(ct)) { cand = ct; break; }
+        }
+        if (!cand) continue;
+        var stM = win.match(/([A-Z\u00c4\u00d6\u00dc][a-z\u00e4\u00f6\u00fc\u00dfA-Z\-\.\s]{2,34}(?:stra\u00dfe|str\.|gasse|weg|platz|allee|ring)\s*\d+[a-zA-Z]?)/i);
+        var telM = win.match(/(?:\+49|0049|\(0\s*\d{2,4}\)|0\d{2,4})[\s\/\-()]*\d{2,5}[\s\/\-]*\d{2,6}/);
+        var emM = win.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+        out.push({
+          name: cand,
+          category: cat,
+          plz: phHit[1],
+          city: phHit[2].trim() || fallbackCity,
+          address: stM ? stM[1].trim() : '',
+          phone: telM ? telM[0] : '',
+          email: emM ? emM[0] : '',
+          lat: hubLat,
+          lon: hubLon
+        });
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  /* Auto Area Recognition (City <-> PLZ <-> Coordinates) */
+  async function recognizeArea(silent) {
+    var cVal = ($('inpCity').value || '').trim();
+    var zVal = ($('inpPlz').value || '').trim();
+
+    for (var i = 0; i < GEO_HUBS.length; i++) {
+      var h = GEO_HUBS[i];
+      if ((zVal && h.plz === zVal) || (cVal && h.city.toLowerCase() === cVal.toLowerCase())) {
+        STATE.centerCity = h.city;
+        STATE.centerPlz = zVal || h.plz;
+        STATE.centerLat = h.lat;
+        STATE.centerLon = h.lon;
+        $('inpCity').value = STATE.centerCity;
+        $('inpPlz').value = STATE.centerPlz;
+        updateGeoBanner();
+        savePrefs();
+        if (!silent) showToast(p1t().geoFound + STATE.centerCity + ' (' + STATE.centerPlz + ')');
+        return;
+      }
+    }
+
+    if (zVal && /^\d{4,5}$/.test(zVal)) {
+      var plzArr = await fetchJsonFast('https://openplzapi.org/de/Localities?postalCode=' + encodeURIComponent(zVal), 3000);
+      if (Array.isArray(plzArr) && plzArr.length && plzArr[0].name) {
+        cVal = plzArr[0].name;
+        $('inpCity').value = cVal;
+        STATE.centerCity = cVal;
+        STATE.centerPlz = zVal;
+      }
+    }
+
+    var q = (zVal + ' ' + cVal).trim() || 'Regensburg 93047';
+    var ph = await fetchJsonFast('https://photon.komoot.io/api/?q=' + encodeURIComponent(q) + '&limit=1', 3500);
+    if (ph && ph.features && ph.features.length) {
+      var ft = ph.features[0], pr = ft.properties || {}, co = ft.geometry && ft.geometry.coordinates;
+      if (co && co.length >= 2) {
+        STATE.centerLon = parseFloat(co[0]);
+        STATE.centerLat = parseFloat(co[1]);
+      }
+      if (pr.city || pr.name) {
+        STATE.centerCity = pr.city || pr.name;
+        $('inpCity').value = STATE.centerCity;
+      }
+      if (pr.postcode) {
+        STATE.centerPlz = pr.postcode;
+        $('inpPlz').value = STATE.centerPlz;
+      }
+    }
+    updateGeoBanner();
+    savePrefs();
+    renderResults(true);
+    if (!silent) showToast(p1t().geoFound + STATE.centerCity + ' (' + STATE.centerPlz + ')');
+  }
+
+  function locateGps() {
+    if (!navigator.geolocation) { showToast(p1t().gpsDenied); return; }
+    navigator.geolocation.getCurrentPosition(async function (pos) {
+      STATE.centerLat = pos.coords.latitude;
+      STATE.centerLon = pos.coords.longitude;
+      var rev = await fetchJsonFast('https://photon.komoot.io/reverse?lon=' + STATE.centerLon + '&lat=' + STATE.centerLat, 3500);
+      if (rev && rev.features && rev.features[0] && rev.features[0].properties) {
+        var pr = rev.features[0].properties;
+        STATE.centerCity = pr.city || pr.town || pr.name || STATE.centerCity;
+        STATE.centerPlz = pr.postcode || STATE.centerPlz;
+        $('inpCity').value = STATE.centerCity;
+        $('inpPlz').value = STATE.centerPlz;
+      }
+      updateGeoBanner();
+      savePrefs();
+      renderResults(true);
+      showToast(p1t().geoFound + STATE.centerCity + ' (' + STATE.centerPlz + ')');
+    }, function () { showToast(p1t().gpsDenied); });
+  }
+
+  /* Main Preemptible Streaming Harvester */
+  async function startExtract(isDeepSweep) {
+    activeRunId++;
+    var myId = activeRunId;
+    stopFlag = false;
+
+    var progBox = $('progressBox');
+    var progMsg = $('lblProgMsg');
+    var progPct = $('lblProgPct');
+    var progFill = $('progressFill');
+    var stopBtn = $('btnStopExtract');
+
+    progBox.classList.add('active');
+    stopBtn.style.display = 'inline-flex';
+    progFill.style.width = '8%';
+    progPct.textContent = '8%';
+    progMsg.textContent = p1t().scanning + '...';
+
+    await recognizeArea(true);
+    if (myId !== activeRunId) return;
+
+    var cat = $('selCategory').value || 'all';
+    var rawKw = ($('inpKeyword').value || '').trim();
+    var sem = analyzeQuery(rawKw, cat);
+    var qTag = (sem.original + ' ' + sem.synonyms).trim();
+
+    var hubs = [{ city: STATE.centerCity, plz: STATE.centerPlz, lat: STATE.centerLat, lon: STATE.centerLon, d: 0 }];
+    for (var i = 0; i < GEO_HUBS.length; i++) {
+      var h = GEO_HUBS[i];
+      var dk = calcDistanceKm(STATE.centerLat, STATE.centerLon, h.lat, h.lon);
+      if (dk <= 1) continue;
+      if (STATE.scopeMode === 'EU') hubs.push({ city: h.city, plz: h.plz, lat: h.lat, lon: h.lon, d: dk });
+      else if (STATE.scopeMode === 'DE') { if (h.cc === 'DE') hubs.push({ city: h.city, plz: h.plz, lat: h.lat, lon: h.lon, d: dk }); }
+      else if (dk <= STATE.radiusKm + 10) hubs.push({ city: h.city, plz: h.plz, lat: h.lat, lon: h.lon, d: dk });
+    }
+    hubs.sort(function (a, b) { return a.d - b.d; });
+
+    var maxSectors = isDeepSweep
+      ? Math.min(hubs.length, 24)
+      : ((STATE.scopeMode === 'DE' || STATE.scopeMode === 'EU') ? Math.min(hubs.length, 7) : Math.min(hubs.length, 3));
+
+    var primaryTerm = sem.terms[0] || 'Unternehmen';
+
+    for (var s = 0; s < maxSectors; s++) {
+      if (stopFlag || myId !== activeRunId) break;
+      var hub = hubs[s];
+      var pct = Math.max(12, Math.round(((s + 0.25) / maxSectors) * 100));
+      progFill.style.width = pct + '%';
+      progPct.textContent = pct + '%';
+      progMsg.textContent = p1t().scanning + ' [' + (s + 1) + '/' + maxSectors + ']: ' + hub.city + ' (' + (hub.plz || '---') + ')';
+
+      var secR = s === 0 ? Math.min(STATE.radiusKm, 45) : 28;
+      var bbox = getBbox(hub.lat, hub.lon, secR);
+      var cSlug = encodeURIComponent(hub.city.toLowerCase());
+      var tSlug = encodeURIComponent(primaryTerm.toLowerCase());
+
+      var tasks = [
+        fetchPhoton(sem.terms, hub.lat, hub.lon, secR, sem.cat).then(function (arr) {
+          if (myId === activeRunId && arr.length) { mergeRealItems(arr, qTag); renderResults(true); }
+        }),
+        fetchNominatim(sem.terms, hub.city, bbox, sem.cat).then(function (arr) {
+          if (myId === activeRunId && arr.length) { mergeRealItems(arr, qTag); renderResults(true); }
+        }),
+        fetchOverpass(cat, sem, bbox, hub.city).then(function (arr) {
+          if (myId === activeRunId && arr.length) { mergeRealItems(arr, qTag); renderResults(true); }
+        }),
+        fetchMultiProxy('https://www.gelbeseiten.de/suche/' + tSlug + '/' + cSlug).then(function (html) {
+          if (myId === activeRunId && html) {
+            var res = parseDirectory(html, hub.city, hub.plz, sem.cat, hub.lat, hub.lon);
+            if (res.length) { mergeRealItems(res, qTag); renderResults(true); }
+          }
+        }),
+        fetchMultiProxy('https://www.dasoertliche.de/?kw=' + encodeURIComponent(primaryTerm) + '&ci=' + encodeURIComponent(hub.city)).then(function (html) {
+          if (myId === activeRunId && html) {
+            var res = parseDirectory(html, hub.city, hub.plz, sem.cat, hub.lat, hub.lon);
+            if (res.length) { mergeRealItems(res, qTag); renderResults(true); }
+          }
+        }),
+        fetchMultiProxy('https://www.11880.com/suche/' + tSlug + '/' + cSlug).then(function (html) {
+          if (myId === activeRunId && html) {
+            var res = parseDirectory(html, hub.city, hub.plz, sem.cat, hub.lat, hub.lon);
+            if (res.length) { mergeRealItems(res, qTag); renderResults(true); }
+          }
+        })
+      ];
+
+      await Promise.allSettled(tasks);
+      if (myId !== activeRunId) return;
+
+      STATE.batchCount++;
+      await saveItemsLocal();
+      renderResults(true);
+
+      var donePct = Math.round(((s + 1) / maxSectors) * 100);
+      progFill.style.width = donePct + '%';
+      progPct.textContent = donePct + '%';
+    }
+
+    if (myId === activeRunId) {
+      stopBtn.style.display = 'none';
+      setTimeout(function () { progBox.classList.remove('active'); }, 900);
+      showToast(p1t().doneMsg + getFilteredItems().length);
+    }
+  }
+
+  function stopExtract() {
+    stopFlag = true;
+    activeRunId++;
+    $('btnStopExtract').style.display = 'none';
+    saveItemsLocal();
+    showToast(p1t().paused);
+  }
+
+  /* Custom Multi-Page Sources Manager inside Admin Settings */
+  function mountCustomSourcesUI() {
+    var tabGen = $('tabGeneral');
+    if (!tabGen || $('p001CustomSrcBox')) return;
+    var box = document.createElement('div');
+    box.id = 'p001CustomSrcBox';
+    box.className = 'p001-custom-src-box a2g-admin-only';
+    box.innerHTML =
+      '<strong style="color:var(--accent);font-size:13px;" id="lblP001SrcTitle"></strong>' +
+      '<div class="filter-row">' +
+        '<input type="text" id="inpP001SrcName" class="ctrl">' +
+        '<input type="url" id="inpP001SrcUrl" class="ctrl ltr-mono">' +
+        '<input type="text" id="inpP001SrcCat" class="ctrl">' +
+        '<input type="number" id="inpP001SrcPages" class="ctrl ltr-mono" value="3" min="1" max="30">' +
+      '</div>' +
+      '<div class="quick-group"><button class="btn btn-sm btn-ok" id="btnP001AddSrc"></button></div>' +
+      '<div id="p001SrcList" style="display:flex;flex-direction:column;gap:6px;"></div>';
+    tabGen.appendChild(box);
+
+    $('btnP001AddSrc').onclick = async function () {
+      var name = ($('inpP001SrcName').value || 'Directory').trim();
+      var url = ($('inpP001SrcUrl').value || '').trim();
+      var cat = ($('inpP001SrcCat').value || 'company').trim();
+      var pages = Math.max(1, Math.min(30, parseInt($('inpP001SrcPages').value || '3', 10) || 1));
+      if (!url) return;
+
+      if (typeof window.A2G_CE_GUARD_SETTING === 'function') {
+        var allowed = await window.A2G_CE_GUARD_SETTING('customSources', customSources.length + ' sources', name + ' (' + url + ')');
+        if (!allowed) return;
+      }
+
+      customSources.push({ name: name, url: url, cat: cat, pages: pages });
+      lsSet('a2g_ce_custom_sources_v1', JSON.stringify(customSources));
+      renderCustomSources();
+
+      var totalAdded = 0;
+      for (var p = 1; p <= pages; p++) {
+        var pu = p === 1 ? url : (url.indexOf('?') !== -1 ? (url + '&page=' + p) : (url.replace(/\/+$/, '') + '/seite-' + p));
+        var html = await fetchMultiProxy(pu);
+        if (html) {
+          var found = parseDirectory(html, STATE.centerCity, STATE.centerPlz, cat, STATE.centerLat, STATE.centerLon);
+          totalAdded += mergeRealItems(found, cat);
+        }
+      }
+      await saveItemsLocal();
+      renderResults(true);
+      showToast(p1t().srcCrawled + totalAdded);
+    };
+
+    refreshP001Labels();
+    renderCustomSources();
+  }
+
+  function renderCustomSources() {
+    var box = $('p001SrcList');
+    if (!box) return;
+    var html = '';
+    for (var i = 0; i < customSources.length; i++) {
+      var s = customSources[i];
+      html += '<div class="p001-src-item"><span><strong>' + escHtml(s.name) + '</strong> [' + escHtml(s.cat) + '] (' + s.pages + 'p)</span><button class="btn btn-sm btn-danger" onclick="A2G_CE._removeSrc(' + i + ')">&#10005;</button></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function refreshP001Labels() {
+    var d = p1t();
+    if ($('lblP001SrcTitle')) $('lblP001SrcTitle').textContent = d.srcTitle;
+    if ($('inpP001SrcName')) $('inpP001SrcName').placeholder = d.srcNamePh;
+    if ($('inpP001SrcUrl')) $('inpP001SrcUrl').placeholder = d.srcUrlPh;
+    if ($('inpP001SrcCat')) $('inpP001SrcCat').placeholder = d.srcCatPh;
+    if ($('btnP001AddSrc')) $('btnP001AddSrc').textContent = d.srcAddBtn;
+  }
+
+  /* Bind Overrides to A2G_CE */
+  A2G_CE.recognizeArea = function () { recognizeArea(false); };
+  A2G_CE.locateGps = locateGps;
+  A2G_CE.startExtract = startExtract;
+  A2G_CE.stopExtract = stopExtract;
+  A2G_CE.mergeRealItems = mergeRealItems;
+  A2G_CE._removeSrc = function (idx) {
+    customSources.splice(idx, 1);
+    lsSet('a2g_ce_custom_sources_v1', JSON.stringify(customSources));
+    renderCustomSources();
+  };
+  A2G_CE.onKeywordTyping = function () {
+    renderResults(true);
+    if (kwDebounce) clearTimeout(kwDebounce);
+    var v = ($('inpKeyword').value || '').trim();
+    if (v.length >= 3) {
+      kwDebounce = setTimeout(function () { startExtract(false); }, 850);
+    }
+  };
+  var origSetLang = A2G_CE.setLang;
+  A2G_CE.setLang = function (code) {
+    origSetLang(code);
+    refreshP001Labels();
+  };
+
+  window.__p001InitUI = function () {
+    if ($('inpCity')) $('inpCity').addEventListener('change', function () { recognizeArea(true); });
+    if ($('inpPlz')) $('inpPlz').addEventListener('change', function () { recognizeArea(true); });
+    if ($('inpKeyword')) $('inpKeyword').addEventListener('keydown', function (e) { if (e.key === 'Enter') startExtract(false); });
+    mountCustomSourcesUI();
+  };
+})();
+
+/* P002_EXPORT_ENGINE */
+(function initP002Module() {
+  if (window.__P002_LOADED__) return;
+  window.__P002_LOADED__ = true;
+
+  var P002_I18N = {
+    ar: {
+      noData: '\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c \u0644\u0644\u062a\u0635\u062f\u064a\u0631 \u062d\u0627\u0644\u064a\u0627\u064b.',
+      exported: '\u062a\u0645 \u062a\u0646\u0632\u064a\u0644 \u0627\u0644\u0645\u0644\u0641: ',
+      viewerBtn: '\u0627\u0644\u0639\u0627\u0631\u0636 \u0627\u0644\u062f\u0627\u062e\u0644\u064a',
+      vScroll: '\u062a\u0645\u0631\u064a\u0631',
+      vFlip: '\u062a\u0642\u0644\u064a\u0628 \u062b\u0644\u0627\u062b\u064a',
+      vLand: '\u0635\u0641\u062d\u062a\u0627\u0646',
+      vGrid: '\u0634\u0628\u0643\u0629',
+      vPdf: '\u062a\u0646\u0632\u064a\u0644 PDF',
+      vPrint: '\u0637\u0628\u0627\u0639\u0629',
+      callNow: '\u0627\u062a\u0635\u0627\u0644 \u0645\u0628\u0627\u0634\u0631',
+      copyMail: '\u0646\u0633\u062e \u0627\u0644\u0628\u0631\u064a\u062f',
+      openWeb: '\u0641\u062a\u062d \u0627\u0644\u0645\u0648\u0642\u0639',
+      cardPdf: '\u0645\u0639\u0627\u064a\u0646\u0629 \u0627\u0644\u0628\u0637\u0627\u0642\u0629'
+    },
+    de: {
+      noData: 'Keine Eintr\u00e4ge zum Exportieren vorhanden.',
+      exported: 'Datei heruntergeladen: ',
+      viewerBtn: 'PDF-Vorschau',
+      vScroll: 'Scrollen',
+      vFlip: '3D-Buch',
+      vLand: '2-Seiten',
+      vGrid: 'Raster',
+      vPdf: 'PDF laden',
+      vPrint: 'Drucken',
+      callNow: 'Direkt anrufen',
+      copyMail: 'E-Mail kopieren',
+      openWeb: 'Webseite',
+      cardPdf: 'Karte anzeigen'
+    },
+    en: {
+      noData: 'No records available to export.',
+      exported: 'Downloaded file: ',
+      viewerBtn: 'Internal Viewer',
+      vScroll: 'Scroll',
+      vFlip: '3D Flip',
+      vLand: '2-Page',
+      vGrid: 'Grid',
+      vPdf: 'Download PDF',
+      vPrint: 'Print',
+      callNow: 'Direct Call',
+      copyMail: 'Copy Email',
+      openWeb: 'Website',
+      cardPdf: 'Preview Card'
+    }
+  };
+
+  function p2t() { return P002_I18N[STATE.lang] || P002_I18N.ar; }
+
+  var vState = { mode: 'scroll', pages: [], flipIdx: 0 };
+
+  function currentVerTag() {
+    var el = $('a2gTopVer');
+    return el ? el.textContent.trim() : 'v1.2.0';
+  }
+
+  function safeSlug(s) {
+    return String(s || 'Region').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 28) || 'Region';
+  }
+
+  function triggerDownload(blob, fname) {
+    var u = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = u;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(u); }, 450);
+    showToast(p2t().exported + fname);
+  }
+
+  function exportCsv(list) {
+    var rows = ['\uFEFF#;Name;Category;Distance_KM;Address;PLZ;City;Phone;Email;Website;Hours;Provider'];
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      var cols = [
+        i + 1,
+        r.name || '',
+        r.category || '',
+        typeof r._distKm === 'number' ? (r._distKm.toFixed(1) + ' km') : '',
+        r.address || '',
+        r.plz || '',
+        r.city || '',
+        r.phone || '',
+        r.email || '',
+        r.website || '',
+        r.hours || '',
+        'A2G Store | Ahmed Salah Mezaal'
+      ].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; });
+      rows.push(cols.join(';'));
+    }
+    var fname = 'A2GContactExtractor_' + safeSlug(STATE.centerCity) + '_' + STATE.scopeMode + '_' + list.length + '_' + currentVerTag() + '.csv';
+    triggerDownload(new Blob([rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' }), fname);
+  }
+
+  function exportTxt(list) {
+    var lines = [
+      '================================================================',
+      'A2G Contact Extractor | A2G Store (Ahmed Salah Mezaal)',
+      'Area: ' + STATE.centerCity + ' (' + (STATE.centerPlz || '---') + ') | Scope: ' + STATE.scopeMode + ' | Total: ' + list.length,
+      '================================================================',
+      ''
+    ];
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      lines.push('[' + (i + 1) + '] ' + (r.name || '') + ' [' + (r.category || '') + ']');
+      if (r.address || r.plz || r.city) lines.push('    Address : ' + (r.address ? r.address + ', ' : '') + (r.plz || '') + ' ' + (r.city || ''));
+      if (r.phone) lines.push('    Phone   : ' + r.phone);
+      if (r.email) lines.push('    Email   : ' + r.email);
+      if (r.website) lines.push('    Website : ' + r.website);
+      if (r.hours) lines.push('    Hours   : ' + r.hours);
+      lines.push('----------------------------------------------------------------');
+    }
+    var fname = 'A2GContactExtractor_' + safeSlug(STATE.centerCity) + '_' + STATE.scopeMode + '_' + list.length + '_' + currentVerTag() + '.txt';
+    triggerDownload(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/plain;charset=utf-8;' }), fname);
+  }
+
+  /* Page-Stream JPEG Renderer (Zero-CORS, High-DPI) */
+  function renderPagesJpeg(subset) {
+    var list = subset || getFilteredItems();
+    var perPage = 8;
+    var total = Math.max(1, Math.ceil(list.length / perPage));
+    var pages = [];
+    for (var p = 0; p < total; p++) {
+      var cv = document.createElement('canvas');
+      cv.width = 900;
+      cv.height = 1260;
+      var ctx = cv.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 900, 1260);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 900, 92);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText('A2G Contact Extractor | ' + STATE.centerCity + ' (' + STATE.scopeMode + ')', 30, 38);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '14px sans-serif';
+      ctx.fillText('A2G Store | Ahmed Salah Mezaal   |   Total: ' + list.length, 30, 70);
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = 'bold 15px sans-serif';
+      ctx.fillText('Page ' + (p + 1) + ' / ' + total, 760, 42);
+
+      var sl = list.slice(p * perPage, (p + 1) * perPage);
+      var y = 116;
+      for (var i = 0; i < sl.length; i++) {
+        var it = sl[i];
+        ctx.fillStyle = '#f8fafc';
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(28, y, 844, 122);
+        ctx.strokeRect(28, y, 844, 122);
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(28, y, 7, 122);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.fillText(((p * perPage) + i + 1) + '. ' + String(it.name || '').slice(0, 58), 48, y + 28);
+
+        ctx.fillStyle = '#2563eb';
+        ctx.font = 'bold 13.5px sans-serif';
+        var distS = typeof it._distKm === 'number' ? (' (' + it._distKm.toFixed(1) + ' km)') : '';
+        ctx.fillText('[' + String(it.category || '').toUpperCase() + ']  ' + (it.plz || '') + ' ' + (it.city || '') + distS, 48, y + 53);
+
+        ctx.fillStyle = '#334155';
+        ctx.font = '14.5px sans-serif';
+        var ad = (it.address ? it.address + ', ' : '') + (it.plz || '') + ' ' + (it.city || '');
+        ctx.fillText('Address: ' + ad.slice(0, 68), 48, y + 78);
+
+        ctx.fillStyle = '#059669';
+        ctx.font = 'bold 14.5px sans-serif';
+        var contactLine = (it.phone ? 'Tel: ' + it.phone : 'Tel: ---') + (it.email ? '   |   Email: ' + it.email : '');
+        ctx.fillText(contactLine.slice(0, 74), 48, y + 104);
+        y += 136;
+      }
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '12.5px sans-serif';
+      ctx.fillText('A2G Store | Ahmed Salah Mezaal  -  ' + currentVerTag(), 30, 1236);
+      pages.push(cv.toDataURL('image/jpeg', 0.88));
+    }
+    return pages;
+  }
+
+  function exportPdfBinary(subset) {
+    var list = subset || getFilteredItems();
+    var pages = renderPagesJpeg(list);
+    if (!pages.length) return;
+    var objs = [], pageIds = [], nid = 3;
+    for (var i = 0; i < pages.length; i++) {
+      var raw = atob(pages[i].split(',')[1]);
+      var imId = nid++, cId = nid++, pId = nid++;
+      pageIds.push(pId);
+      objs.push({ id: imId, body: '<< /Type /XObject /Subtype /Image /Width 900 /Height 1260 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + raw.length + ' >>\nstream\n' + raw + '\nendstream' });
+      var cmd = 'q 595 0 0 842 0 0 cm /Im' + i + ' Do Q';
+      objs.push({ id: cId, body: '<< /Length ' + cmd.length + ' >>\nstream\n' + cmd + '\nendstream' });
+      objs.push({ id: pId, body: '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im' + i + ' ' + imId + ' 0 R >> >> /Contents ' + cId + ' 0 R >>' });
+    }
+    objs.unshift({ id: 2, body: '<< /Type /Pages /Kids [' + pageIds.map(function (x) { return x + ' 0 R'; }).join(' ') + '] /Count ' + pageIds.length + ' >>' });
+    objs.unshift({ id: 1, body: '<< /Type /Catalog /Pages 2 0 R >>' });
+
+    var pdf = '%PDF-1.4\n', offs = [];
+    for (var j = 0; j < objs.length; j++) {
+      offs[objs[j].id] = pdf.length;
+      pdf += objs[j].id + ' 0 obj\n' + objs[j].body + '\nendobj\n';
+    }
+    var xref = pdf.length, total = objs.length + 1;
+    pdf += 'xref\n0 ' + total + '\n0000000000 65535 f \n';
+    for (var k = 1; k < total; k++) {
+      var o = String(offs[k] || 0);
+      while (o.length < 10) o = '0' + o;
+      pdf += o + ' 00000 n \n';
+    }
+    pdf += 'trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+    var buf = new Uint8Array(pdf.length);
+    for (var b = 0; b < pdf.length; b++) buf[b] = pdf.charCodeAt(b) & 0xff;
+    var fname = 'A2GContactExtractor_' + safeSlug(STATE.centerCity) + '_' + STATE.scopeMode + '_' + list.length + '_' + currentVerTag() + '.pdf';
+    triggerDownload(new Blob([buf], { type: 'application/pdf' }), fname);
+  }
+
+  /* Internal Viewer */
+  function openViewer(subset) {
+    var list = subset || getFilteredItems();
+    if (!list.length) { showToast(p2t().noData); return; }
+    vState.pages = renderPagesJpeg(list);
+    vState.flipIdx = 0;
+    $('p002Viewer').classList.add('open');
+    renderViewer();
+  }
+
+  function closeViewer() {
+    $('p002Viewer').classList.remove('open', 'auto-hide');
+  }
+
+  function setViewerMode(m) {
+    vState.mode = m;
+    vState.flipIdx = 0;
+    renderViewer();
+  }
+
+  function flipStep(delta) {
+    var n = vState.flipIdx + delta;
+    if (n >= 0 && n < vState.pages.length) {
+      vState.flipIdx = n;
+      renderViewer();
+    }
+  }
+
+  function renderViewer() {
+    var st = $('p002Stage');
+    st.className = 'p002-stage mode-' + vState.mode;
+    var isFlip = vState.mode === 'flipbook';
+    $('btnVPrev').style.display = isFlip ? 'inline-flex' : 'none';
+    $('btnVNext').style.display = isFlip ? 'inline-flex' : 'none';
+    $('p002PageInfo').textContent = isFlip
+      ? ((vState.flipIdx + 1) + ' / ' + vState.pages.length)
+      : ('(' + vState.pages.length + ')');
+
+    if (isFlip) {
+      st.innerHTML = '<div class="p002-page"><img src="' + (vState.pages[vState.flipIdx] || '') + '" alt="Page"></div>';
+    } else {
+      var h = '';
+      for (var i = 0; i < vState.pages.length; i++) {
+        h += '<div class="p002-page"><img src="' + vState.pages[i] + '" alt="Page ' + (i + 1) + '"></div>';
+      }
+      st.innerHTML = h;
+    }
+  }
+
+  /* Contact Hub Modal on Card Title Click */
+  function openContactModal(item) {
+    if (!item) return;
+    var d = p2t();
+    $('p002ContactTitle').textContent = item.name;
+    var fullAd = (item.address ? item.address + ', ' : '') + (item.plz || '') + ' ' + (item.city || '');
+    var html =
+      '<div style="background:var(--bg);padding:11px;border-radius:10px;border:1px solid var(--border);display:flex;flex-direction:column;gap:6px;">' +
+        '<div>&#128205; <strong>' + escHtml(fullAd.trim() || '---') + '</strong></div>' +
+        (item.phone ? '<div>&#128222; <span class="ltr-mono" style="color:var(--ok);font-weight:800;">' + escHtml(item.phone) + '</span></div>' : '') +
+        (item.email ? '<div>&#9993; <span class="ltr-mono" style="color:var(--accent);">' + escHtml(item.email) + '</span></div>' : '') +
+        (item.website ? '<div>&#127760; <span class="ltr-mono">' + escHtml(item.website) + '</span></div>' : '') +
+        (item.hours ? '<div>&#128338; ' + escHtml(item.hours) + '</div>' : '') +
+      '</div>' +
+      '<div class="quick-group">' +
+        (item.phone ? '<a class="btn btn-sm btn-ok" href="tel:' + encodeURIComponent(item.phone) + '">&#128222; ' + escHtml(d.callNow) + '</a>' : '') +
+        (item.email ? '<button class="btn btn-sm btn-accent" id="p002BtnCopyMail">&#9993; ' + escHtml(d.copyMail) + '</button>' : '') +
+        (item.website ? '<a class="btn btn-sm" target="_blank" rel="noopener noreferrer" href="' + escHtml(item.website) + '">&#127760; ' + escHtml(d.openWeb) + '</a>' : '') +
+        '<button class="btn btn-sm" id="p002BtnPreviewCard">&#128196; ' + escHtml(d.cardPdf) + '</button>' +
+      '</div>';
+    $('p002ContactBody').innerHTML = html;
+    if ($('p002BtnCopyMail')) {
+      $('p002BtnCopyMail').onclick = function () {
+        try { if (navigator.clipboard) navigator.clipboard.writeText(item.email); } catch (e) {}
+        showToast(t().savedOk);
+      };
+    }
+    if ($('p002BtnPreviewCard')) {
+      $('p002BtnPreviewCard').onclick = function () { closeModal('p002ContactModal'); openViewer([item]); };
+    }
+    openModal('p002ContactModal');
+  }
+
+  function refreshP002Labels() {
+    var d = p2t();
+    if ($('btnP002Viewer')) $('btnP002Viewer').textContent = '\ud83d\udcc4 ' + d.viewerBtn;
+    if ($('btnVScroll')) $('btnVScroll').textContent = d.vScroll;
+    if ($('btnVFlip')) $('btnVFlip').textContent = d.vFlip;
+    if ($('btnVLand')) $('btnVLand').textContent = d.vLand;
+    if ($('btnVGrid')) $('btnVGrid').textContent = d.vGrid;
+    if ($('btnVDlPdf')) $('btnVDlPdf').textContent = d.vPdf;
+    if ($('btnVPrint')) $('btnVPrint').textContent = d.vPrint;
+  }
+
+  /* Bind Overrides */
+  A2G_CE.exportData = function (fmt) {
+    var list = getFilteredItems();
+    if (!list.length) { showToast(p2t().noData); return; }
+    if (fmt === 'csv') exportCsv(list);
+    else if (fmt === 'txt') exportTxt(list);
+    else if (fmt === 'pdf') exportPdfBinary(list);
+  };
+  A2G_CE.openViewer = openViewer;
+  A2G_CE.closeViewer = closeViewer;
+  A2G_CE.setViewerMode = setViewerMode;
+  A2G_CE.flipStep = flipStep;
+
+  var prevSetLang = A2G_CE.setLang;
+  A2G_CE.setLang = function (code) {
+    prevSetLang(code);
+    refreshP002Labels();
+  };
+
+  window.__p002InitUI = function () {
+    var slot = $('exportButtonsSlot');
+    if (slot && !$('btnP002Viewer')) {
+      var b = document.createElement('button');
+      b.id = 'btnP002Viewer';
+      b.className = 'btn btn-sm btn-accent';
+      b.onclick = function () { openViewer(); };
+      slot.insertBefore(b, slot.firstChild);
+    }
+    var st = $('p002Stage');
+    if (st) {
+      st.addEventListener('click', function (e) {
+        if (e.target.id === 'p002Stage' || e.target.tagName === 'IMG') {
+          $('p002Viewer').classList.toggle('auto-hide');
+        }
+      });
+    }
+    var grid = $('resultsGrid');
+    if (grid) {
+      grid.addEventListener('click', function (e) {
+        var titleEl = e.target.closest ? e.target.closest('.biz-title') : null;
+        if (!titleEl) return;
+        var card = titleEl.closest('.biz-card');
+        if (!card) return;
+        var allCards = Array.prototype.slice.call(grid.querySelectorAll('.biz-card'));
+        var idx = allCards.indexOf(card);
+        var list = getFilteredItems();
+        if (idx >= 0 && list[idx]) openContactModal(list[idx]);
+      });
+    }
+    refreshP002Labels();
+  };
+})();
+
+/* P003_CLOUD_ADMIN */
+(function initP003Module() {
+  if (window.__P003_LOADED__) return;
+  window.__P003_LOADED__ = true;
+
+  var P003_I18N = {
+    ar: {
+      syncOnline: '\u0633\u062d\u0627\u0628\u0629 \u0645\u062a\u0635\u0644\u0629',
+      syncOffline: '\u0648\u0636\u0639 \u0645\u062d\u0644\u064a',
+      syncNow: '\u0645\u0632\u0627\u0645\u0646\u0629 \u0627\u0644\u0622\u0646',
+      subTitle: '\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0623\u062f\u0645\u0646 \u0627\u0644\u0641\u0631\u0639\u064a\u064a\u0646',
+      subNamePh: '\u0627\u0633\u0645 \u0627\u0644\u0623\u062f\u0645\u0646 \u0627\u0644\u0641\u0631\u0639\u064a',
+      subPinPh: '\u0627\u0644\u0631\u0645\u0632 \u0627\u0644\u0633\u0631\u064a (4+ \u0623\u0631\u0642\u0627\u0645)',
+      permSources: '\u0625\u0636\u0627\u0641\u0629 \u0645\u0635\u0627\u062f\u0631',
+      permSettings: '\u062a\u0639\u062f\u064a\u0644 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a',
+      permClear: '\u062a\u0635\u0641\u064a\u0631 \u0627\u0644\u0646\u062a\u0627\u0626\u062c',
+      addSubBtn: '\u0625\u0636\u0627\u0641\u0629 \u0623\u062f\u0645\u0646 \u0641\u0631\u0639\u064a',
+      reqTitle: '\u0637\u0644\u0628\u0627\u062a \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u0645\u0639\u0644\u0651\u0642\u0629',
+      noPending: '\u0644\u0627 \u062a\u0648\u062c\u062f \u0637\u0644\u0628\u0627\u062a \u0645\u0639\u0644\u0651\u0642\u0629.',
+      approveBtn: '\u0645\u0648\u0627\u0641\u0642\u0629 \u0648\u062a\u0637\u0628\u064a\u0642',
+      rejectBtn: '\u0631\u0641\u0636',
+      editApplyBtn: '\u062d\u0641\u0638 \u0627\u0644\u062a\u0639\u062f\u064a\u0644 \u0648\u062a\u0637\u0628\u064a\u0642',
+      queuedMsg: '\u062a\u0645 \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u062a\u0639\u062f\u064a\u0644 \u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u0645\u0627\u0644\u0643.',
+      noPerm: '\u0644\u064a\u0633 \u0644\u062f\u064a\u0643 \u0635\u0644\u0627\u062d\u064a\u0629 \u0644\u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645.'
+    },
+    de: {
+      syncOnline: 'Cloud aktiv',
+      syncOffline: 'Offline-Modus',
+      syncNow: 'Jetzt synchronisieren',
+      subTitle: 'Unter-Admins verwalten',
+      subNamePh: 'Name des Unter-Admins',
+      subPinPh: 'PIN-Code (4+ Ziffern)',
+      permSources: 'Quellen hinzuf\u00fcgen',
+      permSettings: 'Einstellungen \u00e4ndern',
+      permClear: 'Ergebnisse leeren',
+      addSubBtn: 'Unter-Admin anlegen',
+      reqTitle: 'Offene Freigabeanfragen',
+      noPending: 'Keine offenen Anfragen.',
+      approveBtn: 'Genehmigen & anwenden',
+      rejectBtn: 'Ablehnen',
+      editApplyBtn: 'Ge\u00e4ndert anwenden',
+      queuedMsg: '\u00c4nderung zur Eigent\u00fcmer-Freigabe eingereicht.',
+      noPerm: 'Keine Berechtigung f\u00fcr diesen Bereich.'
+    },
+    en: {
+      syncOnline: 'Cloud Connected',
+      syncOffline: 'Offline Mode',
+      syncNow: 'Sync Now',
+      subTitle: 'Manage Sub-Admins',
+      subNamePh: 'Sub-Admin name',
+      subPinPh: 'PIN code (4+ digits)',
+      permSources: 'Add Sources',
+      permSettings: 'Edit Settings',
+      permClear: 'Clear Results',
+      addSubBtn: 'Add Sub-Admin',
+      reqTitle: 'Pending Approval Requests',
+      noPending: 'No pending approval requests.',
+      approveBtn: 'Approve & Apply',
+      rejectBtn: 'Reject',
+      editApplyBtn: 'Save Edit & Apply',
+      queuedMsg: 'Change submitted for Super Admin approval.',
+      noPerm: 'You do not have permission for this section.'
+    }
+  };
+
+  function p3t() { return P003_I18N[STATE.lang] || P003_I18N.ar; }
+
+  /* Single Sync Ownership & Zero-Bloat Guards */
+  window.__A2G_SYNC_OWNER__ = true;
+  var syncState = {
+    localDirty: false,
+    pushInFlight: false,
+    lastPushAt: 0,
+    lastRemoteUpdatedAt: 0,
+    cooldownMs: 12000,
+    activeSubAdmin: null
+  };
+
+  function fbBase() {
+    return String(STATE.fbUrl || DEFAULT_FB).trim().replace(/\/+$/, '');
+  }
+
+  /* SHA-256 PIN Hasher (Never Stores Plaintext PINs) */
+  async function hashPin(pin) {
+    var clean = String(pin || '').replace(/\D+/g, '');
+    if (window.crypto && window.crypto.subtle) {
+      var data = new TextEncoder().encode('A2G_SALT_' + clean);
+      var buf = await crypto.subtle.digest('SHA-256', data);
+      var arr = Array.from(new Uint8Array(buf));
+      return arr.map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    }
+    var h = 2166136261;
+    for (var i = 0; i < clean.length; i++) {
+      h ^= clean.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return 'f_' + (h >>> 0).toString(16);
+  }
+
+  function updateSyncBadge(isOnline) {
+    var el = $('p003SyncStatus');
+    if (!el) return;
+    el.className = 'p003-sync-pill ' + (isOnline ? 'online' : 'offline');
+    el.textContent = isOnline ? ('\u25cf ' + p3t().syncOnline) : ('\u25cb ' + p3t().syncOffline);
+  }
+
+  function updatePendingBadge() {
+    var b = $('pendingBadge');
+    if (!b) return;
+    var count = (STATE.pendingApprovals || []).length;
+    b.textContent = String(count);
+    b.classList.toggle('show', count > 0);
+  }
+
+  /* Zero-Bloat Differential Push (Isolated /app_sync/ — NEVER touches /clients/ or /users/) */
+  async function pushDifferentialSync(force) {
+    if (syncState.pushInFlight) return;
+    var now = Date.now();
+    if (!force && (now - syncState.lastPushAt) < syncState.cooldownMs) return;
+
+    var fb = fbBase();
+    if (!fb) { updateSyncBadge(false); return; }
+
+    syncState.pushInFlight = true;
+    try {
+      var patchPayload = {
+        meta: { updatedAt: now, appId: APP_ID },
+        subAdmins: STATE.subAdmins || [],
+        pendingApprovals: STATE.pendingApprovals || [],
+        prefs: {
+          centerCity: STATE.centerCity,
+          centerPlz: STATE.centerPlz,
+          scopeMode: STATE.scopeMode
+        }
+      };
+      var r = await fetch(fb + '/app_sync.json', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patchPayload)
+      });
+      if (r.ok) {
+        syncState.localDirty = false;
+        syncState.lastPushAt = now;
+        syncState.lastRemoteUpdatedAt = now;
+        updateSyncBadge(true);
+      } else {
+        updateSyncBadge(false);
+      }
+    } catch (e) {
+      updateSyncBadge(false);
+    }
+    syncState.pushInFlight = false;
+  }
+
+  /* Zero-Bloat Pull: Checks Lightweight /app_sync/meta.json First */
+  async function pullDifferentialSync(force) {
+    if (syncState.localDirty || syncState.pushInFlight) return;
+    if (!force && document.querySelector('.modal-backdrop.open')) return;
+
+    var fb = fbBase();
+    if (!fb) { updateSyncBadge(false); return; }
+
+    try {
+      var rm = await fetch(fb + '/app_sync/meta.json', { cache: 'no-store' });
+      if (!rm.ok) { updateSyncBadge(false); return; }
+      var meta = await rm.json();
+      updateSyncBadge(true);
+      var remoteTs = meta && meta.updatedAt ? Number(meta.updatedAt) : 0;
+      if (!force && remoteTs && remoteTs <= syncState.lastRemoteUpdatedAt) return;
+
+      var rd = await fetch(fb + '/app_sync.json', { cache: 'no-store' });
+      if (!rd.ok) return;
+      var data = await rd.json();
+      if (data && typeof data === 'object') {
+        if (Array.isArray(data.subAdmins)) STATE.subAdmins = data.subAdmins;
+        if (Array.isArray(data.pendingApprovals)) STATE.pendingApprovals = data.pendingApprovals;
+        syncState.lastRemoteUpdatedAt = remoteTs || Date.now();
+        lsSet('a2g_ce_admin_meta_v1', JSON.stringify({
+          subAdmins: STATE.subAdmins,
+          pendingApprovals: STATE.pendingApprovals
+        }));
+        updatePendingBadge();
+        renderApprovalsPanel();
+      }
+    } catch (e) {
+      updateSyncBadge(false);
+    }
+  }
+
+  function saveAdminMetaLocal() {
+    lsSet('a2g_ce_admin_meta_v1', JSON.stringify({
+      subAdmins: STATE.subAdmins || [],
+      pendingApprovals: STATE.pendingApprovals || []
+    }));
+    syncState.localDirty = true;
+    updatePendingBadge();
+  }
+
+  /* Sub-Admin PIN Verification Hook */
+  window.A2G_CE_SUBADMIN_CHECK = function (cleanPin) {
+    var list = STATE.subAdmins || [];
+    if (!list.length) return false;
+    hashPin(cleanPin).then(function (h) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].pinHash === h) {
+          STATE.isSuperAdmin = false;
+          STATE.isAdminUnlocked = true;
+          STATE.activeRole = 'subadmin';
+          syncState.activeSubAdmin = list[i];
+          document.body.classList.remove('a2g-super-admin');
+          document.body.classList.add('a2g-admin-unlocked');
+          closeModal('pinModal');
+          openModal('settingsModal');
+          showToast(list[i].name);
+          return;
+        }
+      }
+      showToast(t().pinErr);
+    });
+    return false;
+  };
+
+  /* Maker-Checker Guard for Sub-Admin Changes */
+  window.A2G_CE_GUARD_SETTING = async function (section, oldVal, newVal) {
+    if (STATE.isSuperAdmin) return true;
+    var sub = syncState.activeSubAdmin;
+    if (!sub) return false;
+    var permMap = {
+      customSources: 'canEditSources',
+      fbUrl: 'canEditSettings',
+      clearData: 'canClearData'
+    };
+    var needed = permMap[section];
+    if (needed && (!sub.perms || !sub.perms[needed])) {
+      showToast(p3t().noPerm);
+      return false;
+    }
+    STATE.pendingApprovals.push({
+      id: 'req_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+      adminName: sub.name,
+      timestamp: Date.now(),
+      section: section,
+      oldValue: String(oldVal || ''),
+      newValue: String(newVal || '')
+    });
+    saveAdminMetaLocal();
+    await pushDifferentialSync(true);
+    showToast(p3t().queuedMsg);
+    return false;
+  };
+
+  function applyApprovedChange(section, value) {
+    if (section === 'fbUrl') {
+      STATE.fbUrl = value;
+      if ($('inpFbUrl')) $('inpFbUrl').value = value;
+      savePrefs();
+    } else if (section === 'clearData') {
+      A2G_CE.clearData();
+    }
+  }
+
+  /* Render Owner Sub-Admins & Pending Approvals UI inside #approvalsContainer */
+  function renderApprovalsPanel() {
+    var box = $('approvalsContainer');
+    if (!box) return;
+    box.dataset.managed = '1';
+    var d = p3t();
+
+    var subHtml = '';
+    for (var i = 0; i < STATE.subAdmins.length; i++) {
+      var s = STATE.subAdmins[i];
+      var pLabels = [];
+      if (s.perms && s.perms.canEditSources) pLabels.push(d.permSources);
+      if (s.perms && s.perms.canEditSettings) pLabels.push(d.permSettings);
+      if (s.perms && s.perms.canClearData) pLabels.push(d.permClear);
+      subHtml += '<div class="p003-card" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;">' +
+        '<div><strong>' + escHtml(s.name) + '</strong><div style="font-size:11px;color:var(--muted);">' + escHtml(pLabels.join(' | ') || '---') + '</div></div>' +
+        '<button class="btn btn-sm btn-danger" onclick="A2G_CE._delSubAdmin(' + i + ')">&#10005;</button>' +
+      '</div>';
+    }
+
+    var reqHtml = '';
+    if (!STATE.pendingApprovals.length) {
+      reqHtml = '<div style="font-size:12px;color:var(--muted);">' + escHtml(d.noPending) + '</div>';
+    } else {
+      for (var j = 0; j < STATE.pendingApprovals.length; j++) {
+        var r = STATE.pendingApprovals[j];
+        var dt = new Date(r.timestamp || Date.now()).toLocaleString();
+        reqHtml += '<div class="p003-card">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+            '<strong style="color:var(--accent);">' + escHtml(r.adminName) + ' &mdash; ' + escHtml(r.section) + '</strong>' +
+            '<span class="ltr-mono" style="font-size:11px;color:var(--muted);">' + escHtml(dt) + '</span>' +
+          '</div>' +
+          '<div style="font-size:11.5px;color:var(--muted);">Old: <span class="ltr-mono">' + escHtml(r.oldValue) + '</span></div>' +
+          '<input type="text" class="ctrl ltr-mono" id="p003EditVal_' + j + '" value="' + escHtml(r.newValue) + '">' +
+          '<div class="quick-group">' +
+            '<button class="btn btn-sm btn-ok" onclick="A2G_CE._decideReq(' + j + ',\'approve\')">' + escHtml(d.approveBtn) + '</button>' +
+            '<button class="btn btn-sm btn-accent" onclick="A2G_CE._decideReq(' + j + ',\'edit\')">' + escHtml(d.editApplyBtn) + '</button>' +
+            '<button class="btn btn-sm btn-danger" onclick="A2G_CE._decideReq(' + j + ',\'reject\')">' + escHtml(d.rejectBtn) + '</button>' +
+          '</div>' +
+        '</div>';
+      }
+    }
+
+    box.innerHTML =
+      '<div class="p003-card" style="margin-bottom:10px;">' +
+        '<strong style="color:var(--accent);">' + escHtml(d.subTitle) + '</strong>' +
+        '<div class="filter-row">' +
+          '<input type="text" id="inpSubName" class="ctrl" placeholder="' + escHtml(d.subNamePh) + '">' +
+          '<input type="tel" id="inpSubPin" class="ctrl ltr-mono" placeholder="' + escHtml(d.subPinPh) + '">' +
+        '</div>' +
+        '<div class="p003-perm-row">' +
+          '<label><input type="checkbox" id="chkPermSrc" checked> ' + escHtml(d.permSources) + '</label>' +
+          '<label><input type="checkbox" id="chkPermSet"> ' + escHtml(d.permSettings) + '</label>' +
+          '<label><input type="checkbox" id="chkPermClr"> ' + escHtml(d.permClear) + '</label>' +
+        '</div>' +
+        '<div class="quick-group">' +
+          '<button class="btn btn-sm btn-accent" id="btnAddSubAdmin">' + escHtml(d.addSubBtn) + '</button>' +
+          '<button class="btn btn-sm" id="btnForceSyncNow">' + escHtml(d.syncNow) + '</button>' +
+        '</div>' +
+        subHtml +
+      '</div>' +
+      '<div class="p003-card">' +
+        '<strong style="color:var(--warn);">' + escHtml(d.reqTitle) + ' (' + STATE.pendingApprovals.length + ')</strong>' +
+        reqHtml +
+      '</div>';
+
+    if ($('btnAddSubAdmin')) {
+      $('btnAddSubAdmin').onclick = async function () {
+        var nm = ($('inpSubName').value || '').trim();
+        var pn = ($('inpSubPin').value || '').replace(/\D+/g, '');
+        if (!nm || pn.length < 4) return;
+        var h = await hashPin(pn);
+        STATE.subAdmins.push({
+          name: nm,
+          pinHash: h,
+          perms: {
+            canEditSources: !!$('chkPermSrc').checked,
+            canEditSettings: !!$('chkPermSet').checked,
+            canClearData: !!$('chkPermClr').checked
+          }
+        });
+        saveAdminMetaLocal();
+        await pushDifferentialSync(true);
+        renderApprovalsPanel();
+        showToast(t().savedOk);
+      };
+    }
+    if ($('btnForceSyncNow')) {
+      $('btnForceSyncNow').onclick = function () { pullDifferentialSync(true); };
+    }
+  }
+
+  A2G_CE._delSubAdmin = async function (idx) {
+    if (!STATE.isSuperAdmin) return;
+    STATE.subAdmins.splice(idx, 1);
+    saveAdminMetaLocal();
+    await pushDifferentialSync(true);
+    renderApprovalsPanel();
+  };
+
+  A2G_CE._decideReq = async function (idx, action) {
+    if (!STATE.isSuperAdmin) return;
+    var req = STATE.pendingApprovals[idx];
+    if (!req) return;
+    if (action === 'approve') {
+      applyApprovedChange(req.section, req.newValue);
+    } else if (action === 'edit') {
+      var ed = $('p003EditVal_' + idx);
+      applyApprovedChange(req.section, ed ? ed.value : req.newValue);
+    }
+    STATE.pendingApprovals.splice(idx, 1);
+    saveAdminMetaLocal();
+    await pushDifferentialSync(true);
+    renderApprovalsPanel();
+    showToast(t().savedOk);
+  };
+
+  /* Wrap saveGeneralSettings with Maker-Checker Guard */
+  var origSaveGen = A2G_CE.saveGeneralSettings;
+  A2G_CE.saveGeneralSettings = async function () {
+    var newFb = ($('inpFbUrl').value || DEFAULT_FB).trim();
+    if (!STATE.isSuperAdmin && typeof window.A2G_CE_GUARD_SETTING === 'function') {
+      await window.A2G_CE_GUARD_SETTING('fbUrl', STATE.fbUrl, newFb);
+      return;
+    }
+    origSaveGen();
+    syncState.localDirty = true;
+    await pushDifferentialSync(true);
+  };
+
+  var origLang3 = A2G_CE.setLang;
+  A2G_CE.setLang = function (code) {
+    origLang3(code);
+    renderApprovalsPanel();
+    updateSyncBadge(navigator.onLine);
+  };
+
+  /* Crash-Proof Emergency Auto-Save + Embedded Cloud Sync */
+  function emergencyPersist() {
+    savePrefs();
+    saveItemsLocal();
+    if (syncState.localDirty || window.self !== window.top) {
+      try {
+        var fb = fbBase();
+        if (fb && navigator.sendBeacon) {
+          var blob = new Blob([JSON.stringify({ updatedAt: Date.now(), city: STATE.centerCity, plz: STATE.centerPlz })], { type: 'application/json' });
+          navigator.sendBeacon(fb + '/app_sync/last_session.json', blob);
+        }
+      } catch (e) {}
+    }
+  }
+
+  window.__p003InitUI = function () {
+    try {
+      var saved = lsGet('a2g_ce_admin_meta_v1', '');
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (Array.isArray(parsed.subAdmins)) STATE.subAdmins = parsed.subAdmins;
+        if (Array.isArray(parsed.pendingApprovals)) STATE.pendingApprovals = parsed.pendingApprovals;
+      }
+    } catch (e) {}
+
+    var topCtrl = document.querySelector('.top-controls');
+    if (topCtrl && !$('p003SyncStatus')) {
+      var sp = document.createElement('span');
+      sp.id = 'p003SyncStatus';
+      sp.className = 'p003-sync-pill';
+      topCtrl.insertBefore(sp, topCtrl.firstChild);
+    }
+
+    window.addEventListener('beforeunload', emergencyPersist);
+    window.addEventListener('pagehide', emergencyPersist);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') emergencyPersist();
+    });
+
+    updatePendingBadge();
+    renderApprovalsPanel();
+    pullDifferentialSync(true);
+    setInterval(function () { pullDifferentialSync(false); }, 45000);
+  };
+})();
+
+/* P004_PROGRESSIVE_PLZ_ENGINE */
+(function initP004Module() {
+  if (window.__P004_LOADED__) return;
+  window.__P004_LOADED__ = true;
+
+  var P004_I18N = {
+    ar: {
+      zoneLbl: '\u0627\u0644\u0646\u0637\u0627\u0642 \u0627\u0644\u062d\u0627\u0644\u064a',
+      plzPrefix: '\u0631\u0645\u0632 \u0628\u0631\u064a\u062f\u064a',
+      tileLbl: '\u0645\u0646\u0637\u0642\u0629',
+      resumeBtn: '\u0627\u0633\u062a\u0643\u0645\u0627\u0644 \u0627\u0644\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u062a\u0627\u0644\u064a\u0629',
+      resetCursorBtn: '\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0645\u0633\u062d \u0645\u0646 \u0627\u0644\u0628\u062f\u0627\u064a\u0629',
+      discoveringPlz: '\u062c\u0627\u0631\u064a \u0627\u0643\u062a\u0634\u0627\u0641 \u0627\u0644\u0631\u0645\u0648\u0632 \u0627\u0644\u0628\u0631\u064a\u062f\u064a\u0629 \u062a\u0644\u0642\u0627\u0626\u064a\u0627\u064b',
+      sweeping: '\u0645\u0633\u062d \u062a\u062f\u0631\u064a\u062c\u064a',
+      pausedAt: '\u062a\u0645 \u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0648\u062d\u0641\u0638 \u0627\u0644\u0645\u0648\u0636\u0639 \u0639\u0646\u062f \u0627\u0644\u0645\u0646\u0637\u0642\u0629 ',
+      batchDone: '\u062a\u0645 \u0645\u0633\u062d \u062f\u0641\u0639\u0629 \u0645\u0646\u0627\u0637\u0642 \u2014 \u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u062d\u0642\u064a\u0642\u064a: ',
+      allComplete: '\u0627\u0643\u062a\u0645\u0644 \u0645\u0633\u062d \u062c\u0645\u064a\u0639 \u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0646\u0637\u0627\u0642 \u0627\u0644\u0645\u062d\u062f\u062f \u2014 \u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a: ',
+      cursorResetOk: '\u062a\u0645 \u062a\u0635\u0641\u064a\u0631 \u0645\u0624\u0634\u0631 \u0627\u0644\u0645\u0633\u062d \u0627\u0644\u062a\u062f\u0631\u064a\u062c\u064a.',
+      readyHint: '\u062c\u0627\u0647\u0632 \u0644\u0644\u0645\u0633\u062d \u0627\u0644\u062a\u0633\u0644\u0633\u0644\u064a \u0644\u0644\u0631\u0645\u0648\u0632 \u0627\u0644\u0628\u0631\u064a\u062f\u064a\u0629 \u0648\u0627\u0644\u0645\u0646\u0627\u0637\u0642',
+      dedupMerged: '\u062a\u0645 \u062f\u0645\u062c \u0627\u0644\u0628\u0637\u0627\u0642\u0627\u062a \u0627\u0644\u0645\u0643\u0631\u0631\u0629 \u062a\u0644\u0642\u0627\u0626\u064a\u0627\u064b.'
+    },
+    de: {
+      zoneLbl: 'Aktuelle Zone',
+      plzPrefix: 'PLZ-Bereich',
+      tileLbl: 'Sektor',
+      resumeBtn: 'N\u00e4chste Zonen fortsetzen',
+      resetCursorBtn: 'Scan neu starten',
+      discoveringPlz: 'Ermittle PLZ-Gebiete dynamisch',
+      sweeping: 'Fortschreitender Scan',
+      pausedAt: 'Pausiert & gespeichert bei Sektor ',
+      batchDone: 'Zonen-Stapel fertig \u2014 Reale Eintr\u00e4ge: ',
+      allComplete: 'Alle Sektoren im Bereich gescannt \u2014 Gesamt: ',
+      cursorResetOk: 'Scan-Fortschritt zur\u00fcckgesetzt.',
+      readyHint: 'Bereit f\u00fcr schrittweisen PLZ- & Gebiets-Scan',
+      dedupMerged: 'Doppelte Eintr\u00e4ge automatisch zusammengef\u00fchrt.'
+    },
+    en: {
+      zoneLbl: 'Current Zone',
+      plzPrefix: 'PLZ Zone',
+      tileLbl: 'Sector',
+      resumeBtn: 'Continue Next Zones',
+      resetCursorBtn: 'Reset Scan Progress',
+      discoveringPlz: 'Discovering postal zones dynamically',
+      sweeping: 'Progressive sweep',
+      pausedAt: 'Paused & saved at sector ',
+      batchDone: 'Zone batch complete \u2014 real records: ',
+      allComplete: 'All sectors in scope scanned \u2014 total: ',
+      cursorResetOk: 'Progressive scan cursor reset.',
+      readyHint: 'Ready for sequential PLZ & region sweep',
+      dedupMerged: 'Duplicate records merged automatically.'
+    }
+  };
+
+  function p4t() { return P004_I18N[STATE.lang] || P004_I18N.ar; }
+
+  /* Persistent Resumable Crawler State (Zero Hardcoded City/PLZ Lists!) */
+  var CURSOR_KEY = 'a2g_ce_p004_cursor_v1';
+  var crawler = {
+    runId: 0,
+    stop: false,
+    signature: '',
+    nextIndex: 0,
+    totalSectors: 0,
+    currentLabel: ''
+  };
+
+  function loadCursor() {
+    try {
+      var raw = lsGet(CURSOR_KEY, '');
+      if (raw) {
+        var o = JSON.parse(raw);
+        crawler.signature = o.signature || '';
+        crawler.nextIndex = Number(o.nextIndex) || 0;
+        crawler.totalSectors = Number(o.totalSectors) || 0;
+        crawler.currentLabel = o.currentLabel || '';
+      }
+    } catch (e) {}
+  }
+
+  function saveCursor() {
+    lsSet(CURSOR_KEY, JSON.stringify({
+      signature: crawler.signature,
+      nextIndex: crawler.nextIndex,
+      totalSectors: crawler.totalSectors,
+      currentLabel: crawler.currentLabel
+    }));
+    updateCrawlStatusBar();
+  }
+
+  function makeSearchSignature() {
+    var cat = $('selCategory') ? $('selCategory').value : STATE.category;
+    var kw = ($('inpKeyword') ? $('inpKeyword').value : '').trim().toLowerCase();
+    return [STATE.scopeMode, STATE.centerPlz, STATE.centerCity.toLowerCase(), cat, kw].join('|');
+  }
+
+  /* ===== 1. FIX DUPLICATE CARDS (Regensburg vs Arabic Localized City Name) ===== */
+  function canonicalName(name) {
+    return String(name || '').toLowerCase()
+      .replace(/(zahnarztpraxis|zahn\u00e4rzte|zahnarzt|arztpraxis|praxis|dr\.?\s*med\.?\s*dent\.?|dr\.?\s*med\.?|dr\.?|prof\.?|mvz|gmbh|ug|ag)/gi, ' ')
+      .replace(/[^a-z0-9\u00e4\u00f6\u00fc\u00df\u0600-\u06ff]+/g, '')
+      .trim();
+  }
+
+  function canonicalStreet(addr) {
+    return String(addr || '').toLowerCase()
+      .replace(/stra\u00dfe/g, 'str')
+      .replace(/[^a-z0-9]+/g, '')
+      .slice(0, 14);
+  }
+
+  function buildUnifiedKey(it) {
+    var n = canonicalName(it.name);
+    if (n.length < 3) n = String(it.name || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g, '');
+    var plz = String(it.plz || '').replace(/\D+/g, '').slice(0, 5);
+    var st = canonicalStreet(it.address);
+    if (plz && st) return n.slice(0, 22) + '_' + plz + '_' + st.slice(0, 10);
+    if (plz) return n.slice(0, 22) + '_' + plz;
+    if (st) return n.slice(0, 22) + '_' + st;
+    var rLat = it.lat ? Math.round(Number(it.lat) * 200) : 0;
+    var rLon = it.lon ? Math.round(Number(it.lon) * 200) : 0;
+    return n.slice(0, 22) + '_' + rLat + '_' + rLon;
+  }
+
+  function preferLatinCity(c1, c2) {
+    var isLatin1 = /^[A-Za-z\u00c0-\u024f\s\-\.\(\)\/]+$/.test(String(c1 || '').trim());
+    var isLatin2 = /^[A-Za-z\u00c0-\u024f\s\-\.\(\)\/]+$/.test(String(c2 || '').trim());
+    if (isLatin1 && !isLatin2) return c1;
+    if (isLatin2 && !isLatin1) return c2;
+    return c1 || c2 || '';
+  }
+
+  function dedupAndEnrichAllExisting() {
+    if (!Array.isArray(STATE.items) || !STATE.items.length) return 0;
+    var map = {};
+    var fresh = [];
+    var mergedCount = 0;
+
+    for (var i = 0; i < STATE.items.length; i++) {
+      var it = STATE.items[i];
+      if (!it || !it.name) continue;
+      var k = buildUnifiedKey(it);
+      it._key = k;
+      if (map[k]) {
+        var ex = map[k];
+        if (!ex.phone && it.phone) ex.phone = it.phone;
+        if (!ex.email && it.email) ex.email = it.email;
+        if (!ex.website && it.website) ex.website = it.website;
+        if (!ex.hours && it.hours) ex.hours = it.hours;
+        if (!ex.plz && it.plz) ex.plz = it.plz;
+        if ((!ex.address || ex.address.length < 4) && it.address && it.address.length >= 4) ex.address = it.address;
+        ex.city = preferLatinCity(ex.city, it.city);
+        if (it.matchedQueries && (!ex.matchedQueries || ex.matchedQueries.indexOf(it.matchedQueries) === -1)) {
+          ex.matchedQueries = ((ex.matchedQueries || '') + ' ' + it.matchedQueries).trim();
+        }
+        mergedCount++;
+      } else {
+        map[k] = it;
+        fresh.push(it);
+      }
+    }
+
+    if (mergedCount > 0) {
+      STATE.items = fresh;
+      STATE.byKey = map;
+      saveItemsLocal();
+    }
+    return mergedCount;
+  }
+
+  /* ===== 2. DYNAMIC GEOGRAPHIC SPIRAL & CONTINENTAL TILE GENERATOR (NO HARDCODED LISTS!) ===== */
+  /* Generates real geographic scan sectors dynamically based on center coordinates & scope */
+  function generateDynamicSectors(scopeMode, centerLat, centerLon, radiusKm, startPlz) {
+    var sectors = [];
+
+    if (scopeMode === 'DE') {
+      /* Dynamic Germany Bounding Grid: Lat 47.30..55.00, Lon 5.90..15.05 in ~0.48° x 0.72° tiles (~52km cells)
+         Plus live OpenPLZ prefix pairing (01..99) ordered radially outward from user's center! */
+      var latStep = 0.48, lonStep = 0.72;
+      for (var la = 47.35; la <= 54.95; la += latStep) {
+        for (var lo = 5.95; lo <= 14.95; lo += lonStep) {
+          var dist = calcDist(centerLat, centerLon, la, lo);
+          sectors.push({
+            kind: 'de_tile',
+            lat: Number(la.toFixed(4)),
+            lon: Number(lo.toFixed(4)),
+            s: (la - latStep / 2).toFixed(4),
+            n: (la + latStep / 2).toFixed(4),
+            w: (lo - lonStep / 2).toFixed(4),
+            e: (lo + lonStep / 2).toFixed(4),
+            dist: dist,
+            plzPrefix: ''
+          });
+        }
+      }
+      /* Order outward from user's location so local area finishes first, then Bavaria, then all of Germany */
+      sectors.sort(function (a, b) { return a.dist - b.dist; });
+
+      /* Assign sequential 2-digit German PLZ prefixes (starting from user's PLZ prefix, e.g. 93, 94, 92, ..., 01..99) */
+      var userPre = parseInt(String(startPlz || '93').slice(0, 2), 10);
+      if (isNaN(userPre) || userPre < 1 || userPre > 99) userPre = 93;
+      var plzOrder = [];
+      for (var d = 0; d < 100; d++) {
+        var up = userPre + d;
+        var dn = userPre - d;
+        if (up >= 1 && up <= 99 && plzOrder.indexOf(up) === -1) plzOrder.push(up);
+        if (d > 0 && dn >= 1 && dn <= 99 && plzOrder.indexOf(dn) === -1) plzOrder.push(dn);
+      }
+      for (var i = 0; i < sectors.length; i++) {
+        var pCode = plzOrder[i % plzOrder.length];
+        sectors[i].plzPrefix = (pCode < 10 ? '0' : '') + pCode;
+        sectors[i].label = 'DE ' + sectors[i].plzPrefix + 'xxx (' + sectors[i].lat.toFixed(2) + ', ' + sectors[i].lon.toFixed(2) + ')';
+      }
+      return sectors;
+    }
+
+    if (scopeMode === 'EU') {
+      /* Dynamic Continental Europe Tile Grid: Lat 36.5..60.5, Lon -9.0..25.0 in ~1.2° x 1.8° tiles
+         Sorted outward from user's current center (DE -> AT/CH/CZ/NL/BE/FR/IT/PL/ES/...) */
+      var eLatStep = 1.2, eLonStep = 1.8;
+      for (var ela = 37.0; ela <= 60.0; ela += eLatStep) {
+        for (var elo = -8.5; elo <= 24.5; elo += eLonStep) {
+          var ed = calcDist(centerLat, centerLon, ela, elo);
+          sectors.push({
+            kind: 'eu_tile',
+            lat: Number(ela.toFixed(3)),
+            lon: Number(elo.toFixed(3)),
+            s: (ela - eLatStep / 2).toFixed(4),
+            n: (ela + eLatStep / 2).toFixed(4),
+            w: (elo - eLonStep / 2).toFixed(4),
+            e: (elo + eLonStep / 2).toFixed(4),
+            dist: ed,
+            plzPrefix: '',
+            label: 'EU (' + ela.toFixed(1) + ', ' + elo.toFixed(1) + ')'
+          });
+        }
+      }
+      sectors.sort(function (a, b) { return a.dist - b.dist; });
+      return sectors;
+    }
+
+    /* Radius Mode (10 km .. 500 km): Dynamic Concentric Spiral Grid around user's exact coordinates */
+    var rKm = Math.max(10, Number(radiusKm) || 50);
+    var cellKm = rKm <= 25 ? rKm : (rKm <= 100 ? 24 : (rKm <= 250 ? 38 : 55));
+    var dLatStep = cellKm / 111.0;
+    var dLonStep = cellKm / (111.0 * Math.max(0.25, Math.cos(centerLat * Math.PI / 180)));
+    var rings = Math.ceil(rKm / cellKm);
+
+    for (var ry = -rings; ry <= rings; ry++) {
+      for (var rx = -rings; rx <= rings; rx++) {
+        var tLat = centerLat + ry * dLatStep;
+        var tLon = centerLon + rx * dLonStep;
+        var dk = calcDist(centerLat, centerLon, tLat, tLon);
+        if (dk > rKm + cellKm * 0.45) continue;
+        sectors.push({
+          kind: 'radius_tile',
+          lat: Number(tLat.toFixed(4)),
+          lon: Number(tLon.toFixed(4)),
+          s: (tLat - dLatStep * 0.55).toFixed(4),
+          n: (tLat + dLatStep * 0.55).toFixed(4),
+          w: (tLon - dLonStep * 0.55).toFixed(4),
+          e: (tLon + dLonStep * 0.55).toFixed(4),
+          dist: dk,
+          plzPrefix: '',
+          label: Math.round(dk) + ' km (' + tLat.toFixed(2) + ', ' + tLon.toFixed(2) + ')'
+        });
+      }
+    }
+    sectors.sort(function (a, b) { return a.dist - b.dist; });
+    return sectors;
+  }
+
+  function calcDist(lat1, lon1, lat2, lon2) {
+    var R = 6371;
+    var dLat = (lat2 - lat1) * Math.PI / 180;
+    var dLon = (lon2 - lon1) * Math.PI / 180;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
+  }
+
+  async function fetchJsonTimed(url, ms, extraHeaders) {
+    var ctrl = new AbortController();
+    var tm = setTimeout(function () { ctrl.abort(); }, ms || 5500);
+    try {
+      var headers = Object.assign({ 'Accept': 'application/json' }, extraHeaders || {});
+      var r = await fetch(url, { signal: ctrl.signal, headers: headers });
+      clearTimeout(tm);
+      if (!r.ok) return null;
+      return await r.json();
+    } catch (e) {
+      clearTimeout(tm);
+      return null;
+    }
+  }
+
+  /* Dynamic Live PLZ Discovery via OpenPLZ API (Zero Hardcoded PLZ Table in Code!) */
+  async function discoverLivePlzLocalities(plzPrefix) {
+    if (!plzPrefix) return [];
+    var url = 'https://openplzapi.org/de/Localities?postalCode=%5E' + encodeURIComponent(plzPrefix) + '&page=1&pageSize=25';
+    var data = await fetchJsonTimed(url, 4000);
+    if (!Array.isArray(data)) return [];
+    var seen = {}, out = [];
+    for (var i = 0; i < data.length; i++) {
+      var loc = data[i];
+      if (!loc || !loc.postalCode || !loc.name) continue;
+      var k = loc.postalCode + '_' + loc.name;
+      if (!seen[k]) {
+        seen[k] = true;
+        out.push({ plz: loc.postalCode, city: loc.name });
+      }
+    }
+    return out;
+  }
+
+  /* High-Yield Overpass Tile Harvester (Rotates Mirrors + Fetches up to 1,500 Real POIs per Tile!) */
+  var mirrorIdx = 0;
+  var OVERPASS_MIRRORS = [
+    'https://overpass-api.de/api/interpreter',
+    'https://overpass.kumi.systems/api/interpreter',
+    'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
+  ];
+
+  function buildTileOverpassQL(cat, rawKw, sec) {
+    var b = '(' + sec.s + ',' + sec.w + ',' + sec.n + ',' + sec.e + ')';
+    var kw = String(rawKw || '').trim().replace(/["\\]/g, '');
+    var body = '';
+
+    if (kw.length >= 2) {
+      var words = kw.toLowerCase().split(/[\s\-_,\/]+/).filter(function (w) { return w.length >= 2; });
+      if (/versicherung|zahnzusatz|krankenkasse|\u062a\u0623\u0645\u064a\u0646|insurance/i.test(kw)) {
+        body += 'nwr["office"~"insurance|health_insurance"]' + b + ';nwr["name"~"Versicherung|Krankenkasse|Allianz|Barmenia|ARAG|ERGO|AOK|DAK|Debeka|HUK",i]' + b + ';';
+      } else if (/fitness|gym|sport|\u0644\u064a\u0627\u0642\u0629/i.test(kw)) {
+        body += 'nwr["leisure"="fitness_centre"]' + b + ';nwr["sport"~"fitness|gym",i]' + b + ';';
+      } else {
+        body += 'nwr["name"~"' + words.join('|') + '",i]' + b + ';';
+      }
+    }
+
+    if (cat === 'dentist') body += 'nwr["amenity"="dentist"]' + b + ';nwr["healthcare"="dentist"]' + b + ';';
+    else if (cat === 'insurance') body += 'nwr["office"~"insurance|health_insurance"]' + b + ';';
+    else if (cat === 'doctors') body += 'nwr["amenity"~"doctors|clinic|hospital"]' + b + ';nwr["healthcare"~"doctor|clinic"]' + b + ';';
+    else if (cat === 'pharmacy') body += 'nwr["amenity"="pharmacy"]' + b + ';nwr["healthcare"="pharmacy"]' + b + ';';
+    else if (cat === 'fitness') body += 'nwr["leisure"="fitness_centre"]' + b + ';nwr["sport"~"fitness|gym",i]' + b + ';';
+    else if (cat === 'restaurant') body += 'nwr["amenity"~"restaurant|cafe|fast_food|biergarten"]' + b + ';';
+    else if (cat === 'company') body += 'nwr["office"]' + b + ';nwr["craft"]' + b + ';';
+    else if (cat === 'supermarket') body += 'nwr["shop"~"supermarket|convenience|mall|chemist"]' + b + ';';
+    else if (cat === 'hotel') body += 'nwr["tourism"~"hotel|guest_house|hostel|apartment"]' + b + ';';
+    else if (cat === 'lawyer') body += 'nwr["office"~"lawyer|notary|tax_advisor"]' + b + ';';
+    else if (cat === 'car_repair') body += 'nwr["shop"~"car_repair|car|tyres"]' + b + ';';
+    else if (!body) body += 'nwr["amenity"~"dentist|pharmacy|doctors|restaurant"]' + b + ';nwr["office"~"insurance|lawyer|company"]' + b + ';nwr["leisure"="fitness_centre"]' + b + ';';
+
+    return '[out:json][timeout:20];(' + body + ');out center 1500;';
+  }
+
+  async function harvestOverpassTile(cat, rawKw, sec) {
+    var ql = buildTileOverpassQL(cat, rawKw, sec);
+    var data = null;
+    for (var attempt = 0; attempt < OVERPASS_MIRRORS.length; attempt++) {
+      var mUrl = OVERPASS_MIRRORS[(mirrorIdx + attempt) % OVERPASS_MIRRORS.length];
+      var ctrl = new AbortController();
+      var tm = setTimeout(function () { ctrl.abort(); }, 10000);
+      try {
+        var r = await fetch(mUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+          body: 'data=' + encodeURIComponent(ql),
+          signal: ctrl.signal
+        });
+        clearTimeout(tm);
+        if (r.ok) {
+          data = await r.json();
+          mirrorIdx = (mirrorIdx + attempt + 1) % OVERPASS_MIRRORS.length;
+          if (data && Array.isArray(data.elements)) break;
+        }
+      } catch (e) { clearTimeout(tm); }
+    }
+
+    var out = [];
+    if (data && Array.isArray(data.elements)) {
+      for (var i = 0; i < data.elements.length; i++) {
+        var el = data.elements[i], tg = el.tags || {};
+        if (!tg.name) continue;
+        var eLat = el.lat || (el.center && el.center.lat) || sec.lat;
+        var eLon = el.lon || (el.center && el.center.lon) || sec.lon;
+        out.push({
+          name: tg.name,
+          category: cat !== 'all' ? cat : (tg.amenity || tg.office || tg.leisure || tg.shop || 'company'),
+          plz: tg['addr:postcode'] || '',
+          city: tg['addr:city'] || tg['addr:municipality'] || tg['addr:suburb'] || '',
+          address: ((tg['addr:street'] || '') + ' ' + (tg['addr:housenumber'] || '')).trim(),
+          phone: tg.phone || tg['contact:phone'] || tg['contact:mobile'] || tg.telephone || '',
+          email: tg.email || tg['contact:email'] || '',
+          website: tg.website || tg['contact:website'] || tg.url || '',
+          hours: tg.opening_hours || '',
+          lat: eLat,
+          lon: eLon
+        });
+      }
+    }
+    return out;
+  }
+
+  /* Live PLZ Locality Enricher via Nominatim (Forces Latin DE/EN City Names to Prevent Arabic/Latin Duplicates!) */
+  async function harvestPlzLocality(term, loc, cat) {
+    var u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&accept-language=de,en&limit=25&q=' +
+            encodeURIComponent(term + ' ' + loc.plz + ' ' + loc.city);
+    var arr = await fetchJsonTimed(u, 4500);
+    if (!Array.isArray(arr)) return [];
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var p = arr[i], a = p.address || {}, ex = p.extratags || {};
+      var nm = p.name || (p.display_name ? p.display_name.split(',')[0] : '');
+      if (!nm) continue;
+      out.push({
+        name: nm,
+        category: cat,
+        plz: a.postcode || loc.plz,
+        city: a.city || a.town || a.village || loc.city,
+        address: ((a.road || a.pedestrian || '') + ' ' + (a.house_number || '')).trim(),
+        phone: ex.phone || ex['contact:phone'] || ex['contact:mobile'] || ex.telephone || '',
+        email: ex.email || ex['contact:email'] || '',
+        website: ex.website || ex['contact:website'] || ex.url || '',
+        hours: ex.opening_hours || '',
+        lat: p.lat,
+        lon: p.lon
+      });
+    }
+    return out;
+  }
+
+  /* Enhanced Deduplicating Merger (Replaces p001 merge to prevent city-name duplicates) */
+  function mergeSmartDedup(list, qTag) {
+    if (!Array.isArray(list) || !list.length) return 0;
+    if (typeof A2G_CE.mergeRealItems === 'function') {
+      A2G_CE.mergeRealItems(list, qTag);
+    }
+    dedupAndEnrichAllExisting();
+    return list.length;
+  }
+
+  function resolveSearchTerm(cat, rawKw) {
+    if (rawKw && rawKw.trim().length >= 2) return rawKw.trim();
+    var m = {
+      dentist: 'Zahnarzt',
+      insurance: 'Versicherung',
+      doctors: 'Arztpraxis',
+      pharmacy: 'Apotheke',
+      fitness: 'Fitnessstudio',
+      restaurant: 'Restaurant',
+      company: 'GmbH',
+      supermarket: 'Supermarkt',
+      hotel: 'Hotel',
+      lawyer: 'Rechtsanwalt',
+      car_repair: 'Autowerkstatt',
+      all: 'Zahnarzt'
+    };
+    return m[cat] || 'Zahnarzt';
+  }
+
+  /* ===== 3. PROGRESSIVE SEQUENTIAL SWEEP ORCHESTRATOR ===== */
+  /* Quick Mode (isDeepSweep=false): scans next 4 progressive sectors from cursor.
+     Full Sweep Mode (isDeepSweep=true): continuously sweeps sector-by-sector (up to 40 per run,
+     auto-saving every sector so user can pause anytime or click "Continue Next Zones" to cover 100% of Germany/Europe!) */
+  async function runProgressiveExtract(isDeepSweep) {
+    crawler.runId++;
+    var myRun = crawler.runId;
+    crawler.stop = false;
+
+    var progBox = $('progressBox');
+    var progMsg = $('lblProgMsg');
+    var progPct = $('lblProgPct');
+    var progFill = $('progressFill');
+    var stopBtn = $('btnStopExtract');
+
+    progBox.classList.add('active');
+    stopBtn.style.display = 'inline-flex';
+    progMsg.textContent = p4t().discoveringPlz + '...';
+    progFill.style.width = '5%';
+    progPct.textContent = '5%';
+
+    /* Ensure center coordinates match user inputs first */
+    if (typeof A2G_CE.recognizeArea === 'function') {
+      var prevCity = STATE.centerCity, prevPlz = STATE.centerPlz;
+      var inC = ($('inpCity').value || '').trim();
+      var inZ = ($('inpPlz').value || '').trim();
+      if (inC !== prevCity || inZ !== prevPlz) {
+        await A2G_CE.recognizeArea();
+      }
+    }
+    if (myRun !== crawler.runId) return;
+
+    var cat = $('selCategory').value || 'all';
+    var rawKw = ($('inpKeyword').value || '').trim();
+    var sig = makeSearchSignature();
+    var sectors = generateDynamicSectors(STATE.scopeMode, STATE.centerLat, STATE.centerLon, STATE.radiusKm, STATE.centerPlz);
+
+    if (crawler.signature !== sig || crawler.nextIndex >= sectors.length) {
+      crawler.signature = sig;
+      crawler.nextIndex = 0;
+    }
+    crawler.totalSectors = sectors.length;
+    saveCursor();
+
+    var batchSectors = isDeepSweep ? Math.min(sectors.length - crawler.nextIndex, 45) : Math.min(sectors.length - crawler.nextIndex, 4);
+    var endIdx = Math.min(sectors.length, crawler.nextIndex + batchSectors);
+    var term = resolveSearchTerm(cat, rawKw);
+
+    for (var idx = crawler.nextIndex; idx < endIdx; idx++) {
+      if (crawler.stop || myRun !== crawler.runId) break;
+      var sec = sectors[idx];
+      crawler.currentLabel = sec.label;
+
+      var overallPct = Math.max(5, Math.round(((idx + 0.3) / sectors.length) * 100));
+      progFill.style.width = overallPct + '%';
+      progPct.textContent = overallPct + '%';
+      progMsg.textContent = p4t().sweeping + ' [' + (idx + 1) + '/' + sectors.length + '] ' + sec.label;
+      updateCrawlStatusBar();
+
+      /* Step 1: High-yield Overpass tile scan (up to 1,500 real POIs in this tile) */
+      var tileItems = await harvestOverpassTile(cat, rawKw, sec);
+      if (myRun !== crawler.runId) return;
+      if (tileItems.length) {
+        mergeSmartDedup(tileItems, rawKw);
+        renderResults(true);
+      }
+
+      /* Step 2: Dynamic Live PLZ Discovery via OpenPLZ (for Germany PLZ zones) */
+      if (sec.plzPrefix) {
+        var liveLocs = await discoverLivePlzLocalities(sec.plzPrefix);
+        if (myRun !== crawler.runId) return;
+        if (liveLocs.length) {
+          progMsg.textContent = p4t().plzPrefix + ' ' + sec.plzPrefix + 'xxx (' + liveLocs[0].plz + ' ' + liveLocs[0].city + ') [' + (idx + 1) + '/' + sectors.length + ']';
+          var topLocs = liveLocs.slice(0, 2);
+          var plzJobs = topLocs.map(function (loc) {
+            return harvestPlzLocality(term, loc, cat);
+          });
+          var settledPlz = await Promise.allSettled(plzJobs);
+          for (var p = 0; p < settledPlz.length; p++) {
+            if (settledPlz[p].status === 'fulfilled' && settledPlz[p].value.length) {
+              mergeSmartDedup(settledPlz[p].value, rawKw);
+            }
+          }
+        }
+      }
+
+      crawler.nextIndex = idx + 1;
+      STATE.batchCount++;
+      saveCursor();
+      await saveItemsLocal();
+      renderResults(true);
+
+      var donePct = Math.round(((idx + 1) / sectors.length) * 100);
+      progFill.style.width = donePct + '%';
+      progPct.textContent = donePct + '%';
+
+      /* Gentle 450ms throttle between Overpass tiles to avoid 429 rate-limits during deep sweeps */
+      if (idx + 1 < endIdx && !crawler.stop) {
+        await new Promise(function (res) { setTimeout(res, 450); });
+      }
+    }
+
+    if (myRun === crawler.runId) {
+      stopBtn.style.display = 'none';
+      setTimeout(function () { progBox.classList.remove('active'); }, 1000);
+      var totalShown = getFilteredItems().length;
+      if (crawler.stop) {
+        showToast(p4t().pausedAt + crawler.nextIndex + '/' + crawler.totalSectors);
+      } else if (crawler.nextIndex >= crawler.totalSectors) {
+        showToast(p4t().allComplete + totalShown);
+      } else {
+        showToast(p4t().batchDone + totalShown + ' (' + crawler.nextIndex + '/' + crawler.totalSectors + ')');
+      }
+    }
+  }
+
+  function stopProgressiveExtract() {
+    crawler.stop = true;
+    crawler.runId++;
+    $('btnStopExtract').style.display = 'none';
+    saveCursor();
+    saveItemsLocal();
+    showToast(p4t().pausedAt + crawler.nextIndex + '/' + (crawler.totalSectors || '?'));
+  }
+
+  function resetProgressiveCursor() {
+    crawler.signature = '';
+    crawler.nextIndex = 0;
+    crawler.totalSectors = 0;
+    crawler.currentLabel = '';
+    saveCursor();
+    showToast(p4t().cursorResetOk);
+  }
+
+  /* ===== 4. MOUNT HONEST PROGRESSIVE ZONE STATUS BAR ===== */
+  function updateCrawlStatusBar() {
+    var txtEl = $('p004CrawlText');
+    var badgeEl = $('p004ZoneBadge');
+    var btnRes = $('btnP004Resume');
+    var btnRst = $('btnP004Reset');
+    if (!txtEl) return;
+    var d = p4t();
+    if (crawler.totalSectors > 0) {
+      var pct = Math.min(100, Math.round((crawler.nextIndex / crawler.totalSectors) * 100));
+      badgeEl.textContent = crawler.nextIndex + ' / ' + crawler.totalSectors + ' (' + pct + '%)';
+      txtEl.textContent = d.zoneLbl + ': ' + (crawler.currentLabel || STATE.scopeMode);
+    } else {
+      badgeEl.textContent = STATE.scopeMode;
+      txtEl.textContent = d.readyHint;
+    }
+    if (btnRes) btnRes.textContent = '\u25b6 ' + d.resumeBtn;
+    if (btnRst) btnRst.textContent = '\u21ba ' + d.resetCursorBtn;
+  }
+
+  function mountCrawlStatusBar() {
+    var panel = document.querySelector('.panel-card');
+    if (!panel || $('p004CrawlBar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'p004CrawlBar';
+    bar.className = 'p004-crawl-bar';
+    bar.innerHTML =
+      '<div class="p004-crawl-meta">' +
+        '<span class="p004-zone-badge ltr-mono" id="p004ZoneBadge"></span>' +
+        '<span id="p004CrawlText"></span>' +
+      '</div>' +
+      '<div class="quick-group">' +
+        '<button class="btn btn-sm btn-ok" id="btnP004Resume"></button>' +
+        '<button class="btn btn-sm" id="btnP004Reset"></button>' +
+      '</div>';
+    panel.appendChild(bar);
+    $('btnP004Resume').onclick = function () { runProgressiveExtract(true); };
+    $('btnP004Reset').onclick = resetProgressiveCursor;
+    updateCrawlStatusBar();
+  }
+
+  /* Bind Upgraded Progressive Engine to A2G_CE */
+  A2G_CE.startExtract = runProgressiveExtract;
+  A2G_CE.stopExtract = stopProgressiveExtract;
+  A2G_CE.resetScanCursor = resetProgressiveCursor;
+  A2G_CE.dedupClean = dedupAndEnrichAllExisting;
+
+  var origLang4 = A2G_CE.setLang;
+  A2G_CE.setLang = function (code) {
+    origLang4(code);
+    updateCrawlStatusBar();
+  };
+
+  var origScope4 = A2G_CE.setScope;
+  A2G_CE.setScope = function (sc) {
+    origScope4(sc);
+    updateCrawlStatusBar();
+  };
+
+  window.__p004InitUI = function () {
+    loadCursor();
+    mountCrawlStatusBar();
+    var merged = dedupAndEnrichAllExisting();
+    if (merged > 0) {
+      renderResults(true);
+      showToast(p4t().dedupMerged + ' (-' + merged + ')');
+    }
+  };
+})();
+
+/* @ANCHOR:JS_FEATURES */
 
   /* ===== 11. CENTRALIZED IDEMPOTENT BOOTLOADER ===== */
   async function bootApp() {
@@ -2251,7 +4874,15 @@ textarea.patch-box {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp);
   else bootApp();
-  /* @ANCHOR:JS_AFTER_BOOT */
+  /* P001_EXTRACT_BOOT */
+(function(){ if(!window.__p001Booted){ window.__p001Booted=true; if(typeof window.__p001InitUI==='function'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', window.__p001InitUI); else window.__p001InitUI(); } } })();
+/* P002_EXPORT_BOOT */
+(function(){ if(!window.__p002Booted){ window.__p002Booted=true; if(typeof window.__p002InitUI==='function'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', window.__p002InitUI); else window.__p002InitUI(); } } })();
+/* P003_CLOUD_BOOT */
+(function(){ if(!window.__p003Booted){ window.__p003Booted=true; if(typeof window.__p003InitUI==='function'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', window.__p003InitUI); else window.__p003InitUI(); } } })();
+/* P004_PROGRESSIVE_BOOT */
+(function(){ if(!window.__p004Booted){ window.__p004Booted=true; if(typeof window.__p004InitUI==='function'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', window.__p004InitUI); else window.__p004InitUI(); } } })();
+/* @ANCHOR:JS_AFTER_BOOT */
 })();
 </script>
 </body>
