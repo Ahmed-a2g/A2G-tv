@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- A2G-META: {"appId":"a2g-pdf-hub","appName":"A2G Smart PDF Hub","currentVersion":"1.3.0","appliedPatches":["p001-hybrid-reader-favorites","p002-crawler-cloudcache-autodl","p003-admin-approvals-owner-export"]} -->
+  <!-- A2G-META: {"appId":"a2g-pdf-hub","appName":"A2G Smart PDF Hub","currentVersion":"1.4.0","appliedPatches":["p001-hybrid-reader-favorites","p002-crawler-cloudcache-autodl","p003-admin-approvals-owner-export","p004-presence-remote-lic-grounded-ai-pwa"]} -->
   <title>A2G Smart PDF Hub</title>
   <style>
     /* 1. Eight Distinct Themes via CSS Variables */
@@ -468,6 +468,15 @@
     .p003-tab-badge { background: var(--danger); color: #fff; border-radius: 99px; font-size: 0.64rem; padding: 1px 6px; margin-inline-start: 4px; display: none; }
     .p003-tab-badge.show { display: inline-block; }
     @media (max-width: 640px) { .p003-diff-box { grid-template-columns: minmax(0, 1fr); } }
+/* P004_FINAL_CSS */
+    .p004-banner { display: none; margin: 8px 12px 0; padding: 9px 14px; border-radius: 12px; background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(99, 102, 241, 0.2)); border: 1px solid var(--accent); color: var(--text); font-size: 0.8rem; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+    .p004-banner.show { display: block; }
+    .p004-presence-pill { display: none; align-items: center; gap: 5px; background: var(--bg-elevated); border: 1px solid var(--border); padding: 3px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; color: var(--text); }
+    .p004-presence-pill.show { display: inline-flex; }
+    .p004-ai-out { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 0.82rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow-y: auto; }
+    .p004-ai-meta { font-size: 0.72rem; color: var(--accent); font-weight: 700; }
+    .p004-lic-box { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .p004-dev-id { font-size: 0.95rem; font-weight: 900; color: var(--accent); background: var(--bg-surface); border: 1px dashed var(--accent); padding: 8px 12px; border-radius: 10px; text-align: center; }
 /* @ANCHOR:CSS */
   </style>
 </head>
@@ -482,7 +491,7 @@
             <h1 data-i18n="appTitle">A2G Smart PDF Hub</h1>
             <p>
               <span data-i18n="ownerLine">A2G Store</span>
-              <span class="ver-pill ltr-code" id="a2gTopVer">v1.3.0</span>
+              <span class="ver-pill ltr-code" id="a2gTopVer">v1.4.0</span>
             </p>
           </span>
         </button>
@@ -602,12 +611,14 @@
       <button type="button" class="btn btn-primary" id="p002HarvestNextBtn">&#128218; <span data-i18n="p002HarvestNext">Harvest Batch</span></button>
       <button type="button" class="btn btn-ok" id="p002HarvestDeepBtn">&#128640; <span data-i18n="p002HarvestDeep">Deep Multi-Page Crawl</span></button>
     </div>
+<!-- P004_BANNER_HTML -->
+    <div class="p004-banner" id="p004RemoteBanner"></div>
 <!-- @ANCHOR:HTML_MAIN -->
   </main>
 
   <footer class="a2g-footer">
     <span data-i18n="footerCopy">A2G Store</span>
-    <span class="ver-pill ltr-code" id="a2gAppVer">v1.3.0</span>
+    <span class="ver-pill ltr-code" id="a2gAppVer">v1.4.0</span>
   </footer>
 
   <a href="https://wa.me/964784349434" target="_blank" rel="noopener" class="wa-fab">
@@ -767,6 +778,53 @@
   <script id="p003BakedData" type="text/plain"></script>
   <input type="file" id="p003ImportVaultFile" accept=".json" style="display:none;">
   <input type="file" id="p003ImportJsonFile" accept=".json" style="display:none;">
+<!-- P004_MODALS_HTML -->
+  <div class="modal-backdrop" id="p004AiModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>&#10024; <span data-i18n="p004AiModalTitle">Book Summary</span></h2>
+        <button type="button" class="btn btn-sm" data-close-modal="p004AiModal">&#10006;</button>
+      </div>
+      <div style="font-weight:800;font-size:0.88rem;overflow-wrap:anywhere;" id="p004AiBookTitle"></div>
+      <div class="p004-ai-meta" id="p004AiSourceInfo"></div>
+      <div class="field-grp">
+        <label for="p004ApiKeyInp" data-i18n="p004ApiKeyLbl">Optional Gemini API Key (Local Only)</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <input type="password" id="p004ApiKeyInp" class="inp ltr-code" style="flex:1;min-width:160px;" data-i18n-placeholder="p004ApiKeyPh" autocomplete="off">
+          <button type="button" class="btn btn-sm btn-ok" id="p004SaveKeyBtn" data-i18n="p004SaveKeyBtn">Save Key</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="p004RunAiBtn" data-i18n="p004RunAiBtn">Summarize Real Text</button>
+        <button type="button" class="btn btn-ok" id="p004CopyBridgeBtn" data-i18n="p004CopyBridgeBtn">Copy Free Prompt</button>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="btn" data-i18n="p004OpenGeminiWeb">Gemini Web</a>
+        <button type="button" class="btn btn-sm" id="p004CopySummaryBtn" data-i18n="p004CopySummaryBtn">Copy Result</button>
+      </div>
+      <div class="p004-ai-out" id="p004AiOutput"></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="p004LicenseModal">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-head">
+        <h2>&#128273; <span data-i18n="p004LicTitle">Device Activation</span></h2>
+        <button type="button" class="btn btn-sm" id="p004LicCloseBtn" data-close-modal="p004LicenseModal">&#10006;</button>
+      </div>
+      <div class="p004-lic-box">
+        <div style="font-size:0.76rem;color:var(--muted);" data-i18n="p004DevIdLbl">Your Device ID</div>
+        <div class="p004-dev-id ltr-code" id="p004DevIdDisplay">A2G-0000-0000</div>
+        <div style="font-size:0.78rem;color:var(--text);" id="p004LicStatusTxt"></div>
+        <div class="field-grp">
+          <label for="p004ActCodeInp" data-i18n="p004ActCodeLbl">Activation Code</label>
+          <input type="text" id="p004ActCodeInp" class="inp ltr-code" data-i18n-placeholder="p004ActCodePh" autocomplete="off">
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="p004ActivateBtn" data-i18n="p004ActivateBtn">Activate</button>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-ok" id="p004LicWaBtn" data-i18n="p004LicWaBtn">Request via WhatsApp</a>
+          <a href="#" target="_blank" rel="noopener" class="btn" id="p004LicPayBtn" style="display:none;" data-i18n="p004LicPayBtn">Support / Unlock</a>
+        </div>
+      </div>
+    </div>
+  </div>
 <!-- @ANCHOR:HTML_MODALS -->
 
   <script>
@@ -1202,6 +1260,14 @@
       state.p003ActiveSubAdmin = null;
       state.p003SubAdmins = loadJSON('p003_sub_admins', []);
       state.p003PendingApprovals = loadJSON('p003_pending_approvals', []);
+/* P004_STATE_INIT */
+      state.p004DeviceId = loadCleanString('p004_device_id', '');
+      state.p004License = loadJSON('p004_license', { active: false, code: '', verifiedAt: 0 });
+      state.p004FirstSeen = parseInt(loadCleanString('p004_first_seen', '0'), 10) || Date.now();
+      state.p004Remote = loadJSON('p004_remote_cfg', { bannerText: '', presenceMode: 'public', licenseMode: 'free', trialHours: 24, paymentLink: '', defaultTheme: '' });
+      state.p004PresenceCount = 0;
+      state.p004AiBook = null;
+      state.p004AiExtractedText = '';
 /* @ANCHOR:JS_STATE */
 
       window.__A2G_HUB__ = {
@@ -3776,6 +3842,604 @@
         p003RenderApprovals();
         p003PullGovernanceFromCloud();
       }
+/* P004_FINAL_ENGINE_DEF */
+      function initP004FinalReleaseModules() {
+        Object.assign(I18N.ar, {
+          p004OnlineNow: '\u0627\u0644\u0645\u062a\u0648\u0627\u062c\u062f\u0648\u0646 \u0627\u0644\u0622\u0646:',
+          p004AiCardBtn: '\u062a\u0644\u062e\u064a\u0635 \u062d\u0642\u064a\u0642\u064a',
+          p004AiModalTitle: '\u062a\u0644\u062e\u064a\u0635 \u0648\u062a\u0635\u0646\u064a\u0641 \u0645\u0646 \u0646\u0635 \u0627\u0644\u0643\u062a\u0627\u0628 \u0627\u0644\u062d\u0642\u064a\u0642\u064a',
+          p004ApiKeyLbl: '\u0645\u0641\u062a\u0627\u062d Gemini API (\u0627\u062e\u062a\u064a\u0627\u0631\u064a - \u064a\u064f\u062d\u0641\u0638 \u0639\u0644\u0649 \u062c\u0647\u0627\u0632\u0643 \u0641\u0642\u0637)',
+          p004ApiKeyPh: '\u0627\u0644\u0635\u0642 \u0645\u0641\u062a\u0627\u062d API \u0627\u0644\u062e\u0627\u0635 \u0628\u0643...',
+          p004SaveKeyBtn: '\u062d\u0641\u0638 \u0627\u0644\u0645\u0641\u062a\u0627\u062d',
+          p004RunAiBtn: '\u062a\u0644\u062e\u064a\u0635 \u0648\u062a\u0635\u0646\u064a\u0641 \u0639\u0628\u0631 API',
+          p004CopyBridgeBtn: '\u0646\u0633\u062e \u0627\u0644\u0646\u0635 \u0627\u0644\u062d\u0642\u064a\u0642\u064a \u0644\u0644\u062c\u0633\u0631 \u0627\u0644\u0645\u062c\u0627\u0646\u064a',
+          p004OpenGeminiWeb: '\u0641\u062a\u062d \u0648\u0627\u062c\u0647\u0629 Gemini',
+          p004CopySummaryBtn: '\u0646\u0633\u062e \u0627\u0644\u0645\u0644\u062e\u0635',
+          p004Extracting: '\u062c\u0627\u0631\u064a \u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0646\u0635 \u0627\u0644\u062d\u0642\u064a\u0642\u064a \u0645\u0646 \u0645\u0644\u0641 \u0627\u0644\u0643\u062a\u0627\u0628...',
+          p004NoRealText: '\u0644\u0645 \u064a\u062a\u0645 \u0627\u0644\u0639\u062b\u0648\u0631 \u0639\u0644\u0649 \u0646\u0635 \u0645\u0642\u0631\u0648\u0621 \u062f\u0627\u062e\u0644 \u0647\u0630\u0627 \u0627\u0644\u0643\u062a\u0627\u0628 (\u0642\u062f \u064a\u0643\u0648\u0646 \u0635\u0648\u0631\u0627\u064b \u0645\u0633\u062d\u0648\u0628\u0629 \u0628\u062f\u0648\u0646 \u0646\u0635). \u062a\u0645 \u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062a\u0644\u062e\u064a\u0635 \u0644\u0645\u0646\u0639 \u0623\u064a \u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0648\u0647\u0645\u064a\u0629.',
+          p004RealCharsReady: '\u062a\u0645 \u0627\u0633\u062a\u062e\u0631\u0627\u062c \u0646\u0635 \u062d\u0642\u064a\u0642\u064a \u0645\u0646 \u0627\u0644\u0643\u062a\u0627\u0628: ',
+          p004CharsLbl: ' \u062d\u0631\u0641',
+          p004NeedApiKey: '\u0623\u062f\u062e\u0644 \u0645\u0641\u062a\u0627\u062d Gemini API \u0623\u0648 \u0627\u0633\u062a\u062e\u062f\u0645 \u0632\u0631 \u0627\u0644\u062c\u0633\u0631 \u0627\u0644\u0645\u062c\u0627\u0646\u064a',
+          p004AiWorking: '\u062c\u0627\u0631\u064a \u0627\u0643\u062a\u0634\u0627\u0641 \u0623\u062d\u062f\u062b \u0646\u0645\u0648\u0630\u062c \u0648\u062a\u0644\u062e\u064a\u0635 \u0627\u0644\u0646\u0635 \u0627\u0644\u062d\u0642\u064a\u0642\u064a...',
+          p004AiFailed: '\u062a\u0639\u0630\u0631 \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u0640 Gemini API \u2014 \u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u0645\u0641\u062a\u0627\u062d \u0623\u0648 \u0627\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u062c\u0633\u0631 \u0627\u0644\u0645\u062c\u0627\u0646\u064a',
+          p004Copied: '\u062a\u0645 \u0627\u0644\u0646\u0633\u062e \u0628\u0646\u062c\u0627\u062d',
+          p004TabRemote: '\u0627\u0644\u062a\u062d\u0643\u0645 \u0648\u0627\u0644\u0627\u0634\u062a\u0631\u0627\u0643\u0627\u062a',
+          p004BannerLbl: '\u0646\u0635 \u0627\u0644\u0628\u0627\u0646\u0631 \u0627\u0644\u0625\u0639\u0644\u0627\u0646\u064a (\u0627\u062a\u0631\u0643\u0647 \u0641\u0627\u0631\u063a\u0627\u064b \u0644\u0644\u0625\u062e\u0641\u0627\u0621)',
+          p004PresenceModeLbl: '\u0638\u0647\u0648\u0631 \u0639\u062f\u0651\u0627\u062f \u0627\u0644\u062d\u0636\u0648\u0631 \u0627\u0644\u062d\u0642\u064a\u0642\u064a',
+          p004PresPublic: '\u0639\u0627\u0645 \u0644\u0644\u062c\u0645\u064a\u0639',
+          p004PresAdmin: '\u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637',
+          p004PresOff: '\u0645\u062a\u0648\u0642\u0641',
+          p004LicModeLbl: '\u0648\u0636\u0639 \u0627\u0644\u0627\u0634\u062a\u0631\u0627\u0643 \u0648\u0642\u0641\u0644 \u0627\u0644\u062c\u0647\u0627\u0632',
+          p004LicFree: '\u0645\u062c\u0627\u0646\u064a \u0644\u0644\u062c\u0645\u064a\u0639',
+          p004LicDonate: '\u062f\u0639\u0645 \u0627\u062e\u062a\u064a\u0627\u0631\u064a',
+          p004LicStrict: '\u062a\u0641\u0639\u064a\u0644 \u0625\u0644\u0632\u0627\u0645\u064a (\u0628\u0639\u062f \u0627\u0644\u062a\u062c\u0631\u0628\u0629)',
+          p004TrialHrsLbl: '\u0633\u0627\u0639\u0627\u062a \u0627\u0644\u062a\u062c\u0631\u0628\u0629',
+          p004PayLinkLbl: '\u0631\u0627\u0628\u0637 \u0627\u0644\u062f\u0641\u0639 \u0644\u0645\u0631\u0629 \u0648\u0627\u062d\u062f\u0629 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)',
+          p004SaveRemoteBtn: '\u062d\u0641\u0638 \u0648\u0646\u0634\u0631 \u0627\u0644\u062a\u062d\u0643\u0645 \u0639\u0646 \u0628\u064f\u0639\u062f',
+          p004GenCodeLbl: '\u062a\u0648\u0644\u064a\u062f \u0643\u0648\u062f \u062a\u0641\u0639\u064a\u0644 \u062c\u062f\u064a\u062f (\u0627\u0644\u062d\u062f \u0627\u0644\u0623\u0642\u0635\u0649 \u0644\u0644\u0623\u062c\u0647\u0632\u0629)',
+          p004GenCodeBtn: '\u062a\u0648\u0644\u064a\u062f \u0648\u062d\u0641\u0638 \u0627\u0644\u0643\u0648\u062f',
+          p004LicTitle: '\u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u062c\u0647\u0627\u0632',
+          p004DevIdLbl: '\u0645\u0639\u0631\u0651\u0641 \u062c\u0647\u0627\u0632\u0643 \u0627\u0644\u062b\u0627\u0628\u062a',
+          p004ActCodeLbl: '\u0643\u0648\u062f \u0627\u0644\u062a\u0641\u0639\u064a\u0644',
+          p004ActCodePh: '\u0623\u062f\u062e\u0644 \u0643\u0648\u062f \u0627\u0644\u062a\u0641\u0639\u064a\u0644...',
+          p004ActivateBtn: '\u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u0622\u0646',
+          p004LicWaBtn: '\u0637\u0644\u0628 \u0627\u0644\u062a\u0641\u0639\u064a\u0644 \u0639\u0628\u0631 \u0648\u0627\u062a\u0633\u0627\u0628',
+          p004LicPayBtn: '\u0627\u0644\u062f\u0639\u0645 / \u0627\u0644\u062a\u0641\u0639\u064a\u0644',
+          p004LicActive: '\u0627\u0644\u062c\u0647\u0627\u0632 \u0645\u0641\u0639\u0651\u0644 \u0628\u0627\u0644\u0643\u0627\u0645\u0644',
+          p004LicInvalid: '\u0643\u0648\u062f \u0627\u0644\u062a\u0641\u0639\u064a\u0644 \u063a\u064a\u0631 \u0635\u0627\u0644\u062d \u0623\u0648 \u062a\u062c\u0627\u0648\u0632 \u0639\u062f\u062f \u0627\u0644\u0623\u062c\u0647\u0632\u0629',
+          p004LicTrialEnded: '\u0627\u0646\u062a\u0647\u062a \u0627\u0644\u0641\u062a\u0631\u0629 \u0627\u0644\u062a\u062c\u0631\u064a\u0628\u064a\u0629. \u064a\u0631\u062c\u0649 \u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u062c\u0647\u0627\u0632.'
+        });
+        Object.assign(I18N.en, {
+          p004OnlineNow: 'Online now:',
+          p004AiCardBtn: 'Real Summary',
+          p004AiModalTitle: 'Real-Book Summary & Classification',
+          p004ApiKeyLbl: 'Optional Gemini API Key (Stored Locally Only)',
+          p004ApiKeyPh: 'Paste your API key...',
+          p004SaveKeyBtn: 'Save Key',
+          p004RunAiBtn: 'Summarize via API',
+          p004CopyBridgeBtn: 'Copy Grounded Prompt (Free)',
+          p004OpenGeminiWeb: 'Open Gemini Web',
+          p004CopySummaryBtn: 'Copy Summary',
+          p004Extracting: 'Reading actual text from this book file...',
+          p004NoRealText: 'No readable text could be extracted from this real book (it may be image-only scans). Summary stopped to prevent fabricated AI output.',
+          p004RealCharsReady: 'Real text extracted from book: ',
+          p004CharsLbl: ' chars',
+          p004NeedApiKey: 'Enter your Gemini API key or use the Free Prompt Bridge',
+          p004AiWorking: 'Discovering latest Gemini model & summarizing real text...',
+          p004AiFailed: 'Gemini API request failed. Check your key or use the Free Bridge.',
+          p004Copied: 'Copied successfully',
+          p004TabRemote: 'Remote & Licenses',
+          p004BannerLbl: 'Announcement Banner Text (leave blank to hide)',
+          p004PresenceModeLbl: 'Live Presence Counter Visibility',
+          p004PresPublic: 'Public',
+          p004PresAdmin: 'Owner Only',
+          p004PresOff: 'Off',
+          p004LicModeLbl: 'Licensing & Device Lock Mode',
+          p004LicFree: 'Free for All',
+          p004LicDonate: 'Optional Support',
+          p004LicStrict: 'Activation Required (After Trial)',
+          p004TrialHrsLbl: 'Trial Hours',
+          p004PayLinkLbl: 'One-Time Payment Link (Optional)',
+          p004SaveRemoteBtn: 'Save & Push Remote Config',
+          p004GenCodeLbl: 'Generate Activation Code (Max Devices)',
+          p004GenCodeBtn: 'Generate & Save Code',
+          p004LicTitle: 'Device Activation',
+          p004DevIdLbl: 'Your Permanent Device ID',
+          p004ActCodeLbl: 'Activation Code',
+          p004ActCodePh: 'Enter activation code...',
+          p004ActivateBtn: 'Activate Now',
+          p004LicWaBtn: 'Request via WhatsApp',
+          p004LicPayBtn: 'Unlock / Support',
+          p004LicActive: 'Device is fully activated',
+          p004LicInvalid: 'Invalid activation code or device limit reached',
+          p004LicTrialEnded: 'Trial period ended. Please activate this device.'
+        });
+        Object.assign(I18N.de, {
+          p004OnlineNow: 'Gerade online:',
+          p004AiCardBtn: 'Echt-Zusammenfassung',
+          p004AiModalTitle: 'Zusammenfassung aus echtem Buchtext',
+          p004ApiKeyLbl: 'Optionaler Gemini-API-Schl\u00fcssel (nur lokal gespeichert)',
+          p004ApiKeyPh: 'API-Schl\u00fcssel einf\u00fcgen...',
+          p004SaveKeyBtn: 'Speichern',
+          p004RunAiBtn: 'Per API zusammenfassen',
+          p004CopyBridgeBtn: 'Echten Text-Prompt kopieren (Gratis)',
+          p004OpenGeminiWeb: 'Gemini Web \u00f6ffnen',
+          p004CopySummaryBtn: 'Ergebnis kopieren',
+          p004Extracting: 'Echter Buchtext wird aus der Datei gelesen...',
+          p004NoRealText: 'Aus diesem Buch konnte kein lesbarer Text extrahiert werden (evtl. nur Bildscans). Zusammenfassung gestoppt, um erfundene Inhalte zu verhindern.',
+          p004RealCharsReady: 'Echter Buchtext extrahiert: ',
+          p004CharsLbl: ' Zeichen',
+          p004NeedApiKey: 'Bitte API-Schl\u00fcssel eingeben oder Gratis-Br\u00fccke nutzen',
+          p004AiWorking: 'Neuestes Gemini-Modell wird ermittelt und echter Text zusammengefasst...',
+          p004AiFailed: 'Gemini-API-Anfrage fehlgeschlagen. Schl\u00fcssel pr\u00fcfen oder Gratis-Br\u00fccke nutzen.',
+          p004Copied: 'Erfolgreich kopiert',
+          p004TabRemote: 'Fernsteuerung & Lizenzen',
+          p004BannerLbl: 'Hinweistext-Banner (leer lassen zum Ausblenden)',
+          p004PresenceModeLbl: 'Sichtbarkeit des Live-Z\u00e4hlers',
+          p004PresPublic: '\u00d6ffentlich',
+          p004PresAdmin: 'Nur Inhaber',
+          p004PresOff: 'Aus',
+          p004LicModeLbl: 'Lizenz- und Ger\u00e4tesperrmodus',
+          p004LicFree: 'Kostenlos f\u00fcr alle',
+          p004LicDonate: 'Freiwillige Unterst\u00fctzung',
+          p004LicStrict: 'Aktivierung erforderlich (nach Testphase)',
+          p004TrialHrsLbl: 'Teststunden',
+          p004PayLinkLbl: 'Einmalzahlungs-Link (Optional)',
+          p004SaveRemoteBtn: 'Fernkonfiguration speichern & senden',
+          p004GenCodeLbl: 'Neuen Aktivierungscode erzeugen (Max. Ger\u00e4te)',
+          p004GenCodeBtn: 'Code erzeugen & speichern',
+          p004LicTitle: 'Ger\u00e4teaktivierung',
+          p004DevIdLbl: 'Ihre feste Ger\u00e4te-ID',
+          p004ActCodeLbl: 'Aktivierungscode',
+          p004ActCodePh: 'Aktivierungscode eingeben...',
+          p004ActivateBtn: 'Jetzt aktivieren',
+          p004LicWaBtn: 'Per WhatsApp anfragen',
+          p004LicPayBtn: 'Freischalten / Unterst\u00fctzen',
+          p004LicActive: 'Ger\u00e4t ist vollst\u00e4ndig aktiviert',
+          p004LicInvalid: 'Ung\u00fcltiger Code oder Ger\u00e4telimit erreicht',
+          p004LicTrialEnded: 'Testphase abgelaufen. Bitte Ger\u00e4t aktivieren.'
+        });
+
+        /* --- 1. Stable Device ID (A2G-XXXX-XXXX) & Hardware Signature --- */
+        function p004GenPart() { return Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4).padEnd(4, '7'); }
+        if (!state.p004DeviceId || !/^A2G-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(state.p004DeviceId)) {
+          state.p004DeviceId = 'A2G-' + p004GenPart() + '-' + p004GenPart();
+          saveCleanString('p004_device_id', state.p004DeviceId);
+          idbStore.putKV('p004_device_id', state.p004DeviceId);
+        }
+        saveCleanString('p004_first_seen', String(state.p004FirstSeen));
+
+        function p004HwSig() {
+          var raw = [navigator.platform || '', screen.width + 'x' + screen.height, navigator.hardwareConcurrency || 0, Intl.DateTimeFormat().resolvedOptions().timeZone || ''].join('|');
+          var h = 2166136261;
+          for (var i = 0; i < raw.length; i++) h = Math.imul(h ^ raw.charCodeAt(i), 16777619) >>> 0;
+          return h.toString(16);
+        }
+
+        /* Footer Device Pill */
+        var footerEl = document.querySelector('.a2g-footer');
+        if (footerEl && !$id('p004DevFooterBtn')) {
+          var devBtn = document.createElement('button');
+          devBtn.type = 'button';
+          devBtn.id = 'p004DevFooterBtn';
+          devBtn.className = 'ver-pill ltr-code';
+          devBtn.style.cursor = 'pointer';
+          devBtn.textContent = state.p004DeviceId;
+          devBtn.addEventListener('click', function () { p004OpenLicenseModal(false); });
+          footerEl.appendChild(devBtn);
+        }
+
+        /* --- 2. Dynamic PWA Icon (192x192 Canvas PNG) & Manifest --- */
+        (function setupPwa() {
+          try {
+            var cv = document.createElement('canvas');
+            cv.width = 192; cv.height = 192;
+            var ctx = cv.getContext('2d');
+            var g = ctx.createLinearGradient(0, 0, 192, 192);
+            g.addColorStop(0, '#1e1836'); g.addColorStop(1, '#0a0d18');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, 192, 192);
+            ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 8; ctx.strokeRect(12, 12, 168, 168);
+            ctx.fillStyle = '#fbbf24'; ctx.font = '900 58px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('A2G', 96, 86);
+            ctx.fillStyle = '#f8fafc'; ctx.font = '700 22px system-ui,sans-serif'; ctx.fillText('PDF HUB', 96, 134);
+            var png = cv.toDataURL('image/png');
+            var linkIcon = document.createElement('link'); linkIcon.rel = 'apple-touch-icon'; linkIcon.href = png; document.head.appendChild(linkIcon);
+            var mCap = document.createElement('meta'); mCap.name = 'apple-mobile-web-app-capable'; mCap.content = 'yes'; document.head.appendChild(mCap);
+            var mTheme = document.createElement('meta'); mTheme.name = 'theme-color'; mTheme.content = '#0a0d18'; document.head.appendChild(mTheme);
+            var manifest = { name: 'A2G Smart PDF Hub', short_name: 'A2G PDF', start_url: '.', display: 'standalone', background_color: '#0a0d18', theme_color: '#0a0d18', icons: [{ src: png, sizes: '192x192', type: 'image/png' }] };
+            var mLink = document.createElement('link'); mLink.rel = 'manifest'; mLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' })); document.head.appendChild(mLink);
+          } catch (e) {}
+        })();
+
+        /* --- 3. Real Live Presence Counter (Firebase RTDB, Zero Fake Numbers) --- */
+        var syncBar = $id('syncStatusBar');
+        var presPill = document.createElement('span');
+        presPill.className = 'p004-presence-pill';
+        presPill.id = 'p004PresencePill';
+        if (syncBar) syncBar.appendChild(presPill);
+
+        function p004RenderPresence() {
+          var mode = (state.p004Remote && state.p004Remote.presenceMode) || 'public';
+          var allow = (mode === 'public') || (mode === 'admin' && state.isSuperAdmin);
+          var show = allow && state.cloudConnected;
+          presPill.classList.toggle('show', show);
+          if (show) presPill.innerHTML = '<span class="dot online"></span><span>' + escapeHtml(t('p004OnlineNow')) + '</span> <strong class="ltr-code">' + state.p004PresenceCount + '</strong>';
+        }
+
+        async function p004SendHeartbeat() {
+          if (!state.firebaseUrl) return;
+          try {
+            await fetch(state.firebaseUrl + '/a2g_pdf_hub/presence/' + encodeURIComponent(state.p004DeviceId) + '.json', {
+              method: 'PUT', cache: 'no-store', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ts: Date.now() })
+            });
+          } catch (e) {}
+        }
+
+        async function p004ReadPresence() {
+          if (!state.firebaseUrl) { state.p004PresenceCount = 0; p004RenderPresence(); return; }
+          try {
+            var r = await fetch(state.firebaseUrl + '/a2g_pdf_hub/presence.json', { cache: 'no-store' });
+            if (!r.ok) { state.p004PresenceCount = 0; p004RenderPresence(); return; }
+            var d = await r.json();
+            var now = Date.now(), live = 0;
+            if (d && typeof d === 'object') {
+              Object.keys(d).forEach(function (id) {
+                var rec = d[id];
+                if (rec && rec.ts && (now - rec.ts) < 110000) { live++; }
+                else if (state.isSuperAdmin) {
+                  fetch(state.firebaseUrl + '/a2g_pdf_hub/presence/' + encodeURIComponent(id) + '.json', { method: 'DELETE', cache: 'no-store' }).catch(function () {});
+                }
+              });
+            }
+            state.p004PresenceCount = live;
+            state.cloudConnected = true;
+            p004RenderPresence();
+          } catch (e) { state.p004PresenceCount = 0; p004RenderPresence(); }
+        }
+
+        /* --- 4. Remote Config & Owner Licensing Tab inside Settings --- */
+        var tabsRow = $id('settingsTabsRow');
+        var unlockedWrap = $id('settingsUnlockedWrap');
+        if (tabsRow && unlockedWrap && !$id('tabRemoteLic')) {
+          var rBtn = document.createElement('button');
+          rBtn.type = 'button'; rBtn.className = 'btn btn-sm a2g-owner-only'; rBtn.setAttribute('data-tab', 'tabRemoteLic'); rBtn.setAttribute('data-i18n', 'p004TabRemote');
+          tabsRow.appendChild(rBtn);
+
+          var rPane = document.createElement('div');
+          rPane.className = 'tab-pane a2g-owner-only'; rPane.id = 'tabRemoteLic';
+          rPane.innerHTML =
+            '<div class="field-grp"><label for="p004CfgBanner" data-i18n="p004BannerLbl"></label><input type="text" id="p004CfgBanner" class="inp"></div>' +
+            '<div class="row-2">' +
+              '<div class="field-grp"><label for="p004CfgPres" data-i18n="p004PresenceModeLbl"></label><select id="p004CfgPres" class="sel"><option value="public" data-i18n="p004PresPublic"></option><option value="admin" data-i18n="p004PresAdmin"></option><option value="off" data-i18n="p004PresOff"></option></select></div>' +
+              '<div class="field-grp"><label for="p004CfgLicMode" data-i18n="p004LicModeLbl"></label><select id="p004CfgLicMode" class="sel"><option value="free" data-i18n="p004LicFree"></option><option value="donate" data-i18n="p004LicDonate"></option><option value="strict" data-i18n="p004LicStrict"></option></select></div>' +
+            '</div>' +
+            '<div class="row-2">' +
+              '<div class="field-grp"><label for="p004CfgTrial" data-i18n="p004TrialHrsLbl"></label><input type="number" id="p004CfgTrial" class="inp ltr-code" min="0" max="720" value="24"></div>' +
+              '<div class="field-grp"><label for="p004CfgPay" data-i18n="p004PayLinkLbl"></label><input type="url" id="p004CfgPay" class="inp ltr-code" placeholder="https://..."></div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-ok" id="p004SaveRemoteBtn" data-i18n="p004SaveRemoteBtn"></button>' +
+            '<div class="field-grp" style="margin-top:8px;"><label for="p004MaxDevInp" data-i18n="p004GenCodeLbl"></label>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                '<input type="number" id="p004MaxDevInp" class="inp ltr-code" style="width:90px;" min="1" max="50" value="1">' +
+                '<button type="button" class="btn btn-primary" id="p004GenCodeBtn" data-i18n="p004GenCodeBtn"></button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="list-box" id="p004LicensesList"></div>';
+          unlockedWrap.appendChild(rPane);
+        }
+
+        function p004ApplyRemoteConfig() {
+          var c = state.p004Remote || {};
+          var bn = $id('p004RemoteBanner');
+          if (bn) {
+            var txt = String(c.bannerText || '').trim();
+            bn.textContent = txt;
+            bn.classList.toggle('show', txt.length > 0);
+          }
+          if ($id('p004CfgBanner')) $id('p004CfgBanner').value = c.bannerText || '';
+          if ($id('p004CfgPres')) $id('p004CfgPres').value = c.presenceMode || 'public';
+          if ($id('p004CfgLicMode')) $id('p004CfgLicMode').value = c.licenseMode || 'free';
+          if ($id('p004CfgTrial')) $id('p004CfgTrial').value = String(c.trialHours != null ? c.trialHours : 24);
+          if ($id('p004CfgPay')) $id('p004CfgPay').value = c.paymentLink || '';
+          p004RenderPresence();
+          p004CheckPaywall();
+        }
+
+        async function p004PullRemoteConfig() {
+          if (!state.firebaseUrl) return;
+          try {
+            var r = await fetch(state.firebaseUrl + '/a2g_pdf_hub/remote_config.json', { cache: 'no-store' });
+            if (!r.ok) return;
+            var d = await r.json();
+            if (d && typeof d === 'object') {
+              state.p004Remote = Object.assign({}, state.p004Remote, d);
+              saveJSON('p004_remote_cfg', state.p004Remote);
+              p004ApplyRemoteConfig();
+            }
+          } catch (e) {}
+        }
+
+        function p004CheckPaywall() {
+          if (state.isSuperAdmin || (state.p004License && state.p004License.active)) return;
+          var mode = (state.p004Remote && state.p004Remote.licenseMode) || 'free';
+          if (mode !== 'strict') return;
+          var hrs = Number(state.p004Remote.trialHours || 24);
+          var elapsedHrs = (Date.now() - state.p004FirstSeen) / 3600000;
+          if (elapsedHrs >= hrs) p004OpenLicenseModal(true);
+        }
+
+        function p004OpenLicenseModal(locked) {
+          $id('p004DevIdDisplay').textContent = state.p004DeviceId;
+          $id('p004LicCloseBtn').style.display = locked ? 'none' : '';
+          $id('p004LicStatusTxt').textContent = (state.p004License && state.p004License.active) ? t('p004LicActive') : (locked ? t('p004LicTrialEnded') : '');
+          $id('p004LicWaBtn').href = 'https://wa.me/964784349434?text=' + encodeURIComponent('A2G PDF Hub Device ID: ' + state.p004DeviceId);
+          var payBtn = $id('p004LicPayBtn');
+          var pLink = (state.p004Remote && state.p004Remote.paymentLink || '').trim();
+          if (pLink) {
+            var sep = pLink.indexOf('?') !== -1 ? '&' : '?';
+            payBtn.href = pLink + sep + 'client_reference_id=' + encodeURIComponent(state.p004DeviceId);
+            payBtn.style.display = 'inline-flex';
+          } else { payBtn.style.display = 'none'; }
+          openModal('p004LicenseModal');
+        }
+
+        async function p004RenderLicensesList() {
+          var box = $id('p004LicensesList');
+          if (!box || !state.isSuperAdmin || !state.firebaseUrl) return;
+          try {
+            var r = await fetch(state.firebaseUrl + '/a2g_pdf_hub/licenses.json', { cache: 'no-store' });
+            if (!r.ok) return;
+            var d = await r.json();
+            box.innerHTML = '';
+            if (!d || typeof d !== 'object') return;
+            Object.keys(d).forEach(function (code) {
+              var lic = d[code]; if (!lic) return;
+              var devs = Array.isArray(lic.devices) ? lic.devices.length : 0;
+              var row = document.createElement('div'); row.className = 'list-row';
+              row.innerHTML = '<div class="list-row-info ltr-code"><strong>' + escapeHtml(code) + '</strong> (' + devs + '/' + (lic.maxDevices || 1) + ')</div>';
+              var del = document.createElement('button'); del.type = 'button'; del.className = 'btn btn-danger btn-sm'; del.textContent = 'X';
+              del.addEventListener('click', async function () {
+                await fetch(state.firebaseUrl + '/a2g_pdf_hub/licenses/' + encodeURIComponent(code) + '.json', { method: 'DELETE', cache: 'no-store' });
+                p004RenderLicensesList();
+              });
+              row.appendChild(del); box.appendChild(row);
+            });
+          } catch (e) {}
+        }
+
+        if ($id('p004SaveRemoteBtn')) {
+          $id('p004SaveRemoteBtn').addEventListener('click', async function () {
+            if (!state.isSuperAdmin) return;
+            state.p004Remote = {
+              bannerText: ($id('p004CfgBanner').value || '').trim(),
+              presenceMode: $id('p004CfgPres').value,
+              licenseMode: $id('p004CfgLicMode').value,
+              trialHours: Number($id('p004CfgTrial').value) || 0,
+              paymentLink: ($id('p004CfgPay').value || '').trim(),
+              updatedAt: Date.now()
+            };
+            saveJSON('p004_remote_cfg', state.p004Remote);
+            if (state.firebaseUrl) {
+              await fetch(state.firebaseUrl + '/a2g_pdf_hub/remote_config.json', {
+                method: 'PUT', cache: 'no-store', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(state.p004Remote)
+              }).catch(function () {});
+            }
+            p004ApplyRemoteConfig();
+            showToast(t('savedOk'));
+          });
+        }
+
+        if ($id('p004GenCodeBtn')) {
+          $id('p004GenCodeBtn').addEventListener('click', async function () {
+            if (!state.isSuperAdmin || !state.firebaseUrl) return;
+            var code = 'A2G-' + p004GenPart() + '-' + p004GenPart();
+            var maxD = Math.max(1, parseInt($id('p004MaxDevInp').value, 10) || 1);
+            await fetch(state.firebaseUrl + '/a2g_pdf_hub/licenses/' + encodeURIComponent(code) + '.json', {
+              method: 'PUT', cache: 'no-store', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ code: code, maxDevices: maxD, devices: [], active: true, createdAt: Date.now() })
+            });
+            try { await navigator.clipboard.writeText(code); } catch (e) {}
+            p004RenderLicensesList();
+            showToast(t('p004Copied') + ': ' + code);
+          });
+        }
+
+        $id('p004ActivateBtn').addEventListener('click', async function () {
+          var code = ($id('p004ActCodeInp').value || '').trim().toUpperCase();
+          if (!code || !state.firebaseUrl) { showToast(t('p004LicInvalid')); return; }
+          try {
+            var url = state.firebaseUrl + '/a2g_pdf_hub/licenses/' + encodeURIComponent(code) + '.json';
+            var r = await fetch(url, { cache: 'no-store' });
+            var lic = r.ok ? await r.json() : null;
+            if (!lic || lic.active === false) { showToast(t('p004LicInvalid')); return; }
+            var devs = Array.isArray(lic.devices) ? lic.devices : [];
+            var sig = state.p004DeviceId + '_' + p004HwSig();
+            if (devs.indexOf(sig) === -1) {
+              if (devs.length >= (lic.maxDevices || 1)) { showToast(t('p004LicInvalid')); return; }
+              devs.push(sig);
+              await fetch(url, { method: 'PATCH', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ devices: devs }) });
+            }
+            state.p004License = { active: true, code: code, verifiedAt: Date.now() };
+            saveJSON('p004_license', state.p004License);
+            idbStore.putKV('p004_license', state.p004License);
+            closeModal('p004LicenseModal');
+            showToast(t('p004LicActive'));
+          } catch (e) { showToast(t('p004LicInvalid')); }
+        });
+
+        /* --- 5. Grounded Real-Book Gemini Summarizer (ZERO Fake/Hallucinated Books) --- */
+        function p004EnsurePdfJsForText() {
+          return new Promise(function (resolve) {
+            if (window.pdfjsLib) return resolve(window.pdfjsLib);
+            var sc = document.createElement('script');
+            sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+            sc.onload = function () { resolve(window.pdfjsLib || null); };
+            sc.onerror = function () { resolve(null); };
+            document.head.appendChild(sc);
+          });
+        }
+
+        async function p004ExtractRealTextFromBook(book) {
+          var chunks = [];
+          var arcId = book.archiveId || '';
+          if (!arcId && book.url) {
+            var m = String(book.url).match(/archive\.org\/(?:details|download)\/([^/?#]+)/i);
+            if (m && m[1]) arcId = m[1];
+          }
+          /* Source A: Real Archive.org Metadata & Real OCR Text File */
+          if (arcId) {
+            try {
+              var mr = await fetch('https://archive.org/metadata/' + encodeURIComponent(arcId), { cache: 'no-store' });
+              if (mr.ok) {
+                var md = await mr.json();
+                var info = (md && md.metadata) ? md.metadata : {};
+                if (info.creator) chunks.push('Author: ' + (Array.isArray(info.creator) ? info.creator.join(', ') : info.creator));
+                if (info.subject) chunks.push('Subjects: ' + (Array.isArray(info.subject) ? info.subject.join(', ') : info.subject));
+                if (info.description) chunks.push('Description: ' + String(Array.isArray(info.description) ? info.description.join(' ') : info.description).replace(/<[^>]+>/g, ' ').trim());
+                var files = Array.isArray(md.files) ? md.files : [];
+                var txtFile = files.find(function (f) { return /_djvu\.txt$/i.test(f.name || ''); });
+                if (txtFile) {
+                  try {
+                    var tr = await fetch('https://archive.org/download/' + encodeURIComponent(arcId) + '/' + encodeURIComponent(txtFile.name));
+                    if (tr.ok) {
+                      var rawTxt = (await tr.text()).replace(/\s+/g, ' ').trim();
+                      if (rawTxt.length > 80) chunks.push('Book Excerpt: ' + rawTxt.slice(0, 5200));
+                    }
+                  } catch (e) {}
+                }
+              }
+            } catch (e) {}
+          }
+          /* Source B: Real Embedded PDF Text Layer via PDF.js (First 4 Pages) */
+          var combinedNow = chunks.join('\n').trim();
+          var pdfUrl = book.directPdfUrl || (/\.pdf(\?.*)?$/i.test(book.url || '') ? book.url : '');
+          if (combinedNow.length < 300 && pdfUrl) {
+            var pdfLib = await p004EnsurePdfJsForText();
+            if (pdfLib) {
+              var tries = [pdfUrl, 'https://corsproxy.io/?' + encodeURIComponent(pdfUrl)];
+              for (var i = 0; i < tries.length; i++) {
+                try {
+                  var doc = await pdfLib.getDocument({ url: tries[i], disableWorker: true, disableStream: true }).promise;
+                  var pagesText = [];
+                  for (var p = 1; p <= Math.min(doc.numPages, 4); p++) {
+                    var page = await doc.getPage(p);
+                    var tc = await page.getTextContent();
+                    var line = tc.items.map(function (it) { return it.str; }).join(' ').replace(/\s+/g, ' ').trim();
+                    if (line) pagesText.push(line);
+                  }
+                  if (pagesText.join(' ').length > 60) { chunks.push('PDF Text: ' + pagesText.join(' ').slice(0, 5200)); break; }
+                } catch (e) {}
+              }
+            }
+          }
+          return chunks.join('\n\n').trim().slice(0, 6200);
+        }
+
+        function p004BuildStrictGroundedPrompt(book, realText) {
+          var langName = state.lang === 'ar' ? 'Arabic' : (state.lang === 'de' ? 'German' : 'English');
+          return 'STRICT INSTRUCTION: Summarize ONLY the real extracted text provided below from the real book "' + book.title + '". Do NOT invent chapters, facts, quotes, or author details not explicitly present in the excerpt. Respond in ' + langName + ' with: (1) Concise factual summary, (2) Key topics found in the excerpt, (3) Best category (cartoon / kids / entertainment / misc).\n\nREAL EXTRACTED BOOK TEXT:\n' + realText;
+        }
+
+        async function p004DiscoverActiveGeminiModel(apiKey) {
+          var r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(apiKey), { cache: 'no-store' });
+          if (!r.ok) throw new Error('Models list failed');
+          var d = await r.json();
+          var models = (d && Array.isArray(d.models)) ? d.models : [];
+          var valid = models.filter(function (m) {
+            var name = String(m.name || '').toLowerCase();
+            var methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+            if (methods.indexOf('generateContent') === -1) return false;
+            if (/tts|image|embedding|audio|robotics|aqa|imagen|veo/.test(name)) return false;
+            return /gemini/.test(name);
+          });
+          valid.sort(function (a, b) {
+            var sa = (/flash/.test(a.name) ? 10 : 0) + (/2\.5|3\./.test(a.name) ? 20 : 0);
+            var sb = (/flash/.test(b.name) ? 10 : 0) + (/2\.5|3\./.test(b.name) ? 20 : 0);
+            return sb - sa;
+          });
+          if (!valid.length) throw new Error('No active Gemini text model found');
+          return valid[0].name.replace(/^models\//, '');
+        }
+
+        async function p004OpenAiSummaryModal(book) {
+          state.p004AiBook = book;
+          state.p004AiExtractedText = '';
+          $id('p004AiBookTitle').textContent = book.title;
+          $id('p004ApiKeyInp').value = loadCleanString('p004_gemini_key', '');
+          $id('p004AiSourceInfo').textContent = t('p004Extracting');
+          $id('p004AiOutput').textContent = t('p004Extracting');
+          openModal('p004AiModal');
+          var extracted = await p004ExtractRealTextFromBook(book);
+          state.p004AiExtractedText = extracted;
+          if (!extracted || extracted.length < 60) {
+            $id('p004AiSourceInfo').textContent = '';
+            $id('p004AiOutput').textContent = t('p004NoRealText');
+          } else {
+            $id('p004AiSourceInfo').textContent = t('p004RealCharsReady') + extracted.length + t('p004CharsLbl');
+            $id('p004AiOutput').textContent = extracted.slice(0, 750) + (extracted.length > 750 ? '...' : '');
+          }
+        }
+
+        $id('p004SaveKeyBtn').addEventListener('click', function () {
+          saveCleanString('p004_gemini_key', ($id('p004ApiKeyInp').value || '').trim());
+          showToast(t('savedOk'));
+        });
+
+        $id('p004RunAiBtn').addEventListener('click', async function () {
+          if (!state.p004AiBook) return;
+          if (!state.p004AiExtractedText || state.p004AiExtractedText.length < 60) {
+            $id('p004AiOutput').textContent = t('p004NoRealText');
+            showToast(t('p004NoRealText'));
+            return;
+          }
+          var key = ($id('p004ApiKeyInp').value || loadCleanString('p004_gemini_key', '')).trim();
+          if (!key) { showToast(t('p004NeedApiKey')); return; }
+          saveCleanString('p004_gemini_key', key);
+          $id('p004AiOutput').textContent = t('p004AiWorking');
+          try {
+            var model = await p004DiscoverActiveGeminiModel(key);
+            var prompt = p004BuildStrictGroundedPrompt(state.p004AiBook, state.p004AiExtractedText);
+            var resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key), {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2 } })
+            });
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            var data = await resp.json();
+            var outTxt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts ? data.candidates[0].content.parts.map(function (p) { return p.text || ''; }).join('\n').trim() : '';
+            $id('p004AiOutput').textContent = outTxt || t('p004AiFailed');
+          } catch (e) { $id('p004AiOutput').textContent = t('p004AiFailed'); }
+        });
+
+        $id('p004CopyBridgeBtn').addEventListener('click', async function () {
+          if (!state.p004AiBook || !state.p004AiExtractedText || state.p004AiExtractedText.length < 60) {
+            showToast(t('p004NoRealText')); return;
+          }
+          try {
+            await navigator.clipboard.writeText(p004BuildStrictGroundedPrompt(state.p004AiBook, state.p004AiExtractedText));
+            showToast(t('p004Copied'));
+          } catch (e) {}
+        });
+
+        $id('p004CopySummaryBtn').addEventListener('click', async function () {
+          var txt = ($id('p004AiOutput').textContent || '').trim();
+          if (!txt) return;
+          try { await navigator.clipboard.writeText(txt); showToast(t('p004Copied')); } catch (e) {}
+        });
+
+        function p004AttachAiButtons() {
+          var grid = $id('booksGrid'); if (!grid) return;
+          grid.querySelectorAll('.book-card').forEach(function (card, idx) {
+            if (card.dataset.p004Ai === '1') return;
+            var bk = currentFilteredCache[idx]; if (!bk) return;
+            card.dataset.p004Ai = '1';
+            var acts = card.querySelector('.book-actions');
+            if (acts) {
+              var b = document.createElement('button');
+              b.type = 'button'; b.className = 'btn btn-sm';
+              b.innerHTML = '&#10024; <span>' + escapeHtml(t('p004AiCardBtn')) + '</span>';
+              b.addEventListener('click', function () { p004OpenAiSummaryModal(bk); });
+              acts.appendChild(b);
+            }
+          });
+        }
+
+        var gObs = new MutationObserver(p004AttachAiButtons);
+        if ($id('booksGrid')) gObs.observe($id('booksGrid'), { childList: true });
+        var lObs = new MutationObserver(function () { p004RenderPresence(); });
+        lObs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+        $id('openSettingsBtn').addEventListener('click', function () { p004PullRemoteConfig(); p004RenderLicensesList(); });
+
+        applyLanguage();
+        p004ApplyRemoteConfig();
+        p004AttachAiButtons();
+        p004PullRemoteConfig();
+        p004SendHeartbeat();
+        p004ReadPresence();
+        setInterval(p004SendHeartbeat, 40000);
+        setInterval(p004ReadPresence, 28000);
+      }
 /* @ANCHOR:JS_FEATURES */
 
       /* --- 7. Centralized Idempotent Bootloader --- */
@@ -4017,6 +4681,12 @@
         function startP003() { if (!window.__p003Booted) { window.__p003Booted = true; initP003AdminApprovalsAndExport(); } }
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startP003);
         else startP003();
+      })();
+/* P004_FINAL_ENGINE_BOOT */
+      (function () {
+        function startP004() { if (!window.__p004Booted) { window.__p004Booted = true; initP004FinalReleaseModules(); } }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startP004);
+        else startP004();
       })();
 /* @ANCHOR:JS_AFTER_BOOT */
     })();
