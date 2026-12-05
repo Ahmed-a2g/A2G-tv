@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0b1020">
-  <!-- A2G-META: {"appId":"a2g-radio-live","appName":"A2G Radio Live","currentVersion":"1.0.0","appliedPatches":[]} -->
+  <!-- A2G-META: {"appId":"a2g-radio-live","appName":"A2G Radio Live","currentVersion":"1.4.0","appliedPatches":["p001-luxury-i18n-ads-autosync","p002-pro-hub-geo-security","p003-flags-i18n-ad-studio-cinema","p004-hotfix-freeze-and-autoupdate","p005-ads-visibility-and-strips"]} -->
   <title>A2G Radio Live</title>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js" defer></script>
   <style>
@@ -242,7 +242,216 @@
       .stations-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
       .st-card { border: 1px solid #cbd5e1 !important; background: #fff !important; color: #000 !important; break-inside: avoid; }
     }
-    /* @ANCHOR:CSS */
+    /* P001_LUXURY_CSS_V1 */
+[data-theme="royal"]{--bg:#0b0618;--bg2:#140c2b;--card:#1d123d;--card2:#281954;--accent:#c084fc;--accent2:#f472b6;--glow:rgba(192,132,252,.32);}
+[data-theme="obsidian"]{--bg:#050608;--bg2:#0d1015;--card:#141922;--card2:#1c2330;--accent:#e2b714;--accent2:#38bdf8;--glow:rgba(226,183,20,.28);}
+body:not(.a2g-tv-pro){background-image:radial-gradient(circle at 12% 0%,rgba(56,189,248,.11),transparent 42%),radial-gradient(circle at 88% 12%,rgba(129,140,248,.10),transparent 38%);}
+.topbar{background:linear-gradient(180deg,rgba(15,23,42,.96),rgba(11,17,32,.92));box-shadow:0 6px 24px rgba(0,0,0,.28);}
+[data-theme="light"] .topbar{background:rgba(255,255,255,.94);}
+.brand{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:15px;}
+.p001-lang-bar{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:10px;background:var(--card);border:1px solid var(--border);flex:0 0 auto;direction:ltr;}
+.p001-lang-bar button{border:0;background:transparent;color:var(--muted);padding:5px 8px;border-radius:7px;font-size:11px;font-weight:800;cursor:pointer;transition:all .15s;}
+.p001-lang-bar button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101c;box-shadow:0 0 12px var(--glow);}
+.stage-wrap{border:1px solid rgba(56,189,248,.28);box-shadow:0 16px 40px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);}
+.st-card{overflow:hidden;transition:border-color .18s,background .18s,transform .18s,box-shadow .18s;}
+.st-card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.04),transparent 55%);pointer-events:none;}
+.stations-grid.tpl-glass .st-card{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(15,23,42,.55));backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:12px;}
+[data-theme="light"] .stations-grid.tpl-glass .st-card{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(226,232,240,.65));border-color:rgba(15,23,42,.12);}
+.stations-grid.tpl-neon .st-card{background:linear-gradient(160deg,var(--bg2),var(--card));border:1px solid var(--accent);box-shadow:inset 0 0 18px var(--glow);border-radius:16px;padding:12px;}
+.a2g-eq{display:none;align-items:flex-end;gap:2px;height:14px;margin-inline-start:6px;flex:0 0 auto;}
+.st-card.playing .a2g-eq{display:inline-flex;}
+.a2g-eq i{display:block;width:3px;border-radius:2px;background:var(--accent);animation:a2gEq .75s infinite ease-in-out alternate;}
+.a2g-eq i:nth-child(2){animation-delay:.18s;background:var(--accent2);}
+.a2g-eq i:nth-child(3){animation-delay:.36s;}
+@keyframes a2gEq{from{height:3px;}to{height:14px;}}
+body.a2g-icons-glow .tbtn,body.a2g-icons-glow .p-btn,body.a2g-icons-glow .ico-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.08);}
+body.a2g-icons-minimal .tbtn,body.a2g-icons-minimal .p-btn{background:transparent;border-color:var(--border);}
+@media (hover:hover) and (pointer:fine){.st-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.32),0 0 0 1px var(--accent);}.p001-ad-card:hover{transform:translateY(-2px);border-color:var(--accent);}}
+.p001-upd-banner{display:none;position:fixed;top:max(10px,env(safe-area-inset-top));inset-inline:14px;z-index:9900;max-width:520px;margin:0 auto;padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101c;font-size:12px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.45);align-items:center;justify-content:space-between;gap:8px;}
+.p001-upd-banner.show{display:flex;}
+.p001-ads-zone{margin:0 10px 10px;border-radius:16px;padding:10px;background:linear-gradient(145deg,var(--card),var(--bg2));border:1px solid var(--border);display:none;flex-direction:column;gap:8px;}
+.p001-ads-zone.show{display:flex;}
+.p001-ads-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.p001-ads-title{font-size:12px;font-weight:800;color:var(--accent);display:flex;align-items:center;gap:6px;}
+.p001-ads-ctrls{display:flex;align-items:center;gap:5px;}
+.p001-ads-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px 0;}
+.p001-ads-track::-webkit-scrollbar{display:none;}
+.p001-ads-zone.mode-grid .p001-ads-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));overflow:visible;}
+.p001-ads-zone.mode-banner .p001-ad-card{min-width:100%;flex:0 0 100%;min-height:110px;}
+.p001-ads-zone.mode-ticker .p001-ad-card{min-width:220px;padding:7px 10px;min-height:auto;flex-direction:row;align-items:center;}
+.p001-ads-zone.mode-ticker .p001-ad-img{width:38px;height:38px;border-radius:9px;}
+.p001-ad-card{position:relative;flex:0 0 280px;min-width:250px;scroll-snap-align:start;display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--bg2);border:1px solid var(--border);text-decoration:none;color:var(--text);overflow:hidden;transition:transform .18s,border-color .18s;}
+.p001-ad-card::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--ad-clr,var(--accent));}
+.p001-ad-img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:var(--card2);border:1px solid var(--border);}
+.p001-ad-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px;}
+.p001-ad-top{display:flex;align-items:center;gap:6px;}
+.p001-ad-badge{font-size:9px;font-weight:800;padding:2px 6px;border-radius:99px;background:var(--ad-clr,var(--accent));color:#04101c;white-space:nowrap;}
+.p001-ad-ttl{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.p001-ad-desc{font-size:11px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;}
+.p001-ad-cta{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font-size:11px;font-weight:800;color:var(--ad-clr,var(--accent));}
+.p001-side-tab{position:fixed;top:46%;inset-inline-end:0;z-index:5500;padding:10px 8px;border-radius:12px 0 0 12px;border:1px solid var(--accent);border-inline-end:0;background:linear-gradient(180deg,var(--accent),var(--accent2));color:#04101c;font-size:11px;font-weight:900;cursor:pointer;writing-mode:vertical-rl;box-shadow:0 8px 24px rgba(0,0,0,.4);}
+[dir="rtl"] .p001-side-tab{border-radius:0 12px 12px 0;}
+.p001-side-drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(330px,88vw);z-index:6500;background:var(--bg2);border-inline-start:1px solid var(--accent);box-shadow:-12px 0 40px rgba(0,0,0,.55);transform:translateX(110%);transition:transform .28s ease;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 12px 20px;gap:10px;overflow-y:auto;}
+[dir="rtl"] .p001-side-drawer{transform:translateX(-110%);box-shadow:12px 0 40px rgba(0,0,0,.55);}
+.p001-side-drawer.open{transform:translateX(0) !important;}
+.p001-side-list{display:flex;flex-direction:column;gap:10px;}
+.p001-side-list .p001-ad-card{flex:0 0 auto;min-width:0;width:100%;}
+.p001-ad-preview{width:44px;height:44px;border-radius:9px;object-fit:cover;border:1px solid var(--border);background:var(--card2);}
+body.a2g-tv-pro .stations-grid.tpl-glass .st-card,body.a2g-tv-pro .st-card,body.a2g-tv-pro .p001-ad-card{backdrop-filter:none !important;box-shadow:none !important;transform:none !important;}
+
+/* P002_PRO_CSS_V1 */
+#colsBar,#tplBar,#themeQuick,#btnSyncNow,#countrySelect,#regionSelect,#p001QuickAdsMgr,#p001DockAdsBtn,#p001SideAdminBtn,#settingsTabs{display:none !important;}
+.p002-geo-btn{flex:0 0 auto;height:34px;padding:0 11px;border-radius:10px;border:1px solid var(--border);background:linear-gradient(135deg,var(--card),var(--card2));color:var(--text);font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:170px;}
+.p002-geo-btn span.p002-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.p002-geo-btn.has-val{border-color:var(--accent);box-shadow:0 0 12px var(--glow);}
+.p002-geo-modal .modal-card{max-width:820px;}
+.p002-seg{display:flex;gap:6px;background:var(--card);padding:4px;border-radius:12px;border:1px solid var(--border);}
+.p002-seg button{flex:1;height:34px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:12px;font-weight:800;cursor:pointer;}
+.p002-seg button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101c;}
+.p002-active-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:24px;}
+.p002-apill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:rgba(56,189,248,.16);border:1px solid var(--accent);color:var(--text);font-size:11px;font-weight:700;cursor:pointer;}
+.p002-geo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:56dvh;overflow-y:auto;padding:2px;}
+@media (max-width:720px){.p002-geo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}}
+.p002-geo-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:var(--card);border:1px solid var(--border);color:var(--text);cursor:pointer;text-align:start;min-width:0;transition:border-color .15s,background .15s,transform .15s;}
+.p002-geo-item.selected{border-color:var(--accent);background:linear-gradient(135deg,var(--card2),rgba(56,189,248,.18));box-shadow:0 0 0 1px var(--accent),0 4px 14px var(--glow);}
+.p002-geo-flag{font-size:20px;line-height:1;flex:0 0 auto;}
+.p002-geo-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.p002-geo-name{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.p002-geo-cnt{font-size:10px;color:var(--muted);}
+.p002-geo-chk{font-size:12px;font-weight:900;color:var(--accent);flex:0 0 auto;opacity:0;}
+.p002-geo-item.selected .p002-geo-chk{opacity:1;}
+@media (hover:hover) and (pointer:fine){.p002-geo-item:hover{border-color:var(--accent);background:var(--card2);transform:translateY(-1px);}}
+#settingsModal .modal-card{max-width:760px;}
+.p002-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+@media (max-width:560px){.p002-hub-grid{grid-template-columns:1fr;}}
+.p002-hub-card{display:flex;align-items:center;gap:11px;padding:12px;border-radius:14px;background:linear-gradient(145deg,var(--card),var(--bg2));border:1px solid var(--border);color:var(--text);cursor:pointer;text-align:start;transition:border-color .15s,transform .15s;}
+.p002-hub-card:hover{border-color:var(--accent);transform:translateY(-1px);}
+.p002-hub-ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:var(--card2);border:1px solid var(--border);flex:0 0 auto;}
+.p002-hub-info{flex:1 1 auto;min-width:0;}
+.p002-hub-ttl{font-size:13px;font-weight:800;margin-bottom:2px;}
+.p002-hub-sub{font-size:11px;color:var(--muted);}
+.p002-hub-arr{font-size:14px;color:var(--accent);flex:0 0 auto;}
+.p002-sec-bar{display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:var(--card);border:1px solid var(--border);}
+.p002-sec-bar.show{display:flex;}
+.p002-sec-ttl{font-size:13px;font-weight:800;color:var(--accent);}
+.p002-esc-pill{font-size:10px;padding:2px 7px;border-radius:7px;background:var(--bg2);border:1px solid var(--border);color:var(--muted);}
+.p002-swatch-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;}
+@media (max-width:600px){.p002-swatch-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.p002-swatch{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-size:11px;font-weight:700;cursor:pointer;}
+.p002-swatch.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+.p002-swatch i{width:14px;height:14px;border-radius:50%;flex:0 0 auto;display:inline-block;}
+.p002-tpl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+@media (max-width:560px){.p002-tpl-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.p002-tpl-opt{padding:9px;border-radius:11px;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-size:11px;font-weight:800;cursor:pointer;text-align:center;}
+.p002-tpl-opt.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101c;border-color:transparent;}
+.stations-grid.tpl-broadcast .st-card{flex-direction:column;text-align:center;padding:15px 11px 12px;gap:8px;border-radius:18px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(148,163,184,.22);}
+.stations-grid.tpl-broadcast .st-logo{width:64px;height:64px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.35);}
+.stations-grid.tpl-broadcast .st-info{width:100%;}
+.stations-grid.tpl-broadcast .st-meta{justify-content:center;}
+.stations-grid.tpl-broadcast .st-acts{position:absolute;top:8px;inset-inline-end:8px;}
+.stations-grid.tpl-editorial .st-card{padding:12px 12px 12px 14px;border-radius:14px;background:linear-gradient(135deg,var(--card),var(--bg2));border:1px solid var(--border);border-inline-start:4px solid var(--accent);}
+.stations-grid.tpl-editorial .st-logo{width:52px;height:52px;border-radius:50%;border:2px solid var(--accent);}
+.stations-grid.tpl-editorial .st-name{font-size:14px;}
+.p002-sec-status{padding:10px 12px;border-radius:11px;background:var(--bg2);border:1px solid var(--border);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.p002-sec-status.ok{border-color:var(--ok);color:var(--ok);}
+.p002-sec-status.warn{border-color:var(--warn);color:var(--warn);}
+
+/* P003_CINEMA_FLAGS_CSS_V1 */
+.p003-flag-img{width:26px;height:19px;border-radius:5px;object-fit:cover;flex:0 0 auto;border:1px solid rgba(255,255,255,.22);box-shadow:0 2px 6px rgba(0,0,0,.35);background:var(--bg2);}
+.p003-flag-sm{width:19px;height:14px;border-radius:3px;object-fit:cover;vertical-align:middle;border:1px solid rgba(255,255,255,.2);flex:0 0 auto;}
+.p003-crest-wrap{position:relative;width:30px;height:30px;flex:0 0 auto;display:grid;place-items:center;}
+.p003-crest-img{width:30px;height:30px;border-radius:8px;object-fit:contain;}
+.p003-crest-cc{position:absolute;bottom:-2px;inset-inline-end:-3px;width:15px;height:11px;border-radius:2px;border:1px solid var(--bg2);object-fit:cover;}
+/* Interactive Animated Ad Cinema Stage */
+.p003-cinema{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(56,189,248,.32);background:radial-gradient(circle at 50% 20%,rgba(56,189,248,.16),rgba(7,12,24,.92) 72%);min-height:132px;display:none;flex-direction:column;justify-content:center;padding:10px 12px;gap:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 26px rgba(0,0,0,.35);}
+.p003-cinema.show{display:flex;}
+.p003-cinema-track{position:relative;height:52px;width:100%;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.28));border-bottom:1px dashed rgba(148,163,184,.28);overflow:hidden;direction:ltr;cursor:pointer;}
+.p003-cinema-stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 14% 30%,rgba(255,255,255,.7),transparent),radial-gradient(1.5px 1.5px at 38% 65%,var(--accent),transparent),radial-gradient(1.5px 1.5px at 66% 24%,rgba(255,255,255,.65),transparent),radial-gradient(1.5px 1.5px at 86% 52%,var(--accent2),transparent);opacity:.75;pointer-events:none;}
+.p003-actor{position:absolute;bottom:6px;font-size:26px;line-height:1;user-select:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));will-change:transform,left,opacity;}
+.p003-prop{position:absolute;bottom:8px;font-size:24px;line-height:1;user-select:none;will-change:transform,opacity;}
+.p003-banner-flag{position:absolute;top:11px;padding:3px 10px;border-radius:99px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101c;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:0 4px 14px var(--glow);}
+.p003-spark{position:absolute;font-size:16px;pointer-events:none;animation:p003Spark 1.4s ease-in-out infinite;}
+@keyframes p003Spark{0%,100%{transform:scale(.7) rotate(0deg);opacity:.3;}50%{transform:scale(1.25) rotate(18deg);opacity:1;}}
+/* Scenario 1: Cat & Mouse Chase + Hidden Box Reveal */
+.p003-sc-cat-mouse .p003-mouse{left:-10%;animation:p003MouseRun 8.5s cubic-bezier(.3,.7,.4,1) infinite;}
+.p003-sc-cat-mouse .p003-cat{left:-24%;animation:p003CatChase 8.5s ease-in-out infinite;}
+.p003-sc-cat-mouse .p003-dust{left:-16%;font-size:16px;bottom:10px;animation:p003Dust 8.5s linear infinite;}
+.p003-sc-cat-mouse .p003-yarn{left:74%;font-size:18px;animation:p003Yarn 8.5s ease-in-out infinite;}
+.p003-sc-cat-mouse .p003-box{left:50%;transform:translateX(-50%);animation:p003BoxPop 8.5s ease-in-out infinite;}
+@keyframes p003MouseRun{0%{left:-8%;transform:scaleX(-1) translateY(0);}24%{left:42%;transform:scaleX(-1) translateY(-5px);}32%{left:44%;transform:scaleX(1) translateY(0);}42%{left:46%;transform:scaleX(-1) translateY(-3px);}52%{left:48%;transform:scaleX(-1) translateY(-9px) scale(1.15);}64%{left:54%;transform:scaleX(-1) translateY(0) scale(1.05);}90%{left:56%;opacity:1;}100%{left:108%;opacity:0;}}
+@keyframes p003CatChase{0%{left:-22%;transform:scaleX(-1) translateY(0);}26%{left:30%;transform:scaleX(-1) translateY(-4px);}40%{left:70%;transform:scaleX(-1) translateY(-6px);}55%{left:76%;transform:scaleX(1) translateY(0);}88%{left:82%;opacity:1;}100%{left:112%;opacity:0;}}
+@keyframes p003Dust{0%{left:-14%;opacity:0;}10%,30%{opacity:.85;}38%{left:38%;opacity:0;}100%{left:40%;opacity:0;}}
+@keyframes p003Yarn{0%,30%{opacity:0;transform:scale(.5);}38%,85%{opacity:1;transform:scale(1) rotate(360deg);}100%{opacity:0;}}
+@keyframes p003BoxPop{0%,44%{transform:translateX(-50%) scale(.92);filter:brightness(.9);}50%{transform:translateX(-50%) scale(1.32) rotate(-8deg);filter:drop-shadow(0 0 14px #fbbf24);}58%{transform:translateX(-50%) scale(1.15) rotate(6deg);filter:drop-shadow(0 0 18px var(--accent));}88%{transform:translateX(-50%) scale(1.05);opacity:1;}100%{transform:translateX(-50%) scale(.85);opacity:.6;}}
+/* Scenario 2: Dragon Carrying Royal Flag */
+.p003-sc-dragon .p003-dragon-rig{position:absolute;bottom:6px;display:flex;align-items:center;gap:8px;left:-45%;animation:p003DragonFly 9s ease-in-out infinite;}
+@keyframes p003DragonFly{0%{left:-45%;transform:translateY(2px);}30%{left:22%;transform:translateY(-6px);}55%{left:32%;transform:translateY(1px);}85%{left:36%;transform:translateY(-4px);opacity:1;}100%{left:112%;opacity:0;}}
+/* Scenario 3: Golden Falcon Messenger (Ideal for Duas & VIP) */
+.p003-sc-falcon .p003-falcon-rig{position:absolute;top:6px;display:flex;align-items:center;gap:8px;left:-35%;animation:p003FalconGlide 8.5s ease-in-out infinite;}
+@keyframes p003FalconGlide{0%{left:-35%;transform:translateY(-4px) scale(.9);}35%{left:30%;transform:translateY(5px) scale(1.08);}78%{left:36%;transform:translateY(2px) scale(1.05);opacity:1;}100%{left:110%;transform:translateY(-10px);opacity:0;}}
+/* Scenario 4: Space Rocket Supply Drop */
+.p003-sc-rocket .p003-rocket{left:-12%;top:4px;bottom:auto;animation:p003RocketZip 8s ease-in-out infinite;}
+.p003-sc-rocket .p003-crate{left:50%;transform:translateX(-50%);top:-24px;bottom:auto;animation:p003CrateDrop 8s cubic-bezier(.25,.85,.35,1.2) infinite;}
+@keyframes p003RocketZip{0%{left:-12%;transform:rotate(12deg);}45%{left:108%;transform:rotate(8deg);}100%{left:108%;}}
+@keyframes p003CrateDrop{0%,18%{top:-28px;opacity:0;}24%{opacity:1;}46%{top:16px;transform:translateX(-50%) scale(1.18);}56%,88%{top:14px;transform:translateX(-50%) scale(1);opacity:1;}100%{top:14px;opacity:0;}}
+/* Scenario 5: Neon Promo Train */
+.p003-sc-train .p003-train-rig{position:absolute;bottom:6px;display:flex;align-items:center;gap:6px;left:-60%;animation:p003TrainRoll 9s linear infinite;}
+@keyframes p003TrainRoll{0%{left:-60%;}35%,78%{left:18%;}100%{left:112%;}}
+/* Scenario 6: Magic Hat Reveal */
+.p003-sc-magic .p003-hat{left:50%;transform:translateX(-50%);animation:p003HatBounce 6.5s ease-in-out infinite;}
+.p003-sc-magic .p003-wand{left:56%;top:4px;bottom:auto;animation:p003WandTap 6.5s ease-in-out infinite;}
+@keyframes p003HatBounce{0%,20%{transform:translateX(-50%) scale(1);}35%{transform:translateX(-50%) scale(1.28) rotate(-10deg);}50%{transform:translateX(-50%) scale(1.1) rotate(8deg);}85%{transform:translateX(-50%) scale(1.04);}}
+@keyframes p003WandTap{0%,15%{transform:rotate(-25deg);opacity:.5;}32%{transform:rotate(20deg) scale(1.2);opacity:1;}55%{transform:rotate(-10deg);opacity:.9;}100%{transform:rotate(-25deg);opacity:.5;}}
+/* Cinema Spotlight Card & 6 Studio Templates */
+.p003-cinema-stage-card{animation:p003CardReveal .45s ease-out;}
+@keyframes p003CardReveal{from{opacity:0;transform:translateY(8px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+.p003-cinema-nav{position:absolute;top:6px;inset-inline-end:8px;z-index:4;display:flex;align-items:center;gap:4px;}
+.p003-cinema-nav button{height:22px;padding:0 7px;border-radius:6px;border:1px solid var(--border);background:rgba(8,13,26,.78);color:var(--text);font-size:10px;font-weight:800;cursor:pointer;}
+.p003-ad-ico-box{width:58px;height:58px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(0,0,0,.22));border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 16px rgba(0,0,0,.28);}
+.p003-ad-ico-box img{width:46px;height:46px;object-fit:contain;border-radius:10px;}
+.p001-ad-card.stpl-royal-gold{background:linear-gradient(135deg,#1d1608,#2e220a 55%,#140f05) !important;border:1px solid rgba(251,191,36,.55) !important;box-shadow:0 8px 22px rgba(251,191,36,.16);}
+.p001-ad-card.stpl-royal-gold .p001-ad-ttl{color:#fde68a;}
+.p001-ad-card.stpl-islamic-dua{background:linear-gradient(135deg,#06221b,#0c382c 55%,#041712) !important;border:1px solid rgba(52,211,153,.52) !important;box-shadow:0 8px 22px rgba(16,185,129,.18);}
+.p001-ad-card.stpl-islamic-dua .p001-ad-ttl{color:#a7f3d0;}
+.p001-ad-card.stpl-islamic-dua .p001-ad-desc{color:#e2f8ef;-webkit-line-clamp:3;font-size:12px;}
+.p001-ad-card.stpl-cyber-flash{background:linear-gradient(135deg,#18082d,#2d0e4f 55%,#0e1736) !important;border:1px solid rgba(244,63,94,.6) !important;box-shadow:0 8px 24px rgba(244,63,94,.22);}
+.p001-ad-card.stpl-emerald-vip{background:linear-gradient(135deg,#071c26,#0b323d 55%,#06181f) !important;border:1px solid rgba(6,182,212,.55) !important;}
+.p001-ad-card.stpl-cinema-dark{background:linear-gradient(135deg,#0b1120,#1e293b 55%,#090e1a) !important;border:1px solid rgba(148,163,184,.4) !important;}
+.p001-ad-card.stpl-sunset-promo{background:linear-gradient(135deg,#2a101d,#431929 55%,#1f0d1c) !important;border:1px solid rgba(251,146,60,.58) !important;}
+/* Admin Ad Studio Picker UI */
+.p003-studio-tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+@media (max-width:560px){.p003-studio-tpls{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.p003-stpl-btn{padding:7px 8px;border-radius:10px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:11px;font-weight:800;cursor:pointer;text-align:center;}
+.p003-stpl-btn.active{border-color:var(--accent);background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101c;}
+.p003-ico-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+.p003-ico-tabs::-webkit-scrollbar{display:none;}
+.p003-ico-tab{flex:0 0 auto;padding:4px 9px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;}
+.p003-ico-tab.active{background:var(--accent);color:#04101c;border-color:transparent;}
+.p003-ico-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;max-height:142px;overflow-y:auto;padding:4px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);}
+.p003-ico-cell{height:36px;border-radius:8px;border:1px solid transparent;background:var(--card);color:var(--text);font-size:18px;cursor:pointer;display:grid;place-items:center;padding:2px;}
+.p003-ico-cell:hover,.p003-ico-cell.active{border-color:var(--accent);background:var(--card2);transform:scale(1.08);}
+.p003-ico-cell img{width:28px;height:28px;object-fit:contain;}
+
+/* P005_ADS_CTRL_CSS_V1 */
+.p001-ads-zone.p005-force-off{display:none !important;}
+.p001-ads-zone.p005-hide-head .p001-ads-head{display:none !important;}
+.p001-ads-zone.p005-mode-single .p001-ads-track{display:block;overflow:hidden;}
+.p001-ads-zone.p005-mode-single .p001-ad-card{width:100%;min-width:100%;flex:0 0 100%;}
+.p001-ads-zone.p005-mode-strip1 .p001-ad-card,.p001-ads-zone.p005-mode-strip2 .p001-ad-card{flex:0 0 285px;min-width:245px;}
+.p005-ads-track2{display:none;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 0 2px;border-top:1px dashed var(--border);margin-top:2px;}
+.p005-ads-track2::-webkit-scrollbar{display:none;}
+.p001-ads-zone.p005-mode-strip2 .p005-ads-track2{display:flex;}
+.p005-mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+@media (max-width:600px){.p005-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.p005-mode-btn{padding:8px 6px;border-radius:10px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:11px;font-weight:800;cursor:pointer;text-align:center;transition:border-color .15s,background .15s;}
+.p005-mode-btn:hover{border-color:var(--accent);}
+.p005-mode-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101c;border-color:transparent;box-shadow:0 4px 12px var(--glow);}
+.p005-mode-btn.m-off.active{background:linear-gradient(135deg,#ef4444,#f97316);color:#ffffff;box-shadow:0 4px 12px rgba(239,68,68,.3);}
+.p005-vis-status{padding:7px 10px;border-radius:9px;background:var(--bg2);border:1px solid var(--border);font-size:11px;font-weight:700;color:var(--accent);}
+.p005-vis-status.is-off{color:var(--err);border-color:rgba(239,68,68,.4);}
+.p005-legacy-hide{display:none !important;}
+
+/* @ANCHOR:CSS */
   </style>
 </head>
 <body>
@@ -258,7 +467,7 @@
     <div class="brand">
       <span class="brand-dot"></span>
       <span data-i18n="appTitle">A2G Radio Live</span>
-      <span id="a2gTopVer" class="ver-pill ltr-mono">v1.0.0</span>
+      <span id="a2gTopVer" class="ver-pill ltr-mono">v1.4.0</span>
     </div>
     <div class="search-wrap">
       <input id="searchInput" type="search" placeholder="ابحث عن محطة، مدينة، دولة، قرآن..." autocomplete="off">
@@ -352,12 +561,38 @@
     </div>
     <div id="stationsGrid" class="stations-grid"></div>
     <div id="a2gScrollSentinel" class="sentinel"></div>
-    <!-- @ANCHOR:HTML_MAIN -->
+    <!-- P001_HTML_ADS_V1 -->
+<div id="p001UpdateBanner" class="p001-upd-banner"><span id="p001UpdTxt"></span></div>
+<section id="p001AdsZone" class="p001-ads-zone">
+  <div class="p001-ads-head">
+    <div class="p001-ads-title"><span>&#10024;</span><span id="p001AdsHeading">Featured</span></div>
+    <div class="p001-ads-ctrls">
+      <button id="p001AdPrev" class="tbtn" style="height:26px;padding:0 8px;">&#8249;</button>
+      <button id="p001AdNext" class="tbtn" style="height:26px;padding:0 8px;">&#8250;</button>
+      <button id="p001OpenSideBtn" class="tbtn" style="height:26px;padding:0 8px;">&#9776;</button>
+      <button id="p001QuickAdsMgr" class="tbtn primary admin-only" style="height:26px;padding:0 9px;" data-p1="manageAds">Manage Ads</button>
+    </div>
+  </div>
+  <div id="p001AdsTrack" class="p001-ads-track"></div>
+</section>
+<button id="p001SideTab" class="p001-side-tab" style="display:none;" data-p1="sideAdsTab">ADS</button>
+<aside id="p001SideAds" class="p001-side-drawer">
+  <div class="p001-ads-head">
+    <div class="p001-ads-title"><span>&#10024;</span><span data-p1="sideAdsTitle">Featured Offers</span></div>
+    <div style="display:flex;gap:5px;">
+      <button id="p001SideAdminBtn" class="tbtn primary admin-only" style="height:28px;padding:0 8px;" data-p1="manageAds">Manage</button>
+      <button id="p001CloseSideBtn" class="tbtn" style="height:28px;padding:0 8px;">&#10005;</button>
+    </div>
+  </div>
+  <div id="p001SideList" class="p001-side-list"></div>
+</aside>
+
+<!-- @ANCHOR:HTML_MAIN -->
   </main>
 
   <footer class="app-footer">
     <span>© A2G Store — Ahmed Salah Mezaal</span>
-    <span class="ltr-mono">ID: <b id="footerDevId">...</b> | <span id="a2gAppVer">v1.0.0</span></span>
+    <span class="ltr-mono">ID: <b id="footerDevId">...</b> | <span id="a2gAppVer">v1.4.0</span></span>
   </footer>
 
   <audio id="audioEl" preload="none" playsinline></audio>
@@ -618,7 +853,93 @@
       </div>
     </div>
   </div>
-  <!-- @ANCHOR:HTML_MODALS -->
+  <!-- P001_HTML_ADS_MODAL_V1 -->
+<div id="p001AdsModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span data-p1="adsModalTitle">&#128227; Custom Ads &amp; Slider Manager</span>
+      <button class="tbtn" onclick="window.A2G.closeModal('p001AdsModal')">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div class="box">
+        <div class="box-title" data-p1="adsDisplayBox">Ad Display Templates &amp; Cloud Settings</div>
+        <div class="row-h">
+          <select id="p001AdLayoutSel" class="tselect grow" style="max-width:none;">
+            <option value="carousel" data-p1="adOptCarousel">Horizontal Slider Cards</option>
+            <option value="side-slide" data-p1="adOptSide">Side Slide-Out Drawer</option>
+            <option value="both" data-p1="adOptBoth">Slider + Side Drawer</option>
+            <option value="banner" data-p1="adOptBanner">Full-Width Hero Banner</option>
+            <option value="grid" data-p1="adOptGrid">Multi-Column Luxury Grid</option>
+            <option value="ticker" data-p1="adOptTicker">Compact Ticker Strip</option>
+          </select>
+          <select id="p001AdSpeedSel" class="tselect grow" style="max-width:none;">
+            <option value="4000" data-p1="spd4">Auto-Slide: 4s</option>
+            <option value="6000" data-p1="spd6">Auto-Slide: 6s</option>
+            <option value="10000" data-p1="spd10">Auto-Slide: 10s</option>
+            <option value="0" data-p1="spd0">Manual Only</option>
+          </select>
+        </div>
+        <div class="row-h">
+          <label class="muted grow"><input id="p001AdEnabledChk" type="checkbox" checked> <span data-p1="adsEnableLbl">Show Ads to Visitors</span></label>
+          <button id="p001SaveAdCfgBtn" class="tbtn ok" data-p1="saveCloud">Save &amp; Sync Cloud</button>
+        </div>
+      </div>
+      <div class="box">
+        <div class="box-title" data-p1="addAdBox">Add / Edit Custom Ad Card</div>
+        <div class="row-h">
+          <input id="p001AdTitle" class="field grow" placeholder="Ad Title">
+          <input id="p001AdBadge" class="field" style="width:110px;" placeholder="VIP / NEW">
+          <input id="p001AdColor" type="color" value="#38bdf8" style="width:42px;height:36px;border-radius:8px;border:1px solid var(--border);background:var(--card);cursor:pointer;">
+        </div>
+        <div class="row-h">
+          <input id="p001AdDesc" class="field grow" placeholder="Short offer or description">
+          <input id="p001AdCta" class="field" style="width:130px;" placeholder="Open Now">
+        </div>
+        <div class="row-h">
+          <input id="p001AdUrl" class="field ltr-mono grow" placeholder="https://example.com">
+        </div>
+        <div class="row-h">
+          <img id="p001AdImgPrev" class="p001-ad-preview" alt="">
+          <input id="p001AdImg" class="field ltr-mono grow" placeholder="Image URL or Upload">
+          <input id="p001AdImgFile" type="file" accept="image/*" hidden>
+          <button id="p001AdImgPick" class="tbtn" data-p1="uploadImg">Upload</button>
+          <button id="p001AdSubmitBtn" class="tbtn primary" data-p1="addAdBtn">Add &amp; Publish</button>
+        </div>
+      </div>
+      <div class="box">
+        <div class="box-title"><span data-p1="savedAdsBox">Saved Cloud Ads</span> (<span id="p001AdsCount">0</span>)</div>
+        <div id="p001AdsAdminList" class="list-mini"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- P002_GEO_MODAL_V1 -->
+<div id="p002GeoModal" class="modal-backdrop p002-geo-modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span id="p002GeoModalTitle">&#127757; Countries &amp; Regions</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="p002-esc-pill ltr-mono">ESC</span>
+        <button class="tbtn" id="p002CloseGeoBtn">&#10005;</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="p002-seg">
+        <button id="p002SegCountries" class="active">&#127757; Countries</button>
+        <button id="p002SegRegions">&#128205; Regions</button>
+      </div>
+      <div class="row-h">
+        <input id="p002GeoSearch" class="field grow" type="search" placeholder="Search country or region..." autocomplete="off">
+        <button id="p002GeoClearAll" class="tbtn">&#10005; Clear</button>
+      </div>
+      <div id="p002ActivePills" class="p002-active-pills"></div>
+      <div id="p002GeoGrid" class="p002-geo-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- @ANCHOR:HTML_MODALS -->
 
   <script>
     (function () {
@@ -794,7 +1115,49 @@
         trialStart: 0,
         viewOnlyOwner: ''
       };
-      /* @ANCHOR:JS_STATE */
+      /* P001_STATE_V1 */
+state.p001 = {
+  ads: [],
+  adsConfig: { enabled: true, layout: 'carousel', intervalMs: 5000 },
+  iconStyle: cleanStoredStr(safeLSGet('a2g_p001_icons')) || 'glow',
+  autoUpdateCode: safeLSGet('a2g_p001_autoupd') !== '0',
+  lastCodeUpdatedAt: 0,
+  lastAdsUpdatedAt: 0,
+  editAdId: null,
+  slideIdx: 0,
+  slideTimer: null,
+  codeUpdating: false
+};
+
+/* P002_STATE_V1 */
+state.p002 = {
+  geoTab: 'countries',
+  activeSetSection: '',
+  pinAutoSave: safeLSGet('a2g_radio_pin_autosave') !== '0',
+  lastCloudCfgTs: 0
+};
+
+/* P003_STATE_V1 */
+state.p003 = {
+  selectedTpl: 'royal-gold',
+  selectedIcon: '✨',
+  selectedIconType: 'emoji',
+  icoTab: 'svg',
+  cinemaIdx: 0,
+  cinemaTimer: null,
+  renderingAds: false,
+  fixingText: false
+};
+
+/* P005_STATE_V1 */
+state.p005 = {
+  singleIdx: 0,
+  singleTimer: null,
+  strip2Timer: null,
+  applying: false
+};
+
+/* @ANCHOR:JS_STATE */
 
       /* --- 3. Core Helpers, Toast, Modals, SVG Fallback --- */
       const $ = id => document.getElementById(id);
@@ -2023,7 +2386,1847 @@
         window.addEventListener('focus', () => pullCloudState(false));
         document.addEventListener('visibilitychange', () => { if (!document.hidden) pullCloudState(false); });
       }
-      /* @ANCHOR:JS_FEATURES */
+      /* P001_FEATURES_V1 */
+const P001_DICT = {
+  en: {
+    dir:'ltr', appTitle:'A2G Radio Live', settings:'Settings', searchPh:'Search station, city, country, Quran...',
+    allCountries:'🌍 All Countries', allRegions:'All Regions', allGenres:'All Categories',
+    g_quran:'Holy Quran', g_news:'News', g_music:'Music', g_arabic:'Arabic', g_pop:'Pop', g_classical:'Classical', g_sport:'Sports', g_talk:'Talk & Shows', g_chill:'Chill', g_custom:'My Custom Sources',
+    t_grid:'Grid', t_glass:'Glass', t_neon:'Neon', t_compact:'Compact', t_list:'List',
+    th_midnight:'Midnight Blue', th_cyber:'Cyber Neon', th_emerald:'Emerald', th_crimson:'Crimson', th_gold:'Royal Gold', th_sunset:'Warm Sunset', th_ocean:'Deep Ocean', th_royal:'Royal Purple', th_obsidian:'Obsidian Gold', th_light:'Daylight',
+    checkAlive:'⚡ Check Streams', syncNow:'☁️ Sync', geoLoading:'📍 Detecting region...', geoGlobal:'🌍 Global (Select Country)',
+    viz_spectrum:'Spectrum', viz_radial:'Orb', viz_aurora:'Aurora', viz_cosmos:'Cosmos', viz_wave:'Wave',
+    nowTitleDef:'Select a radio station to start listening', nowSubDef:'Live interactive audio visualizer',
+    ready:'Ready', live:'● LIVE', paused:'Paused', loading:'Connecting...', err:'Stream unavailable',
+    onlineNow:'Online', totalStations:'Live verified stations', yourRegion:'Region', noMatches:'No stations match your filter', loadedAll:'All stations displayed', loadMore:'Scroll down to load more...',
+    localTag:'Local', customTag:'Custom', aliveTag:'● Live', deadTag:'● Offline',
+    welcomeHead:'📻 Welcome to A2G Radio Live', welcomeBox:'Real Global & Local Live Radio', welcomeBody:'Automatically detects your country and region to bring real live radio stations with an interactive audio visualizer and automatic cloud sync. © A2G Store — Ahmed Salah Mezaal.', welcomeBtn:'Continue — Start Listening',
+    pinHead:'🔐 Admin Access', pinPh:'Enter Admin PIN...', pinOpen:'Unlock', pinRem:'Remember device:', r0:'This session only', r24:'24 Hours', r168:'7 Days', r720:'30 Days', pinActive:'Admin mode is unlocked on this device.', pinLock:'Lock Admin',
+    setHead:'⚙️ Settings & Control', tabGeneral:'General & Look', tabAccount:'Account & License', tabExport:'Export & Backup', tabSources:'Sources & Countries', tabRemote:'Cloud Control', tabHistory:'Undo History',
+    genBox:'Language, Luxury Icons & Sleep Timer', sleep0:'Sleep Timer: Off', sleep15:'Stop after 15 min', sleep30:'Stop after 30 min', sleep45:'Stop after 45 min', sleep60:'Stop after 60 min',
+    chkWorking:'Show working streams only', chkTv:'Force Smart TV Pro Mode', iconStyleLbl:'Icon Style:', icGlow:'Luxury Glow', icClean:'Clean Classic', icMinimal:'Minimal Outline', autoUpdLbl:'Auto-update app live from cloud (No refresh needed)',
+    recentBox:'Recently Played', noRecent:'No stations played yet.', playBtn:'▶ Play',
+    accBox:'Device Identity & License (Triple Vault)', copyId:'Copy ID', licPh:'Enter activation code...', actBtn:'Activate', waBtn:'WhatsApp Activation', stripeBtn:'Online Payment',
+    cloudAccBox:'Personal Cloud Account (Favorites)', emailPh:'Your email to sync favorites', cloudSave:'Link & Save', cloudLoad:'Restore', shareBtn:'Copy View-Only Share Link',
+    expBox:'Full Export (No Truncation)', expM3U:'Export M3U', expCSV:'Excel / CSV', expTXT:'TXT', expPDF:'Print / PDF', expJSON:'JSON Backup', expOff:'Clean Offline HTML', impBox:'Import Local M3U / PLS / JSON',
+    addStBox:'Add Custom Radio Station (Auto Cloud Upload)', phStName:'Station Name', phStCC:'Country Code (e.g. DE, IQ, US)', phStUrl:'Direct Stream URL (MP3 / AAC / M3U8)', phStReg:'City / Region', phStGen:'Category', phStLogo:'Logo URL (optional)', addStBtn:'Add & Sync Cloud',
+    impUrlBox:'Import Online Sources (M3U / PLS / iptvcat.net)', phImpUrl:'https://iptvcat.net/ or M3U / PLS URL', fetchUrlBtn:'Fetch & Add', phRaw:'Or paste M3U / direct links (one per line)...', impRawBtn:'Import & Sync Cloud',
+    hidBox:'Hidden Countries & Custom Stations', phHid:'Hidden country codes e.g. XX,YY', saveHidBtn:'Save Countries', delBtn:'Delete',
+    rcBox:'Remote Cloud Config (Firebase)', phFb:'Firebase Realtime Database URL', phAdT:'Top Notice Banner Text (blank to hide)', phAdL:'Notice Link', phWa:'WhatsApp Number (no +)', phStr:'Stripe Payment Link (optional)',
+    prPub:'Listeners Counter: Public', prAdm:'Listeners Counter: Admin Only', prOff:'Listeners Counter: Hidden', pmFree:'Mode: Free', pmDon:'Mode: Free + Support', pmStr:'Mode: Paid + Trial', saveRcBtn:'Save & Broadcast Cloud Settings',
+    histBox:'History & Snapshots (IndexedDB)', snapBtn:'Save Safety Snapshot', undoBtn:'Undo One Step', noHist:'No snapshots yet.', restoreBtn:'Restore',
+    pwHead:'🔑 Activation Required', pwBox:'Trial ended — activate your device', pwBtn:'Activate', pwDev:'Your Device ID:', pwWa:'Request Activation via WhatsApp', pwAdm:'Admin Login',
+    manageAds:'📣 Manage Ads', sideAdsTab:'OFFERS', sideAdsTitle:'Featured Offers', adsHeading:'Featured & Promotions', adsModalTitle:'📣 Custom Ads & Slider Manager', adsDisplayBox:'Ad Display Templates & Cloud Settings',
+    adOptCarousel:'Horizontal Slider Cards', adOptSide:'Side Slide-Out Drawer', adOptBoth:'Slider + Side Slide Drawer', adOptBanner:'Full-Width Luxury Banner', adOptGrid:'Multi-Column Luxury Grid', adOptTicker:'Compact Ticker Strip',
+    spd4:'Auto-Slide: 4s', spd6:'Auto-Slide: 6s', spd10:'Auto-Slide: 10s', spd0:'Manual Slide Only', adsEnableLbl:'Show Ads to Visitors', saveCloud:'Save & Sync Cloud',
+    addAdBox:'Add / Edit Custom Ad Card', phAdTitle:'Ad Title', phAdDesc:'Short offer or description', phAdCta:'Visit Now', phAdImg:'Image URL or Upload', uploadImg:'Upload', addAdBtn:'Add & Publish', updAdBtn:'Update & Publish', savedAdsBox:'Saved Cloud Ads', noAdsAdm:'No custom ads yet — add your first ad above.',
+    adSavedToast:'☁️ Ads saved & published live to cloud!', updToast:'✨ New version detected — updating automatically...', editBtn:'Edit', openAdsCfg:'📣 Open Ads Manager'
+  },
+  ar: {
+    dir:'rtl', appTitle:'A2G Radio Live', settings:'الإعدادات', searchPh:'ابحث عن محطة، مدينة، دولة، قرآن...',
+    allCountries:'🌍 كل الدول', allRegions:'كل المناطق', allGenres:'كل التصنيفات',
+    g_quran:'القرآن الكريم', g_news:'أخبار', g_music:'موسيقى', g_arabic:'عربي', g_pop:'بوب', g_classical:'كلاسيك', g_sport:'رياضة', g_talk:'برامج وحوار', g_chill:'هادئ', g_custom:'مصادري المخصصة',
+    t_grid:'شبكة', t_glass:'زجاجي', t_neon:'نيون', t_compact:'مدمج', t_list:'قائمة',
+    th_midnight:'أزرق ليلي', th_cyber:'سايبر نيون', th_emerald:'زمردي', th_crimson:'ياقوتي', th_gold:'ملكي ذهبي', th_sunset:'غروب دافئ', th_ocean:'محيط عميق', th_royal:'بنفسجي ملكي', th_obsidian:'أوبسيديان ذهبي', th_light:'نهاري',
+    checkAlive:'⚡ فحص البث', syncNow:'☁️ مزامنة', geoLoading:'📍 جاري تحديد المنطقة...', geoGlobal:'🌍 عالمي (اختر دولتك)',
+    viz_spectrum:'طيف', viz_radial:'قرص', viz_aurora:'أورورا', viz_cosmos:'مجرة', viz_wave:'موجة',
+    nowTitleDef:'اختر محطة راديو لبدء البث', nowSubDef:'شاشة صوتية تفاعلية حية',
+    ready:'جاهز', live:'● بث مباشر', paused:'متوقف مؤقتاً', loading:'جاري الاتصال...', err:'تعذر التشغيل',
+    onlineNow:'متصل الآن', totalStations:'إجمالي المحطات الحقيقية', yourRegion:'منطقتك', noMatches:'لا توجد محطات مطابقة', loadedAll:'تم عرض جميع المحطات', loadMore:'مرّر للأسفل لتحميل المزيد...',
+    localTag:'محلي', customTag:'مخصص', aliveTag:'● شغال', deadTag:'● متوقف',
+    welcomeHead:'📻 مرحباً بك في A2G Radio Live', welcomeBox:'تجربة راديو عالمية ومحلية حقيقية', welcomeBody:'يتعرف التطبيق تلقائياً على دولتك ومنطقتك لجلب محطات الراديو المحلية الحقيقية أونلاين، مع شاشة تفاعلية صوتية حية ومزامنة سحابية تلقائية. جميع الحقوق محفوظة لـ A2G Store — Ahmed Salah Mezaal.', welcomeBtn:'موافق — ابدأ الاستماع الآن',
+    pinHead:'🔐 الدخول إلى وضع الإدارة', pinPh:'أدخل الرمز السري...', pinOpen:'فتح', pinRem:'تذكّر هذا الجهاز:', r0:'جلسة واحدة فقط', r24:'24 ساعة', r168:'7 أيام', r720:'30 يوماً', pinActive:'وضع الإدارة مفعّل حالياً على هذا الجهاز.', pinLock:'قفل الإدارة',
+    setHead:'⚙️ الإعدادات والتحكم الكامل', tabGeneral:'عام والمظهر', tabAccount:'الحساب والاشتراك', tabExport:'تصدير ونسخ', tabSources:'المصادر والدول', tabRemote:'التحكم السحابي', tabHistory:'سجل التراجع',
+    genBox:'اللغة، الأيقونات الفخمة ومؤقت النوم', sleep0:'مؤقت النوم: إيقاف', sleep15:'إيقاف بعد 15 دقيقة', sleep30:'إيقاف بعد 30 دقيقة', sleep45:'إيقاف بعد 45 دقيقة', sleep60:'إيقاف بعد 60 دقيقة',
+    chkWorking:'إظهار المحطات الشغالة فقط', chkTv:'فرض وضع التلفزيون (TV Pro)', iconStyleLbl:'نمط الأيقونات:', icGlow:'فخم مضيء', icClean:'كلاسيكي أنيق', icMinimal:'بسيط مفرغ', autoUpdLbl:'تحديث التطبيق تلقائياً من السحابة بدون ريفريش',
+    recentBox:'آخر المحطات المستمع إليها', noRecent:'لم تستمع لمحطات بعد.', playBtn:'▶ تشغيل',
+    accBox:'هوية الجهاز والاشتراك (الخزنة الثلاثية)', copyId:'نسخ المعرّف', licPh:'أدخل كود التفعيل...', actBtn:'تفعيل الكود', waBtn:'تواصل واتساب للتفعيل', stripeBtn:'الدفع الإلكتروني',
+    cloudAccBox:'حساب المستخدم السحابي (المفضلة)', emailPh:'بريدك الإلكتروني لحفظ مفضلتك سحابياً', cloudSave:'ربط وحفظ', cloudLoad:'استرجاع', shareBtn:'نسخ رابط مشاركة للمشاهدة فقط',
+    expBox:'تصدير القائمة بالكامل بدون اقتطاع', expM3U:'تصدير M3U', expCSV:'Excel / CSV', expTXT:'TXT', expPDF:'طباعة / PDF', expJSON:'نسخة JSON', expOff:'نسخة Offline HTML نظيفة', impBox:'استيراد ملف M3U / PLS / JSON محلياً',
+    addStBox:'إضافة محطة راديو مخصصة (رفع سحابي فوري)', phStName:'اسم المحطة', phStCC:'رمز الدولة (IQ, DE, SA)', phStUrl:'رابط البث المباشر (MP3 / AAC / M3U8)', phStReg:'المدينة / المنطقة', phStGen:'التصنيف', phStLogo:'رابط الشعار (اختياري)', addStBtn:'إضافة ورفع سحابي',
+    impUrlBox:'استيراد مصادر أونلاين (M3U / PLS / iptvcat.net)', phImpUrl:'https://iptvcat.net/ أو رابط M3U / PLS', fetchUrlBtn:'سحب وإضافة', phRaw:'أو الصق محتوى M3U أو روابط مباشرة (رابط بكل سطر)...', impRawBtn:'استيراد ورفع سحابي',
+    hidBox:'الدول المخفية والمحطات المخصصة', phHid:'رموز دول مخفية مفصولة بفاصلة', saveHidBtn:'حفظ الدول', delBtn:'حذف',
+    rcBox:'التحكم المركزي عن بُعد (Firebase)', phFb:'رابط Firebase Realtime Database', phAdT:'نص الشريط الإعلاني العلوي (اتركه فارغاً للإخفاء)', phAdL:'رابط الإعلان', phWa:'رقم واتساب بدون +', phStr:'رابط Stripe (اختياري)',
+    prPub:'عدّاد المستمعين: ظاهر للجميع', prAdm:'عدّاد المستمعين: للأدمن فقط', prOff:'عدّاد المستمعين: مخفي', pmFree:'الوضع: مجاني بالكامل', pmDon:'الوضع: مجاني مع دعم', pmStr:'الوضع: اشتراك مع تجربة', saveRcBtn:'حفظ ونشر الإعدادات السحابية',
+    histBox:'سجل التعديلات والنسخ الاحتياطية (IndexedDB)', snapBtn:'حفظ نقطة أمان الآن', undoBtn:'تراجع خطوة واحدة', noHist:'لا توجد نسخ محفوظة بعد.', restoreBtn:'استعادة',
+    pwHead:'🔑 التفعيل والاشتراك', pwBox:'انتهت الفترة التجريبية — يرجى تفعيل جهازك', pwBtn:'تفعيل', pwDev:'معرّف جهازك:', pwWa:'طلب التفعيل عبر واتساب', pwAdm:'دخول الإدارة',
+    manageAds:'📣 إدارة الإعلانات', sideAdsTab:'إعلانات', sideAdsTitle:'عروض وإعلانات مميزة', adsHeading:'عروض وإعلانات مميزة', adsModalTitle:'📣 إدارة بطاقات الإعلانات والسلايدر', adsDisplayBox:'قوالب عرض الإعلانات والربط السحابي',
+    adOptCarousel:'شريط بطاقات متحرك (سلايدر)', adOptSide:'شريط جانبي سلايد ينزلق', adOptBoth:'سلايدر أفقي + شريط جانبي', adOptBanner:'بانر عريض فخم متقلب', adOptGrid:'شبكة بطاقات فخمة', adOptTicker:'شريط إعلاني مدمج',
+    spd4:'تبديل تلقائي: 4 ثوانٍ', spd6:'تبديل تلقائي: 6 ثوانٍ', spd10:'تبديل تلقائي: 10 ثوانٍ', spd0:'تنقل يدوي فقط', adsEnableLbl:'إظهار الإعلانات للزوار', saveCloud:'حفظ ورفع سحابي',
+    addAdBox:'إضافة / تعديل بطاقة إعلان', phAdTitle:'عنوان الإعلان', phAdDesc:'وصف مختصر أو عرض', phAdCta:'تصفح الآن', phAdImg:'رابط الصورة أو رفع من جهازك', uploadImg:'رفع صورة', addAdBtn:'إضافة ونشر سحابي', updAdBtn:'تحديث ونشر سحابي', savedAdsBox:'الإعلانات المحفوظة على السحابة', noAdsAdm:'لا توجد إعلانات بعد — أضف أول بطاقة إعلان من الأعلى.',
+    adSavedToast:'☁️ تم حفظ ونشر الإعلانات سحابياً تلقائياً!', updToast:'✨ تم اكتشاف تحديث جديد — جاري التحديث تلقائياً...', editBtn:'تعديل', openAdsCfg:'📣 فتح مدير الإعلانات'
+  },
+  de: {
+    dir:'ltr', appTitle:'A2G Radio Live', settings:'Einstellungen', searchPh:'Sender, Stadt, Land, Koran suchen...',
+    allCountries:'🌍 Alle Länder', allRegions:'Alle Regionen', allGenres:'Alle Kategorien',
+    g_quran:'Koran', g_news:'Nachrichten', g_music:'Musik', g_arabic:'Arabisch', g_pop:'Pop', g_classical:'Klassik', g_sport:'Sport', g_talk:'Talk & Shows', g_chill:'Chill', g_custom:'Eigene Quellen',
+    t_grid:'Raster', t_glass:'Glas', t_neon:'Neon', t_compact:'Kompakt', t_list:'Liste',
+    th_midnight:'Mitternachtsblau', th_cyber:'Cyber Neon', th_emerald:'Smaragd', th_crimson:'Karmesin', th_gold:'Königsgold', th_sunset:'Sonnenuntergang', th_ocean:'Tiefsee', th_royal:'Königslila', th_obsidian:'Obsidian Gold', th_light:'Tageslicht',
+    checkAlive:'⚡ Streams prüfen', syncNow:'☁️ Sync', geoLoading:'📍 Region wird erkannt...', geoGlobal:'🌍 Weltweit (Land wählen)',
+    viz_spectrum:'Spektrum', viz_radial:'Kreis', viz_aurora:'Aurora', viz_cosmos:'Kosmos', viz_wave:'Welle',
+    nowTitleDef:'Radiosender wählen zum Starten', nowSubDef:'Interaktive Live-Audio-Visualisierung',
+    ready:'Bereit', live:'● LIVE', paused:'Pausiert', loading:'Verbindet...', err:'Stream nicht verfügbar',
+    onlineNow:'Online', totalStations:'Echte Live-Sender', yourRegion:'Region', noMatches:'Keine passenden Sender gefunden', loadedAll:'Alle Sender angezeigt', loadMore:'Nach unten scrollen für mehr...',
+    localTag:'Lokal', customTag:'Eigener', aliveTag:'● Aktiv', deadTag:'● Offline',
+    welcomeHead:'📻 Willkommen bei A2G Radio Live', welcomeBox:'Echtes globales & lokales Live-Radio', welcomeBody:'Erkennt automatisch Ihr Land und Ihre Region für lokale Live-Radiosender mit interaktiver Audio-Visualisierung und Cloud-Sync. © A2G Store — Ahmed Salah Mezaal.', welcomeBtn:'Weiter — Radio starten',
+    pinHead:'🔐 Admin-Zugang', pinPh:'Admin-PIN eingeben...', pinOpen:'Entsperren', pinRem:'Gerät merken:', r0:'Nur diese Sitzung', r24:'24 Stunden', r168:'7 Tage', r720:'30 Tage', pinActive:'Admin-Modus ist auf diesem Gerät aktiv.', pinLock:'Admin sperren',
+    setHead:'⚙️ Einstellungen & Steuerung', tabGeneral:'Allgemein & Design', tabAccount:'Konto & Lizenz', tabExport:'Export & Backup', tabSources:'Quellen & Länder', tabRemote:'Cloud-Steuerung', tabHistory:'Verlauf',
+    genBox:'Sprache, Luxus-Icons & Sleep-Timer', sleep0:'Sleep-Timer: Aus', sleep15:'Stopp nach 15 Min.', sleep30:'Stopp nach 30 Min.', sleep45:'Stopp nach 45 Min.', sleep60:'Stopp nach 60 Min.',
+    chkWorking:'Nur funktionierende Sender anzeigen', chkTv:'Smart TV Pro Modus erzwingen', iconStyleLbl:'Icon-Stil:', icGlow:'Luxus-Glanz', icClean:'Klassisch', icMinimal:'Minimal', autoUpdLbl:'App automatisch aus der Cloud aktualisieren (kein Neuladen)',
+    recentBox:'Zuletzt gehört', noRecent:'Noch keine Sender gehört.', playBtn:'▶ Abspielen',
+    accBox:'Geräte-ID & Lizenz (Dreifach-Tresor)', copyId:'ID kopieren', licPh:'Aktivierungscode eingeben...', actBtn:'Aktivieren', waBtn:'WhatsApp Aktivierung', stripeBtn:'Online bezahlen',
+    cloudAccBox:'Persönliches Cloud-Konto (Favoriten)', emailPh:'E-Mail zum Speichern der Favoriten', cloudSave:'Verknüpfen', cloudLoad:'Laden', shareBtn:'Nur-Ansicht-Link kopieren',
+    expBox:'Vollständiger Export', expM3U:'M3U Export', expCSV:'Excel / CSV', expTXT:'TXT', expPDF:'Drucken / PDF', expJSON:'JSON Backup', expOff:'Sauberes Offline-HTML', impBox:'Lokale M3U / PLS / JSON importieren',
+    addStBox:'Eigenen Sender hinzufügen (Auto-Cloud)', phStName:'Sendername', phStCC:'Ländercode (z.B. DE, IQ)', phStUrl:'Direkter Stream-Link (MP3 / AAC / M3U8)', phStReg:'Stadt / Region', phStGen:'Kategorie', phStLogo:'Logo-URL (optional)', addStBtn:'Hinzufügen & Sync',
+    impUrlBox:'Online-Quellen importieren (M3U / PLS / iptvcat.net)', phImpUrl:'https://iptvcat.net/ oder M3U / PLS URL', fetchUrlBtn:'Abrufen', phRaw:'Oder M3U / direkte Links einfügen (einer pro Zeile)...', impRawBtn:'Import & Cloud-Sync',
+    hidBox:'Ausgeblendete Länder & Eigene Sender', phHid:'Ländercodes z.B. XX,YY', saveHidBtn:'Länder speichern', delBtn:'Löschen',
+    rcBox:'Zentrale Cloud-Steuerung (Firebase)', phFb:'Firebase Realtime Database URL', phAdT:'Oberer Hinweistext (leer = aus)', phAdL:'Hinweis-Link', phWa:'WhatsApp Nummer (ohne +)', phStr:'Stripe Zahlungslink (optional)',
+    prPub:'Hörerzähler: Öffentlich', prAdm:'Hörerzähler: Nur Admin', prOff:'Hörerzähler: Aus', pmFree:'Modus: Kostenlos', pmDon:'Modus: Kostenlos + Support', pmStr:'Modus: Abo + Testzeit', saveRcBtn:'Cloud-Einstellungen veröffentlichen',
+    histBox:'Änderungsverlauf & Backups (IndexedDB)', snapBtn:'Sicherungspunkt speichern', undoBtn:'Einen Schritt zurück', noHist:'Noch keine Sicherungen.', restoreBtn:'Wiederherstellen',
+    pwHead:'🔑 Aktivierung erforderlich', pwBox:'Testzeit abgelaufen — Gerät aktivieren', pwBtn:'Aktivieren', pwDev:'Ihre Geräte-ID:', pwWa:'Per WhatsApp aktivieren', pwAdm:'Admin-Login',
+    manageAds:'📣 Werbung verwalten', sideAdsTab:'ANGEBOTE', sideAdsTitle:'Empfehlungen & Angebote', adsHeading:'Empfehlungen & Angebote', adsModalTitle:'📣 Werbekarten & Slider Manager', adsDisplayBox:'Werbe-Vorlagen & Cloud-Einstellungen',
+    adOptCarousel:'Horizontale Slider-Karten', adOptSide:'Seitliche Slide-Schublade', adOptBoth:'Slider + Seitenleiste', adOptBanner:'Breites Luxus-Banner', adOptGrid:'Luxus-Kartenraster', adOptTicker:'Kompakter Ticker',
+    spd4:'Auto-Slide: 4s', spd6:'Auto-Slide: 6s', spd10:'Auto-Slide: 10s', spd0:'Nur manuell', adsEnableLbl:'Werbung für Besucher anzeigen', saveCloud:'Speichern & Cloud-Sync',
+    addAdBox:'Werbekarte hinzufügen / bearbeiten', phAdTitle:'Titel der Werbung', phAdDesc:'Kurzer Angebotstext', phAdCta:'Jetzt öffnen', phAdImg:'Bild-URL oder Hochladen', uploadImg:'Hochladen', addAdBtn:'Hinzufügen & Veröffentlichen', updAdBtn:'Aktualisieren & Veröffentlichen', savedAdsBox:'Gespeicherte Cloud-Werbung', noAdsAdm:'Noch keine Werbung vorhanden — oben hinzufügen.',
+    adSavedToast:'☁️ Werbung automatisch in der Cloud veröffentlicht!', updToast:'✨ Neues Update erkannt — wird automatisch geladen...', editBtn:'Bearbeiten', openAdsCfg:'📣 Werbe-Manager öffnen'
+  }
+};
+function p001T(k){ const d = P001_DICT[state.lang] || P001_DICT.en; return d[k] || P001_DICT.en[k] || k; }
+
+function p001TranslateAll(lang){
+  const l = P001_DICT[lang] ? lang : 'en';
+  const d = P001_DICT[l];
+  state.lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = d.dir;
+  safeLSSet('a2g_radio_lang', l);
+  safeLSSet('a2g_radio_lang_v11', l);
+  if ($('langSelect')) $('langSelect').value = l;
+  document.querySelectorAll('#p001LangBar button').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+  const setTxt = (sel, txt) => { const el = typeof sel === 'string' ? document.querySelector(sel) : sel; if (el && txt != null) el.textContent = txt; };
+  const setPh = (id, txt) => { const el = $(id); if (el && txt != null) el.placeholder = txt; };
+  document.querySelectorAll('[data-p1]').forEach(el => { const k = el.getAttribute('data-p1'); if (d[k]) el.textContent = d[k]; });
+  setTxt('[data-i18n="appTitle"]', d.appTitle);
+  setTxt('#btnSettings', d.settings);
+  setPh('searchInput', d.searchPh);
+  if ($('countrySelect')?.options[0]) $('countrySelect').options[0].textContent = d.allCountries;
+  if ($('regionSelect')?.options[0]) $('regionSelect').options[0].textContent = d.allRegions;
+  const gMap = {'':d.allGenres,quran:d.g_quran,news:d.g_news,music:d.g_music,arabic:d.g_arabic,pop:d.g_pop,classical:d.g_classical,sport:d.g_sport,talk:d.g_talk,chill:d.g_chill,custom:d.g_custom};
+  if ($('genreSelect')) [...$('genreSelect').options].forEach(o => { if (gMap[o.value]) o.textContent = gMap[o.value]; });
+  const thMap = {midnight:d.th_midnight,cyber:d.th_cyber,emerald:d.th_emerald,crimson:d.th_crimson,gold:d.th_gold,sunset:d.th_sunset,ocean:d.th_ocean,royal:d.th_royal,obsidian:d.th_obsidian,light:d.th_light};
+  if ($('themeQuick')) [...$('themeQuick').options].forEach(o => { if (thMap[o.value]) o.textContent = thMap[o.value]; });
+  document.querySelectorAll('#tplBar button').forEach(b => { const k = 't_' + b.dataset.tpl; if (d[k]) b.textContent = d[k]; });
+  document.querySelectorAll('.viz-btn[data-viz]').forEach(b => { const k = 'viz_' + b.dataset.viz; if (d[k]) b.textContent = d[k]; });
+  setTxt('#btnCheckAlive', d.checkAlive); setTxt('#btnSyncNow', d.syncNow);
+  if (!state.geo.countryCode) setTxt('#geoBadge', d.geoGlobal);
+  if (!state.currentStation){ setTxt('#nowTitle', d.nowTitleDef); setTxt('#nowSub', d.nowSubDef); setTxt('#playStatus', d.ready); }
+  else if (state.isPlaying){ setTxt('#playStatus', d.live); }
+  if ($('liveCounter') && $('liveCounter').style.display !== 'none') $('liveCounter').textContent = '● ' + state.liveListeners + ' ' + d.onlineNow;
+  setTxt('#resultStats', d.totalStations + ': ' + state.filtered.length + (state.geo.region ? ' | ' + d.yourRegion + ': ' + state.geo.region : ''));
+  setTxt('#p001AdsHeading', d.adsHeading);
+  setTxt('#welcomeModal .modal-head span', d.welcomeHead); setTxt('#welcomeModal .box-title', d.welcomeBox); setTxt('#welcomeText', d.welcomeBody); setTxt('#welcomeModal .tbtn.primary', d.welcomeBtn);
+  setTxt('#pinModal .modal-head span', d.pinHead); setPh('pinInput', d.pinPh); setTxt('#btnPinSubmit', d.pinOpen); setTxt('#pinModal label.muted', d.pinRem); setTxt('#adminSessionBar span', d.pinActive); setTxt('#btnAdminLock', d.pinLock);
+  const rMap = {'0':d.r0,'24':d.r24,'168':d.r168,'720':d.r720};
+  if ($('pinRemember')) [...$('pinRemember').options].forEach(o => { if (rMap[o.value]) o.textContent = rMap[o.value]; });
+  setTxt('#settingsModal .modal-head span', d.setHead);
+  const tabMap = {tabGeneral:d.tabGeneral,tabAccount:d.tabAccount,tabExport:d.tabExport,tabSources:d.tabSources,tabRemote:d.tabRemote,tabHistory:d.tabHistory};
+  document.querySelectorAll('#settingsTabs .tab-btn').forEach(b => { if (tabMap[b.dataset.tab]) b.textContent = tabMap[b.dataset.tab]; });
+  const slMap = {'0':d.sleep0,'15':d.sleep15,'30':d.sleep30,'45':d.sleep45,'60':d.sleep60};
+  if ($('sleepSelect')) [...$('sleepSelect').options].forEach(o => { if (slMap[o.value]) o.textContent = slMap[o.value]; });
+  const gBoxes = document.querySelectorAll('#tabGeneral .box-title'); if (gBoxes[0]) gBoxes[0].textContent = d.genBox; if (gBoxes[1]) gBoxes[1].textContent = d.recentBox;
+  if ($('chkOnlyWorking')?.parentElement) $('chkOnlyWorking').parentElement.lastChild.textContent = ' ' + d.chkWorking;
+  if ($('chkTvMode')?.parentElement) $('chkTvMode').parentElement.lastChild.textContent = ' ' + d.chkTv;
+  const aBoxes = document.querySelectorAll('#tabAccount .box-title'); if (aBoxes[0]) aBoxes[0].textContent = d.accBox; if (aBoxes[1]) aBoxes[1].textContent = d.cloudAccBox;
+  setTxt('#btnCopyDevId', d.copyId); setPh('licenseCodeInput', d.licPh); setTxt('#btnActivateCode', d.actBtn); setTxt('#btnWhatsappSub', d.waBtn); setTxt('#btnStripeSub', d.stripeBtn);
+  setPh('userEmailInput', d.emailPh); setTxt('#btnUserCloudSave', d.cloudSave); setTxt('#btnUserCloudLoad', d.cloudLoad); setTxt('#btnShareUserLink', d.shareBtn);
+  const eBoxes = document.querySelectorAll('#tabExport .box-title'); if (eBoxes[0]) eBoxes[0].textContent = d.expBox; if (eBoxes[1]) eBoxes[1].textContent = d.impBox;
+  setTxt('#expM3U', d.expM3U); setTxt('#expCSV', d.expCSV); setTxt('#expTXT', d.expTXT); setTxt('#expPDF', d.expPDF); setTxt('#expJSON', d.expJSON); setTxt('#expOffline', d.expOff);
+  const sBoxes = document.querySelectorAll('#tabSources .box-title'); if (sBoxes[0]) sBoxes[0].textContent = d.addStBox; if (sBoxes[1]) sBoxes[1].textContent = d.impUrlBox; if (sBoxes[2]) sBoxes[2].innerHTML = d.hidBox + ' (<span id="customCount">' + state.customStations.length + '</span>)';
+  setPh('addName', d.phStName); setPh('addCountry', d.phStCC); setPh('addUrl', d.phStUrl); setPh('addRegion', d.phStReg); setPh('addGenre', d.phStGen); setPh('addLogo', d.phStLogo); setTxt('#btnAddStation', d.addStBtn);
+  setPh('srcImportUrl', d.phImpUrl); setTxt('#btnFetchSourceUrl', d.fetchUrlBtn); setPh('srcRawText', d.phRaw); setTxt('#btnImportRaw', d.impRawBtn); setPh('hiddenCountriesInput', d.phHid); setTxt('#btnSaveHiddenCountries', d.saveHidBtn);
+  setTxt('#tabRemote .box-title', d.rcBox); setPh('rcFbUrl', d.phFb); setPh('rcAdText', d.phAdT); setPh('rcAdLink', d.phAdL); setPh('rcWa', d.phWa); setPh('rcStripe', d.phStr); setTxt('#btnSaveRemoteConfig', d.saveRcBtn);
+  const prMap = {public:d.prPub,admin:d.prAdm,off:d.prOff}; if ($('rcPresenceMode')) [...$('rcPresenceMode').options].forEach(o => { if (prMap[o.value]) o.textContent = prMap[o.value]; });
+  const pmMap = {free:d.pmFree,donate:d.pmDon,strict:d.pmStr}; if ($('rcPayMode')) [...$('rcPayMode').options].forEach(o => { if (pmMap[o.value]) o.textContent = pmMap[o.value]; });
+  setTxt('#tabHistory .box-title', d.histBox); setTxt('#btnManualSnap', d.snapBtn); setTxt('#btnUndoStep', d.undoBtn);
+  setTxt('#paywallModal .modal-head span', d.pwHead); setTxt('#paywallModal .box-title', d.pwBox); setPh('pwCodeInput', d.licPh); setTxt('#btnPwActivate', d.pwBtn); setTxt('#pwWaLink', d.pwWa);
+  setPh('p001AdTitle', d.phAdTitle); setPh('p001AdDesc', d.phAdDesc); setPh('p001AdCta', d.phAdCta); setPh('p001AdImg', d.phAdImg);
+  p001FixStationCardsDOM();
+  p001RenderAds();
+}
+
+function p001FixStationCardsDOM(){
+  const d = P001_DICT[state.lang] || P001_DICT.en;
+  document.querySelectorAll('#stationsGrid .st-card').forEach(card => {
+    if (!card.querySelector('.a2g-eq')){
+      const eq = document.createElement('span'); eq.className = 'a2g-eq'; eq.innerHTML = '<i></i><i></i><i></i>';
+      const nm = card.querySelector('.st-name'); if (nm) nm.appendChild(eq);
+    }
+    card.querySelectorAll('.tag').forEach(t => {
+      const tx = t.textContent.trim();
+      if (tx === 'محلي' || tx === 'Local' || tx === 'Lokal') t.textContent = d.localTag;
+      else if (tx === 'مخصص' || tx === 'Custom' || tx === 'Eigener') t.textContent = d.customTag;
+      else if (tx.includes('شغال') || tx.includes('Live') || tx.includes('Aktiv')) t.textContent = d.aliveTag;
+      else if (tx.includes('متوقف') || tx.includes('Offline')) t.textContent = d.deadTag;
+    });
+  });
+}
+
+function p001BuildAdCardEl(ad){
+  const a = document.createElement('a');
+  a.className = 'p001-ad-card';
+  a.href = ad.url && /^https?:\/\//i.test(ad.url) ? ad.url : '#';
+  if (a.href !== '#'){ a.target = '_blank'; a.rel = 'noopener'; }
+  a.style.setProperty('--ad-clr', ad.color || 'var(--accent)');
+  const img = document.createElement('img'); img.className = 'p001-ad-img'; img.alt = ad.title || '';
+  if (ad.img) img.src = ad.img; else attachImgFallback(img, '', ad.title || 'AD');
+  const body = document.createElement('div'); body.className = 'p001-ad-body';
+  const top = document.createElement('div'); top.className = 'p001-ad-top';
+  if (ad.badge){ const bg = document.createElement('span'); bg.className = 'p001-ad-badge'; bg.textContent = ad.badge; top.appendChild(bg); }
+  const ttl = document.createElement('div'); ttl.className = 'p001-ad-ttl'; ttl.textContent = ad.title || 'Offer'; top.appendChild(ttl);
+  body.appendChild(top);
+  if (ad.desc){ const ds = document.createElement('div'); ds.className = 'p001-ad-desc'; ds.textContent = ad.desc; body.appendChild(ds); }
+  const cta = document.createElement('div'); cta.className = 'p001-ad-cta'; cta.textContent = (ad.cta || p001T('phAdCta')) + ' ↗';
+  body.appendChild(cta);
+  a.appendChild(img); a.appendChild(body);
+  return a;
+}
+
+function p001RenderAds(){
+  const zone = $('p001AdsZone'); const track = $('p001AdsTrack'); const sideList = $('p001SideList'); const sideTab = $('p001SideTab');
+  if (!zone || !track) return;
+  const cfg = state.p001.adsConfig || { enabled: true, layout: 'carousel', intervalMs: 5000 };
+  const activeAds = (state.p001.ads || []).filter(a => a && a.active !== false);
+  const lay = cfg.layout || 'carousel';
+  zone.classList.remove('mode-carousel','mode-banner','mode-grid','mode-ticker');
+  zone.classList.add('mode-' + (lay === 'both' || lay === 'side-slide' ? 'carousel' : lay));
+  track.innerHTML = ''; sideList.innerHTML = '';
+  activeAds.forEach(ad => { track.appendChild(p001BuildAdCardEl(ad)); sideList.appendChild(p001BuildAdCardEl(ad)); });
+  const showInline = (cfg.enabled && activeAds.length > 0 && lay !== 'side-slide') || state.isAdmin;
+  zone.classList.toggle('show', showInline);
+  if (state.isAdmin && !activeAds.length){
+    const empty = document.createElement('div'); empty.className = 'muted'; empty.textContent = p001T('noAdsAdm'); track.appendChild(empty);
+  }
+  const showSide = cfg.enabled && activeAds.length > 0 && (lay === 'side-slide' || lay === 'both');
+  sideTab.style.display = showSide ? 'block' : 'none';
+  if (!showSide) $('p001SideAds').classList.remove('open');
+  clearInterval(state.p001.slideTimer);
+  const ms = Number(cfg.intervalMs) || 0;
+  if (ms >= 2000 && activeAds.length > 1 && (lay === 'carousel' || lay === 'banner' || lay === 'both')){
+    state.p001.slideTimer = setInterval(() => {
+      if (document.hidden || anyModalOpen()) return;
+      const maxS = track.scrollWidth - track.clientWidth;
+      if (maxS <= 10) return;
+      const step = lay === 'banner' ? track.clientWidth : 290;
+      const next = Math.abs(track.scrollLeft) + step;
+      if (next >= maxS - 10) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else track.scrollBy({ left: document.documentElement.dir === 'rtl' ? -step : step, behavior: 'smooth' });
+    }, ms);
+  }
+  p001RenderAdsAdminList();
+  /* P005_HOOK_RENDER_ADS */
+  if (typeof p005ApplyAdsLayout === 'function') p005ApplyAdsLayout();
+}
+
+function p001RenderAdsAdminList(){
+  const box = $('p001AdsAdminList'); if (!box) return;
+  const list = state.p001.ads || [];
+  if ($('p001AdsCount')) $('p001AdsCount').textContent = list.length;
+  if ($('p001AdLayoutSel')) $('p001AdLayoutSel').value = state.p001.adsConfig.layout || 'carousel';
+  if ($('p001AdSpeedSel')) $('p001AdSpeedSel').value = String(state.p001.adsConfig.intervalMs ?? 5000);
+  if ($('p001AdEnabledChk')) $('p001AdEnabledChk').checked = state.p001.adsConfig.enabled !== false;
+  box.innerHTML = '';
+  if (!list.length){ box.innerHTML = '<div class="muted">' + p001T('noAdsAdm') + '</div>'; return; }
+  list.forEach((ad, idx) => {
+    const row = document.createElement('div'); row.className = 'mini-item';
+    const sp = document.createElement('span'); sp.textContent = (ad.active === false ? '🚫 ' : '✅ ') + ad.title;
+    const grp = document.createElement('div'); grp.style.cssText = 'display:flex;gap:4px;';
+    const bEdit = document.createElement('button'); bEdit.className = 'tbtn'; bEdit.style.height = '26px'; bEdit.textContent = p001T('editBtn');
+    bEdit.onclick = () => {
+      state.p001.editAdId = ad.id;
+      $('p001AdTitle').value = ad.title || ''; $('p001AdDesc').value = ad.desc || ''; $('p001AdUrl').value = ad.url || '';
+      $('p001AdCta').value = ad.cta || ''; $('p001AdBadge').value = ad.badge || ''; $('p001AdColor').value = ad.color || '#38bdf8';
+      $('p001AdImg').value = ad.img || ''; $('p001AdImgPrev').src = ad.img || '';
+      $('p001AdSubmitBtn').textContent = p001T('updAdBtn');
+    };
+    const bTog = document.createElement('button'); bTog.className = 'tbtn'; bTog.style.height = '26px'; bTog.textContent = ad.active === false ? '👁' : '🙈';
+    bTog.onclick = async () => { ad.active = ad.active === false ? true : false; p001RenderAds(); await p001SaveAdsCloud(false); };
+    const bDel = document.createElement('button'); bDel.className = 'tbtn err'; bDel.style.height = '26px'; bDel.textContent = p001T('delBtn');
+    bDel.onclick = async () => { state.p001.ads.splice(idx, 1); p001RenderAds(); await p001SaveAdsCloud(false); };
+    grp.appendChild(bEdit); grp.appendChild(bTog); grp.appendChild(bDel);
+    row.appendChild(sp); row.appendChild(grp); box.appendChild(row);
+  });
+}
+
+async function p001SaveAdsCloud(silent){
+  state.localDirty = true;
+  const payload = { ads: state.p001.ads, adsConfig: state.p001.adsConfig, updatedAt: Date.now() };
+  state.p001.lastAdsUpdatedAt = payload.updatedAt;
+  safeLSSet('a2g_radio_ads_cache', JSON.stringify(payload));
+  state.pushInFlight = true;
+  const ok = await fbPut('/ads_data.json', payload);
+  state.pushInFlight = false; state.lastPushTs = Date.now();
+  if (ok){ state.localDirty = false; if (!silent) toast(p001T('adSavedToast')); }
+}
+
+async function p001PullAllLive(force){
+  if (!window.__A2G_SYNC_OWNER_P001__) return;
+  if (!force && (state.localDirty || state.pushInFlight || (Date.now() - state.lastPushTs < 12000) || anyModalOpen())) return;
+  if (state.deviceType === 'tv' && state.isPlaying && !force) return;
+  const [remote, rc, adsRemote] = await Promise.all([fbGet('/radio_state.json'), fbGet('/config.json'), fbGet('/ads_data.json')]);
+  if (remote && typeof remote === 'object' && (!state.stateUpdatedAt || (remote.updatedAt || 0) > state.stateUpdatedAt || force)){
+    state.customStations = Array.isArray(remote.customStations) ? remote.customStations : [];
+    state.hiddenCountries = Array.isArray(remote.hiddenCountries) ? remote.hiddenCountries : [];
+    state.stateUpdatedAt = remote.updatedAt || Date.now();
+    safeLSSet('a2g_radio_owner_state', JSON.stringify(remote));
+    renderAdminCustomList(); populateCountryDropdown(); applyFiltersAndRender(false); p001FixStationCardsDOM();
+  }
+  if (rc && typeof rc === 'object'){ state.remoteConfig = Object.assign({}, state.remoteConfig, rc); applyRemoteConfigUI(); }
+  if (adsRemote && typeof adsRemote === 'object' && ((adsRemote.updatedAt || 0) > state.p001.lastAdsUpdatedAt || force)){
+    state.p001.ads = Array.isArray(adsRemote.ads) ? adsRemote.ads : [];
+    state.p001.adsConfig = Object.assign({ enabled: true, layout: 'carousel', intervalMs: 5000 }, adsRemote.adsConfig || {});
+    state.p001.lastAdsUpdatedAt = adsRemote.updatedAt || Date.now();
+    safeLSSet('a2g_radio_ads_cache', JSON.stringify(adsRemote));
+    p001RenderAds();
+  }
+}
+
+async function p001CheckCodeUpdate(){
+  if (!state.p001.autoUpdateCode || state.p001.codeUpdating || anyModalOpen()) return;
+  if (state.deviceType === 'tv' && state.isPlaying) return;
+  const meta = await fbGet('/__app_code_meta__.json');
+  if (!meta || !meta.updatedAt) return;
+  if (!state.p001.lastCodeUpdatedAt){
+    const cachedTs = Number(safeLSGet('a2g_cm_a2g-radio-live') || 0);
+    state.p001.lastCodeUpdatedAt = cachedTs || meta.updatedAt;
+    safeLSSet('a2g_cm_a2g-radio-live', String(state.p001.lastCodeUpdatedAt));
+    if (cachedTs && meta.updatedAt <= cachedTs) return;
+    if (!cachedTs) return;
+  }
+  /* P004_SAFE_AUTOUPDATE */
+  const curVer = (($('a2gTopVer') && $('a2gTopVer').textContent) || '').replace(/^v/i, '').trim();
+  if (meta.version && curVer && meta.version === curVer){
+    state.p001.lastCodeUpdatedAt = meta.updatedAt;
+    safeLSSet('a2g_cm_a2g-radio-live', String(meta.updatedAt));
+    return;
+  }
+  if (meta.updatedAt > state.p001.lastCodeUpdatedAt){
+    state.p001.codeUpdating = true;
+    const html = await fbGet('/__app_code_body__.json');
+    if (typeof html === 'string' && html.length > 500 && html.includes('<!DOCTYPE html>')){
+      safeLSSet('a2g_cb_a2g-radio-live', html);
+      safeLSSet('a2g_cm_a2g-radio-live', String(meta.updatedAt));
+      const bn = $('p001UpdateBanner'); $('p001UpdTxt').textContent = p001T('updToast') + (meta.version ? ' (v' + meta.version + ')' : '');
+      bn.classList.add('show');
+      setTimeout(() => {
+        try {
+          if (window.__p003AdObs) window.__p003AdObs.disconnect();
+          if (window.__p003I18nObs) window.__p003I18nObs.disconnect();
+          for (let i = 1; i < 5000; i++) clearInterval(i);
+          window.__A2G_CORE_BOOTED__ = false;
+          window.__p001Booted = false;
+          window.__p002Booted = false;
+          window.__p003Booted = false;
+          document.open(); document.write(html); document.close();
+        } catch(e){ location.reload(); }
+      }, 900);
+    } else { state.p001.codeUpdating = false; }
+  }
+}
+
+function p001Boot(){
+  window.__A2G_SYNC_OWNER__ = false;
+  window.__A2G_SYNC_OWNER_P001__ = true;
+  const stg = $('stageWrap'); const az = $('p001AdsZone');
+  if (stg && az) stg.insertAdjacentElement('afterend', az);
+  const thSel = $('themeQuick');
+  if (thSel && ![...thSel.options].some(o => o.value === 'royal')){
+    const o1 = document.createElement('option'); o1.value = 'royal'; o1.textContent = 'Royal Purple'; thSel.appendChild(o1);
+    const o2 = document.createElement('option'); o2.value = 'obsidian'; o2.textContent = 'Obsidian Gold'; thSel.appendChild(o2);
+    thSel.value = state.theme;
+  }
+  const tplBar = $('tplBar');
+  if (tplBar && !tplBar.querySelector('[data-tpl="glass"]')){
+    const bg = document.createElement('button'); bg.dataset.tpl = 'glass'; bg.textContent = 'Glass'; bg.onclick = () => applyTemplate('glass');
+    const bn = document.createElement('button'); bn.dataset.tpl = 'neon'; bn.textContent = 'Neon'; bn.onclick = () => applyTemplate('neon');
+    tplBar.insertBefore(bn, tplBar.children[1]); tplBar.insertBefore(bg, tplBar.children[1]);
+    applyTemplate(state.tpl);
+  }
+  const topbar = document.querySelector('.topbar');
+  if (topbar && !$('p001LangBar')){
+    const lb = document.createElement('div'); lb.id = 'p001LangBar'; lb.className = 'p001-lang-bar'; lb.setAttribute('dir', 'ltr');
+    ['ar','en','de'].forEach(code => {
+      const b = document.createElement('button'); b.dataset.lang = code; b.textContent = code.toUpperCase();
+      b.onclick = () => p001TranslateAll(code);
+      lb.appendChild(b);
+    });
+    topbar.insertBefore(lb, $('btnPinQuick'));
+  }
+  const dockRight = document.querySelectorAll('.player-dock .p-grp')[1];
+  if (dockRight && !$('p001DockAdsBtn')){
+    const ba = document.createElement('button'); ba.id = 'p001DockAdsBtn'; ba.className = 'p-btn admin-only'; ba.textContent = '📣'; ba.title = 'Ads';
+    ba.onclick = () => { p001RenderAdsAdminList(); openModal('p001AdsModal'); };
+    dockRight.appendChild(ba);
+  }
+  const genTab = $('tabGeneral');
+  if (genTab && !$('p001LuxControls')){
+    const box = document.createElement('div'); box.id = 'p001LuxControls'; box.className = 'box';
+    box.innerHTML = '<div class="row-h"><span class="muted" data-p1="iconStyleLbl">Icon Style:</span><select id="p001IconSel" class="tselect grow" style="max-width:none;"><option value="glow" data-p1="icGlow">Luxury Glow</option><option value="clean" data-p1="icClean">Clean Classic</option><option value="minimal" data-p1="icMinimal">Minimal</option></select><button id="p001SetOpenAds" class="tbtn primary admin-only" data-p1="openAdsCfg">Open Ads Manager</button></div><div class="row-h"><label class="muted grow"><input id="p001AutoUpdChk" type="checkbox" checked> <span data-p1="autoUpdLbl">Auto-update app live from cloud</span></label></div>';
+    genTab.insertBefore(box, genTab.children[1]);
+    $('p001IconSel').value = state.p001.iconStyle;
+    $('p001IconSel').onchange = e => { state.p001.iconStyle = e.target.value; safeLSSet('a2g_p001_icons', state.p001.iconStyle); document.body.classList.remove('a2g-icons-glow','a2g-icons-clean','a2g-icons-minimal'); document.body.classList.add('a2g-icons-' + state.p001.iconStyle); };
+    $('p001AutoUpdChk').checked = state.p001.autoUpdateCode;
+    $('p001AutoUpdChk').onchange = e => { state.p001.autoUpdateCode = e.target.checked; safeLSSet('a2g_p001_autoupd', e.target.checked ? '1' : '0'); };
+    $('p001SetOpenAds').onclick = () => { closeModal('settingsModal'); p001RenderAdsAdminList(); openModal('p001AdsModal'); };
+  }
+  document.body.classList.add('a2g-icons-' + state.p001.iconStyle);
+  $('langSelect').onchange = e => p001TranslateAll(e.target.value);
+  $('p001QuickAdsMgr').onclick = () => { p001RenderAdsAdminList(); openModal('p001AdsModal'); };
+  $('p001SideAdminBtn').onclick = () => { $('p001SideAds').classList.remove('open'); p001RenderAdsAdminList(); openModal('p001AdsModal'); };
+  $('p001SideTab').onclick = () => $('p001SideAds').classList.toggle('open');
+  $('p001OpenSideBtn').onclick = () => $('p001SideAds').classList.toggle('open');
+  $('p001CloseSideBtn').onclick = () => $('p001SideAds').classList.remove('open');
+  $('p001AdPrev').onclick = () => $('p001AdsTrack').scrollBy({ left: document.documentElement.dir === 'rtl' ? 290 : -290, behavior: 'smooth' });
+  $('p001AdNext').onclick = () => $('p001AdsTrack').scrollBy({ left: document.documentElement.dir === 'rtl' ? -290 : 290, behavior: 'smooth' });
+  $('p001AdImgPick').onclick = () => $('p001AdImgFile').click();
+  $('p001AdImgFile').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const sc = Math.min(1, 640 / Math.max(im.width, im.height));
+        const cv = document.createElement('canvas'); cv.width = Math.round(im.width * sc); cv.height = Math.round(im.height * sc);
+        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+        const b64 = cv.toDataURL('image/jpeg', 0.78);
+        $('p001AdImg').value = b64; $('p001AdImgPrev').src = b64;
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(f); e.target.value = '';
+  };
+  $('p001SaveAdCfgBtn').onclick = async () => {
+    state.p001.adsConfig = { enabled: $('p001AdEnabledChk').checked, layout: $('p001AdLayoutSel').value, intervalMs: parseInt($('p001AdSpeedSel').value, 10) || 0 };
+    p001RenderAds(); await p001SaveAdsCloud(false);
+  };
+  $('p001AdSubmitBtn').onclick = async () => {
+    const title = $('p001AdTitle').value.trim(); if (!title) return toast(p001T('phAdTitle'));
+    const rec = { id: state.p001.editAdId || ('ad_' + Date.now()), title, desc: $('p001AdDesc').value.trim(), url: $('p001AdUrl').value.trim(), cta: $('p001AdCta').value.trim(), badge: $('p001AdBadge').value.trim(), color: $('p001AdColor').value || '#38bdf8', img: $('p001AdImg').value.trim(), active: true };
+    if (state.p001.editAdId){
+      const i = state.p001.ads.findIndex(x => x.id === state.p001.editAdId);
+      if (i >= 0) state.p001.ads[i] = rec; else state.p001.ads.unshift(rec);
+      state.p001.editAdId = null; $('p001AdSubmitBtn').textContent = p001T('addAdBtn');
+    } else { state.p001.ads.unshift(rec); }
+    ['p001AdTitle','p001AdDesc','p001AdUrl','p001AdCta','p001AdBadge','p001AdImg'].forEach(i => $(i).value = '');
+    $('p001AdImgPrev').src = '';
+    p001RenderAds(); await p001SaveAdsCloud(false);
+  };
+  $('btnSyncNow').onclick = async () => { await p001PullAllLive(true); await p001CheckCodeUpdate(); toast(p001T('syncNow') + ' ✓'); };
+  const mo = new MutationObserver(() => p001FixStationCardsDOM());
+  mo.observe($('stationsGrid'), { childList: true });
+  try { const ac = JSON.parse(safeLSGet('a2g_radio_ads_cache') || 'null'); if (ac){ state.p001.ads = ac.ads || []; state.p001.adsConfig = Object.assign(state.p001.adsConfig, ac.adsConfig || {}); state.p001.lastAdsUpdatedAt = ac.updatedAt || 0; } } catch(e){}
+  const initLang = cleanStoredStr(safeLSGet('a2g_radio_lang_v11')) || 'en';
+  p001TranslateAll(initLang);
+  p001PullAllLive(true);
+  p001CheckCodeUpdate();
+  setInterval(() => p001PullAllLive(false), 10000);
+  setInterval(() => p001CheckCodeUpdate(), 15000);
+  window.addEventListener('focus', () => { p001PullAllLive(false); p001CheckCodeUpdate(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden){ p001PullAllLive(false); p001CheckCodeUpdate(); } });
+}
+
+/* P002_FEATURES_V1 */
+const P002_DICT = {
+  en: {
+    countriesBtn:'All Countries', regionsBtn:'All Regions', geoTitle:'🌍 Countries & Regions', tabC:'🌍 Countries', tabR:'📍 Regions',
+    geoSearch:'Search country or region...', clearSel:'Clear', geoHint:'Click to select — click again to deselect', noGeoItems:'No matching countries or regions',
+    backHub:'← Back to Settings', hubHint:'Choose a section to manage its settings cleanly:',
+    hGenT:'General & Language', hGenS:'Language, sleep timer & recently played',
+    hAccT:'Account & License', hAccS:'Device ID, activation & cloud favorites',
+    hExpT:'Export & Backup', hExpS:'M3U, CSV, TXT, PDF, JSON & Offline HTML',
+    hSecT:'Security & Password', hSecS:'Admin PIN, auto-save in browser & lock',
+    hLookT:'Appearance & Pro Templates', hLookS:'10 themes, 7 templates, columns & icons',
+    hAdsT:'Ads & Side Slider Manager', hAdsS:'Custom ad cards, layouts & cloud publish',
+    hSrcT:'Sources & Countries', hSrcS:'Add stations, M3U/iptvcat & hidden countries',
+    hCldT:'Cloud Sync & Remote Config', hCldS:'Manual push/pull sync, banners & pay mode',
+    hHisT:'Undo History & Snapshots', hHisS:'Restore previous station lists anytime',
+    lookThemes:'Color Themes (10 Luxury Palettes)', lookTpls:'Professional Station Templates (7 Styles)', lookCols:'Grid Columns (Desktop & Mobile)', lookIcons:'Icon Style & Live Cloud Updates',
+    t_broadcast:'Broadcast Pro', t_editorial:'Executive Split', dskCols:'Desktop:', mobCols:'Mobile:',
+    saveLookBtn:'☁️ Save Look & Sync to Cloud', lookSynced:'☁️ Appearance & settings synced to cloud for all users!',
+    cldManualBox:'Manual Cloud Sync Controls', btnPushAll:'☁️ Push All Changes to Cloud Now', btnPullAll:'⬇️ Pull Latest from Cloud', btnChkUpd:'✨ Check App Update',
+    secUnlockedSaved:'✅ Admin Unlocked — Password Auto-Saved in Browser', secUnlockedSess:'🔓 Admin Unlocked — Session Only (Not Saved)', secLocked:'🔒 Admin Locked — Enter Password to Unlock',
+    secAutoLbl:'Auto-save password automatically in this browser', secForgetBtn:'Cancel Saved Password (Forget Browser)', secLockBtn:'Lock Admin Mode Now',
+    secForgotToast:'Saved browser password canceled (session only now)', secSavedToast:'Password auto-save enabled for this browser ✓',
+    deselCountry:'Country filter cleared (All Countries)', deselRegion:'Region filter cleared (All Regions)'
+  },
+  ar: {
+    countriesBtn:'كل الدول', regionsBtn:'كل المناطق', geoTitle:'🌍 الدول والمناطق', tabC:'🌍 الدول', tabR:'📍 المناطق',
+    geoSearch:'ابحث عن دولة أو منطقة...', clearSel:'إلغاء الكل', geoHint:'اضغط للاختيار — واضغط مرة ثانية لإلغاء الاختيار', noGeoItems:'لا توجد دول أو مناطق مطابقة',
+    backHub:'→ رجوع إلى الإعدادات', hubHint:'اختر القسم المطلوب لفتح إعداداته بشكل مستقل وواضح:',
+    hGenT:'عام واللغة', hGenS:'تبديل اللغة، مؤقت النوم وآخر المحطات',
+    hAccT:'الحساب والاشتراك', hAccS:'معرّف الجهاز، التفعيل وحساب المفضلة',
+    hExpT:'تصدير ونسخ احتياطي', hExpS:'M3U و Excel و PDF و JSON ونسخة أوفلاين',
+    hSecT:'الأمان وكلمة السر', hSecS:'قفل الإدارة، الحفظ التلقائي أو إلغاؤه للمتصفح',
+    hLookT:'المظهر والقوالب الاحترافية', hLookS:'10 ثيمات، 7 قوالب، الأعمدة ونمط الأيقونات',
+    hAdsT:'إدارة الإعلانات والسلايد الجانبي', hAdsS:'بطاقاتك الإعلانية، طرق العرض والرفع السحابي',
+    hSrcT:'المصادر والدول', hSrcS:'إضافة محطات، استيراد M3U/iptvcat وإخفاء دول',
+    hCldT:'المزامنة والتحكم السحابي', hCldS:'الرفع والسحب السحابي، البانر ونظام الاشتراك',
+    hHisT:'سجل التراجع والنسخ', hHisS:'استعادة أي تعديل سابق بضغطة زر',
+    lookThemes:'الثيمات اللونية (10 تصاميم فخمة)', lookTpls:'القوالب الاحترافية لعرض المحطات (7 قوالب)', lookCols:'عدد الأعمدة في الصف (كمبيوتر وهاتف)', lookIcons:'نمط الأيقونات والتحديث التلقائي',
+    t_broadcast:'برودكاست برو', t_editorial:'بطاقة تنفيذية', dskCols:'الكمبيوتر:', mobCols:'الهاتف:',
+    saveLookBtn:'☁️ حفظ المظهر ومزامنة سحابية للجميع', lookSynced:'☁️ تم حفظ المظهر ورفعه سحابياً لجميع المستخدمين!',
+    cldManualBox:'أزرار المزامنة السحابية اليدوية', btnPushAll:'☁️ رفع كل التعديلات للسحابة الآن', btnPullAll:'⬇️ سحب أحدث نسخة من السحابة', btnChkUpd:'✨ فحص تحديث التطبيق',
+    secUnlockedSaved:'✅ وضع الإدارة مفتوح — كلمة السر محفوظة تلقائياً بالمتصفح', secUnlockedSess:'🔓 وضع الإدارة مفتوح — جلسة مؤقتة فقط (غير محفوظة)', secLocked:'🔒 وضع الإدارة مقفل — أدخل كلمة السر للفتح',
+    secAutoLbl:'حفظ كلمة السر تلقائياً في هذا المتصفح', secForgetBtn:'إلغاء حفظ كلمة السر للمتصفح', secLockBtn:'قفل وضع الإدارة الآن',
+    secForgotToast:'تم إلغاء حفظ كلمة السر من المتصفح (جلسة عادية فقط)', secSavedToast:'تم تفعيل الحفظ التلقائي لكلمة السر في المتصفح ✓',
+    deselCountry:'تم إلغاء اختيار الدولة (عرض كل الدول)', deselRegion:'تم إلغاء اختيار المنطقة (عرض كل المناطق)'
+  },
+  de: {
+    countriesBtn:'Alle Länder', regionsBtn:'Alle Regionen', geoTitle:'🌍 Länder & Regionen', tabC:'🌍 Länder', tabR:'📍 Regionen',
+    geoSearch:'Land oder Region suchen...', clearSel:'Zurücksetzen', geoHint:'Klicken zum Auswählen — erneut klicken zum Abwählen', noGeoItems:'Keine passenden Länder oder Regionen',
+    backHub:'← Zurück zu Einstellungen', hubHint:'Wählen Sie einen Bereich für klare, getrennte Einstellungen:',
+    hGenT:'Allgemein & Sprache', hGenS:'Sprache, Sleep-Timer & Verlauf',
+    hAccT:'Konto & Lizenz', hAccS:'Geräte-ID, Aktivierung & Cloud-Favoriten',
+    hExpT:'Export & Backup', hExpS:'M3U, CSV, TXT, PDF, JSON & Offline-HTML',
+    hSecT:'Sicherheit & Passwort', hSecS:'Admin-PIN, Auto-Speichern im Browser & Sperre',
+    hLookT:'Design & Profi-Vorlagen', hLookS:'10 Themes, 7 Vorlagen, Spalten & Icons',
+    hAdsT:'Werbung & Seiten-Slider', hAdsS:'Eigene Werbekarten, Layouts & Cloud-Sync',
+    hSrcT:'Quellen & Länder', hSrcS:'Sender hinzufügen, M3U/iptvcat & Länder',
+    hCldT:'Cloud-Sync & Steuerung', hCldS:'Manueller Sync, Banner & Abo-Modus',
+    hHisT:'Verlauf & Backups', hHisS:'Vorherige Senderlisten wiederherstellen',
+    lookThemes:'Farbthemes (10 Luxus-Paletten)', lookTpls:'Profi-Vorlagen (7 Ansichten)', lookCols:'Spaltenanzahl (Desktop & Mobil)', lookIcons:'Icon-Stil & Live-Cloud-Updates',
+    t_broadcast:'Broadcast Pro', t_editorial:'Executive Card', dskCols:'Desktop:', mobCols:'Mobil:',
+    saveLookBtn:'☁️ Design speichern & Cloud-Sync', lookSynced:'☁️ Design & Einstellungen in der Cloud synchronisiert!',
+    cldManualBox:'Manuelle Cloud-Synchronisierung', btnPushAll:'☁️ Alle Änderungen jetzt hochladen', btnPullAll:'⬇️ Aktuelle Cloud-Daten abrufen', btnChkUpd:'✨ App-Update prüfen',
+    secUnlockedSaved:'✅ Admin aktiv — Passwort im Browser gespeichert', secUnlockedSess:'🔓 Admin aktiv — Nur diese Sitzung (nicht gespeichert)', secLocked:'🔒 Admin gesperrt — Passwort eingeben',
+    secAutoLbl:'Passwort automatisch in diesem Browser speichern', secForgetBtn:'Gespeichertes Passwort löschen', secLockBtn:'Admin-Modus jetzt sperren',
+    secForgotToast:'Gespeichertes Passwort im Browser gelöscht (nur Sitzung)', secSavedToast:'Automatisches Speichern im Browser aktiviert ✓',
+    deselCountry:'Länderauswahl aufgehoben (Alle Länder)', deselRegion:'Regionsauswahl aufgehoben (Alle Regionen)'
+  }
+};
+function p002T(k){ const d = P002_DICT[state.lang] || P002_DICT.en; return d[k] || P002_DICT.en[k] || k; }
+
+function p002Flag(cc){
+  const c = String(cc || '').trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(c)) return String.fromCodePoint(127757);
+  try { return String.fromCodePoint(127397 + c.charCodeAt(0), 127397 + c.charCodeAt(1)); } catch(e){ return String.fromCodePoint(127757); }
+}
+
+function p002ApplyTemplate(tpl){
+  const valid = ['grid','glass','neon','broadcast','editorial','compact','list'];
+  state.tpl = valid.includes(tpl) ? tpl : 'grid';
+  safeLSSet('a2g_radio_tpl', state.tpl);
+  const g = $('stationsGrid');
+  if (g){
+    valid.forEach(v => g.classList.remove('tpl-' + v));
+    g.classList.add('tpl-' + state.tpl);
+  }
+  document.querySelectorAll('#p002TplGrid .p002-tpl-opt').forEach(b => b.classList.toggle('active', b.dataset.tpl === state.tpl));
+}
+
+function p002ApplyIconStyle(st){
+  state.p001.iconStyle = st || 'glow';
+  safeLSSet('a2g_p001_icons', state.p001.iconStyle);
+  document.body.classList.remove('a2g-icons-glow','a2g-icons-clean','a2g-icons-minimal');
+  document.body.classList.add('a2g-icons-' + state.p001.iconStyle);
+  if ($('p002IconSel')) $('p002IconSel').value = state.p001.iconStyle;
+}
+
+function p002UpdateGeoButtons(){
+  const bc = $('p002BtnCountry'), br = $('p002BtnRegion');
+  if (!bc || !br) return;
+  const cc = $('countrySelect') ? $('countrySelect').value : 'ALL';
+  const reg = $('regionSelect') ? $('regionSelect').value : '';
+  if (cc && cc !== 'ALL'){
+    const obj = state.countries.find(x => (x.iso_3166_1 || '').toUpperCase() === cc.toUpperCase());
+    bc.innerHTML = '<span>' + p002Flag(cc) + '</span><span class="p002-lbl">' + (obj ? obj.name : cc) + '</span>';
+    bc.classList.add('has-val');
+  } else {
+    bc.innerHTML = '<span>' + String.fromCodePoint(127757) + '</span><span class="p002-lbl">' + p002T('countriesBtn') + '</span>';
+    bc.classList.remove('has-val');
+  }
+  if (reg){
+    br.innerHTML = '<span>' + String.fromCodePoint(128205) + '</span><span class="p002-lbl">' + reg + '</span>';
+    br.classList.add('has-val');
+  } else {
+    br.innerHTML = '<span>' + String.fromCodePoint(128205) + '</span><span class="p002-lbl">' + p002T('regionsBtn') + '</span>';
+    br.classList.remove('has-val');
+  }
+}
+
+function p002OpenGeoModal(tab){
+  state.p002.geoTab = tab || 'countries';
+  if ($('p002GeoSearch')) $('p002GeoSearch').value = '';
+  p002RenderGeoModal();
+  openModal('p002GeoModal');
+  try { history.pushState({ p002: 'geo' }, ''); } catch(e){}
+}
+
+function p002RenderGeoModal(){
+  const grid = $('p002GeoGrid'), pills = $('p002ActivePills');
+  if (!grid) return;
+  const tab = state.p002.geoTab;
+  $('p002SegCountries').classList.toggle('active', tab === 'countries');
+  $('p002SegRegions').classList.toggle('active', tab === 'regions');
+  const q = ($('p002GeoSearch').value || '').trim().toLowerCase();
+  const terms = q ? expandSearchTerm(q) : [];
+  const curCC = ($('countrySelect').value || 'ALL').toUpperCase();
+  const curReg = $('regionSelect').value || '';
+  pills.innerHTML = '';
+  if (curCC !== 'ALL'){
+    const obj = state.countries.find(x => (x.iso_3166_1 || '').toUpperCase() === curCC);
+    const p = document.createElement('span'); p.className = 'p002-apill';
+    p.textContent = p002Flag(curCC) + ' ' + (obj ? obj.name : curCC) + ' ✕';
+    p.onclick = async () => { $('countrySelect').value = 'ALL'; $('regionSelect').value = ''; await loadStationsForCountry('ALL'); p002UpdateGeoButtons(); p002RenderGeoModal(); toast(p002T('deselCountry')); };
+    pills.appendChild(p);
+  }
+  if (curReg){
+    const p = document.createElement('span'); p.className = 'p002-apill';
+    p.textContent = String.fromCodePoint(128205) + ' ' + curReg + ' ✕';
+    p.onclick = () => { $('regionSelect').value = ''; applyFiltersAndRender(true); p002UpdateGeoButtons(); p002RenderGeoModal(); toast(p002T('deselRegion')); };
+    pills.appendChild(p);
+  }
+  if (!pills.children.length){
+    const h = document.createElement('span'); h.className = 'muted'; h.textContent = p002T('geoHint'); pills.appendChild(h);
+  }
+  grid.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  if (tab === 'countries'){
+    const hidden = new Set(state.hiddenCountries.map(x => x.toUpperCase()));
+    let list = state.countries.filter(c => c.iso_3166_1 && !hidden.has(c.iso_3166_1.toUpperCase()));
+    if (terms.length) list = list.filter(c => { const hay = (c.name + ' ' + c.iso_3166_1).toLowerCase(); return terms.some(t => hay.includes(t)); });
+    list.sort((a, b) => {
+      const aSel = a.iso_3166_1.toUpperCase() === curCC ? 2 : (a.iso_3166_1.toUpperCase() === (state.geo.countryCode || '').toUpperCase() ? 1 : 0);
+      const bSel = b.iso_3166_1.toUpperCase() === curCC ? 2 : (b.iso_3166_1.toUpperCase() === (state.geo.countryCode || '').toUpperCase() ? 1 : 0);
+      return bSel !== aSel ? bSel - aSel : b.stationcount - a.stationcount;
+    });
+    if (!list.length){ grid.innerHTML = '<div class="muted" style="grid-column:1/-1;text-align:center;padding:16px;">' + p002T('noGeoItems') + '</div>'; return; }
+    list.forEach(c => {
+      const code = c.iso_3166_1.toUpperCase();
+      const isSel = code === curCC;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'p002-geo-item' + (isSel ? ' selected' : '');
+      b.innerHTML = '<span class="p002-geo-flag">' + p002Flag(code) + '</span><span class="p002-geo-txt"><span class="p002-geo-name"></span><span class="p002-geo-cnt ltr-mono">' + code + ' • ' + c.stationcount + '</span></span><span class="p002-geo-chk">✓</span>';
+      b.querySelector('.p002-geo-name').textContent = c.name;
+      b.onclick = async () => {
+        if (isSel){
+          $('countrySelect').value = 'ALL'; $('regionSelect').value = '';
+          p002UpdateGeoButtons(); p002RenderGeoModal();
+          await loadStationsForCountry('ALL');
+          toast(p002T('deselCountry'));
+        } else {
+          $('countrySelect').value = code; $('regionSelect').value = '';
+          p002UpdateGeoButtons(); p002RenderGeoModal();
+          await loadStationsForCountry(code);
+          p002RenderGeoModal();
+        }
+      };
+      frag.appendChild(b);
+    });
+  } else {
+    const map = new Map();
+    [...state.customStations, ...state.apiStations].forEach(s => { if (s.region) map.set(s.region, (map.get(s.region) || 0) + 1); });
+    let list = [...map.entries()].sort((a, b) => b[1] - a[1]);
+    if (terms.length) list = list.filter(([r]) => terms.some(t => r.toLowerCase().includes(t)));
+    if (!list.length){ grid.innerHTML = '<div class="muted" style="grid-column:1/-1;text-align:center;padding:16px;">' + p002T('noGeoItems') + '</div>'; return; }
+    list.forEach(([r, cnt]) => {
+      const isSel = r.toLowerCase() === curReg.toLowerCase();
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'p002-geo-item' + (isSel ? ' selected' : '');
+      b.innerHTML = '<span class="p002-geo-flag">' + String.fromCodePoint(128205) + '</span><span class="p002-geo-txt"><span class="p002-geo-name"></span><span class="p002-geo-cnt ltr-mono">' + cnt + '</span></span><span class="p002-geo-chk">✓</span>';
+      b.querySelector('.p002-geo-name').textContent = r;
+      b.onclick = () => {
+        if (isSel){
+          $('regionSelect').value = '';
+          applyFiltersAndRender(true); p002UpdateGeoButtons(); p002RenderGeoModal();
+          toast(p002T('deselRegion'));
+        } else {
+          $('regionSelect').value = r;
+          applyFiltersAndRender(true); p002UpdateGeoButtons(); p002RenderGeoModal();
+        }
+      };
+      frag.appendChild(b);
+    });
+  }
+  grid.appendChild(frag);
+}
+
+const P002_SECTIONS = [
+  { id:'tabGeneral', ico:'🌐', tk:'hGenT', sk:'hGenS', adm:false },
+  { id:'tabAccount', ico:'👤', tk:'hAccT', sk:'hAccS', adm:false },
+  { id:'tabExport', ico:'📦', tk:'hExpT', sk:'hExpS', adm:false },
+  { id:'p002TabSecurity', ico:'🔐', tk:'hSecT', sk:'hSecS', adm:false },
+  { id:'p002TabLook', ico:'🎨', tk:'hLookT', sk:'hLookS', adm:true },
+  { id:'p002TabAds', ico:'📣', tk:'hAdsT', sk:'hAdsS', adm:true },
+  { id:'tabSources', ico:'📻', tk:'hSrcT', sk:'hSrcS', adm:true },
+  { id:'tabRemote', ico:'☁️', tk:'hCldT', sk:'hCldS', adm:true },
+  { id:'tabHistory', ico:'🕘', tk:'hHisT', sk:'hHisS', adm:true }
+];
+
+function p002RenderSettingsHub(){
+  const hub = $('p002SetHub'); if (!hub) return;
+  hub.innerHTML = '';
+  P002_SECTIONS.forEach(s => {
+    if (s.adm && !state.isAdmin) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'p002-hub-card';
+    b.innerHTML = '<span class="p002-hub-ico">' + s.ico + '</span><span class="p002-hub-info"><div class="p002-hub-ttl">' + p002T(s.tk) + '</div><div class="p002-hub-sub">' + p002T(s.sk) + '</div></span><span class="p002-hub-arr">›</span>';
+    b.onclick = () => p002ShowSettingsSection(s.id, true);
+    hub.appendChild(b);
+  });
+}
+
+function p002ShowSettingsHub(){
+  state.p002.activeSetSection = '';
+  const hubWrap = $('p002HubWrap'), bar = $('p002SecBar');
+  if (hubWrap) hubWrap.style.display = 'flex';
+  if (bar) bar.classList.remove('show');
+  document.querySelectorAll('#settingsModal .tab-pane').forEach(p => p.classList.remove('active'));
+  p002RenderSettingsHub();
+  if ($('settingsModal')) $('settingsModal').scrollTop = 0;
+}
+
+function p002ShowSettingsSection(secId, pushHist){
+  const meta = P002_SECTIONS.find(x => x.id === secId);
+  if (!meta) return p002ShowSettingsHub();
+  if (meta.adm && !state.isAdmin) return p002ShowSettingsSection('p002TabSecurity', pushHist);
+  state.p002.activeSetSection = secId;
+  const hubWrap = $('p002HubWrap'), bar = $('p002SecBar');
+  if (hubWrap) hubWrap.style.display = 'none';
+  if (bar){ bar.classList.add('show'); $('p002SecTitle').textContent = meta.ico + ' ' + p002T(meta.tk); }
+  document.querySelectorAll('#settingsModal .tab-pane').forEach(p => p.classList.toggle('active', p.id === secId));
+  if (secId === 'tabGeneral') renderRecentList();
+  if (secId === 'tabSources') renderAdminCustomList();
+  if (secId === 'tabHistory') renderHistoryList();
+  if (secId === 'p002TabAds') p001RenderAdsAdminList();
+  if (secId === 'p002TabLook') p002RenderLookControls();
+  if (secId === 'p002TabSecurity') p002RefreshSecurityUI();
+  if ($('settingsModal')) $('settingsModal').scrollTop = 0;
+  if (pushHist) try { history.pushState({ p002: 'set-sec', sec: secId }, ''); } catch(e){}
+}
+
+const P002_THEMES = [
+  { id:'midnight', c:'#38bdf8', tk:'th_midnight' }, { id:'cyber', c:'#f43f5e', tk:'th_cyber' },
+  { id:'emerald', c:'#10b981', tk:'th_emerald' }, { id:'crimson', c:'#fb7185', tk:'th_crimson' },
+  { id:'gold', c:'#fbbf24', tk:'th_gold' }, { id:'sunset', c:'#fb923c', tk:'th_sunset' },
+  { id:'ocean', c:'#06b6d4', tk:'th_ocean' }, { id:'royal', c:'#c084fc', tk:'th_royal' },
+  { id:'obsidian', c:'#e2b714', tk:'th_obsidian' }, { id:'light', c:'#0284c7', tk:'th_light' }
+];
+const P002_TPLS = [
+  { id:'grid', tk:'t_grid', p2:false }, { id:'glass', tk:'t_glass', p2:false },
+  { id:'neon', tk:'t_neon', p2:false }, { id:'broadcast', tk:'t_broadcast', p2:true },
+  { id:'editorial', tk:'t_editorial', p2:true }, { id:'compact', tk:'t_compact', p2:false },
+  { id:'list', tk:'t_list', p2:false }
+];
+
+function p002RenderLookControls(){
+  const sw = $('p002SwatchGrid'), tg = $('p002TplGrid'), cd = $('p002ColsD'), cm = $('p002ColsM');
+  if (!sw || !tg) return;
+  sw.innerHTML = '';
+  P002_THEMES.forEach(t => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'p002-swatch' + (state.theme === t.id ? ' active' : '');
+    b.innerHTML = '<i style="background:' + t.c + '"></i><span>' + p001T(t.tk) + '</span>';
+    b.onclick = () => { applyTheme(t.id); p002RenderLookControls(); };
+    sw.appendChild(b);
+  });
+  tg.innerHTML = '';
+  P002_TPLS.forEach(t => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.tpl = t.id; b.className = 'p002-tpl-opt' + (state.tpl === t.id ? ' active' : '');
+    b.textContent = t.p2 ? p002T(t.tk) : p001T(t.tk);
+    b.onclick = () => { p002ApplyTemplate(t.id); p002RenderLookControls(); };
+    tg.appendChild(b);
+  });
+  cd.innerHTML = '';
+  [2,3,4,5].forEach(n => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = n + '×';
+    if (state.colsDesktop === n) b.className = 'active';
+    b.onclick = () => { state.colsDesktop = n; safeLSSet('a2g_radio_cols_d', String(n)); document.documentElement.style.setProperty('--grid-cols', n); p002RenderLookControls(); };
+    cd.appendChild(b);
+  });
+  cm.innerHTML = '';
+  [1,2,3].forEach(n => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = n + '×';
+    if (state.colsMobile === n) b.className = 'active';
+    b.onclick = () => { state.colsMobile = n; safeLSSet('a2g_radio_cols_m', String(n)); document.documentElement.style.setProperty('--mob-cols', n); p002RenderLookControls(); };
+    cm.appendChild(b);
+  });
+  if ($('p002IconSel')) $('p002IconSel').value = state.p001.iconStyle || 'glow';
+  if ($('p002AutoUpdChk')) $('p002AutoUpdChk').checked = state.p001.autoUpdateCode;
+}
+
+async function p002ClearSavedAdminSession(){
+  safeLSDel('a2g_radio_admin_exp');
+  setCookie('a2g_radio_admin_exp', '', -1);
+  await idbPut('kv', 'a2g_radio_admin_exp', '');
+  safeLSSet('a2g_radio_pin_autosave', '0');
+  state.p002.pinAutoSave = false;
+}
+async function p002PersistAdminSession(){
+  const exp = String(Date.now() + 365 * 86400000);
+  await saveCleanString('a2g_radio_admin_exp', exp);
+  safeLSSet('a2g_radio_pin_autosave', '1');
+  state.p002.pinAutoSave = true;
+}
+async function p002RefreshSecurityUI(){
+  const st = $('p002SecStatus'), lockedBox = $('p002SecLockedBox'), unlockedBox = $('p002SecUnlockedBox');
+  if (!st) return;
+  const exp = parseInt(await loadCleanString('a2g_radio_admin_exp') || '0', 10);
+  const isSaved = exp > Date.now();
+  if (state.isAdmin){
+    st.className = 'p002-sec-status ' + (isSaved ? 'ok' : 'warn');
+    st.textContent = isSaved ? p002T('secUnlockedSaved') : p002T('secUnlockedSess');
+    lockedBox.style.display = 'none'; unlockedBox.style.display = 'flex';
+    $('p002SecKeepSavedChk').checked = isSaved;
+  } else {
+    st.className = 'p002-sec-status';
+    st.textContent = p002T('secLocked');
+    lockedBox.style.display = 'flex'; unlockedBox.style.display = 'none';
+    $('p002SecAutoSaveChk').checked = state.p002.pinAutoSave;
+  }
+}
+
+async function p002SaveLookToCloud(){
+  state.remoteConfig = Object.assign({}, state.remoteConfig, {
+    defaultTheme: state.theme,
+    defaultTpl: state.tpl,
+    defaultColsD: state.colsDesktop,
+    defaultColsM: state.colsMobile,
+    defaultIconStyle: state.p001.iconStyle || 'glow',
+    cfgUpdatedAt: Date.now()
+  });
+  state.p002.lastCloudCfgTs = state.remoteConfig.cfgUpdatedAt;
+  const ok = await fbPut('/config.json', state.remoteConfig);
+  toast(ok ? p002T('lookSynced') : 'Sync failed');
+}
+
+async function p002PullAllLive(force){
+  if (!window.__A2G_SYNC_OWNER_P002__) return;
+  if (!force && (state.localDirty || state.pushInFlight || (Date.now() - state.lastPushTs < 12000) || anyModalOpen())) return;
+  if (state.deviceType === 'tv' && state.isPlaying && !force) return;
+  const [remote, rc, adsRemote] = await Promise.all([fbGet('/radio_state.json'), fbGet('/config.json'), fbGet('/ads_data.json')]);
+  if (remote && typeof remote === 'object' && (!state.stateUpdatedAt || (remote.updatedAt || 0) > state.stateUpdatedAt || force)){
+    state.customStations = Array.isArray(remote.customStations) ? remote.customStations : [];
+    state.hiddenCountries = Array.isArray(remote.hiddenCountries) ? remote.hiddenCountries : [];
+    state.stateUpdatedAt = remote.updatedAt || Date.now();
+    safeLSSet('a2g_radio_owner_state', JSON.stringify(remote));
+    renderAdminCustomList(); populateCountryDropdown(); applyFiltersAndRender(false); p001FixStationCardsDOM(); p002UpdateGeoButtons();
+  }
+  if (rc && typeof rc === 'object'){
+    const isNewCfg = (rc.cfgUpdatedAt || 0) > state.p002.lastCloudCfgTs || force;
+    state.remoteConfig = Object.assign({}, state.remoteConfig, rc);
+    applyRemoteConfigUI();
+    if (isNewCfg){
+      state.p002.lastCloudCfgTs = rc.cfgUpdatedAt || Date.now();
+      if (rc.defaultTheme) applyTheme(rc.defaultTheme);
+      if (rc.defaultTpl) p002ApplyTemplate(rc.defaultTpl);
+      if (rc.defaultColsD){ state.colsDesktop = Number(rc.defaultColsD) || 4; safeLSSet('a2g_radio_cols_d', String(state.colsDesktop)); document.documentElement.style.setProperty('--grid-cols', state.colsDesktop); }
+      if (rc.defaultColsM){ state.colsMobile = Number(rc.defaultColsM) || 2; safeLSSet('a2g_radio_cols_m', String(state.colsMobile)); document.documentElement.style.setProperty('--mob-cols', state.colsMobile); }
+      if (rc.defaultIconStyle) p002ApplyIconStyle(rc.defaultIconStyle);
+    }
+  }
+  if (adsRemote && typeof adsRemote === 'object' && ((adsRemote.updatedAt || 0) > state.p001.lastAdsUpdatedAt || force)){
+    state.p001.ads = Array.isArray(adsRemote.ads) ? adsRemote.ads : [];
+    state.p001.adsConfig = Object.assign({ enabled: true, layout: 'carousel', intervalMs: 5000 }, adsRemote.adsConfig || {});
+    state.p001.lastAdsUpdatedAt = adsRemote.updatedAt || Date.now();
+    safeLSSet('a2g_radio_ads_cache', JSON.stringify(adsRemote));
+    p001RenderAds();
+  }
+}
+
+function p002GoBack(){
+  if ($('stageWrap')?.classList.contains('fullscreen')){
+    $('stageWrap').classList.remove('fullscreen'); setTimeout(resizeViz, 60); return true;
+  }
+  if ($('p001SideAds')?.classList.contains('open')){
+    $('p001SideAds').classList.remove('open'); return true;
+  }
+  if ($('p002GeoModal')?.classList.contains('open')){
+    closeModal('p002GeoModal'); return true;
+  }
+  if ($('settingsModal')?.classList.contains('open')){
+    if (state.p002.activeSetSection){ p002ShowSettingsHub(); return true; }
+    closeModal('settingsModal'); return true;
+  }
+  const openM = document.querySelectorAll('.modal-backdrop.open');
+  if (openM.length){ openM[openM.length - 1].classList.remove('open'); return true; }
+  return false;
+}
+
+function p002TranslateAll(){
+  document.querySelectorAll('[data-p2]').forEach(el => { const k = el.getAttribute('data-p2'); if (k) el.textContent = p002T(k); });
+  if ($('p002GeoModalTitle')) $('p002GeoModalTitle').textContent = p002T('geoTitle');
+  if ($('p002SegCountries')) $('p002SegCountries').textContent = p002T('tabC');
+  if ($('p002SegRegions')) $('p002SegRegions').textContent = p002T('tabR');
+  if ($('p002GeoSearch')) $('p002GeoSearch').placeholder = p002T('geoSearch');
+  if ($('p002GeoClearAll')) $('p002GeoClearAll').textContent = '✕ ' + p002T('clearSel');
+  p002UpdateGeoButtons();
+  p002RenderSettingsHub();
+  if (state.p002.activeSetSection){
+    const m = P002_SECTIONS.find(x => x.id === state.p002.activeSetSection);
+    if (m && $('p002SecTitle')) $('p002SecTitle').textContent = m.ico + ' ' + p002T(m.tk);
+  }
+  p002RenderLookControls();
+  p002RefreshSecurityUI();
+}
+
+function p002Boot(){
+  window.__A2G_SYNC_OWNER__ = false;
+  window.__A2G_SYNC_OWNER_P001__ = false;
+  window.__A2G_SYNC_OWNER_P002__ = true;
+  const topbar = document.querySelector('.topbar');
+  if (topbar && !$('p002BtnCountry')){
+    const bc = document.createElement('button'); bc.id = 'p002BtnCountry'; bc.className = 'p002-geo-btn'; bc.onclick = () => p002OpenGeoModal('countries');
+    const br = document.createElement('button'); br.id = 'p002BtnRegion'; br.className = 'p002-geo-btn'; br.onclick = () => p002OpenGeoModal('regions');
+    topbar.insertBefore(bc, $('countrySelect'));
+    topbar.insertBefore(br, $('countrySelect'));
+  }
+  $('p002CloseGeoBtn').onclick = () => closeModal('p002GeoModal');
+  $('p002SegCountries').onclick = () => { state.p002.geoTab = 'countries'; p002RenderGeoModal(); };
+  $('p002SegRegions').onclick = () => { state.p002.geoTab = 'regions'; p002RenderGeoModal(); };
+  $('p002GeoSearch').oninput = () => p002RenderGeoModal();
+  $('p002GeoClearAll').onclick = async () => {
+    $('countrySelect').value = 'ALL'; $('regionSelect').value = '';
+    p002UpdateGeoButtons(); p002RenderGeoModal();
+    await loadStationsForCountry('ALL');
+    toast(p002T('deselCountry'));
+  };
+  $('geoBadge').onclick = () => p002OpenGeoModal('countries');
+  const sBody = document.querySelector('#settingsModal .modal-body');
+  if (sBody && !$('p002HubWrap')){
+    const oldLux = $('p001LuxControls'); if (oldLux) oldLux.remove();
+    const hubWrap = document.createElement('div'); hubWrap.id = 'p002HubWrap'; hubWrap.style.cssText = 'display:flex;flex-direction:column;gap:8px;';
+    hubWrap.innerHTML = '<div class="muted" data-p2="hubHint"></div><div id="p002SetHub" class="p002-hub-grid"></div>';
+    const secBar = document.createElement('div'); secBar.id = 'p002SecBar'; secBar.className = 'p002-sec-bar';
+    secBar.innerHTML = '<button id="p002BackHubBtn" class="tbtn primary" style="height:30px;" data-p2="backHub"></button><span id="p002SecTitle" class="p002-sec-ttl"></span><span class="p002-esc-pill ltr-mono">ESC</span>';
+    sBody.insertBefore(secBar, sBody.firstChild);
+    sBody.insertBefore(hubWrap, sBody.firstChild);
+    $('p002BackHubBtn').onclick = () => p002ShowSettingsHub();
+    const secPane = document.createElement('div'); secPane.id = 'p002TabSecurity'; secPane.className = 'tab-pane';
+    secPane.innerHTML = '<div class="box"><div class="box-title" data-p2="hSecT"></div><div id="p002SecStatus" class="p002-sec-status"></div><div id="p002SecLockedBox" style="display:flex;flex-direction:column;gap:8px;"><div class="row-h"><input id="p002SecPinInput" class="field ltr-mono grow" type="password" inputmode="numeric" placeholder="PIN..."><button id="p002SecUnlockBtn" class="tbtn primary" data-p1="pinOpen">Unlock</button></div><label class="muted"><input id="p002SecAutoSaveChk" type="checkbox" checked> <span data-p2="secAutoLbl"></span></label></div><div id="p002SecUnlockedBox" style="display:none;flex-direction:column;gap:8px;"><label class="muted"><input id="p002SecKeepSavedChk" type="checkbox"> <span data-p2="secAutoLbl"></span></label><div class="row-h"><button id="p002SecForgetBtn" class="tbtn warn grow" data-p2="secForgetBtn"></button><button id="p002SecLockBtn" class="tbtn err grow" data-p2="secLockBtn"></button></div></div></div>';
+    sBody.appendChild(secPane);
+    const lookPane = document.createElement('div'); lookPane.id = 'p002TabLook'; lookPane.className = 'tab-pane admin-only';
+    lookPane.innerHTML = '<div class="box"><div class="box-title" data-p2="lookThemes"></div><div id="p002SwatchGrid" class="p002-swatch-grid"></div></div><div class="box"><div class="box-title" data-p2="lookTpls"></div><div id="p002TplGrid" class="p002-tpl-grid"></div></div><div class="box"><div class="box-title" data-p2="lookCols"></div><div class="row-h"><span class="muted" data-p2="dskCols"></span><div id="p002ColsD" class="pill-group"></div><span class="muted" data-p2="mobCols"></span><div id="p002ColsM" class="pill-group"></div></div></div><div class="box"><div class="box-title" data-p2="lookIcons"></div><div class="row-h"><select id="p002IconSel" class="tselect grow" style="max-width:none;"><option value="glow" data-p1="icGlow">Luxury Glow</option><option value="clean" data-p1="icClean">Clean Classic</option><option value="minimal" data-p1="icMinimal">Minimal</option></select></div><label class="muted"><input id="p002AutoUpdChk" type="checkbox" checked> <span data-p1="autoUpdLbl"></span></label><button id="p002SaveLookBtn" class="tbtn ok" data-p2="saveLookBtn"></button></div>';
+    sBody.appendChild(lookPane);
+    const adsPane = document.createElement('div'); adsPane.id = 'p002TabAds'; adsPane.className = 'tab-pane admin-only';
+    const adsModalBody = document.querySelector('#p001AdsModal .modal-body');
+    if (adsModalBody){ while (adsModalBody.firstChild) adsPane.appendChild(adsModalBody.firstChild); }
+    sBody.appendChild(adsPane);
+    const remPane = $('tabRemote');
+    if (remPane && !$('p002ManualSyncBox')){
+      const msb = document.createElement('div'); msb.id = 'p002ManualSyncBox'; msb.className = 'box';
+      msb.innerHTML = '<div class="box-title" data-p2="cldManualBox"></div><div class="row-h"><button id="p002PushAllBtn" class="tbtn ok grow" data-p2="btnPushAll"></button><button id="p002PullAllBtn" class="tbtn primary grow" data-p2="btnPullAll"></button><button id="p002ChkUpdBtn" class="tbtn grow" data-p2="btnChkUpd"></button></div>';
+      remPane.insertBefore(msb, remPane.firstChild);
+    }
+  }
+  $('btnSettings').onclick = () => { p002ShowSettingsHub(); openModal('settingsModal'); };
+  $('p002IconSel').onchange = e => p002ApplyIconStyle(e.target.value);
+  $('p002AutoUpdChk').onchange = e => { state.p001.autoUpdateCode = e.target.checked; safeLSSet('a2g_p001_autoupd', e.target.checked ? '1' : '0'); };
+  $('p002SaveLookBtn').onclick = p002SaveLookToCloud;
+  $('p002PushAllBtn').onclick = async () => { await saveState(false); await p001SaveAdsCloud(true); await p002SaveLookToCloud(); };
+  $('p002PullAllBtn').onclick = async () => { await p002PullAllLive(true); toast('☁️ ✓'); };
+  $('p002ChkUpdBtn').onclick = async () => { await p001CheckCodeUpdate(); toast('✓'); };
+  const doSecUnlock = async () => {
+    const res = verifyPin($('p002SecPinInput').value);
+    if (res === 'admin'){
+      setAdminState(true, false);
+      if ($('p002SecAutoSaveChk').checked) await p002PersistAdminSession();
+      else await p002ClearSavedAdminSession();
+      $('p002SecPinInput').value = '';
+      await p002RefreshSecurityUI();
+      p002RenderSettingsHub();
+      toast('✓');
+    } else if (res === 'decoy'){
+      setAdminState(false, true); $('p002SecPinInput').value = ''; toast('Preview');
+    } else { toast('PIN ✕'); }
+  };
+  $('p002SecUnlockBtn').onclick = doSecUnlock;
+  $('p002SecPinInput').onkeydown = e => { if (e.key === 'Enter') doSecUnlock(); };
+  $('p002SecKeepSavedChk').onchange = async e => {
+    if (e.target.checked){ await p002PersistAdminSession(); toast(p002T('secSavedToast')); }
+    else { await p002ClearSavedAdminSession(); toast(p002T('secForgotToast')); }
+    await p002RefreshSecurityUI();
+  };
+  $('p002SecForgetBtn').onclick = async () => { await p002ClearSavedAdminSession(); await p002RefreshSecurityUI(); toast(p002T('secForgotToast')); };
+  $('p002SecLockBtn').onclick = async () => { await p002ClearSavedAdminSession(); setAdminState(false, false); await p002RefreshSecurityUI(); p002ShowSettingsHub(); toast('🔒'); };
+  $('btnAdminLock').onclick = async () => { await p002ClearSavedAdminSession(); setAdminState(false, false); closeModal('pinModal'); toast('🔒'); };
+  document.querySelectorAll('#p001LangBar button').forEach(b => {
+    b.onclick = () => { p001TranslateAll(b.dataset.lang); p002TranslateAll(); };
+  });
+  $('langSelect').onchange = e => { p001TranslateAll(e.target.value); p002TranslateAll(); };
+  const obsGeo = new MutationObserver(() => { p002UpdateGeoButtons(); if ($('p002GeoModal').classList.contains('open')) p002RenderGeoModal(); });
+  if ($('countrySelect')) obsGeo.observe($('countrySelect'), { childList: true });
+  if ($('regionSelect')) obsGeo.observe($('regionSelect'), { childList: true });
+  const obsBody = new MutationObserver(() => { p002RenderSettingsHub(); p002RefreshSecurityUI(); });
+  obsBody.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' || e.keyCode === 10009 || e.keyCode === 461){
+      if (p002GoBack()){ e.preventDefault(); e.stopImmediatePropagation(); }
+    }
+  }, true);
+  window.addEventListener('popstate', e => {
+    if (p002GoBack()){ e.stopImmediatePropagation(); }
+  }, true);
+  p002ApplyTemplate(state.tpl);
+  p002TranslateAll();
+  p002PullAllLive(true);
+  setInterval(() => p002PullAllLive(false), 12000);
+  window.addEventListener('focus', () => p002PullAllLive(false));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) p002PullAllLive(false); });
+}
+
+/* P003_FEATURES_V1 */
+const P003_DICT = {
+  en: {
+    loadingStations:'Loading live verified stations...', buffering:'Buffering...', tapPlay:'Tap ▶ to start',
+    licFree:'Status: Free', licActive:'Status: Fully Activated ✓', licTrial:'Mode: Subscription — Trial left:', hrs:'hrs',
+    scLabel:'Animated Action Scenario:', scCatMouse:'🐱💨🐭 Cat & Mouse Hidden Box Chase', scDragon:'🐉🚩 Dragon Carrying Royal Flag', scFalcon:'🦅📜 Golden Falcon Scroll (Duas & VIP)', scRocket:'🚀🎁 Space Rocket Supply Drop', scTrain:'🚂✨ Neon Express Promo Train', scMagic:'🎩🪄 Magic Hat Surprise Reveal', scNone:'Static Cards Only (No Animation)',
+    stplBox:'Studio Card Template (Zero-Upload Design):', stplRoyal:'👑 Royal Gold', stplDua:'🕌 Islamic Dua', stplCyber:'⚡ Cyber Flash', stplEmerald:'💎 Emerald VIP', stplCinema:'🎬 Cinema Dark', stplSunset:'🌅 Sunset Promo',
+    presetLbl:'✨ Quick Dua & Promo Presets (1-Click):', presetNone:'— Choose a ready creative template —',
+    pDua1:'🤲 Blessing & Peace Dua (Arabic)', pDua2:'📿 Dhikr & Remembrance (Arabic)', pPromo1:'🔥 Flash Offer & Promo', pVip1:'👑 A2G VIP Showcase', pWelcome1:'📻 Live Radio Welcome',
+    icoBox:'124 Ready Logos, SVG Badges & Emojis (Zero Image Upload):',
+    itSvg:'SVG Logos (16)', itDua:'Dua & Islamic', itPromo:'Promo & VIP', itMedia:'Radio & Tech', itAction:'Action & Nature', itServ:'Contact & Services',
+    copiedDua:'Copied to clipboard ✨', replayAct:'↻ Replay'
+  },
+  ar: {
+    loadingStations:'جاري جلب محطات البث الحقيقية...', buffering:'جاري التخزين المؤقت...', tapPlay:'اضغط ▶ لبدء التشغيل',
+    licFree:'الحالة: مجاني', licActive:'الحالة: مفعّل بالكامل ✓', licTrial:'الوضع: اشتراك — متبقي بالتجربة:', hrs:'ساعة',
+    scLabel:'سيناريو الأكشن المتحرك للإعلانات:', scCatMouse:'🐱💨🐭 مطاردة الفأرة والبزونة (الصندوق المخفي)', scDragon:'🐉🚩 التنين حامل العلم الملكي', scFalcon:'🦅📜 الصقر الذهبي حامل الرسالة (مثالي للأدعية)', scRocket:'🚀🎁 صاروخ الفضاء وإنزال الهدية', scTrain:'🚂✨ قطار العروض النيوني', scMagic:'🎩🪄 قبعة الساحر والمفاجأة', scNone:'بطاقات ثابتة فقط (بدون حركة)',
+    stplBox:'قالب بطاقة الاستوديو (بدون رفع صور ثقيلة):', stplRoyal:'👑 ذهبي ملكي', stplDua:'🕌 قالب دعاء وأذكار', stplCyber:'⚡ سايبر فلاش', stplEmerald:'💎 زمردي VIP', stplCinema:'🎬 سينمائي داكن', stplSunset:'🌅 غروب العروض',
+    presetLbl:'✨ قوالب نصوص وأدعية جاهزة (بضغطة زر):', presetNone:'— اختر قالباً جاهزاً أو دعاءً لتعبئته فوراً —',
+    pDua1:'🤲 دعاء البركة والرزق والسكينة', pDua2:'📿 أذكار وتسبيح راقٍ', pPromo1:'🔥 إعلان عرض خاص وتخفيض', pVip1:'👑 إعلان متجر A2G VIP', pWelcome1:'📻 ترحيب فخم بالزوار',
+    icoBox:'مكتبة 124 شعاراً متجهياً وإيموجي جاهزاً (بدون رفع صور):',
+    itSvg:'شعارات SVG (16)', itDua:'أدعية وإسلامي', itPromo:'عروض وVIP', itMedia:'راديو وميديا', itAction:'شخصيات وأكشن', itServ:'تواصل وخدمات',
+    copiedDua:'تم نسخ النص بنجاح ✨', replayAct:'↻ إعادة الأكشن'
+  },
+  de: {
+    loadingStations:'Echte Live-Sender werden geladen...', buffering:'Puffert...', tapPlay:'▶ tippen zum Starten',
+    licFree:'Status: Kostenlos', licActive:'Status: Vollständig aktiviert ✓', licTrial:'Modus: Abo — Testzeit übrig:', hrs:'Std.',
+    scLabel:'Animiertes Action-Szenario:', scCatMouse:'🐱💨🐭 Katze & Maus Geheimbox-Jagd', scDragon:'🐉🚩 Drache mit königlicher Flagge', scFalcon:'🦅📜 Goldener Falke (Bittgebete & VIP)', scRocket:'🚀🎁 Weltraum-Rakete Geschenk-Drop', scTrain:'🚂✨ Neon-Express Werbezug', scMagic:'🎩🪄 Zauberhut-Überraschung', scNone:'Nur statische Karten (Ohne Animation)',
+    stplBox:'Studio-Kartenvorlage (Ohne Bild-Upload):', stplRoyal:'👑 Königsgold', stplDua:'🕌 Bittgebet / Dua', stplCyber:'⚡ Cyber Flash', stplEmerald:'💎 Smaragd VIP', stplCinema:'🎬 Kino Dunkel', stplSunset:'🌅 Sunset Promo',
+    presetLbl:'✨ Fertige Texte & Bittgebete (1 Klick):', presetNone:'— Fertige Vorlage auswählen —',
+    pDua1:'🤲 Segens-Bittgebet (Arabisch)', pDua2:'📿 Dhikr & Gedenken (Arabisch)', pPromo1:'🔥 Sonderangebot & Rabatt', pVip1:'👑 A2G VIP Präsentation', pWelcome1:'📻 Radio Willkommensgruß',
+    icoBox:'124 fertige Logos, SVG-Abzeichen & Emojis:',
+    itSvg:'SVG Logos (16)', itDua:'Dua & Islamisch', itPromo:'Angebote & VIP', itMedia:'Radio & Technik', itAction:'Action & Natur', itServ:'Kontakt & Service',
+    copiedDua:'In Zwischenablage kopiert ✨', replayAct:'↻ Wiederholen'
+  }
+};
+function p003T(k){ const d = P003_DICT[state.lang] || P003_DICT.en; return d[k] || P003_DICT.en[k] || k; }
+
+/* 1. Crisp HD Country Flags & Regional Heraldic Crests */
+const P003_REGION_MAP = [
+  ['bayern','🦁','#0284c7'],['bavaria','🦁','#0284c7'],['berlin','🐻','#e11d48'],['hamburg','⚓','#dc2626'],
+  ['nordrhein','🐎','#16a34a'],['north rhine','🐎','#16a34a'],['baden','🦌','#d97706'],['hessen','🦁','#dc2626'],['hesse','🦁','#dc2626'],
+  ['sachsen','👑','#15803d'],['saxony','👑','#15803d'],['niedersachsen','🐎','#b91c1c'],['brandenburg','🦅','#ef4444'],
+  ['bremen','🔑','#dc2626'],['saarland','🦁','#2563eb'],['schleswig','⚓','#0284c7'],['thüringen','🦁','#e11d48'],['thuringia','🦁','#e11d48'],
+  ['mecklenburg','🐂','#2563eb'],['rheinland','🍷','#ca8a04'],['baghdad','🕌','#0ea5e9'],['basra','🌴','#10b981'],
+  ['erbil','🏰','#f59e0b'],['kurdistan','☀️','#eab308'],['mosul','🌉','#38bdf8'],['nineveh','🌉','#38bdf8'],
+  ['najaf','🕌','#10b981'],['karbala','🕌','#14b8a6'],['sulaymaniyah','⛰️','#22c55e'],['kirkuk','🔥','#f97316'],
+  ['riyadh','🏙️','#16a34a'],['makkah','🕋','#059669'],['mecca','🕋','#059669'],['madinah','🕌','#10b981'],['jeddah','⚓','#0284c7'],
+  ['dubai','🌆','#0ea5e9'],['abu dhabi','🕌','#0284c7'],['cairo','🔺','#d97706'],['alexandria','⚓','#0284c7'],
+  ['doha','🏙️','#9f1239'],['kuwait','🗼','#059669'],['amman','🏛️','#b91c1c'],['beirut','🌲','#16a34a'],
+  ['damascus','🕌','#0d9488'],['casablanca','🌊','#dc2626'],['tunis','🌙','#dc2626'],['algiers','🕌','#16a34a'],
+  ['istanbul','🌉','#e11d48'],['ankara','🏛️','#dc2626'],['london','🎡','#2563eb'],['paris','🗼','#2563eb'],
+  ['new york','🗽','#0284c7'],['california','🌴','#f59e0b'],['texas','⭐','#dc2626'],['florida','☀️','#f97316'],
+  ['ontario','🍁','#dc2626'],['quebec','⚜️','#2563eb'],['tokyo','⛩️','#e11d48'],['sydney','⛵','#0284c7'],
+  ['vienna','🎼','#dc2626'],['wien','🎼','#dc2626'],['zurich','🏔️','#dc2626'],['madrid','👑','#eab308'],['rome','🏛️','#16a34a'],['milan','🎨','#16a34a']
+];
+const P003_PALETTE = ['#0284c7','#7c3aed','#059669','#d97706','#e11d48','#0891b2','#4f46e5','#16a34a','#ea580c','#9333ea'];
+
+function p003FlagFallbackSvg(cc){
+  const code = String(cc || 'GL').toUpperCase().slice(0, 2);
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="60" height="42"><rect width="60" height="42" rx="7" fill="#1e293b"/><rect x="2" y="2" width="56" height="38" rx="5" fill="none" stroke="#38bdf8" stroke-width="2"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-weight="800" font-size="17">' + code + '</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+function p003MakeFlagImg(cc, cls){
+  const code = String(cc || '').trim().toLowerCase();
+  const img = document.createElement('img');
+  img.className = cls || 'p003-flag-img';
+  img.loading = 'lazy';
+  img.alt = code.toUpperCase();
+  if (!/^[a-z]{2}$/.test(code)){ img.src = p003FlagFallbackSvg(code); return img; }
+  img.src = 'https://flagcdn.com/w80/' + code + '.png';
+  img.addEventListener('error', function onE(){ img.removeEventListener('error', onE); img.src = p003FlagFallbackSvg(code); });
+  return img;
+}
+function p003RegionCrestUrl(regionName){
+  const low = String(regionName || '').toLowerCase();
+  let icon = '', clr = '';
+  for (const [key, ic, c] of P003_REGION_MAP){ if (low.includes(key)){ icon = ic; clr = c; break; } }
+  if (!clr){
+    let h = 0; for (let i = 0; i < low.length; i++) h = (h * 31 + low.charCodeAt(i)) >>> 0;
+    clr = P003_PALETTE[h % P003_PALETTE.length];
+  }
+  const label = icon || String(regionName || 'RG').trim().slice(0, 2).toUpperCase().replace(/[<>&"]/g, '');
+  const fSize = icon ? '26' : '19';
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + clr + '"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><path d="M28 3 L50 11 V28 C50 41 39 50 28 53 C17 50 6 41 6 28 V11 Z" fill="url(#g)" stroke="rgba(255,255,255,0.45)" stroke-width="2.2"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="' + fSize + '">' + label + '</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function p003UpdateGeoButtons(){
+  const bc = $('p002BtnCountry'), br = $('p002BtnRegion');
+  if (!bc || !br) return;
+  const cc = $('countrySelect') ? $('countrySelect').value : 'ALL';
+  const reg = $('regionSelect') ? $('regionSelect').value : '';
+  bc.innerHTML = '';
+  if (cc && cc !== 'ALL'){
+    const obj = state.countries.find(x => (x.iso_3166_1 || '').toUpperCase() === cc.toUpperCase());
+    bc.appendChild(p003MakeFlagImg(cc, 'p003-flag-sm'));
+    const sp = document.createElement('span'); sp.className = 'p002-lbl'; sp.textContent = obj ? obj.name : cc;
+    bc.appendChild(sp); bc.classList.add('has-val');
+  } else {
+    bc.innerHTML = '<span>🌍</span><span class="p002-lbl">' + p002T('countriesBtn') + '</span>';
+    bc.classList.remove('has-val');
+  }
+  br.innerHTML = '';
+  if (reg){
+    const im = document.createElement('img'); im.src = p003RegionCrestUrl(reg); im.style.cssText = 'width:18px;height:18px;flex:0 0 auto;';
+    const sp = document.createElement('span'); sp.className = 'p002-lbl'; sp.textContent = reg;
+    br.appendChild(im); br.appendChild(sp); br.classList.add('has-val');
+  } else {
+    br.innerHTML = '<span>📍</span><span class="p002-lbl">' + p002T('regionsBtn') + '</span>';
+    br.classList.remove('has-val');
+  }
+  const gb = $('geoBadge');
+  if (gb && state.geo.countryCode){
+    gb.innerHTML = '';
+    gb.appendChild(p003MakeFlagImg(state.geo.countryCode, 'p003-flag-sm'));
+    const tx = document.createElement('span'); tx.style.marginInlineStart = '5px';
+    tx.textContent = [state.geo.city, state.geo.region, state.geo.country].filter(Boolean).slice(0, 2).join(' — ');
+    gb.appendChild(tx);
+  }
+}
+
+function p003RenderGeoModal(){
+  const grid = $('p002GeoGrid'), pills = $('p002ActivePills');
+  if (!grid) return;
+  const tab = state.p002.geoTab;
+  $('p002SegCountries').classList.toggle('active', tab === 'countries');
+  $('p002SegRegions').classList.toggle('active', tab === 'regions');
+  const q = ($('p002GeoSearch').value || '').trim().toLowerCase();
+  const terms = q ? expandSearchTerm(q) : [];
+  const curCC = ($('countrySelect').value || 'ALL').toUpperCase();
+  const curReg = $('regionSelect').value || '';
+  pills.innerHTML = '';
+  if (curCC !== 'ALL'){
+    const obj = state.countries.find(x => (x.iso_3166_1 || '').toUpperCase() === curCC);
+    const p = document.createElement('span'); p.className = 'p002-apill';
+    p.appendChild(p003MakeFlagImg(curCC, 'p003-flag-sm'));
+    const sp = document.createElement('span'); sp.textContent = (obj ? obj.name : curCC) + ' ✕'; p.appendChild(sp);
+    p.onclick = async () => { $('countrySelect').value = 'ALL'; $('regionSelect').value = ''; await loadStationsForCountry('ALL'); p003UpdateGeoButtons(); p003RenderGeoModal(); toast(p002T('deselCountry')); };
+    pills.appendChild(p);
+  }
+  if (curReg){
+    const p = document.createElement('span'); p.className = 'p002-apill';
+    const im = document.createElement('img'); im.src = p003RegionCrestUrl(curReg); im.style.cssText = 'width:16px;height:16px;';
+    const sp = document.createElement('span'); sp.textContent = curReg + ' ✕';
+    p.appendChild(im); p.appendChild(sp);
+    p.onclick = () => { $('regionSelect').value = ''; applyFiltersAndRender(true); p003UpdateGeoButtons(); p003RenderGeoModal(); toast(p002T('deselRegion')); };
+    pills.appendChild(p);
+  }
+  if (!pills.children.length){ const h = document.createElement('span'); h.className = 'muted'; h.textContent = p002T('geoHint'); pills.appendChild(h); }
+  grid.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  if (tab === 'countries'){
+    const hidden = new Set(state.hiddenCountries.map(x => x.toUpperCase()));
+    let list = state.countries.filter(c => c.iso_3166_1 && !hidden.has(c.iso_3166_1.toUpperCase()));
+    if (terms.length) list = list.filter(c => { const hay = (c.name + ' ' + c.iso_3166_1).toLowerCase(); return terms.some(t => hay.includes(t)); });
+    list.sort((a, b) => {
+      const aSel = a.iso_3166_1.toUpperCase() === curCC ? 2 : (a.iso_3166_1.toUpperCase() === (state.geo.countryCode || '').toUpperCase() ? 1 : 0);
+      const bSel = b.iso_3166_1.toUpperCase() === curCC ? 2 : (b.iso_3166_1.toUpperCase() === (state.geo.countryCode || '').toUpperCase() ? 1 : 0);
+      return bSel !== aSel ? bSel - aSel : b.stationcount - a.stationcount;
+    });
+    if (!list.length){ grid.innerHTML = '<div class="muted" style="grid-column:1/-1;text-align:center;padding:16px;">' + p002T('noGeoItems') + '</div>'; return; }
+    list.forEach(c => {
+      const code = c.iso_3166_1.toUpperCase();
+      const isSel = code === curCC;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'p002-geo-item' + (isSel ? ' selected' : '');
+      b.appendChild(p003MakeFlagImg(code, 'p003-flag-img'));
+      const tx = document.createElement('span'); tx.className = 'p002-geo-txt';
+      tx.innerHTML = '<span class="p002-geo-name"></span><span class="p002-geo-cnt ltr-mono">' + code + ' • ' + c.stationcount + '</span>';
+      tx.querySelector('.p002-geo-name').textContent = c.name;
+      const chk = document.createElement('span'); chk.className = 'p002-geo-chk'; chk.textContent = '✓';
+      b.appendChild(tx); b.appendChild(chk);
+      b.onclick = async () => {
+        if (isSel){ $('countrySelect').value = 'ALL'; $('regionSelect').value = ''; p003UpdateGeoButtons(); p003RenderGeoModal(); await loadStationsForCountry('ALL'); toast(p002T('deselCountry')); }
+        else { $('countrySelect').value = code; $('regionSelect').value = ''; p003UpdateGeoButtons(); p003RenderGeoModal(); await loadStationsForCountry(code); p003RenderGeoModal(); }
+      };
+      frag.appendChild(b);
+    });
+  } else {
+    const map = new Map();
+    [...state.customStations, ...state.apiStations].forEach(s => {
+      if (s.region){
+        const prev = map.get(s.region) || { cnt: 0, cc: s.countryCode || curCC };
+        prev.cnt++; if (!prev.cc && s.countryCode) prev.cc = s.countryCode;
+        map.set(s.region, prev);
+      }
+    });
+    let list = [...map.entries()].sort((a, b) => b[1].cnt - a[1].cnt);
+    if (terms.length) list = list.filter(([r]) => terms.some(t => r.toLowerCase().includes(t)));
+    if (!list.length){ grid.innerHTML = '<div class="muted" style="grid-column:1/-1;text-align:center;padding:16px;">' + p002T('noGeoItems') + '</div>'; return; }
+    list.forEach(([r, info]) => {
+      const isSel = r.toLowerCase() === curReg.toLowerCase();
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'p002-geo-item' + (isSel ? ' selected' : '');
+      const cw = document.createElement('span'); cw.className = 'p003-crest-wrap';
+      const ci = document.createElement('img'); ci.className = 'p003-crest-img'; ci.src = p003RegionCrestUrl(r); cw.appendChild(ci);
+      const rcc = info.cc && info.cc !== 'ALL' ? info.cc : (curCC !== 'ALL' ? curCC : '');
+      if (/^[A-Z]{2}$/.test(rcc)) cw.appendChild(p003MakeFlagImg(rcc, 'p003-crest-cc'));
+      const tx = document.createElement('span'); tx.className = 'p002-geo-txt';
+      tx.innerHTML = '<span class="p002-geo-name"></span><span class="p002-geo-cnt ltr-mono">' + info.cnt + '</span>';
+      tx.querySelector('.p002-geo-name').textContent = r;
+      const chk = document.createElement('span'); chk.className = 'p002-geo-chk'; chk.textContent = '✓';
+      b.appendChild(cw); b.appendChild(tx); b.appendChild(chk);
+      b.onclick = () => {
+        if (isSel){ $('regionSelect').value = ''; applyFiltersAndRender(true); p003UpdateGeoButtons(); p003RenderGeoModal(); toast(p002T('deselRegion')); }
+        else { $('regionSelect').value = r; applyFiltersAndRender(true); p003UpdateGeoButtons(); p003RenderGeoModal(); }
+      };
+      frag.appendChild(b);
+    });
+  }
+  grid.appendChild(frag);
+}
+
+/* 2. Complete Dynamic Language Lock (Zero Mixed Language Leaks) */
+function p003EnforceDynamicI18n(){
+  if (state.p003.fixingText) return;
+  state.p003.fixingText = true;
+  try {
+    const lc = $('liveCounter');
+    if (lc && lc.style.display !== 'none'){
+      const exp = '● ' + state.liveListeners + ' ' + p001T('onlineNow');
+      if (lc.textContent !== exp) lc.textContent = exp;
+    }
+    const rs = $('resultStats');
+    if (rs){
+      if (rs.textContent.includes('جاري جلب')) rs.textContent = p003T('loadingStations');
+      else {
+        const exp = p001T('totalStations') + ': ' + state.filtered.length + (state.geo.region ? ' | ' + p001T('yourRegion') + ': ' + state.geo.region : '');
+        if (rs.textContent !== exp) rs.textContent = exp;
+      }
+    }
+    /* P004_SAFE_I18N */
+    const setDiff = (el, val) => { if (el && val != null && el.textContent !== val) el.textContent = val; };
+    const sn = $('a2gScrollSentinel');
+    if (sn && sn.textContent){
+      const expSn = state.filtered.length === 0 ? p001T('noMatches') : (state.renderedCount >= state.filtered.length ? (p001T('loadedAll') + ' (' + state.filtered.length + ')') : p001T('loadMore'));
+      setDiff(sn, expSn);
+    }
+    const ps = $('playStatus');
+    if (ps){
+      const t = ps.textContent;
+      if (t.includes('بث مباشر') || t.includes('LIVE')) setDiff(ps, p001T('live'));
+      else if (t.includes('متوقف')) setDiff(ps, p001T('paused'));
+      else if (t.includes('الاتصال')) setDiff(ps, p001T('loading'));
+      else if (t.includes('التخزين')) setDiff(ps, p003T('buffering'));
+      else if (t.includes('تعذر') || t.includes('توقف البث')) setDiff(ps, p001T('err'));
+      else if (t.includes('اضغط')) setDiff(ps, p003T('tapPlay'));
+      else if (t === 'جاهز' || t === 'Ready' || t === 'Bereit') setDiff(ps, p001T('ready'));
+    }
+    const ls = $('licenseStatusTxt');
+    if (ls){
+      if (state.licensed) setDiff(ls, p003T('licActive'));
+      else if (state.remoteConfig.payMode === 'strict'){
+        const left = Math.max(0, (Number(state.remoteConfig.trialHrs) || 0) - ((Date.now() - state.trialStart) / 3600000));
+        setDiff(ls, p003T('licTrial') + ' ' + left.toFixed(1) + ' ' + p003T('hrs'));
+      } else setDiff(ls, p003T('licFree'));
+    }
+  } finally { state.p003.fixingText = false; }
+}
+
+/* 3. 124-Item Built-in SVG Badges & Emojis Library + Quick Dua/Promo Presets */
+const P003_SVG_BADGES = [
+  { id:'vip', txt:'VIP', c1:'#fbbf24', c2:'#b45309' }, { id:'new', txt:'NEW', c1:'#38bdf8', c2:'#1d4ed8' },
+  { id:'hot', txt:'HOT', c1:'#fb7185', c2:'#be123c' }, { id:'sale', txt:'SALE', c1:'#f97316', c2:'#c2410c' },
+  { id:'live', txt:'LIVE', c1:'#10b981', c2:'#047857' }, { id:'dua', txt:'دعاء', c1:'#34d399', c2:'#065f46' },
+  { id:'a2g', txt:'A2G', c1:'#818cf8', c2:'#4338ca' }, { id:'pro', txt:'PRO', c1:'#c084fc', c2:'#6b21a8' },
+  { id:'free', txt:'FREE', c1:'#22d3ee', c2:'#0e7490' }, { id:'top', txt:'TOP', c1:'#facc15', c2:'#a16207' },
+  { id:'gift', txt:'GIFT', c1:'#f472b6', c2:'#9d174d' }, { id:'fm', txt:'FM', c1:'#60a5fa', c2:'#1e40af' },
+  { id:'star', txt:'★', c1:'#fde047', c2:'#ca8a04' }, { id:'ok', txt:'✓', c1:'#4ade80', c2:'#15803d' },
+  { id:'offer', txt:'%', c1:'#fb923c', c2:'#ea580c' }, { id:'crown', txt:'👑', c1:'#fcd34d', c2:'#92400e' }
+];
+function p003MakeSvgBadge(b){
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + b.c1 + '"/><stop offset="100%" stop-color="' + b.c2 + '"/></linearGradient></defs><rect x="3" y="3" width="66" height="66" rx="18" fill="url(#b)" stroke="rgba(255,255,255,0.45)" stroke-width="2.5"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="20">' + b.txt + '</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+const P003_EMOJI_LIB = {
+  dua: ['🕌','🕋','📿','🌙','⭐','🤲','✨','📖','🕊️','💠','☪️','🌅','🕯️','💚','🌟','🧭','🌺','🌿','🤍','☀️'],
+  promo: ['🔥','💥','🎁','🏷️','💎','👑','⚡','🎯','🛍️','🛒','💰','💳','🎟️','🎉','🎊','🏆','🥇','💯','🆕','🆓','📢','📣','🚀','⭐'],
+  media: ['📻','🎙️','🎧','🎵','🎶','🔊','📡','📺','🎬','🎮','📱','💻','🌐','🛸','🔔','🎥','🎹','🎸','🎼','💡'],
+  action: ['🐉','🐭','🐱','🦅','🦁','🦊','🐺','🦋','🦄','🐝','🐬','🦉','🎩','🪄','🚂','🪂','🌴','🌹','🌊','🌈','❄️','🍀','🎪','🎭'],
+  serv: ['💬','📞','📧','🔗','🌍','📍','✈️','🚗','🏠','🏥','🎓','💼','⚙️','🛡️','✅','ℹ️','🤝','❤️','📲','⏰']
+};
+const P003_PRESETS = {
+  dua1: { title:'دعاء اليوم — اللهم بارك لنا', desc:'اللهم بارك لنا في يومنا، وارزقنا السكينة والعافية والرزق الحلال والتوفيق في كل خطوة 🤲', badge:'دعاء', cta:'نسخ الدعاء', color:'#10b981', tpl:'islamic-dua', icon:'🤲', scenario:'falcon' },
+  dua2: { title:'أذكار وتسبيح', desc:'سبحان الله وبحمده، سبحان الله العظيم — ألا بذكر الله تطمئن القلوب ✨', badge:'ذكر', cta:'نسخ الذكر', color:'#34d399', tpl:'islamic-dua', icon:'📿', scenario:'falcon' },
+  promo1: { title:'عرض خاص لفترة محدودة!', desc:'اكتشف أقوى العروض والخصومات الحصرية المتجددة يومياً عبر روابطنا الموثوقة 🔥', badge:'HOT', cta:'تصفح العرض', color:'#f43f5e', tpl:'cyber-flash', icon:'🔥', scenario:'cat-mouse' },
+  vip1: { title:'A2G Store VIP Services', desc:'تطبيقات ذكية ومواقع فخمة تعمل على الهاتف والكمبيوتر والتلفزيون بتحديث سحابي تلقائي 👑', badge:'VIP', cta:'تواصل معنا', color:'#fbbf24', tpl:'royal-gold', icon:'👑', scenario:'dragon' },
+  welcome1: { title:'أهلاً بكم في A2G Radio Live', desc:'آلاف الإذاعات العالمية والمحلية الحقيقية مع شاشة صوتية تفاعلية وتحديث فوري 📻', badge:'LIVE', cta:'استمتع الآن', color:'#38bdf8', tpl:'cinema-dark', icon:'📻', scenario:'rocket' }
+};
+
+/* 4. Animated Cinema Stage & Luxury Studio Ad Card Renderer */
+function p003BuildStudioCard(ad){
+  const hasUrl = !!(ad.url && /^https?:\/\//i.test(ad.url));
+  const el = document.createElement(hasUrl ? 'a' : 'div');
+  const tpl = ad.studioTpl || 'royal-gold';
+  el.className = 'p001-ad-card stpl-' + tpl;
+  if (hasUrl){ el.href = ad.url; el.target = '_blank'; el.rel = 'noopener'; }
+  else {
+    el.style.cursor = 'pointer';
+    el.onclick = () => { navigator.clipboard?.writeText([ad.title, ad.desc].filter(Boolean).join(' — ')); toast(p003T('copiedDua')); };
+  }
+  el.style.setProperty('--ad-clr', ad.color || 'var(--accent)');
+  if (ad.img && !ad.useIcon){
+    const img = document.createElement('img'); img.className = 'p001-ad-img'; img.alt = ad.title || ''; img.src = ad.img;
+    el.appendChild(img);
+  } else {
+    const box = document.createElement('div'); box.className = 'p003-ad-ico-box';
+    const ic = ad.icon || '✨';
+    if (ic.startsWith('data:image/')){ const im = document.createElement('img'); im.src = ic; im.alt = ''; box.appendChild(im); }
+    else { box.textContent = ic; }
+    el.appendChild(box);
+  }
+  const body = document.createElement('div'); body.className = 'p001-ad-body';
+  const top = document.createElement('div'); top.className = 'p001-ad-top';
+  if (ad.badge){ const bg = document.createElement('span'); bg.className = 'p001-ad-badge'; bg.textContent = ad.badge; top.appendChild(bg); }
+  const ttl = document.createElement('div'); ttl.className = 'p001-ad-ttl'; ttl.textContent = ad.title || 'A2G'; top.appendChild(ttl);
+  body.appendChild(top);
+  if (ad.desc){ const ds = document.createElement('div'); ds.className = 'p001-ad-desc'; ds.textContent = ad.desc; body.appendChild(ds); }
+  const cta = document.createElement('div'); cta.className = 'p001-ad-cta';
+  cta.textContent = (ad.cta || p001T('phAdCta')) + (hasUrl ? ' ↗' : ' ✨');
+  body.appendChild(cta);
+  el.appendChild(body);
+  return el;
+}
+
+function p003RenderCinemaStage(){
+  const stage = $('p003CinemaStage'); if (!stage) return;
+  const cfg = state.p001.adsConfig || {};
+  const sc = cfg.scenario || 'cat-mouse';
+  const activeAds = (state.p001.ads || []).filter(a => a && a.active !== false);
+  clearInterval(state.p003.cinemaTimer);
+  if (!cfg.enabled || sc === 'none' || !activeAds.length){
+    stage.classList.remove('show'); return;
+  }
+  stage.classList.add('show');
+  if (state.p003.cinemaIdx >= activeAds.length) state.p003.cinemaIdx = 0;
+  const ad = activeAds[state.p003.cinemaIdx];
+  const track = $('p003CinemaTrack'), slot = $('p003CinemaCardSlot');
+  track.className = 'p003-cinema-track p003-sc-' + sc;
+  const flagTxt = (ad.badge ? ad.badge + ' • ' : '') + (ad.title || '').slice(0, 26);
+  if (sc === 'cat-mouse'){
+    track.innerHTML = '<div class="p003-cinema-stars"></div><span class="p003-spark" style="left:48%;top:4px;">✨</span><span class="p003-prop p003-box">🎁</span><span class="p003-prop p003-yarn">🧶</span><span class="p003-actor p003-dust">💨</span><span class="p003-actor p003-mouse">🐭</span><span class="p003-actor p003-cat">🐱</span>';
+  } else if (sc === 'dragon'){
+    track.innerHTML = '<div class="p003-cinema-stars"></div><div class="p003-dragon-rig"><span class="p003-banner-flag" style="position:static;">🚩 ' + flagTxt.replace(/[<>&]/g, '') + '</span><span style="font-size:20px;">🔥</span><span style="font-size:30px;display:inline-block;transform:scaleX(-1);">🐉</span></div>';
+  } else if (sc === 'falcon'){
+    track.innerHTML = '<div class="p003-cinema-stars"></div><span class="p003-spark" style="left:16%;top:6px;">🌙</span><span class="p003-spark" style="left:82%;top:8px;">✨</span><div class="p003-falcon-rig"><span class="p003-banner-flag" style="position:static;">📜 ' + flagTxt.replace(/[<>&]/g, '') + '</span><span style="font-size:28px;display:inline-block;transform:scaleX(-1);">🦅</span></div>';
+  } else if (sc === 'rocket'){
+    track.innerHTML = '<div class="p003-cinema-stars"></div><span class="p003-actor p003-rocket">🚀</span><span class="p003-prop p003-crate">🪂🎁</span><span class="p003-spark" style="left:49%;top:6px;">🌟</span>';
+  } else if (sc === 'train'){
+    track.innerHTML = '<div class="p003-cinema-stars"></div><div class="p003-train-rig"><span class="p003-banner-flag" style="position:static;">' + flagTxt.replace(/[<>&]/g, '') + '</span><span style="font-size:24px;">🚃</span><span style="font-size:28px;display:inline-block;transform:scaleX(-1);">🚂</span></div>';
+  } else {
+    track.innerHTML = '<div class="p003-cinema-stars"></div><span class="p003-spark" style="left:44%;top:5px;">✨</span><span class="p003-spark" style="left:56%;top:8px;">🌟</span><span class="p003-prop p003-hat">🎩</span><span class="p003-prop p003-wand">🪄</span>';
+  }
+  slot.innerHTML = '';
+  const card = p003BuildStudioCard(ad);
+  card.style.flex = '1 1 auto'; card.style.minWidth = '0'; card.classList.add('p003-cinema-stage-card');
+  slot.appendChild(card);
+  const ms = Math.max(6000, Number(cfg.intervalMs) || 8000);
+  if (activeAds.length > 1){
+    state.p003.cinemaTimer = setInterval(() => {
+      if (document.hidden || anyModalOpen()) return;
+      state.p003.cinemaIdx = (state.p003.cinemaIdx + 1) % activeAds.length;
+      p003RenderCinemaStage();
+    }, ms);
+  }
+}
+
+/* P004_SAFE_ADS_UPGRADE */
+function p003UpgradeAllAds(){
+  if (state.p003.renderingAds) return;
+  state.p003.renderingAds = true;
+  if (window.__p003AdObs) try { window.__p003AdObs.disconnect(); } catch(e){}
+  try {
+    const track = $('p001AdsTrack'), sideList = $('p001SideList');
+    const activeAds = (state.p001.ads || []).filter(a => a && a.active !== false);
+    if (track && activeAds.length){
+      track.innerHTML = '';
+      activeAds.forEach(ad => { const c = p003BuildStudioCard(ad); c.dataset.p3Card = '1'; track.appendChild(c); });
+    }
+    if (sideList && activeAds.length){
+      sideList.innerHTML = '';
+      activeAds.forEach(ad => { const c = p003BuildStudioCard(ad); c.dataset.p3Card = '1'; sideList.appendChild(c); });
+    }
+    p003RenderCinemaStage();
+    if ($('p003ScenarioSel')) $('p003ScenarioSel').value = (state.p001.adsConfig && state.p001.adsConfig.scenario) || 'cat-mouse';
+  } finally {
+    state.p003.renderingAds = false;
+    if (window.__p003AdObs && $('p001AdsTrack')) try { window.__p003AdObs.takeRecords(); window.__p003AdObs.observe($('p001AdsTrack'), { childList: true }); } catch(e){}
+  }
+}
+
+/* 5. Build Studio Controls Inside Settings -> Ads Tab (#p002TabAds) */
+function p003RenderIconGrid(){
+  const g = $('p003IcoGrid'); if (!g) return;
+  g.innerHTML = '';
+  const tab = state.p003.icoTab;
+  document.querySelectorAll('#p003IcoTabs button').forEach(b => b.classList.toggle('active', b.dataset.it === tab));
+  if (tab === 'svg'){
+    P003_SVG_BADGES.forEach(b => {
+      const url = p003MakeSvgBadge(b);
+      const cell = document.createElement('button'); cell.type = 'button'; cell.className = 'p003-ico-cell' + (state.p003.selectedIcon === url ? ' active' : '');
+      const im = document.createElement('img'); im.src = url; im.alt = b.txt; cell.appendChild(im);
+      cell.onclick = () => { state.p003.selectedIcon = url; $('p001AdImg').value = ''; $('p001AdImgPrev').src = url; p003RenderIconGrid(); };
+      g.appendChild(cell);
+    });
+  } else {
+    (P003_EMOJI_LIB[tab] || []).forEach(em => {
+      const cell = document.createElement('button'); cell.type = 'button'; cell.className = 'p003-ico-cell' + (state.p003.selectedIcon === em ? ' active' : '');
+      cell.textContent = em;
+      cell.onclick = () => {
+        state.p003.selectedIcon = em; $('p001AdImg').value = '';
+        $('p001AdImgPrev').src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="14" fill="#132240"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="34">' + em + '</text></svg>');
+        p003RenderIconGrid();
+      };
+      g.appendChild(cell);
+    });
+  }
+}
+
+function p003TranslateStudio(){
+  document.querySelectorAll('[data-p3]').forEach(el => { const k = el.getAttribute('data-p3'); if (k) el.textContent = p003T(k); });
+  p003EnforceDynamicI18n();
+  p003UpdateGeoButtons();
+}
+
+function p003Boot(){
+  /* A. Inject Cinema Stage Inside Ads Zone */
+  const az = $('p001AdsZone');
+  if (az && !$('p003CinemaStage')){
+    const cs = document.createElement('div'); cs.id = 'p003CinemaStage'; cs.className = 'p003-cinema';
+    cs.innerHTML = '<div class="p003-cinema-nav"><button id="p003CinPrev">‹</button><button id="p003CinReplay" data-p3="replayAct">↻</button><button id="p003CinNext">›</button></div><div id="p003CinemaTrack" class="p003-cinema-track"></div><div id="p003CinemaCardSlot"></div>';
+    az.insertBefore(cs, $('p001AdsTrack'));
+    $('p003CinPrev').onclick = () => { const n = (state.p001.ads || []).filter(a => a && a.active !== false).length; if (n){ state.p003.cinemaIdx = (state.p003.cinemaIdx - 1 + n) % n; p003RenderCinemaStage(); } };
+    $('p003CinNext').onclick = () => { const n = (state.p001.ads || []).filter(a => a && a.active !== false).length; if (n){ state.p003.cinemaIdx = (state.p003.cinemaIdx + 1) % n; p003RenderCinemaStage(); } };
+    $('p003CinReplay').onclick = () => p003RenderCinemaStage();
+    $('p003CinemaTrack').onclick = () => { const n = (state.p001.ads || []).filter(a => a && a.active !== false).length; if (n){ state.p003.cinemaIdx = (state.p003.cinemaIdx + 1) % n; p003RenderCinemaStage(); } };
+  }
+
+  /* B. Inject Ad Studio Controls Into #p002TabAds */
+  const adsTab = $('p002TabAds');
+  if (adsTab && !$('p003ScenarioSel')){
+    const firstBox = adsTab.querySelector('.box');
+    if (firstBox){
+      const scRow = document.createElement('div'); scRow.className = 'row-h';
+      scRow.innerHTML = '<span class="muted" data-p3="scLabel"></span><select id="p003ScenarioSel" class="tselect grow" style="max-width:none;"><option value="cat-mouse" data-p3="scCatMouse"></option><option value="dragon" data-p3="scDragon"></option><option value="falcon" data-p3="scFalcon"></option><option value="rocket" data-p3="scRocket"></option><option value="train" data-p3="scTrain"></option><option value="magic" data-p3="scMagic"></option><option value="none" data-p3="scNone"></option></select>';
+      firstBox.insertBefore(scRow, firstBox.children[2]);
+    }
+    const secondBox = adsTab.querySelectorAll('.box')[1];
+    if (secondBox){
+      const preRow = document.createElement('div'); preRow.className = 'row-h';
+      preRow.innerHTML = '<span class="muted" data-p3="presetLbl"></span><select id="p003PresetSel" class="tselect grow" style="max-width:none;"><option value="" data-p3="presetNone"></option><option value="dua1" data-p3="pDua1"></option><option value="dua2" data-p3="pDua2"></option><option value="promo1" data-p3="pPromo1"></option><option value="vip1" data-p3="pVip1"></option><option value="welcome1" data-p3="pWelcome1"></option></select>';
+      secondBox.insertBefore(preRow, secondBox.children[1]);
+      const tplWrap = document.createElement('div'); tplWrap.style.cssText = 'display:flex;flex-direction:column;gap:5px;';
+      tplWrap.innerHTML = '<div class="muted" data-p3="stplBox"></div><div id="p003StudioTpls" class="p003-studio-tpls"><button type="button" class="p003-stpl-btn active" data-stpl="royal-gold" data-p3="stplRoyal"></button><button type="button" class="p003-stpl-btn" data-stpl="islamic-dua" data-p3="stplDua"></button><button type="button" class="p003-stpl-btn" data-stpl="cyber-flash" data-p3="stplCyber"></button><button type="button" class="p003-stpl-btn" data-stpl="emerald-vip" data-p3="stplEmerald"></button><button type="button" class="p003-stpl-btn" data-stpl="cinema-dark" data-p3="stplCinema"></button><button type="button" class="p003-stpl-btn" data-stpl="sunset-promo" data-p3="stplSunset"></button></div>';
+      secondBox.appendChild(tplWrap);
+      const icoWrap = document.createElement('div'); icoWrap.style.cssText = 'display:flex;flex-direction:column;gap:5px;';
+      icoWrap.innerHTML = '<div class="muted" data-p3="icoBox"></div><div id="p003IcoTabs" class="p003-ico-tabs"><button type="button" class="p003-ico-tab active" data-it="svg" data-p3="itSvg"></button><button type="button" class="p003-ico-tab" data-it="dua" data-p3="itDua"></button><button type="button" class="p003-ico-tab" data-it="promo" data-p3="itPromo"></button><button type="button" class="p003-ico-tab" data-it="media" data-p3="itMedia"></button><button type="button" class="p003-ico-tab" data-it="action" data-p3="itAction"></button><button type="button" class="p003-ico-tab" data-it="serv" data-p3="itServ"></button></div><div id="p003IcoGrid" class="p003-ico-grid"></div>';
+      secondBox.appendChild(icoWrap);
+
+      document.querySelectorAll('#p003StudioTpls button').forEach(b => b.onclick = () => {
+        state.p003.selectedTpl = b.dataset.stpl;
+        document.querySelectorAll('#p003StudioTpls button').forEach(x => x.classList.toggle('active', x === b));
+      });
+      document.querySelectorAll('#p003IcoTabs button').forEach(b => b.onclick = () => { state.p003.icoTab = b.dataset.it; p003RenderIconGrid(); });
+      $('p003PresetSel').onchange = e => {
+        const p = P003_PRESETS[e.target.value]; if (!p) return;
+        $('p001AdTitle').value = p.title; $('p001AdDesc').value = p.desc; $('p001AdBadge').value = p.badge;
+        $('p001AdCta').value = p.cta; $('p001AdColor').value = p.color; $('p001AdUrl').value = ''; $('p001AdImg').value = '';
+        state.p003.selectedTpl = p.tpl; state.p003.selectedIcon = p.icon;
+        document.querySelectorAll('#p003StudioTpls button').forEach(x => x.classList.toggle('active', x.dataset.stpl === p.tpl));
+        if ($('p003ScenarioSel')) $('p003ScenarioSel').value = p.scenario;
+        e.target.value = '';
+      };
+      p003RenderIconGrid();
+    }
+    /* Override Ad Config & Submit Handlers to Include Studio Fields & Sync to Firebase */
+    $('p001SaveAdCfgBtn').onclick = async () => {
+      state.p001.adsConfig = {
+        enabled: $('p001AdEnabledChk').checked,
+        layout: $('p001AdLayoutSel').value,
+        intervalMs: parseInt($('p001AdSpeedSel').value, 10) || 0,
+        scenario: $('p003ScenarioSel') ? $('p003ScenarioSel').value : 'cat-mouse'
+      };
+      p001RenderAds(); p003UpgradeAllAds(); await p001SaveAdsCloud(false);
+    };
+    $('p001AdSubmitBtn').onclick = async () => {
+      const title = $('p001AdTitle').value.trim(); if (!title) return toast(p001T('phAdTitle'));
+      const imgVal = $('p001AdImg').value.trim();
+      const rec = {
+        id: state.p001.editAdId || ('ad_' + Date.now()),
+        title, desc: $('p001AdDesc').value.trim(), url: $('p001AdUrl').value.trim(),
+        cta: $('p001AdCta').value.trim(), badge: $('p001AdBadge').value.trim(),
+        color: $('p001AdColor').value || '#38bdf8', img: imgVal,
+        studioTpl: state.p003.selectedTpl || 'royal-gold',
+        icon: state.p003.selectedIcon || '✨', useIcon: !imgVal, active: true
+      };
+      if ($('p003ScenarioSel')) state.p001.adsConfig.scenario = $('p003ScenarioSel').value;
+      if (state.p001.editAdId){
+        const i = state.p001.ads.findIndex(x => x.id === state.p001.editAdId);
+        if (i >= 0) state.p001.ads[i] = rec; else state.p001.ads.unshift(rec);
+        state.p001.editAdId = null; $('p001AdSubmitBtn').textContent = p001T('addAdBtn');
+      } else { state.p001.ads.unshift(rec); }
+      ['p001AdTitle','p001AdDesc','p001AdUrl','p001AdCta','p001AdBadge','p001AdImg'].forEach(i => $(i).value = '');
+      $('p001AdImgPrev').src = '';
+      p001RenderAds(); p003UpgradeAllAds(); await p001SaveAdsCloud(false);
+    };
+  }
+
+  /* C. Upgrade Geo Modal & Topbar Buttons to HD Flags & Regional Crests */
+  const openGeo3 = tab => { state.p002.geoTab = tab || 'countries'; if ($('p002GeoSearch')) $('p002GeoSearch').value = ''; p003RenderGeoModal(); openModal('p002GeoModal'); try { history.pushState({ p002: 'geo' }, ''); } catch(e){} };
+  if ($('p002BtnCountry')) $('p002BtnCountry').onclick = () => openGeo3('countries');
+  if ($('p002BtnRegion')) $('p002BtnRegion').onclick = () => openGeo3('regions');
+  if ($('geoBadge')) $('geoBadge').onclick = () => openGeo3('countries');
+  if ($('p002SegCountries')) $('p002SegCountries').onclick = () => { state.p002.geoTab = 'countries'; p003RenderGeoModal(); };
+  if ($('p002SegRegions')) $('p002SegRegions').onclick = () => { state.p002.geoTab = 'regions'; p003RenderGeoModal(); };
+  if ($('p002GeoSearch')) $('p002GeoSearch').oninput = () => p003RenderGeoModal();
+  if ($('p002GeoClearAll')) $('p002GeoClearAll').onclick = async () => { $('countrySelect').value = 'ALL'; $('regionSelect').value = ''; p003UpdateGeoButtons(); p003RenderGeoModal(); await loadStationsForCountry('ALL'); toast(p002T('deselCountry')); };
+
+  /* D. Live Observers for Ads Studio, Geo Buttons & Zero-Leak Language */
+  /* P004_SAFE_OBSERVERS */
+  let adTimer = null, i18nTimer = null;
+  const adObs = new MutationObserver(() => {
+    const tr = $('p001AdsTrack');
+    if (!tr) return;
+    const cards = tr.querySelectorAll('.p001-ad-card');
+    if (cards.length && [...cards].every(c => c.dataset.p3Card === '1')) return;
+    clearTimeout(adTimer);
+    adTimer = setTimeout(() => p003UpgradeAllAds(), 50);
+  });
+  window.__p003AdObs = adObs;
+  if ($('p001AdsTrack')) adObs.observe($('p001AdsTrack'), { childList: true });
+  const geoObs = new MutationObserver(() => { p003UpdateGeoButtons(); if ($('p002GeoModal')?.classList.contains('open')) p003RenderGeoModal(); });
+  if ($('countrySelect')) geoObs.observe($('countrySelect'), { childList: true });
+  if ($('regionSelect')) geoObs.observe($('regionSelect'), { childList: true });
+  const i18nIds = ['liveCounter','resultStats','a2gScrollSentinel','playStatus','licenseStatusTxt'];
+  const i18nObs = new MutationObserver(() => {
+    clearTimeout(i18nTimer);
+    i18nTimer = setTimeout(() => {
+      try { i18nObs.disconnect(); } catch(e){}
+      p003EnforceDynamicI18n();
+      try { i18nObs.takeRecords(); i18nIds.forEach(id => { if ($(id)) i18nObs.observe($(id), { childList: true, characterData: true, subtree: true }); }); } catch(e){}
+    }, 60);
+  });
+  window.__p003I18nObs = i18nObs;
+  i18nIds.forEach(id => { if ($(id)) i18nObs.observe($(id), { childList: true, characterData: true, subtree: true }); });
+  document.querySelectorAll('#p001LangBar button').forEach(b => {
+    b.onclick = () => { p001TranslateAll(b.dataset.lang); p002TranslateAll(); p003TranslateStudio(); };
+  });
+  $('langSelect').onchange = e => { p001TranslateAll(e.target.value); p002TranslateAll(); p003TranslateStudio(); };
+
+  /* E. Initial Sync */
+  if (!state.p001.adsConfig.scenario) state.p001.adsConfig.scenario = 'cat-mouse';
+  p003TranslateStudio();
+  p003UpgradeAllAds();
+  setTimeout(() => { p003UpdateGeoButtons(); p003EnforceDynamicI18n(); }, 1500);
+}
+
+/* P005_FEATURES_V1 */
+const P005_DICT = {
+  en: {
+    visTitle:'Ads Visibility & Strip Layout (Cloud Synced)',
+    mOff:'🚫 Hidden (Off)', mSingle:'📦 1 Ad Box', mStrip1:'🎞️ 1 Ad Strip', mStrip2:'🎞️ 2 Ad Strips', mSide:'➡️ Side Slide', mBoth:'✨ Strip + Side', mGrid:'🔲 Card Grid',
+    chkCinema:'Show animated action stage above ads', chkHead:'Show ads section header bar',
+    stripAssign:'Strip Position (in 2-Strip mode):', stAuto:'Auto Distribute', st1:'Strip 1 (Top)', st2:'Strip 2 (Bottom)',
+    statusOff:'Ads section is completely hidden from everyone.', statusOn:'Active display mode:',
+    savedVis:'☁️ Ads visibility & layout synced live to cloud!'
+  },
+  ar: {
+    visTitle:'إظهار وإخفاء خانة الإعلانات وعدد الأشرطة (سحابي)',
+    mOff:'🚫 إخفاء بالكامل', mSingle:'📦 خانة واحدة', mStrip1:'🎞️ شريط واحد', mStrip2:'🎞️ شريطان (2)', mSide:'➡️ سلايد جانبي', mBoth:'✨ شريط + جانبي', mGrid:'🔲 شبكة بطاقات',
+    chkCinema:'إظهار مسرح الأكشن المتحرك فوق الإعلانات', chkHead:'إظهار شريط عنوان قسم الإعلانات',
+    stripAssign:'موضع الإعلان (عند اختيار شريطين):', stAuto:'توزيع تلقائي', st1:'الشريط الأول (علوي)', st2:'الشريط الثاني (سفلي)',
+    statusOff:'خانة الإعلانات مخفية تماماً عن الجميع حالياً.', statusOn:'وضع العرض المفعّل حالياً:',
+    savedVis:'☁️ تم تحديث إظهار وترتيب الإعلانات سحابياً للجميع!'
+  },
+  de: {
+    visTitle:'Werbe-Sichtbarkeit & Leisten-Layout (Cloud-Sync)',
+    mOff:'🚫 Ausgeblendet', mSingle:'📦 1 Werbebox', mStrip1:'🎞️ 1 Leiste', mStrip2:'🎞️ 2 Leisten', mSide:'➡️ Seitenleiste', mBoth:'✨ Leiste + Seite', mGrid:'🔲 Kartenraster',
+    chkCinema:'Animierte Action-Bühne über Werbung anzeigen', chkHead:'Kopfzeile des Werbebereichs anzeigen',
+    stripAssign:'Ziel-Leiste (bei 2 Leisten):', stAuto:'Automatisch', st1:'Leiste 1 (Oben)', st2:'Leiste 2 (Unten)',
+    statusOff:'Werbebereich ist für alle komplett ausgeblendet.', statusOn:'Aktiver Anzeigemodus:',
+    savedVis:'☁️ Werbe-Ansicht live in der Cloud synchronisiert!'
+  }
+};
+function p005T(k){ const d = P005_DICT[state.lang] || P005_DICT.en; return d[k] || P005_DICT.en[k] || k; }
+
+const P005_MODES = [
+  { id:'off', tk:'mOff', cls:'m-off' },
+  { id:'single', tk:'mSingle', cls:'' },
+  { id:'strip-1', tk:'mStrip1', cls:'' },
+  { id:'strip-2', tk:'mStrip2', cls:'' },
+  { id:'side-slide', tk:'mSide', cls:'' },
+  { id:'both', tk:'mBoth', cls:'' },
+  { id:'grid', tk:'mGrid', cls:'' }
+];
+
+function p005GetMode(cfg){
+  if (!cfg) return 'strip-1';
+  if (cfg.enabled === false || cfg.displayMode === 'off') return 'off';
+  const valid = ['single','strip-1','strip-2','side-slide','both','grid'];
+  if (valid.includes(cfg.displayMode)) return cfg.displayMode;
+  if (cfg.layout === 'banner') return 'single';
+  if (cfg.layout === 'side-slide') return 'side-slide';
+  if (cfg.layout === 'both') return 'both';
+  if (cfg.layout === 'grid') return 'grid';
+  return 'strip-1';
+}
+
+function p005SyncControlsUI(){
+  const cfg = state.p001.adsConfig || {};
+  const mode = p005GetMode(cfg);
+  document.querySelectorAll('#p005ModeGrid .p005-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  if ($('p005ShowCinemaChk')) $('p005ShowCinemaChk').checked = cfg.showCinema !== false;
+  if ($('p005ShowHeadChk')) $('p005ShowHeadChk').checked = cfg.showHeader !== false;
+  if ($('p001AdEnabledChk')) $('p001AdEnabledChk').checked = mode !== 'off';
+  const st = $('p005VisStatus');
+  if (st){
+    const mObj = P005_MODES.find(x => x.id === mode);
+    st.className = 'p005-vis-status' + (mode === 'off' ? ' is-off' : '');
+    st.textContent = mode === 'off' ? p005T('statusOff') : (p005T('statusOn') + ' ' + (mObj ? p005T(mObj.tk) : mode));
+  }
+}
+
+function p005ApplyAdsLayout(){
+  if (state.p005.applying) return;
+  state.p005.applying = true;
+  if (window.__p003AdObs) try { window.__p003AdObs.disconnect(); } catch(e){}
+  clearInterval(state.p005.singleTimer);
+  clearInterval(state.p005.strip2Timer);
+  clearInterval(state.p001.slideTimer);
+  try {
+    const zone = $('p001AdsZone'), track1 = $('p001AdsTrack'), track2 = $('p005AdsTrack2');
+    const sideTab = $('p001SideTab'), sideDrawer = $('p001SideAds'), sideList = $('p001SideList'), cinema = $('p003CinemaStage');
+    const cfg = state.p001.adsConfig || {};
+    const mode = p005GetMode(cfg);
+    const activeAds = (state.p001.ads || []).filter(a => a && a.active !== false);
+    p005SyncControlsUI();
+    if (!zone) return;
+
+    if (mode === 'off' || activeAds.length === 0){
+      zone.classList.remove('show','p005-mode-single','p005-mode-strip1','p005-mode-strip2','mode-grid','mode-carousel','mode-banner','mode-ticker');
+      zone.classList.add('p005-force-off');
+      if (cinema){ clearInterval(state.p003.cinemaTimer); cinema.classList.remove('show'); }
+      if (sideTab) sideTab.style.display = 'none';
+      if (sideDrawer) sideDrawer.classList.remove('open');
+      if (track2) track2.innerHTML = '';
+      return;
+    }
+
+    const buildCard = ad => {
+      const c = typeof p003BuildStudioCard === 'function' ? p003BuildStudioCard(ad) : p001BuildAdCardEl(ad);
+      c.dataset.p3Card = '1';
+      return c;
+    };
+
+    if (sideList){
+      sideList.innerHTML = '';
+      activeAds.forEach(ad => sideList.appendChild(buildCard(ad)));
+    }
+    const showSide = (mode === 'side-slide' || mode === 'both');
+    if (sideTab) sideTab.style.display = showSide ? 'block' : 'none';
+    if (!showSide && sideDrawer) sideDrawer.classList.remove('open');
+
+    if (mode === 'side-slide'){
+      zone.classList.remove('show');
+      zone.classList.add('p005-force-off');
+      if (cinema){ clearInterval(state.p003.cinemaTimer); cinema.classList.remove('show'); }
+      return;
+    }
+
+    zone.classList.remove('p005-force-off','p005-mode-single','p005-mode-strip1','p005-mode-strip2','mode-carousel','mode-banner','mode-grid','mode-ticker');
+    zone.classList.add('show');
+    zone.classList.toggle('p005-hide-head', cfg.showHeader === false);
+
+    const showCin = (cfg.showCinema !== false) && ((cfg.scenario || 'cat-mouse') !== 'none');
+    if (cinema){
+      if (showCin && typeof p003RenderCinemaStage === 'function') p003RenderCinemaStage();
+      else { clearInterval(state.p003.cinemaTimer); cinema.classList.remove('show'); }
+    }
+
+    if (track1) track1.innerHTML = '';
+    if (track2) track2.innerHTML = '';
+    const ms = Number(cfg.intervalMs) || 0;
+
+    if (mode === 'single'){
+      zone.classList.add('p005-mode-single');
+      if (state.p005.singleIdx >= activeAds.length) state.p005.singleIdx = 0;
+      if (track1) track1.appendChild(buildCard(activeAds[state.p005.singleIdx]));
+      if (activeAds.length > 1 && ms >= 2000){
+        state.p005.singleTimer = setInterval(() => {
+          if (document.hidden || anyModalOpen()) return;
+          state.p005.singleIdx = (state.p005.singleIdx + 1) % activeAds.length;
+          p005ApplyAdsLayout();
+        }, ms);
+      }
+    } else if (mode === 'strip-2'){
+      zone.classList.add('p005-mode-strip2');
+      const s1 = [], s2 = [];
+      activeAds.forEach(ad => {
+        if (ad.stripTarget === '1') s1.push(ad);
+        else if (ad.stripTarget === '2') s2.push(ad);
+        else if (s1.length <= s2.length) s1.push(ad);
+        else s2.push(ad);
+      });
+      const row1 = s1.length ? s1 : s2;
+      const row2 = s2.length ? s2 : (s1.length > 1 ? [...s1].reverse() : s1);
+      if (track1) row1.forEach(ad => track1.appendChild(buildCard(ad)));
+      if (track2) row2.forEach(ad => track2.appendChild(buildCard(ad)));
+      if (ms >= 2000){
+        state.p001.slideTimer = setInterval(() => {
+          if (document.hidden || anyModalOpen() || !track1) return;
+          const max1 = track1.scrollWidth - track1.clientWidth;
+          if (max1 > 10){
+            if (Math.abs(track1.scrollLeft) + 290 >= max1 - 10) track1.scrollTo({ left: 0, behavior: 'smooth' });
+            else track1.scrollBy({ left: document.documentElement.dir === 'rtl' ? -290 : 290, behavior: 'smooth' });
+          }
+        }, ms);
+        state.p005.strip2Timer = setInterval(() => {
+          if (document.hidden || anyModalOpen() || !track2) return;
+          const max2 = track2.scrollWidth - track2.clientWidth;
+          if (max2 > 10){
+            if (Math.abs(track2.scrollLeft) + 290 >= max2 - 10) track2.scrollTo({ left: 0, behavior: 'smooth' });
+            else track2.scrollBy({ left: document.documentElement.dir === 'rtl' ? -290 : 290, behavior: 'smooth' });
+          }
+        }, ms + 1200);
+      }
+    } else if (mode === 'grid'){
+      zone.classList.add('mode-grid');
+      if (track1) activeAds.forEach(ad => track1.appendChild(buildCard(ad)));
+    } else {
+      zone.classList.add('p005-mode-strip1','mode-carousel');
+      if (track1) activeAds.forEach(ad => track1.appendChild(buildCard(ad)));
+      if (ms >= 2000 && activeAds.length > 1){
+        state.p001.slideTimer = setInterval(() => {
+          if (document.hidden || anyModalOpen() || !track1) return;
+          const max1 = track1.scrollWidth - track1.clientWidth;
+          if (max1 > 10){
+            if (Math.abs(track1.scrollLeft) + 290 >= max1 - 10) track1.scrollTo({ left: 0, behavior: 'smooth' });
+            else track1.scrollBy({ left: document.documentElement.dir === 'rtl' ? -290 : 290, behavior: 'smooth' });
+          }
+        }, ms);
+      }
+    }
+  } finally {
+    state.p005.applying = false;
+    if (window.__p003AdObs && $('p001AdsTrack')) try { window.__p003AdObs.takeRecords(); window.__p003AdObs.observe($('p001AdsTrack'), { childList: true }); } catch(e){}
+  }
+}
+
+async function p005SaveConfig(silent){
+  const cur = state.p001.adsConfig || {};
+  const mode = p005GetMode(cur);
+  state.p001.adsConfig = {
+    enabled: mode !== 'off',
+    displayMode: mode,
+    layout: mode === 'single' ? 'banner' : (mode === 'strip-1' || mode === 'strip-2' ? 'carousel' : mode),
+    intervalMs: $('p001AdSpeedSel') ? (parseInt($('p001AdSpeedSel').value, 10) || 0) : (cur.intervalMs ?? 5000),
+    scenario: $('p003ScenarioSel') ? $('p003ScenarioSel').value : (cur.scenario || 'cat-mouse'),
+    showCinema: $('p005ShowCinemaChk') ? $('p005ShowCinemaChk').checked : (cur.showCinema !== false),
+    showHeader: $('p005ShowHeadChk') ? $('p005ShowHeadChk').checked : (cur.showHeader !== false)
+  };
+  p005ApplyAdsLayout();
+  await p001SaveAdsCloud(true);
+  if (!silent) toast(p005T('savedVis'));
+}
+
+function p005Translate(){
+  document.querySelectorAll('[data-p5]').forEach(el => { const k = el.getAttribute('data-p5'); if (k) el.textContent = p005T(k); });
+  p005SyncControlsUI();
+}
+
+function p005Boot(){
+  const az = $('p001AdsZone');
+  if (az && !$('p005AdsTrack2')){
+    const t2 = document.createElement('div'); t2.id = 'p005AdsTrack2'; t2.className = 'p005-ads-track2';
+    az.appendChild(t2);
+  }
+  const adsTab = $('p002TabAds');
+  if (adsTab && !$('p005ModeGrid')){
+    const firstBox = adsTab.querySelector('.box');
+    if (firstBox){
+      if ($('p001AdLayoutSel')) $('p001AdLayoutSel').classList.add('p005-legacy-hide');
+      if ($('p001AdEnabledChk') && $('p001AdEnabledChk').parentElement) $('p001AdEnabledChk').parentElement.classList.add('p005-legacy-hide');
+      const wrap = document.createElement('div'); wrap.style.cssText = 'display:flex;flex-direction:column;gap:8px;';
+      wrap.innerHTML = '<div class="muted" data-p5="visTitle"></div><div id="p005ModeGrid" class="p005-mode-grid"></div><div id="p005VisStatus" class="p005-vis-status"></div><div class="row-h"><label class="muted grow"><input id="p005ShowCinemaChk" type="checkbox" checked> <span data-p5="chkCinema"></span></label><label class="muted grow"><input id="p005ShowHeadChk" type="checkbox" checked> <span data-p5="chkHead"></span></label></div>';
+      firstBox.insertBefore(wrap, firstBox.children[1]);
+      const mg = $('p005ModeGrid');
+      P005_MODES.forEach(m => {
+        const b = document.createElement('button'); b.type = 'button'; b.dataset.mode = m.id;
+        b.className = 'p005-mode-btn' + (m.cls ? ' ' + m.cls : '');
+        b.setAttribute('data-p5', m.tk);
+        b.onclick = async () => {
+          state.p001.adsConfig.displayMode = m.id;
+          state.p001.adsConfig.enabled = m.id !== 'off';
+          await p005SaveConfig(false);
+        };
+        mg.appendChild(b);
+      });
+      $('p005ShowCinemaChk').onchange = () => p005SaveConfig(false);
+      $('p005ShowHeadChk').onchange = () => p005SaveConfig(false);
+    }
+    const secondBox = adsTab.querySelectorAll('.box')[1];
+    if (secondBox && !$('p005StripTargetSel')){
+      const stRow = document.createElement('div'); stRow.className = 'row-h';
+      stRow.innerHTML = '<span class="muted" data-p5="stripAssign"></span><select id="p005StripTargetSel" class="tselect grow" style="max-width:none;"><option value="auto" data-p5="stAuto"></option><option value="1" data-p5="st1"></option><option value="2" data-p5="st2"></option></select>';
+      secondBox.insertBefore(stRow, secondBox.children[2]);
+    }
+    if ($('p001SaveAdCfgBtn')) $('p001SaveAdCfgBtn').onclick = () => p005SaveConfig(false);
+    if ($('p001AdSubmitBtn')){
+      $('p001AdSubmitBtn').onclick = async () => {
+        const title = $('p001AdTitle').value.trim(); if (!title) return toast(p001T('phAdTitle'));
+        const imgVal = $('p001AdImg').value.trim();
+        const rec = {
+          id: state.p001.editAdId || ('ad_' + Date.now()),
+          title, desc: $('p001AdDesc').value.trim(), url: $('p001AdUrl').value.trim(),
+          cta: $('p001AdCta').value.trim(), badge: $('p001AdBadge').value.trim(),
+          color: $('p001AdColor').value || '#38bdf8', img: imgVal,
+          studioTpl: state.p003.selectedTpl || 'royal-gold',
+          icon: state.p003.selectedIcon || '✨', useIcon: !imgVal,
+          stripTarget: $('p005StripTargetSel') ? $('p005StripTargetSel').value : 'auto',
+          active: true
+        };
+        if ($('p003ScenarioSel')) state.p001.adsConfig.scenario = $('p003ScenarioSel').value;
+        if (state.p001.editAdId){
+          const i = state.p001.ads.findIndex(x => x.id === state.p001.editAdId);
+          if (i >= 0) state.p001.ads[i] = rec; else state.p001.ads.unshift(rec);
+          state.p001.editAdId = null; $('p001AdSubmitBtn').textContent = p001T('addAdBtn');
+        } else { state.p001.ads.unshift(rec); }
+        ['p001AdTitle','p001AdDesc','p001AdUrl','p001AdCta','p001AdBadge','p001AdImg'].forEach(i => $(i).value = '');
+        $('p001AdImgPrev').src = '';
+        if ($('p005StripTargetSel')) $('p005StripTargetSel').value = 'auto';
+        p001RenderAdsAdminList(); p005ApplyAdsLayout(); await p001SaveAdsCloud(false);
+      };
+    }
+  }
+  if ($('p001AdPrev')) $('p001AdPrev').onclick = () => {
+    const mode = p005GetMode(state.p001.adsConfig);
+    const activeAds = (state.p001.ads || []).filter(a => a && a.active !== false);
+    if (mode === 'single' && activeAds.length){ state.p005.singleIdx = (state.p005.singleIdx - 1 + activeAds.length) % activeAds.length; p005ApplyAdsLayout(); return; }
+    const dx = document.documentElement.dir === 'rtl' ? 290 : -290;
+    $('p001AdsTrack')?.scrollBy({ left: dx, behavior: 'smooth' });
+    $('p005AdsTrack2')?.scrollBy({ left: dx, behavior: 'smooth' });
+  };
+  if ($('p001AdNext')) $('p001AdNext').onclick = () => {
+    const mode = p005GetMode(state.p001.adsConfig);
+    const activeAds = (state.p001.ads || []).filter(a => a && a.active !== false);
+    if (mode === 'single' && activeAds.length){ state.p005.singleIdx = (state.p005.singleIdx + 1) % activeAds.length; p005ApplyAdsLayout(); return; }
+    const dx = document.documentElement.dir === 'rtl' ? -290 : 290;
+    $('p001AdsTrack')?.scrollBy({ left: dx, behavior: 'smooth' });
+    $('p005AdsTrack2')?.scrollBy({ left: dx, behavior: 'smooth' });
+  };
+  document.querySelectorAll('#p001LangBar button').forEach(b => b.addEventListener('click', () => setTimeout(p005Translate, 20)));
+  if ($('langSelect')) $('langSelect').addEventListener('change', () => setTimeout(p005Translate, 20));
+  p005Translate();
+  p005ApplyAdsLayout();
+}
+
+/* @ANCHOR:JS_FEATURES */
 
       /* Public Helpers for inline handlers */
       window.A2G = {
@@ -2078,7 +4281,19 @@
 
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp);
       else bootApp();
-      /* @ANCHOR:JS_AFTER_BOOT */
+      /* P001_BOOT_V1 */
+(function(){ if (!window.__p001Booted){ window.__p001Booted = true; setTimeout(p001Boot, 120); } })();
+
+/* P002_BOOT_V1 */
+(function(){ if (!window.__p002Booted){ window.__p002Booted = true; setTimeout(p002Boot, 260); } })();
+
+/* P003_BOOT_V1 */
+(function(){ if (!window.__p003Booted){ window.__p003Booted = true; setTimeout(p003Boot, 420); } })();
+
+/* P005_BOOT_V1 */
+(function(){ if (!window.__p005Booted || !document.getElementById('p005ModeGrid')){ window.__p005Booted = true; setTimeout(p005Boot, 560); } })();
+
+/* @ANCHOR:JS_AFTER_BOOT */
     })();
   </script>
 </body>
