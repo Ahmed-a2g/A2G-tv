@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- A2G-META: {"appId":"a2g-qr-studio","appName":"A2G QR Studio","currentVersion":"1.0.0","appliedPatches":[]} -->
+  <!-- A2G-META: {"appId":"a2g-qr-studio","appName":"A2G QR Studio","currentVersion":"1.1.0","appliedPatches":["p001-mobile-studio-fix"]} -->
   <title>A2G QR Studio</title>
   <style>
     /* 1. Reset, Crisp Typography & Zero-Overlap */
@@ -288,7 +288,98 @@
       .batch-card .b-btns { display: none !important; }
     }
 
-    /* @ANCHOR:CSS */
+    /* P001_MOBILE_STUDIO_CSS */
+html.a2g-embedded {
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+}
+html.a2g-embedded body {
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+.p001-mob-bar { display: none; }
+.p001-mob-toggle-btn { width: 100%; }
+
+@media (max-width: 920px) {
+  .top-header { padding: 7px 10px; }
+  .top-header-inner { gap: 6px; }
+  .brand-logo { width: 32px; height: 32px; font-size: 14px; border-radius: 9px; }
+  .brand-title { font-size: 14px; gap: 5px; }
+  .brand-sub { display: none; }
+  .mode-bar { margin: 8px 0 10px; }
+  .mode-pill { padding: 6px 12px; font-size: 12px; }
+  .studio-grid { gap: 10px; }
+  .stage-card { padding: 10px 12px; }
+
+  /* Compact Mobile Preview Mode (Default on mobile so Controls Panel appears immediately on Screen 1) */
+  body:not(.a2g-mob-preview-open) .stage-top,
+  body:not(.a2g-mob-preview-open) .export-res-row,
+  body:not(.a2g-mob-preview-open) .action-grid-2,
+  body:not(.a2g-mob-preview-open) .action-grid-3,
+  body:not(.a2g-mob-preview-open) #healthBanner {
+    display: none !important;
+  }
+  body:not(.a2g-mob-preview-open) .stage-card {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+  }
+  body:not(.a2g-mob-preview-open) .qr-stage {
+    min-height: 112px !important;
+    padding: 6px !important;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  body:not(.a2g-mob-preview-open) .qr-svg-wrap {
+    max-width: 100px !important;
+    filter: none;
+  }
+  .p001-mob-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  body.a2g-mob-preview-open .p001-mob-bar {
+    margin-bottom: 10px;
+  }
+  body.a2g-mob-preview-open .p001-mob-quick-row {
+    display: none;
+  }
+  .p001-mob-meta {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ok);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .p001-mob-quick-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .p001-mob-bar .icon-btn {
+    padding: 6px 8px;
+    font-size: 12px;
+    min-height: 32px;
+  }
+  .tabs-nav {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+  }
+  .tab-pane { padding: 12px; }
+}
+
+/* @ANCHOR:CSS */
   </style>
 </head>
 <body data-theme="ocean" data-skin="studio">
@@ -301,7 +392,7 @@
         <div class="brand-txt">
           <h1 class="brand-title">
             <span data-i18n="appTitle">&#x0627;&#x0633;&#x062A;&#x0648;&#x062F;&#x064A;&#x0648; A2G &#x0644;&#x0644;&#x0631;&#x0645;&#x0648;&#x0632; &#x0627;&#x0644;&#x062A;&#x0641;&#x0627;&#x0639;&#x0644;&#x064A;&#x0629;</span>
-            <span id="a2gTopVer" class="ver-pill ltr-mono">v1.0.0</span>
+            <span id="a2gTopVer" class="ver-pill ltr-mono">v1.1.0</span>
             <span class="offline-pill"><span class="offline-dot"></span><span data-i18n="offlineBadge">100% Offline</span></span>
           </h1>
           <p class="brand-sub" data-i18n="appSub">100% Offline Creative QR Builder</p>
@@ -634,7 +725,7 @@
 
   <footer class="app-footer">
     <span data-i18n="brandFooter">&#128081; &copy; Ahmed Salah Mezaal | A2G Store</span>
-    <span id="a2gAppVer" class="ver-pill ltr-mono">v1.0.0</span>
+    <span id="a2gAppVer" class="ver-pill ltr-mono">v1.1.0</span>
   </footer>
 
   <div class="modal-backdrop" id="modalSettings" role="dialog" aria-modal="true">
@@ -1965,7 +2056,107 @@
         });
       }
 
-      /* @ANCHOR:JS_FEATURES */
+      /* P001_MOBILE_STUDIO_DEF */
+function initP001MobileStudio() {
+  var L = {"ar":{"expand":"\ud83d\udd0d \u062a\u0648\u0633\u064a\u0639 \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629 \u0648\u0627\u0644\u062a\u0635\u062f\u064a\u0631","collapse":"\ud83d\udd3c \u062a\u0635\u063a\u064a\u0631 \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629 \u0648\u0625\u0638\u0647\u0627\u0631 \u0627\u0644\u062a\u0639\u062f\u064a\u0644","png":"\u2b07\ufe0f PNG","svg":"\u2728 SVG"},"en":{"expand":"\ud83d\udd0d Expand Preview & Export","collapse":"\ud83d\udd3c Compact Preview","png":"\u2b07\ufe0f PNG","svg":"\u2728 SVG"},"de":{"expand":"\ud83d\udd0d Vorschau & Export \u00f6ffnen","collapse":"\ud83d\udd3c Vorschau verkleinern","png":"\u2b07\ufe0f PNG","svg":"\u2728 SVG"}};
+  function getLang() {
+    var l = (document.documentElement.lang || 'ar').toLowerCase();
+    return L[l] ? l : 'ar';
+  }
+  // 1. Detect iframe embedding (e.g., Hostinger Embed Code) to enable guaranteed internal touch scroll
+  var embedded = false;
+  try { embedded = (window.self !== window.top); } catch (e) { embedded = true; }
+  if (embedded) document.documentElement.classList.add('a2g-embedded');
+
+  // 2. Inject Compact Mobile Preview Bar inside .stage-card
+  var stageCard = document.querySelector('.stage-card');
+  var qrStage = document.getElementById('qrStageBox');
+  if (!stageCard || !qrStage || document.getElementById('p001MobBar')) return;
+
+  var bar = document.createElement('div');
+  bar.id = 'p001MobBar';
+  bar.className = 'p001-mob-bar';
+  bar.innerHTML =
+    '<div class="p001-mob-meta" id="p001MobMeta"></div>' +
+    '<div class="p001-mob-quick-row">' +
+      '<button type="button" class="icon-btn primary" id="p001MobPng"></button>' +
+      '<button type="button" class="icon-btn ok" id="p001MobSvg"></button>' +
+    '</div>' +
+    '<button type="button" class="icon-btn p001-mob-toggle-btn" id="p001MobToggle"></button>';
+
+  if (qrStage.nextSibling) stageCard.insertBefore(bar, qrStage.nextSibling);
+  else stageCard.appendChild(bar);
+  if (Array.isArray(window.__A2G_DYN_IDS__)) window.__A2G_DYN_IDS__.push('p001MobBar');
+
+  function syncMobTexts() {
+    var dict = L[getLang()];
+    var isOpen = document.body.classList.contains('a2g-mob-preview-open');
+    var bPng = document.getElementById('p001MobPng');
+    var bSvg = document.getElementById('p001MobSvg');
+    var bTog = document.getElementById('p001MobToggle');
+    var meta = document.getElementById('p001MobMeta');
+    var hTxt = document.getElementById('healthText');
+    var hMeta = document.getElementById('healthMeta');
+    if (bPng) bPng.textContent = dict.png;
+    if (bSvg) bSvg.textContent = dict.svg;
+    if (bTog) bTog.textContent = isOpen ? dict.collapse : dict.expand;
+    if (meta && hTxt && hMeta) {
+      var val = hTxt.textContent + ' (' + hMeta.textContent + ')';
+      if (meta.textContent !== val) meta.textContent = val;
+    }
+  }
+
+  function toggleMobPreview() {
+    document.body.classList.toggle('a2g-mob-preview-open');
+    syncMobTexts();
+  }
+
+  document.getElementById('p001MobToggle').addEventListener('click', toggleMobPreview);
+  document.getElementById('p001MobPng').addEventListener('click', function () {
+    var btn = document.getElementById('btnDlPng'); if (btn) btn.click();
+  });
+  document.getElementById('p001MobSvg').addEventListener('click', function () {
+    var btn = document.getElementById('btnDlSvg'); if (btn) btn.click();
+  });
+  qrStage.addEventListener('click', function () {
+    if (window.innerWidth <= 920 && !document.body.classList.contains('a2g-mob-preview-open')) {
+      toggleMobPreview();
+    }
+  });
+
+  // Sync labels when language changes or health banner updates (debounced, guarded MutationObserver)
+  document.querySelectorAll('.lang-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setTimeout(syncMobTexts, 20); });
+  });
+  var hb = document.getElementById('healthBanner');
+  if (hb && typeof MutationObserver !== 'undefined') {
+    var moTimer = null, moGuard = false;
+    var mo = new MutationObserver(function () {
+      if (moGuard) return;
+      clearTimeout(moTimer);
+      moTimer = setTimeout(function () {
+        moGuard = true;
+        mo.disconnect();
+        syncMobTexts();
+        mo.takeRecords();
+        mo.observe(hb, { childList: true, subtree: true, characterData: true });
+        moGuard = false;
+      }, 60);
+    });
+    mo.observe(hb, { childList: true, subtree: true, characterData: true });
+  }
+
+  // Ensure modals scroll body to top inside embedded iframes too
+  document.querySelectorAll('#btnOpenSettings, #btnOpenLibTop, #btnOpenScanTop, #btnOpenScannerTab, #btnVerifyCurrent').forEach(function (b) {
+    b.addEventListener('click', function () {
+      try { document.body.scrollTop = 0; document.documentElement.scrollTop = 0; } catch (e) {}
+    });
+  });
+
+  syncMobTexts();
+}
+
+/* @ANCHOR:JS_FEATURES */
 
       /* --- 19. Centralized Idempotent Bootloader --- */
       function bootApp() {
@@ -1982,7 +2173,16 @@
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp);
       else bootApp();
 
-      /* @ANCHOR:JS_AFTER_BOOT */
+      /* P001_MOBILE_STUDIO_BOOT */
+(function () {
+  if (!window.__p001MobileStudioBooted) {
+    window.__p001MobileStudioBooted = true;
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initP001MobileStudio);
+    else initP001MobileStudio();
+  }
+})();
+
+/* @ANCHOR:JS_AFTER_BOOT */
     })();
   </script>
 </body>
