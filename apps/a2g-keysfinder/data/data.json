@@ -1,23 +1,26 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-05T18:41:01Z",
+  "updatedAt": "2026-12-05T21:38:17Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 16,
+  "frontierQueueSize": 1,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 21,
-  "totalCodes": 784,
+  "totalItems": 29,
+  "totalCodes": 931,
   "programs": [
+    "Driver Booster",
     "IDM",
     "Kms Vl All",
     "Lixuy Vlmcsd",
     "Microsoft Office",
     "Microsoft Scripts Mas Irm",
+    "System Utilities",
+    "VMware",
     "Windows"
   ],
   "items": [
@@ -3144,7 +3147,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-05T18:40:06Z"
+      "checkedAt": "2026-12-05T21:37:50Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -3593,6 +3596,352 @@
       "checkedAt": "2026-12-05T18:40:38Z"
     },
     {
+      "id": "kf_e9b978a9a96f",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "key",
+      "title": "sabbirimon/vmware-keys",
+      "extractedCodes": [
+        "MC60H-DWHD5-H80U9-6V85M-8280D",
+        "MC60H-DWHD5-H80U9-6V85M",
+        "4A4RR-813DK-M81A9-4U35H-06KND",
+        "4A4RR-813DK-M81A9-4U35H",
+        "NZ4RR-FTK5H-H81C1-Q30QH-1V2LA",
+        "NZ4RR-FTK5H-H81C1-Q30QH",
+        "JU090-6039P-08409-8J0QH-2YR7F",
+        "JU090-6039P-08409-8J0QH",
+        "4Y09U-AJK97-089Z0-A3054-83KLA",
+        "4Y09U-AJK97-089Z0-A3054",
+        "4C21U-2KK9Q-M8130-4V2QH-CF810",
+        "4C21U-2KK9Q-M8130-4V2QH",
+        "HY45K-8KK96-MJ8E0-0UCQ4-0UH72",
+        "HY45K-8KK96-MJ8E0-0UCQ4",
+        "JC0D8-F93E4-HJ9Q9-088N6-96A7F",
+        "JC0D8-F93E4-HJ9Q9-088N6",
+        "NG0RK-2DK9L-HJDF8-1LAXP-1ARQ0",
+        "NG0RK-2DK9L-HJDF8-1LAXP",
+        "0U2J0-2E19P-HJEX1-132Q2-8AKK6",
+        "0U2J0-2E19P-HJEX1-132Q2",
+        "1C20K-4Z214-H84U1-T92EP-92838",
+        "1C20K-4Z214-H84U1-T92EP",
+        "1A2JU-DEH12-48460-CT956-AC84D",
+        "1A2JU-DEH12-48460-CT956",
+        "MC28R-4L006-484D1-VV8NK-C7R58",
+        "MC28R-4L006-484D1-VV8NK",
+        "5C6TK-4C39J-48E00-PH0XH-828Q4",
+        "5C6TK-4C39J-48E00-PH0XH",
+        "4A4X0-69HE3-M8548-6L1QK-1Y240",
+        "4A4X0-69HE3-M8548-6L1QK",
+        "4Y2NU-4Z301-085C8-M18EP-2K8M8",
+        "4Y2NU-4Z301-085C8-M18EP",
+        "1Y48R-0EJEK-084R0-GK9XM-23R52",
+        "1Y48R-0EJEK-084R0-GK9XM",
+        "JY2WK-6G10L-H81Z0-QUCZP-1Y842",
+        "JY2WK-6G10L-H81Z0-QUCZP",
+        "5Z6HK-61L00-M84A0-VR2GP-26UK4",
+        "5Z6HK-61L00-M84A0-VR2GP",
+        "MF4M2-4RL8P-085L8-QVANK-8P832",
+        "MF4M2-4RL8P-085L8-QVANK",
+        "JJ2WR-25L9P-H71A8-6J20P-C0K3F",
+        "JJ2WR-25L9P-H71A8-6J20P",
+        "HN2X0-0DH5M-M78Q1-780HH-CN214",
+        "HN2X0-0DH5M-M78Q1-780HH",
+        "JH09A-2YL84-M7EC8-FL0K2-3N2J2",
+        "JH09A-2YL84-M7EC8-FL0K2",
+        "JJ61H-6CJ50-M84G8-030A4-99H60",
+        "JJ61H-6CJ50-M84G8-030A4",
+        "JM0C3-4C082-M8VG0-02AU2-0NKMH",
+        "JM0C3-4C082-M8VG0-02AU2",
+        "JY4HK-6HLD2-M8489-R03G4-0G802",
+        "JY4HK-6HLD2-M8489-R03G4",
+        "NC640-D3H56-H80K0-9A256-AYA74",
+        "NC640-D3H56-H80K0-9A256",
+        "MF0MA-2EHE7-M80V1-XA1G0-3301F",
+        "MF0MA-2EHE7-M80V1-XA1G0",
+        "HY6XR-4719Q-M8131-T02G6-3GK1A",
+        "HY6XR-4719Q-M8131-T02G6",
+        "HF6E2-AU3DQ-488E9-E08N0-CUAQ0",
+        "HF6E2-AU3DQ-488E9-E08N0",
+        "4U6R0-DZH04-08010-D22EM-2UK64",
+        "4U6R0-DZH04-08010-D22EM",
+        "0Y0RA-0XJ15-48010-TT15M-AAUQ2",
+        "0Y0RA-0XJ15-48010-TT15M"
+      ],
+      "labeledCodes": [
+        {
+          "label": "1 | ` ` | Active",
+          "code": "MC60H-DWHD5-H80U9-6V85M-8280D"
+        },
+        {
+          "label": "1 | ` -8280D` | Active",
+          "code": "MC60H-DWHD5-H80U9-6V85M"
+        },
+        {
+          "label": "2 | ` ` | Active",
+          "code": "4A4RR-813DK-M81A9-4U35H-06KND"
+        },
+        {
+          "label": "2 | ` -06KND` | Active",
+          "code": "4A4RR-813DK-M81A9-4U35H"
+        },
+        {
+          "label": "3 | ` ` | Active",
+          "code": "NZ4RR-FTK5H-H81C1-Q30QH-1V2LA"
+        },
+        {
+          "label": "3 | ` -1V2LA` | Active",
+          "code": "NZ4RR-FTK5H-H81C1-Q30QH"
+        },
+        {
+          "label": "4 | ` ` | Active",
+          "code": "JU090-6039P-08409-8J0QH-2YR7F"
+        },
+        {
+          "label": "4 | ` -2YR7F` | Active",
+          "code": "JU090-6039P-08409-8J0QH"
+        },
+        {
+          "label": "5 | ` ` | Active",
+          "code": "4Y09U-AJK97-089Z0-A3054-83KLA"
+        },
+        {
+          "label": "5 | ` -83KLA` | Active",
+          "code": "4Y09U-AJK97-089Z0-A3054"
+        },
+        {
+          "label": "6 | ` ` | Active",
+          "code": "4C21U-2KK9Q-M8130-4V2QH-CF810"
+        },
+        {
+          "label": "6 | ` -CF810` | Active",
+          "code": "4C21U-2KK9Q-M8130-4V2QH"
+        },
+        {
+          "label": "7 | ` ` | Active",
+          "code": "HY45K-8KK96-MJ8E0-0UCQ4-0UH72"
+        },
+        {
+          "label": "7 | ` -0UH72` | Active",
+          "code": "HY45K-8KK96-MJ8E0-0UCQ4"
+        },
+        {
+          "label": "8 | ` ` | Active",
+          "code": "JC0D8-F93E4-HJ9Q9-088N6-96A7F"
+        },
+        {
+          "label": "8 | ` -96A7F` | Active",
+          "code": "JC0D8-F93E4-HJ9Q9-088N6"
+        },
+        {
+          "label": "9 | ` ` | Active",
+          "code": "NG0RK-2DK9L-HJDF8-1LAXP-1ARQ0"
+        },
+        {
+          "label": "9 | ` -1ARQ0` | Active",
+          "code": "NG0RK-2DK9L-HJDF8-1LAXP"
+        },
+        {
+          "label": "10 | ` ` | Active",
+          "code": "0U2J0-2E19P-HJEX1-132Q2-8AKK6"
+        },
+        {
+          "label": "10 | ` -8AKK6` | Active",
+          "code": "0U2J0-2E19P-HJEX1-132Q2"
+        },
+        {
+          "label": "1 | ` ` | Active",
+          "code": "1C20K-4Z214-H84U1-T92EP-92838"
+        },
+        {
+          "label": "1 | ` -92838` | Active",
+          "code": "1C20K-4Z214-H84U1-T92EP"
+        },
+        {
+          "label": "2 | ` ` | Active",
+          "code": "1A2JU-DEH12-48460-CT956-AC84D"
+        },
+        {
+          "label": "2 | ` -AC84D` | Active",
+          "code": "1A2JU-DEH12-48460-CT956"
+        },
+        {
+          "label": "3 | ` ` | Active",
+          "code": "MC28R-4L006-484D1-VV8NK-C7R58"
+        },
+        {
+          "label": "3 | ` -C7R58` | Active",
+          "code": "MC28R-4L006-484D1-VV8NK"
+        },
+        {
+          "label": "4 | ` ` | Active",
+          "code": "5C6TK-4C39J-48E00-PH0XH-828Q4"
+        },
+        {
+          "label": "4 | ` -828Q4` | Active",
+          "code": "5C6TK-4C39J-48E00-PH0XH"
+        },
+        {
+          "label": "5 | ` ` | Active",
+          "code": "4A4X0-69HE3-M8548-6L1QK-1Y240"
+        },
+        {
+          "label": "5 | ` -1Y240` | Active",
+          "code": "4A4X0-69HE3-M8548-6L1QK"
+        },
+        {
+          "label": "1 | ` ` | Active",
+          "code": "4Y2NU-4Z301-085C8-M18EP-2K8M8"
+        },
+        {
+          "label": "1 | ` -2K8M8` | Active",
+          "code": "4Y2NU-4Z301-085C8-M18EP"
+        },
+        {
+          "label": "2 | ` ` | Active",
+          "code": "1Y48R-0EJEK-084R0-GK9XM-23R52"
+        },
+        {
+          "label": "2 | ` -23R52` | Active",
+          "code": "1Y48R-0EJEK-084R0-GK9XM"
+        },
+        {
+          "label": "3 | ` ` | Active",
+          "code": "JY2WK-6G10L-H81Z0-QUCZP-1Y842"
+        },
+        {
+          "label": "3 | ` -1Y842` | Active",
+          "code": "JY2WK-6G10L-H81Z0-QUCZP"
+        },
+        {
+          "label": "4 | ` ` | Active",
+          "code": "5Z6HK-61L00-M84A0-VR2GP-26UK4"
+        },
+        {
+          "label": "4 | ` -26UK4` | Active",
+          "code": "5Z6HK-61L00-M84A0-VR2GP"
+        },
+        {
+          "label": "5 | ` ` | Active",
+          "code": "MF4M2-4RL8P-085L8-QVANK-8P832"
+        },
+        {
+          "label": "5 | ` -8P832` | Active",
+          "code": "MF4M2-4RL8P-085L8-QVANK"
+        },
+        {
+          "label": "1 | ` ` | Active",
+          "code": "JJ2WR-25L9P-H71A8-6J20P-C0K3F"
+        },
+        {
+          "label": "1 | ` -C0K3F` | Active",
+          "code": "JJ2WR-25L9P-H71A8-6J20P"
+        },
+        {
+          "label": "2 | ` ` | Active",
+          "code": "HN2X0-0DH5M-M78Q1-780HH-CN214"
+        },
+        {
+          "label": "2 | ` -CN214` | Active",
+          "code": "HN2X0-0DH5M-M78Q1-780HH"
+        },
+        {
+          "label": "3 | ` ` | Active",
+          "code": "JH09A-2YL84-M7EC8-FL0K2-3N2J2"
+        },
+        {
+          "label": "3 | ` -3N2J2` | Active",
+          "code": "JH09A-2YL84-M7EC8-FL0K2"
+        },
+        {
+          "label": "1 | ` ` | Active",
+          "code": "JJ61H-6CJ50-M84G8-030A4-99H60"
+        },
+        {
+          "label": "1 | ` -99H60` | Active",
+          "code": "JJ61H-6CJ50-M84G8-030A4"
+        },
+        {
+          "label": "2 | ` ` | Active",
+          "code": "JM0C3-4C082-M8VG0-02AU2-0NKMH"
+        },
+        {
+          "label": "2 | ` -0NKMH` | Active",
+          "code": "JM0C3-4C082-M8VG0-02AU2"
+        },
+        {
+          "label": "",
+          "code": "JY4HK-6HLD2-M8489-R03G4-0G802"
+        },
+        {
+          "label": "0G802",
+          "code": "JY4HK-6HLD2-M8489-R03G4"
+        },
+        {
+          "label": "",
+          "code": "NC640-D3H56-H80K0-9A256-AYA74"
+        },
+        {
+          "label": "AYA74",
+          "code": "NC640-D3H56-H80K0-9A256"
+        },
+        {
+          "label": "",
+          "code": "MF0MA-2EHE7-M80V1-XA1G0-3301F"
+        },
+        {
+          "label": "3301F",
+          "code": "MF0MA-2EHE7-M80V1-XA1G0"
+        },
+        {
+          "label": "",
+          "code": "HY6XR-4719Q-M8131-T02G6-3GK1A"
+        },
+        {
+          "label": "3GK1A",
+          "code": "HY6XR-4719Q-M8131-T02G6"
+        },
+        {
+          "label": "",
+          "code": "HF6E2-AU3DQ-488E9-E08N0-CUAQ0"
+        },
+        {
+          "label": "CUAQ0",
+          "code": "HF6E2-AU3DQ-488E9-E08N0"
+        },
+        {
+          "label": "",
+          "code": "4U6R0-DZH04-08010-D22EM-2UK64"
+        },
+        {
+          "label": "2UK64",
+          "code": "4U6R0-DZH04-08010-D22EM"
+        },
+        {
+          "label": "",
+          "code": "0Y0RA-0XJ15-48010-TT15M-AAUQ2"
+        },
+        {
+          "label": "AAUQ2",
+          "code": "0Y0RA-0XJ15-48010-TT15M"
+        }
+      ],
+      "snippet": "Free VMware Workstation Pro 17 (Windows) & ESXI Pro (MacOS)full license keys. We've meticulously organized thousands of keys, catering to all major versions of VMware Workstation Pro 17 Choose from our curated selection to enhance your virt...",
+      "source": "GitHub (README)",
+      "url": "https://github.com/sabbirimon/vmware-keys",
+      "stars": 31,
+      "checkedAt": "2026-12-05T21:37:53Z"
+    },
+    {
       "id": "kf_e323ea529c0d",
       "program": "Microsoft Office",
       "aliases": [
@@ -3876,7 +4225,248 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-05T18:40:06Z"
+      "checkedAt": "2026-12-05T21:37:50Z"
+    },
+    {
+      "id": "kf_b69e1c9da715",
+      "program": "VMware",
+      "aliases": [
+        "vmware",
+        "workstation",
+        "vsphere",
+        "esxi"
+      ],
+      "category": "key",
+      "title": "hegdepavankumar/VMware-ESXi-License-Keys",
+      "extractedCodes": [
+        "1C20K-4Z214-H84U1-T92EP-92838",
+        "1C20K-4Z214-H84U1-T92EP",
+        "1A2JU-DEH12-48460-CT956-AC84D",
+        "1A2JU-DEH12-48460-CT956",
+        "MC28R-4L006-484D1-VV8NK-C7R58",
+        "MC28R-4L006-484D1-VV8NK",
+        "5C6TK-4C39J-48E00-PH0XH-828Q4",
+        "5C6TK-4C39J-48E00-PH0XH",
+        "4A4X0-69HE3-M8548-6L1QK-1Y240",
+        "4A4X0-69HE3-M8548-6L1QK",
+        "4Y2NU-4Z301-085C8-M18EP-2K8M8",
+        "4Y2NU-4Z301-085C8-M18EP",
+        "1Y48R-0EJEK-084R0-GK9XM-23R52",
+        "1Y48R-0EJEK-084R0-GK9XM",
+        "JY2WK-6G10L-H81Z0-QUCZP-1Y842",
+        "JY2WK-6G10L-H81Z0-QUCZP",
+        "5Z6HK-61L00-M84A0-VR2GP-26UK4",
+        "5Z6HK-61L00-M84A0-VR2GP",
+        "MF4M2-4RL8P-085L8-QVANK-8P832",
+        "MF4M2-4RL8P-085L8-QVANK",
+        "JJ2WR-25L9P-H71A8-6J20P-C0K3F",
+        "JJ2WR-25L9P-H71A8-6J20P",
+        "HN2X0-0DH5M-M78Q1-780HH-CN214",
+        "HN2X0-0DH5M-M78Q1-780HH",
+        "JH09A-2YL84-M7EC8-FL0K2-3N2J2",
+        "JH09A-2YL84-M7EC8-FL0K2",
+        "JJ61H-6CJ50-M84G8-030A4-99H60",
+        "JJ61H-6CJ50-M84G8-030A4",
+        "JM0C3-4C082-M8VG0-02AU2-0NKMH",
+        "JM0C3-4C082-M8VG0-02AU2",
+        "JY4HK-6HLD2-M8489-R03G4-0G802",
+        "JY4HK-6HLD2-M8489-R03G4",
+        "NC640-D3H56-H80K0-9A256-AYA74",
+        "NC640-D3H56-H80K0-9A256",
+        "MF0MA-2EHE7-M80V1-XA1G0-3301F",
+        "MF0MA-2EHE7-M80V1-XA1G0",
+        "HY6XR-4719Q-M8131-T02G6-3GK1A",
+        "HY6XR-4719Q-M8131-T02G6",
+        "HF6E2-AU3DQ-488E9-E08N0-CUAQ0",
+        "HF6E2-AU3DQ-488E9-E08N0",
+        "4U6R0-DZH04-08010-D22EM-2UK64",
+        "4U6R0-DZH04-08010-D22EM",
+        "0Y0RA-0XJ15-48010-TT15M-AAUQ2",
+        "0Y0RA-0XJ15-48010-TT15M"
+      ],
+      "labeledCodes": [
+        {
+          "label": "1 | ` ` | Active",
+          "code": "1C20K-4Z214-H84U1-T92EP-92838"
+        },
+        {
+          "label": "1 | ` -92838` | Active",
+          "code": "1C20K-4Z214-H84U1-T92EP"
+        },
+        {
+          "label": "2 | ` ` | Active",
+          "code": "1A2JU-DEH12-48460-CT956-AC84D"
+        },
+        {
+          "label": "2 | ` -AC84D` | Active",
+          "code": "1A2JU-DEH12-48460-CT956"
+        },
+        {
+          "label": "3 | ` ` | Active",
+          "code": "MC28R-4L006-484D1-VV8NK-C7R58"
+        },
+        {
+          "label": "3 | ` -C7R58` | Active",
+          "code": "MC28R-4L006-484D1-VV8NK"
+        },
+        {
+          "label": "4 | ` ` | Active",
+          "code": "5C6TK-4C39J-48E00-PH0XH-828Q4"
+        },
+        {
+          "label": "4 | ` -828Q4` | Active",
+          "code": "5C6TK-4C39J-48E00-PH0XH"
+        },
+        {
+          "label": "5 | ` ` | Active",
+          "code": "4A4X0-69HE3-M8548-6L1QK-1Y240"
+        },
+        {
+          "label": "5 | ` -1Y240` | Active",
+          "code": "4A4X0-69HE3-M8548-6L1QK"
+        },
+        {
+          "label": "1 | ` ` | Active",
+          "code": "4Y2NU-4Z301-085C8-M18EP-2K8M8"
+        },
+        {
+          "label": "1 | ` -2K8M8` | Active",
+          "code": "4Y2NU-4Z301-085C8-M18EP"
+        },
+        {
+          "label": "2 | ` ` | Active",
+          "code": "1Y48R-0EJEK-084R0-GK9XM-23R52"
+        },
+        {
+          "label": "2 | ` -23R52` | Active",
+          "code": "1Y48R-0EJEK-084R0-GK9XM"
+        },
+        {
+          "label": "3 | ` ` | Active",
+          "code": "JY2WK-6G10L-H81Z0-QUCZP-1Y842"
+        },
+        {
+          "label": "3 | ` -1Y842` | Active",
+          "code": "JY2WK-6G10L-H81Z0-QUCZP"
+        },
+        {
+          "label": "4 | ` ` | Active",
+          "code": "5Z6HK-61L00-M84A0-VR2GP-26UK4"
+        },
+        {
+          "label": "4 | ` -26UK4` | Active",
+          "code": "5Z6HK-61L00-M84A0-VR2GP"
+        },
+        {
+          "label": "5 | ` ` | Active",
+          "code": "MF4M2-4RL8P-085L8-QVANK-8P832"
+        },
+        {
+          "label": "5 | ` -8P832` | Active",
+          "code": "MF4M2-4RL8P-085L8-QVANK"
+        },
+        {
+          "label": "1 | ` ` | Active",
+          "code": "JJ2WR-25L9P-H71A8-6J20P-C0K3F"
+        },
+        {
+          "label": "1 | ` -C0K3F` | Active",
+          "code": "JJ2WR-25L9P-H71A8-6J20P"
+        },
+        {
+          "label": "2 | ` ` | Active",
+          "code": "HN2X0-0DH5M-M78Q1-780HH-CN214"
+        },
+        {
+          "label": "2 | ` -CN214` | Active",
+          "code": "HN2X0-0DH5M-M78Q1-780HH"
+        },
+        {
+          "label": "3 | ` ` | Active",
+          "code": "JH09A-2YL84-M7EC8-FL0K2-3N2J2"
+        },
+        {
+          "label": "3 | ` -3N2J2` | Active",
+          "code": "JH09A-2YL84-M7EC8-FL0K2"
+        },
+        {
+          "label": "1 | ` ` | Active",
+          "code": "JJ61H-6CJ50-M84G8-030A4-99H60"
+        },
+        {
+          "label": "1 | ` -99H60` | Active",
+          "code": "JJ61H-6CJ50-M84G8-030A4"
+        },
+        {
+          "label": "2 | ` ` | Active",
+          "code": "JM0C3-4C082-M8VG0-02AU2-0NKMH"
+        },
+        {
+          "label": "2 | ` -0NKMH` | Active",
+          "code": "JM0C3-4C082-M8VG0-02AU2"
+        },
+        {
+          "label": "",
+          "code": "JY4HK-6HLD2-M8489-R03G4-0G802"
+        },
+        {
+          "label": "0G802",
+          "code": "JY4HK-6HLD2-M8489-R03G4"
+        },
+        {
+          "label": "",
+          "code": "NC640-D3H56-H80K0-9A256-AYA74"
+        },
+        {
+          "label": "AYA74",
+          "code": "NC640-D3H56-H80K0-9A256"
+        },
+        {
+          "label": "",
+          "code": "MF0MA-2EHE7-M80V1-XA1G0-3301F"
+        },
+        {
+          "label": "3301F",
+          "code": "MF0MA-2EHE7-M80V1-XA1G0"
+        },
+        {
+          "label": "",
+          "code": "HY6XR-4719Q-M8131-T02G6-3GK1A"
+        },
+        {
+          "label": "3GK1A",
+          "code": "HY6XR-4719Q-M8131-T02G6"
+        },
+        {
+          "label": "",
+          "code": "HF6E2-AU3DQ-488E9-E08N0-CUAQ0"
+        },
+        {
+          "label": "CUAQ0",
+          "code": "HF6E2-AU3DQ-488E9-E08N0"
+        },
+        {
+          "label": "",
+          "code": "4U6R0-DZH04-08010-D22EM-2UK64"
+        },
+        {
+          "label": "2UK64",
+          "code": "4U6R0-DZH04-08010-D22EM"
+        },
+        {
+          "label": "",
+          "code": "0Y0RA-0XJ15-48010-TT15M-AAUQ2"
+        },
+        {
+          "label": "AAUQ2",
+          "code": "0Y0RA-0XJ15-48010-TT15M"
+        }
+      ],
+      "snippet": "Welcome to the VMware ESXi License Keys! Here, you'll find a curated collection of free license keys for various versions, including vSphere 6 and 7",
+      "source": "GitHub (README)",
+      "url": "https://github.com/hegdepavankumar/VMware-ESXi-License-Keys",
+      "stars": 470,
+      "checkedAt": "2026-12-05T21:38:16Z"
     },
     {
       "id": "kf_5f8264e14e1c",
@@ -4035,6 +4625,127 @@
       "checkedAt": "2026-12-05T18:40:37Z"
     },
     {
+      "id": "kf_210457aeb6e1",
+      "program": "VMware",
+      "aliases": [
+        "vmware",
+        "workstation",
+        "vsphere",
+        "esxi"
+      ],
+      "category": "key",
+      "title": "hegdepavankumar/VMware-Workstation-Pro-17-Licence-Keys",
+      "extractedCodes": [
+        "MC60H-DWHD5-H80U9-6V85M-8280D",
+        "MC60H-DWHD5-H80U9-6V85M",
+        "4A4RR-813DK-M81A9-4U35H-06KND",
+        "4A4RR-813DK-M81A9-4U35H",
+        "NZ4RR-FTK5H-H81C1-Q30QH-1V2LA",
+        "NZ4RR-FTK5H-H81C1-Q30QH",
+        "JU090-6039P-08409-8J0QH-2YR7F",
+        "JU090-6039P-08409-8J0QH",
+        "4Y09U-AJK97-089Z0-A3054-83KLA",
+        "4Y09U-AJK97-089Z0-A3054",
+        "4C21U-2KK9Q-M8130-4V2QH-CF810",
+        "4C21U-2KK9Q-M8130-4V2QH",
+        "HY45K-8KK96-MJ8E0-0UCQ4-0UH72",
+        "HY45K-8KK96-MJ8E0-0UCQ4",
+        "JC0D8-F93E4-HJ9Q9-088N6-96A7F",
+        "JC0D8-F93E4-HJ9Q9-088N6",
+        "NG0RK-2DK9L-HJDF8-1LAXP-1ARQ0",
+        "NG0RK-2DK9L-HJDF8-1LAXP",
+        "0U2J0-2E19P-HJEX1-132Q2-8AKK6",
+        "0U2J0-2E19P-HJEX1-132Q2"
+      ],
+      "labeledCodes": [
+        {
+          "label": "1 | ` ` | Active",
+          "code": "MC60H-DWHD5-H80U9-6V85M-8280D"
+        },
+        {
+          "label": "1 | ` -8280D` | Active",
+          "code": "MC60H-DWHD5-H80U9-6V85M"
+        },
+        {
+          "label": "2 | ` ` | Active",
+          "code": "4A4RR-813DK-M81A9-4U35H-06KND"
+        },
+        {
+          "label": "2 | ` -06KND` | Active",
+          "code": "4A4RR-813DK-M81A9-4U35H"
+        },
+        {
+          "label": "3 | ` ` | Active",
+          "code": "NZ4RR-FTK5H-H81C1-Q30QH-1V2LA"
+        },
+        {
+          "label": "3 | ` -1V2LA` | Active",
+          "code": "NZ4RR-FTK5H-H81C1-Q30QH"
+        },
+        {
+          "label": "4 | ` ` | Active",
+          "code": "JU090-6039P-08409-8J0QH-2YR7F"
+        },
+        {
+          "label": "4 | ` -2YR7F` | Active",
+          "code": "JU090-6039P-08409-8J0QH"
+        },
+        {
+          "label": "5 | ` ` | Active",
+          "code": "4Y09U-AJK97-089Z0-A3054-83KLA"
+        },
+        {
+          "label": "5 | ` -83KLA` | Active",
+          "code": "4Y09U-AJK97-089Z0-A3054"
+        },
+        {
+          "label": "6 | ` ` | Active",
+          "code": "4C21U-2KK9Q-M8130-4V2QH-CF810"
+        },
+        {
+          "label": "6 | ` -CF810` | Active",
+          "code": "4C21U-2KK9Q-M8130-4V2QH"
+        },
+        {
+          "label": "7 | ` ` | Active",
+          "code": "HY45K-8KK96-MJ8E0-0UCQ4-0UH72"
+        },
+        {
+          "label": "7 | ` -0UH72` | Active",
+          "code": "HY45K-8KK96-MJ8E0-0UCQ4"
+        },
+        {
+          "label": "8 | ` ` | Active",
+          "code": "JC0D8-F93E4-HJ9Q9-088N6-96A7F"
+        },
+        {
+          "label": "8 | ` -96A7F` | Active",
+          "code": "JC0D8-F93E4-HJ9Q9-088N6"
+        },
+        {
+          "label": "9 | ` ` | Active",
+          "code": "NG0RK-2DK9L-HJDF8-1LAXP-1ARQ0"
+        },
+        {
+          "label": "9 | ` -1ARQ0` | Active",
+          "code": "NG0RK-2DK9L-HJDF8-1LAXP"
+        },
+        {
+          "label": "10 | ` ` | Active",
+          "code": "0U2J0-2E19P-HJEX1-132Q2-8AKK6"
+        },
+        {
+          "label": "10 | ` -8AKK6` | Active",
+          "code": "0U2J0-2E19P-HJEX1-132Q2"
+        }
+      ],
+      "snippet": "Free VMware Workstation Pro 17 full license keys. We've meticulously organized thousands of keys, catering to all major versions of VMware Workstation Pro 17 Choose from our curated selection to enhance your virtualization experience.",
+      "source": "GitHub (README)",
+      "url": "https://github.com/hegdepavankumar/VMware-Workstation-Pro-17-Licence-Keys",
+      "stars": 1322,
+      "checkedAt": "2026-12-05T21:37:52Z"
+    },
+    {
       "id": "kf_dadbdbfadff7",
       "program": "Kms Vl All",
       "aliases": [
@@ -4106,6 +4817,130 @@
       "url": "https://github.com/kkkgo/KMS_VL_ALL",
       "stars": 3040,
       "checkedAt": "2026-12-05T18:40:30Z"
+    },
+    {
+      "id": "kf_8145a1fd3d32",
+      "program": "VMware",
+      "aliases": [
+        "vmware",
+        "workstation",
+        "vsphere",
+        "esxi"
+      ],
+      "category": "key",
+      "title": "VMware Workstation Pro 17 full license keys. Collected and sorted out ...",
+      "extractedCodes": [
+        "MC60H-DWHD5-H80U9-6V85M-8280D",
+        "4A4RR-813DK-M81A9-4U35H-06KND",
+        "NZ4RR-FTK5H-H81C1-Q30QH-1V2LA",
+        "JU090-6039P-08409-8J0QH-2YR7F",
+        "4Y09U-AJK97-089Z0-A3054-83KLA",
+        "4C21U-2KK9Q-M8130-4V2QH-CF810",
+        "HY45K-8KK96-MJ8E0-0UCQ4-0UH72",
+        "JC0D8-F93E4-HJ9Q9-088N6-96A7F",
+        "NG0RK-2DK9L-HJDF8-1LAXP-1ARQ0",
+        "0U2J0-2E19P-HJEX1-132Q2-8AKK6"
+      ],
+      "labeledCodes": [
+        {
+          "label": "",
+          "code": "MC60H-DWHD5-H80U9-6V85M-8280D"
+        },
+        {
+          "label": "",
+          "code": "4A4RR-813DK-M81A9-4U35H-06KND"
+        },
+        {
+          "label": "",
+          "code": "NZ4RR-FTK5H-H81C1-Q30QH-1V2LA"
+        },
+        {
+          "label": "",
+          "code": "JU090-6039P-08409-8J0QH-2YR7F"
+        },
+        {
+          "label": "",
+          "code": "4Y09U-AJK97-089Z0-A3054-83KLA"
+        },
+        {
+          "label": "",
+          "code": "4C21U-2KK9Q-M8130-4V2QH-CF810"
+        },
+        {
+          "label": "",
+          "code": "HY45K-8KK96-MJ8E0-0UCQ4-0UH72"
+        },
+        {
+          "label": "",
+          "code": "JC0D8-F93E4-HJ9Q9-088N6-96A7F"
+        },
+        {
+          "label": "",
+          "code": "NG0RK-2DK9L-HJDF8-1LAXP-1ARQ0"
+        },
+        {
+          "label": "",
+          "code": "0U2J0-2E19P-HJEX1-132Q2-8AKK6"
+        }
+      ],
+      "snippet": "Crawled 10 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://gist.github.com/rafi021/bc18325a098a2a1eb4a92f601b70580e",
+      "stars": 210,
+      "checkedAt": "2026-12-05T21:37:56Z"
+    },
+    {
+      "id": "kf_47a4d9e60643",
+      "program": "Driver Booster",
+      "aliases": [
+        "driver booster"
+      ],
+      "category": "key",
+      "title": "samadchannar4/Driver-Booster-Pro-12.1.0.469-Full-Crack-With-License-Key-2024-",
+      "extractedCodes": [
+        "MBCDT-IHVGX-LINGX-74ZG8",
+        "GXR3B-LH8V5-DRI8V-HF20T",
+        "BCH6C-X9XRC-GTC3T-KUN7B",
+        "KHVN8-NH173-GSBG7-BSUJ5",
+        "A333E-3ADA3-7702D-3CE46",
+        "BG38E-EBA3E-92137-C2AB6",
+        "FB195-1689F-D0112-78446"
+      ],
+      "labeledCodes": [
+        {
+          "label": "",
+          "code": "MBCDT-IHVGX-LINGX-74ZG8"
+        },
+        {
+          "label": "",
+          "code": "GXR3B-LH8V5-DRI8V-HF20T"
+        },
+        {
+          "label": "",
+          "code": "BCH6C-X9XRC-GTC3T-KUN7B"
+        },
+        {
+          "label": "",
+          "code": "KHVN8-NH173-GSBG7-BSUJ5"
+        },
+        {
+          "label": "",
+          "code": "A333E-3ADA3-7702D-3CE46"
+        },
+        {
+          "label": "",
+          "code": "BG38E-EBA3E-92137-C2AB6"
+        },
+        {
+          "label": "",
+          "code": "FB195-1689F-D0112-78446"
+        }
+      ],
+      "snippet": "Deep-scanned 1 files inside samadchannar4/Driver-Booster-Pro-12.1.0.469-Full-Crack-With-License-Key-2024-.",
+      "source": "GitHub (README)",
+      "url": "https://github.com/samadchannar4/Driver-Booster-Pro-12.1.0.469-Full-Crack-With-License-Key-2024-",
+      "stars": 0,
+      "checkedAt": "2026-12-05T21:38:12Z"
     },
     {
       "id": "kf_3a29e9a278bd",
@@ -4188,6 +5023,37 @@
       "url": "https://learn.microsoft.com/en-us/office/volume-license-activation/activate-office-by-using-kms",
       "stars": 202,
       "checkedAt": "2026-12-05T16:28:35Z"
+    },
+    {
+      "id": "kf_8653fcdf5f60",
+      "program": "VMware",
+      "aliases": [
+        "vmware",
+        "workstation",
+        "vsphere",
+        "esxi"
+      ],
+      "category": "key",
+      "title": "dklikid/VMware-Workstation-Pro-17-full-license-keys",
+      "extractedCodes": [
+        "MC60H-DWHD5-H80U9-6V85M-8280D",
+        "MC60H-DWHD5-H80U9-6V85M"
+      ],
+      "labeledCodes": [
+        {
+          "label": "",
+          "code": "MC60H-DWHD5-H80U9-6V85M-8280D"
+        },
+        {
+          "label": "8280D",
+          "code": "MC60H-DWHD5-H80U9-6V85M"
+        }
+      ],
+      "snippet": "License Key",
+      "source": "GitHub (README)",
+      "url": "https://github.com/dklikid/VMware-Workstation-Pro-17-full-license-keys",
+      "stars": 177,
+      "checkedAt": "2026-12-05T21:37:53Z"
     },
     {
       "id": "kf_3e092f4c908d",
@@ -4438,6 +5304,58 @@
       "url": "https://github.com/mdsajalcse/KMS_VL_ALL_AIO-Smart-Activation-Script",
       "stars": 0,
       "checkedAt": "2026-12-05T18:40:31Z"
+    },
+    {
+      "id": "kf_d016191fbab9",
+      "program": "System Utilities",
+      "aliases": [
+        "ccleaner",
+        "iobit",
+        "driver booster",
+        "aida64",
+        "easeus",
+        "minitool",
+        "poweriso",
+        "ultraiso",
+        "beyond compare",
+        "sublime",
+        "navicat"
+      ],
+      "category": "script",
+      "title": "darkknigtxatabu578/CCleaner-Professional-Working",
+      "extractedCodes": [],
+      "labeledCodes": [],
+      "snippet": "ccleaner professional plus key, download ccleaner professional plus, ccleaner professional discount, ccleaner professional apk, ccleaner professional plus free trial, ccleaner professional giveaway, ccleaner professional cost, activate ccle...",
+      "source": "GitHub (README)",
+      "url": "https://github.com/darkknigtxatabu578/CCleaner-Professional-Working",
+      "stars": 0,
+      "checkedAt": "2026-12-05T21:38:08Z"
+    },
+    {
+      "id": "kf_9114579466ae",
+      "program": "System Utilities",
+      "aliases": [
+        "ccleaner",
+        "iobit",
+        "driver booster",
+        "aida64",
+        "easeus",
+        "minitool",
+        "poweriso",
+        "ultraiso",
+        "beyond compare",
+        "sublime",
+        "navicat"
+      ],
+      "category": "script",
+      "title": "dejavu-ham/CCleaner-Professional-Working",
+      "extractedCodes": [],
+      "labeledCodes": [],
+      "snippet": "ccleaner professional plus download free, ccleaner professional plus key, ccleaner professional free trial, ccleaner professional discount code, ccleaner premium vs professional, ccleaner professional plus 2 years, ccleaner professional log...",
+      "source": "GitHub (README)",
+      "url": "https://github.com/dejavu-ham/CCleaner-Professional-Working",
+      "stars": 0,
+      "checkedAt": "2026-12-05T21:38:09Z"
     }
   ]
 }
