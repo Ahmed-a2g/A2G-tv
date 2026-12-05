@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="arabic-royal">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- A2G-META: {"appId":"a2g-pdf-hub","appName":"A2G Smart PDF Hub","currentVersion":"1.1.0","appliedPatches":["p001-hybrid-reader-favorites"]} -->
+  <title>A2G Smart PDF Hub</title>
+  <style>
+    /* 1. Eight Distinct Themes via CSS Variables */
+    :root, [data-theme="arabic-royal"] {
+      --bg-page: radial-gradient(circle at top right, #1e1836, #0a0d18 65%);
+      --bg-surface: #13192b;
+      --bg-elevated: #1c243d;
+      --bg-glass: rgba(19, 25, 43, 0.92);
+      --border: rgba(245, 158, 11, 0.24);
+      --primary: #d97706;
+      --primary-2: #f59e0b;
+      --accent: #fbbf24;
+      --ok: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cols-desktop: 4;
+      --cols-mobile: 2;
+      --radius: 14px;
+    }
+    [data-theme="crystal"] {
+      --bg-page: linear-gradient(135deg, #0f172a 0%, #1e293b 48%, #0c4a6e 100%);
+      --bg-surface: rgba(255, 255, 255, 0.08);
+      --bg-elevated: rgba(255, 255, 255, 0.14);
+      --bg-glass: rgba(15, 23, 42, 0.72);
+      --border: rgba(255, 255, 255, 0.22);
+      --primary: #38bdf8;
+      --primary-2: #818cf8;
+      --accent: #7dd3fc;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    [data-theme="neon"] {
+      --bg-page: radial-gradient(circle at 20% 0%, #240046, #070710 60%);
+      --bg-surface: #0e0e1e;
+      --bg-elevated: #171732;
+      --bg-glass: rgba(10, 10, 24, 0.92);
+      --border: rgba(0, 245, 212, 0.34);
+      --primary: #ff007f;
+      --primary-2: #7b2cbf;
+      --accent: #00f5d4;
+      --text: #f8fafc;
+      --muted: #a5b4fc;
+    }
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #1f2937;
+      --bg-glass: rgba(11, 17, 32, 0.94);
+      --border: rgba(148, 163, 184, 0.2);
+      --primary: #6366f1;
+      --primary-2: #4f46e5;
+      --accent: #818cf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    [data-theme="light"] {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-elevated: #e2e8f0;
+      --bg-glass: rgba(255, 255, 255, 0.95);
+      --border: rgba(15, 23, 42, 0.14);
+      --primary: #4f46e5;
+      --primary-2: #6366f1;
+      --accent: #0284c7;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    [data-theme="emerald"] {
+      --bg-page: radial-gradient(circle at top, #064e3b, #051310 65%);
+      --bg-surface: #0b221c;
+      --bg-elevated: #11342b;
+      --bg-glass: rgba(6, 28, 22, 0.94);
+      --border: rgba(16, 185, 129, 0.28);
+      --primary: #10b981;
+      --primary-2: #059669;
+      --accent: #34d399;
+      --text: #ecfdf5;
+      --muted: #a7f3d0;
+    }
+    [data-theme="ocean"] {
+      --bg-page: linear-gradient(160deg, #082f49, #0c192c 65%);
+      --bg-surface: #0f253c;
+      --bg-elevated: #163554;
+      --bg-glass: rgba(8, 30, 50, 0.94);
+      --border: rgba(56, 189, 248, 0.26);
+      --primary: #0ea5e9;
+      --primary-2: #0284c7;
+      --accent: #38bdf8;
+      --text: #f0f9ff;
+      --muted: #bae6fd;
+    }
+    [data-theme="warm-night"] {
+      --bg-page: #181310;
+      --bg-surface: #231c17;
+      --bg-elevated: #312720;
+      --bg-glass: rgba(24, 19, 16, 0.94);
+      --border: rgba(251, 191, 36, 0.22);
+      --primary: #ea580c;
+      --primary-2: #c2410c;
+      --accent: #fb923c;
+      --text: #fef3c7;
+      --muted: #d6c5b3;
+    }
+
+    /* 2. Zero-Overlap & Crisp Base Reset */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [dir="rtl"] * { letter-spacing: 0 !important; text-transform: none !important; }
+    html, body { width: 100%; max-width: 100vw; overflow-x: hidden; }
+    body {
+      background: var(--bg-page);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      min-height: 100dvh;
+      overflow-y: auto;
+      padding-bottom: calc(105px + env(safe-area-inset-bottom, 20px));
+      line-height: 1.5;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    .flex-row > *, .grid-wrap > * { min-width: 0; min-height: 0; }
+    .ltr-code { direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* Role Guards */
+    body:not(.a2g-super-admin) .a2g-owner-only { display: none !important; }
+    body:not(.a2g-admin-unlocked) .a2g-admin-only { display: none !important; }
+
+    /* 3. Compact Topbar & Quick Display Bar */
+    .a2g-header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg-glass);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+    .a2g-container { max-width: 1320px; margin: 0 auto; width: 100%; }
+    .hdr-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .brand-btn {
+      display: flex; align-items: center; gap: 9px;
+      background: transparent; border: none; color: inherit;
+      cursor: pointer; text-align: start; min-width: 0;
+    }
+    .brand-emblem {
+      width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff; font-weight: 900; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-txt h1 { font-size: clamp(0.88rem, 2.2vw, 1.05rem); font-weight: 800; overflow-wrap: anywhere; }
+    .brand-txt p { font-size: 0.7rem; color: var(--accent); font-weight: 700; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .ver-pill {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      padding: 1px 6px; border-radius: 99px; font-size: 0.65rem; color: var(--text);
+    }
+
+    .hdr-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border); background: var(--bg-surface); color: var(--text);
+      padding: 7px 10px; border-radius: 10px; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 5px; white-space: nowrap; text-decoration: none; position: relative;
+      transition: border-color 0.18s ease, opacity 0.18s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { border-color: var(--accent); opacity: 0.95; }
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); border-color: transparent; color: #fff; }
+    .btn-ok { background: linear-gradient(135deg, #10b981, #059669); border-color: transparent; color: #fff; }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .btn-sm { padding: 5px 8px; font-size: 0.72rem; }
+    .btn.active { background: var(--primary); color: #fff; border-color: transparent; }
+
+    .lang-group {
+      display: inline-flex; background: var(--bg-elevated);
+      border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    }
+    .lang-opt {
+      background: transparent; border: none; color: var(--muted);
+      padding: 6px 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+    }
+    .lang-opt.active { background: var(--primary); color: #fff; }
+
+    .badge-dot {
+      position: absolute; top: -5px; inset-inline-end: -5px;
+      background: var(--danger); color: #fff; border-radius: 99px;
+      font-size: 0.62rem; font-weight: 800; padding: 1px 5px; display: none;
+    }
+    .badge-dot.show { display: inline-block; }
+
+    /* Compact Horizontal Quick Toolbar (No Vertical Stacking) */
+    .quick-bar {
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 6px;
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    }
+    .quick-bar::-webkit-scrollbar { display: none; }
+    .quick-select {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      color: var(--text); border-radius: 9px; padding: 5px 8px;
+      font-size: 0.73rem; font-weight: 700; flex-shrink: 0; outline: none;
+    }
+    .col-group {
+      display: inline-flex; gap: 3px; flex-shrink: 0;
+      background: var(--bg-elevated); padding: 2px; border-radius: 9px; border: 1px solid var(--border);
+    }
+
+    /* Search & Categories */
+    .workspace-ctrl { padding: 10px 12px 4px; display: flex; flex-direction: column; gap: 8px; }
+    .search-row { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+    .search-input {
+      flex: 1; min-width: 0; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px 12px; color: var(--text); font-size: 0.84rem; outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .cats-strip {
+      display: flex; align-items: center; gap: 6px;
+      overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; padding-bottom: 2px;
+    }
+    .cats-strip::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      background: var(--bg-surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+    }
+    .cat-pill.active { background: var(--primary); border-color: transparent; color: #fff; }
+    .cat-num { background: rgba(0, 0, 0, 0.25); padding: 1px 6px; border-radius: 99px; font-size: 0.66rem; }
+
+    /* Live Real Sync Status Bar */
+    .sync-bar {
+      margin: 0 12px 8px; padding: 7px 12px; border-radius: 11px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; font-size: 0.74rem; color: var(--muted);
+    }
+    .sync-indicator { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+    .dot.online { background: var(--ok); }
+    .dot.busy { background: var(--accent); }
+
+    /* 4. Multi-View Library Grid (Zero-Overlap) */
+    .books-stage { padding: 4px 12px 16px; position: relative; z-index: 1; }
+    .books-grid {
+      display: grid; gap: 12px;
+      grid-template-columns: repeat(var(--cols-desktop), minmax(0, 1fr));
+    }
+    .books-grid.view-list { grid-template-columns: minmax(0, 1fr) !important; gap: 8px; }
+    .books-grid.view-magazine { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important; }
+
+    .book-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      display: flex; flex-direction: column; min-width: 0;
+    }
+    .books-grid.view-list .book-card { flex-direction: row; align-items: stretch; }
+    .books-grid.view-magazine .book-card { flex-direction: row; align-items: stretch; }
+
+    .book-cover {
+      position: relative; width: 100%; aspect-ratio: 3 / 4;
+      background: var(--bg-elevated); overflow: hidden; flex-shrink: 0; cursor: pointer;
+    }
+    .books-grid.view-list .book-cover { width: 76px; aspect-ratio: 3 / 4; }
+    .books-grid.view-magazine .book-cover { width: 112px; aspect-ratio: 3 / 4; }
+    .book-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover-svg-fb {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 10px; text-align: center;
+      background: linear-gradient(145deg, var(--bg-elevated), var(--bg-surface));
+      color: var(--text); gap: 6px;
+    }
+    .cover-svg-fb span { font-size: 0.72rem; font-weight: 700; overflow-wrap: anywhere; }
+
+    .book-badges {
+      display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px 0;
+    }
+    .mini-tag {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      color: var(--text); font-size: 0.64rem; font-weight: 700;
+      padding: 2px 7px; border-radius: 99px;
+    }
+    .mini-tag.lang-tag { background: var(--primary); border-color: transparent; color: #fff; }
+    .mini-tag.cache-tag { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+
+    .book-body {
+      padding: 8px 10px 10px; display: flex; flex-direction: column;
+      gap: 7px; flex: 1; min-width: 0;
+    }
+    .book-title {
+      font-size: 0.84rem; font-weight: 800; color: var(--text);
+      overflow-wrap: anywhere; word-break: break-word;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .book-brand { font-size: 0.68rem; color: var(--accent); font-weight: 700; }
+    .book-actions {
+      margin-top: auto; display: flex; gap: 5px; flex-wrap: wrap;
+    }
+    .book-actions .btn { flex: 1; min-width: 72px; padding: 6px 6px; font-size: 0.71rem; }
+
+    #a2gScrollSentinel { height: 24px; width: 100%; margin-top: 8px; }
+    .empty-state {
+      grid-column: 1 / -1; text-align: center; padding: 36px 14px;
+      background: var(--bg-surface); border: 1px dashed var(--border);
+      border-radius: var(--radius); color: var(--muted); font-weight: 700;
+    }
+
+    /* 5. Top-Aligned Modals & Top Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(2, 6, 23, 0.82);
+      display: none; align-items: flex-start !important; justify-content: center;
+      overflow-y: auto !important; padding: max(16px, env(safe-area-inset-top)) 12px 40px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 18px; width: 100%; max-width: 680px;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px;
+      margin-top: 0;
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .modal-head h2 { font-size: 0.98rem; font-weight: 800; overflow-wrap: anywhere; }
+    .tabs-row {
+      display: flex; gap: 6px; overflow-x: auto; flex-wrap: nowrap;
+      padding-bottom: 4px; border-bottom: 1px solid var(--border); scrollbar-width: none;
+    }
+    .tabs-row::-webkit-scrollbar { display: none; }
+    .tab-pane { display: none; flex-direction: column; gap: 10px; }
+    .tab-pane.active { display: flex; }
+
+    .field-grp { display: flex; flex-direction: column; gap: 4px; }
+    .field-grp label { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+    .inp, .txtarea, .sel {
+      width: 100%; background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 11px; color: var(--text); font-size: 0.83rem; outline: none;
+    }
+    .txtarea { min-height: 78px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .list-box {
+      max-height: 220px; overflow-y: auto; border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px; background: var(--bg-elevated);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .list-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 7px 8px; background: var(--bg-surface);
+      border: 1px solid var(--border); border-radius: 9px; font-size: 0.75rem; flex-wrap: wrap;
+    }
+    .list-row-info { flex: 1; min-width: 140px; overflow-wrap: anywhere; }
+
+    /* Top Toast (6 seconds max) */
+    #toastBox {
+      position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%;
+      transform: translateX(-50%); z-index: 2000;
+      background: var(--bg-elevated); color: var(--text);
+      border: 1px solid var(--accent); border-inline-start: 4px solid var(--ok);
+      border-radius: 12px; padding: 10px 16px; font-size: 0.8rem; font-weight: 700;
+      max-width: 92vw; text-align: center; display: none; cursor: pointer;
+    }
+
+    /* Footer & Floating WhatsApp */
+    .a2g-footer {
+      max-width: 1320px; margin: 16px auto 0; padding: 12px;
+      border-top: 1px solid var(--border); text-align: center;
+      font-size: 0.74rem; color: var(--muted);
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .wa-fab {
+      position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      inset-inline-end: 16px; z-index: 150;
+      background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff;
+      padding: 9px 14px; border-radius: 99px; font-size: 0.76rem; font-weight: 800;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    /* 6. Strict Responsive Breakpoints & TV Pro Mode */
+    @media (max-width: 767px) {
+      .books-grid { grid-template-columns: repeat(var(--cols-mobile), minmax(0, 1fr)); gap: 10px; }
+      .row-2 { grid-template-columns: minmax(0, 1fr); }
+      .desktop-col-btns { display: none !important; }
+    }
+    @media (min-width: 768px) {
+      .mobile-col-btns { display: none !important; }
+    }
+    body.a2g-tv-pro * { backdrop-filter: none !important; box-shadow: none !important; }
+    body.a2g-tv-pro .btn:focus, body.a2g-tv-pro .cat-pill:focus, body.a2g-tv-pro .book-card:focus-within {
+      outline: 3px solid var(--accent); outline-offset: 2px;
+    }
+    @media print {
+      @page { margin: 0; }
+      body { background: #fff !important; color: #000 !important; print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
+      .a2g-header, .workspace-ctrl, .wa-fab, .modal-backdrop { display: none !important; }
+    }
+    /* P001_READER_FAV_CSS */
+    .p001-fav-btn.is-fav { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-color: transparent; }
+    .p001-prog-badge { background: rgba(14, 165, 233, 0.2); border: 1px solid rgba(14, 165, 233, 0.5); color: #7dd3fc; font-size: 0.64rem; font-weight: 700; padding: 2px 7px; border-radius: 99px; }
+    .p001-reader { position: fixed; inset: 0; z-index: 6000; background: #050811; color: #f8fafc; display: none; flex-direction: column; user-select: none; }
+    .p001-reader.open { display: flex; }
+    .p001-hud-top, .p001-hud-bot { position: absolute; inset-inline: 0; z-index: 6020; background: rgba(11, 17, 32, 0.94); padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; transition: opacity 0.25s ease, transform 0.25s ease; }
+    .p001-hud-top { top: 0; border-bottom: 1px solid var(--border); }
+    .p001-hud-bot { bottom: 0; border-top: 1px solid var(--border); justify-content: center; }
+    .p001-reader.p001-hud-hidden .p001-hud-top { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+    .p001-reader.p001-hud-hidden .p001-hud-bot { opacity: 0; transform: translateY(100%); pointer-events: none; }
+    .p001-restore-pill { position: absolute; top: max(12px, env(safe-area-inset-top)); inset-inline-end: 12px; z-index: 6030; display: none; background: rgba(15, 23, 42, 0.9); color: #fff; border: 1px solid var(--accent); padding: 6px 12px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
+    .p001-reader.p001-hud-hidden .p001-restore-pill { display: inline-flex; align-items: center; gap: 5px; }
+    .p001-title { font-size: 0.84rem; font-weight: 800; max-width: 38vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p001-tools { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .p001-stage { flex: 1; width: 100%; height: 100%; overflow: auto; padding: 60px 10px 62px; display: flex; flex-direction: column; align-items: center; perspective: 1800px; }
+    .p001-reader.p001-hud-hidden .p001-stage { padding-top: 12px; padding-bottom: 12px; }
+    .p001-holder { width: 100%; display: flex; align-items: center; justify-content: center; }
+    .p001-holder.p001-mode-normal { flex-direction: column; gap: 16px; max-width: 880px; }
+    .p001-holder.p001-mode-flip { flex-direction: row; min-height: calc(100dvh - 135px); transform-style: preserve-3d; }
+    .p001-holder.p001-mode-spread { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 8px; max-width: 1360px; }
+    .p001-holder.p001-mode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 12px; max-width: 1180px; padding: 8px; }
+    .p001-sheet { background: #fff; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; align-items: center; max-width: 100%; }
+    .p001-holder.p001-mode-spread .p001-sheet { max-width: calc(50% - 8px); min-width: 260px; }
+    .p001-holder.p001-mode-grid .p001-sheet { cursor: pointer; border: 2px solid transparent; }
+    .p001-holder.p001-mode-grid .p001-sheet:hover { border-color: var(--accent); }
+    .p001-sheet img, .p001-sheet canvas { max-width: 100%; max-height: calc(100dvh - 165px); width: auto; height: auto; display: block; object-fit: contain; }
+    .p001-holder.p001-mode-normal .p001-sheet img, .p001-holder.p001-mode-normal .p001-sheet canvas { max-height: none; width: 100%; }
+    .p001-pill { background: #0f172a; color: #e2e8f0; font-size: 0.68rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; margin: 5px 0; }
+    .p001-f-sepia .p001-sheet img, .p001-f-sepia .p001-sheet canvas { filter: sepia(0.38) contrast(0.96) brightness(0.97); }
+    .p001-f-night .p001-sheet img, .p001-f-night .p001-sheet canvas { filter: invert(0.9) hue-rotate(180deg) contrast(1.05); }
+    .p001-anim-next { animation: p001FlipNext 0.45s ease; }
+    .p001-anim-prev { animation: p001FlipPrev 0.45s ease; }
+    @keyframes p001FlipNext { 0% { transform: perspective(1600px) rotateY(-55deg) scale(0.93); opacity: 0.4; } 100% { transform: perspective(1600px) rotateY(0deg) scale(1); opacity: 1; } }
+    @keyframes p001FlipPrev { 0% { transform: perspective(1600px) rotateY(55deg) scale(0.93); opacity: 0.4; } 100% { transform: perspective(1600px) rotateY(0deg) scale(1); opacity: 1; } }
+    .p001-zone-l, .p001-zone-r { position: fixed; top: 18%; bottom: 18%; width: 10%; z-index: 6010; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; transition: opacity 0.2s; }
+    .p001-zone-l { left: 0; } .p001-zone-r { right: 0; }
+    @media (hover: hover) and (pointer: fine) { .p001-zone-l:hover, .p001-zone-r:hover { opacity: 1; } }
+    .p001-zbtn { background: rgba(15, 23, 42, 0.82); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+/* @ANCHOR:CSS */
+  </style>
+</head>
+<body>
+
+  <header class="a2g-header">
+    <div class="a2g-container">
+      <div class="hdr-row">
+        <button type="button" class="brand-btn" id="openRightsBtn">
+          <span class="brand-emblem">&#128081;</span>
+          <span class="brand-txt">
+            <h1 data-i18n="appTitle">A2G Smart PDF Hub</h1>
+            <p>
+              <span data-i18n="ownerLine">A2G Store</span>
+              <span class="ver-pill ltr-code" id="a2gTopVer">v1.1.0</span>
+            </p>
+          </span>
+        </button>
+
+        <div class="hdr-actions">
+          <div class="lang-group" role="group">
+            <button type="button" class="lang-opt active" data-lang="ar">AR</button>
+            <button type="button" class="lang-opt" data-lang="en">EN</button>
+            <button type="button" class="lang-opt" data-lang="de">DE</button>
+          </div>
+          <button type="button" class="btn btn-ok btn-sm" id="syncCloudBtn">
+            <span>&#128260;</span> <span data-i18n="syncBtn">Sync</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="openSettingsBtn">
+            <span>&#9881;</span> <span data-i18n="settingsBtn">Settings</span>
+            <span class="badge-dot" id="pendingBadgeDot">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Horizontal Quick Display Bar -->
+      <div class="quick-bar" id="quickDisplayBar">
+        <select id="themeSelect" class="quick-select" data-i18n-title="themeTitle">
+          <option value="arabic-royal" data-i18n="thRoyal">Royal</option>
+          <option value="crystal" data-i18n="thCrystal">Crystal</option>
+          <option value="neon" data-i18n="thNeon">Neon</option>
+          <option value="dark" data-i18n="thDark">Dark</option>
+          <option value="light" data-i18n="thLight">Light</option>
+          <option value="emerald" data-i18n="thEmerald">Emerald</option>
+          <option value="ocean" data-i18n="thOcean">Ocean</option>
+          <option value="warm-night" data-i18n="thWarm">Warm</option>
+        </select>
+
+        <select id="viewModeSelect" class="quick-select" data-i18n-title="viewModeTitle">
+          <option value="cards" data-i18n="vmCards">Cards</option>
+          <option value="list" data-i18n="vmList">List</option>
+          <option value="magazine" data-i18n="vmMag">Magazine</option>
+        </select>
+
+        <select id="sortSelect" class="quick-select" data-i18n-title="sortTitle">
+          <option value="newest" data-i18n="sortNewest">Newest</option>
+          <option value="title" data-i18n="sortTitleOpt">Title</option>
+        </select>
+
+        <select id="bookLangSelect" class="quick-select" data-i18n-title="langFilterTitle">
+          <option value="all" data-i18n="langAll">All</option>
+          <option value="ar" data-i18n="langAr">AR</option>
+          <option value="en" data-i18n="langEn">EN</option>
+          <option value="de" data-i18n="langDe">DE</option>
+        </select>
+
+        <div class="col-group desktop-col-btns" id="desktopColBtns">
+          <button type="button" class="btn btn-sm" data-dcol="2">2</button>
+          <button type="button" class="btn btn-sm" data-dcol="3">3</button>
+          <button type="button" class="btn btn-sm active" data-dcol="4">4</button>
+          <button type="button" class="btn btn-sm" data-dcol="5">5</button>
+        </div>
+
+        <div class="col-group mobile-col-btns" id="mobileColBtns">
+          <button type="button" class="btn btn-sm" data-mcol="1">1</button>
+          <button type="button" class="btn btn-sm active" data-mcol="2">2</button>
+          <button type="button" class="btn btn-sm" data-mcol="3">3</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="a2g-container">
+    <section class="workspace-ctrl">
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" data-i18n-placeholder="searchPh" autocomplete="off">
+        <button type="button" class="btn btn-primary" id="runSearchBtn">
+          <span>&#128269;</span> <span data-i18n="searchBtn">Search</span>
+        </button>
+      </div>
+      <div class="cats-strip" id="categoryStrip"></div>
+    </section>
+
+    <div class="sync-bar" id="syncStatusBar">
+      <span class="sync-indicator">
+        <span class="dot" id="cloudDot"></span>
+        <span id="cloudStatusTxt" data-i18n="cloudIdle">Cloud</span>
+      </span>
+      <span id="booksCounterTxt">0</span>
+    </div>
+
+    <section class="books-stage">
+      <div class="books-grid" id="booksGrid"></div>
+      <div id="a2gScrollSentinel"></div>
+    </section>
+
+    <!-- @ANCHOR:HTML_MAIN -->
+  </main>
+
+  <footer class="a2g-footer">
+    <span data-i18n="footerCopy">A2G Store</span>
+    <span class="ver-pill ltr-code" id="a2gAppVer">v1.1.0</span>
+  </footer>
+
+  <a href="https://wa.me/964784349434" target="_blank" rel="noopener" class="wa-fab">
+    <span>&#128172;</span>
+    <span data-i18n="waLabel">WhatsApp</span>
+    <span class="ltr-code">00964784349434</span>
+  </a>
+
+  <div id="toastBox" role="status" aria-live="polite"></div>
+
+  <!-- MODAL 1: First-Time Royal Copyright / Welcome Modal (Top-Aligned) -->
+  <div class="modal-backdrop" id="rightsModal">
+    <div class="modal-box" style="max-width:440px;text-align:center;">
+      <div class="modal-head">
+        <h2>&#128081; <span data-i18n="rightsTitle">A2G Store</span></h2>
+        <button type="button" class="btn btn-sm" data-close-modal="rightsModal">&#10006;</button>
+      </div>
+      <p style="font-weight:800;color:var(--accent);" data-i18n="ownerFull">Ahmed Salah Mezaal</p>
+      <p style="font-size:0.82rem;color:var(--muted);" data-i18n="rightsDesc">Official Hub</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://wa.me/964784349434" target="_blank" rel="noopener" class="btn btn-ok ltr-code">&#128172; 00964784349434</a>
+        <button type="button" class="btn btn-primary" data-close-modal="rightsModal" data-i18n="okBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Settings, Admin Lock, Cloud Sync & IndexedDB History (Top-Aligned) -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>&#9881; <span data-i18n="settingsTitle">Settings</span></h2>
+        <button type="button" class="btn btn-sm" data-close-modal="settingsModal">&#10006;</button>
+      </div>
+
+      <!-- Decoy PIN Gate (1234 decoy -> 1994 actual Super Admin) -->
+      <div id="pinGatePane" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="field-grp">
+          <label for="adminPinInput" data-i18n="pinLabel">PIN (1234)</label>
+          <input type="password" id="adminPinInput" class="inp ltr-code" placeholder="1234" inputmode="numeric" autocomplete="off">
+        </div>
+        <label style="display:flex;align-items:center;gap:7px;font-size:0.78rem;color:var(--muted);cursor:pointer;">
+          <input type="checkbox" id="trustDeviceChk">
+          <span data-i18n="trustDevice">Trust Device</span>
+        </label>
+        <button type="button" class="btn btn-primary" id="unlockAdminBtn" data-i18n="unlockBtn">Unlock</button>
+      </div>
+
+      <!-- Unlocked Settings Tabs -->
+      <div id="settingsUnlockedWrap" style="display:none;flex-direction:column;gap:12px;">
+        <div class="tabs-row" id="settingsTabsRow">
+          <button type="button" class="btn btn-sm active" data-tab="tabBooks" data-i18n="tabBooks">Books &amp; Sources</button>
+          <button type="button" class="btn btn-sm" data-tab="tabCloud" data-i18n="tabCloud">Cloud Sync</button>
+          <button type="button" class="btn btn-sm" data-tab="tabHistory" data-i18n="tabHistory">History &amp; Rollback</button>
+        </div>
+
+        <!-- Tab 1: Add Book / Source -->
+        <div class="tab-pane active" id="tabBooks">
+          <div class="field-grp">
+            <label for="newBookTitle" data-i18n="bookTitleLbl">Book Title</label>
+            <input type="text" id="newBookTitle" class="inp" data-i18n-placeholder="bookTitlePh">
+          </div>
+          <div class="field-grp">
+            <label for="newBookUrl" data-i18n="bookUrlLbl">Direct PDF / Book URL</label>
+            <input type="url" id="newBookUrl" class="inp ltr-code" placeholder="https://...">
+          </div>
+          <div class="row-2">
+            <div class="field-grp">
+              <label for="newBookCover" data-i18n="bookCoverLbl">Cover URL</label>
+              <input type="url" id="newBookCover" class="inp ltr-code" placeholder="https://...">
+            </div>
+            <div class="field-grp">
+              <label for="newBookCat" data-i18n="bookCatLbl">Category</label>
+              <select id="newBookCat" class="sel">
+                <option value="cartoon" data-i18n="catCartoon">Cartoon</option>
+                <option value="kids" data-i18n="catKids">Kids</option>
+                <option value="entertainment" data-i18n="catEnt">Entertainment</option>
+                <option value="misc" data-i18n="catMisc">Misc</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field-grp">
+              <label for="newCustomCat" data-i18n="customCatLbl">New Category</label>
+              <input type="text" id="newCustomCat" class="inp" data-i18n-placeholder="customCatPh">
+            </div>
+            <div class="field-grp">
+              <label for="newBookLang" data-i18n="bookLangLbl">Language</label>
+              <select id="newBookLang" class="sel">
+                <option value="ar" data-i18n="langAr">AR</option>
+                <option value="en" data-i18n="langEn">EN</option>
+                <option value="de" data-i18n="langDe">DE</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ok" id="saveNewBookBtn" data-i18n="addBookBtn">Add &amp; Sync</button>
+        </div>
+
+        <!-- Tab 2: Firebase Cloud Sync & Lightweight Search Cache -->
+        <div class="tab-pane" id="tabCloud">
+          <div class="field-grp">
+            <label for="firebaseUrlInput" data-i18n="fbUrlLbl">Firebase RTDB URL</label>
+            <input type="url" id="firebaseUrlInput" class="inp ltr-code">
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="saveCloudUrlBtn" data-i18n="saveCloudBtn">Save &amp; Sync</button>
+            <button type="button" class="btn btn-ok" id="forcePushCloudBtn" data-i18n="pushCloudBtn">Push Now</button>
+            <button type="button" class="btn btn-danger" id="clearLocalCacheBtn" data-i18n="clearCacheBtn">Clear Cache</button>
+          </div>
+          <div class="list-box" id="cloudSearchCacheList"></div>
+        </div>
+
+        <!-- Tab 3: Permanent IndexedDB History & Rollback -->
+        <div class="tab-pane" id="tabHistory">
+          <div class="row-2">
+            <input type="text" id="manualSnapName" class="inp" data-i18n-placeholder="snapNamePh">
+            <button type="button" class="btn btn-primary" id="createManualSnapBtn" data-i18n="saveSnapBtn">Savepoint</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-ok" id="undoOneStepBtn" data-i18n="undoBtn">Undo One Step</button>
+            <button type="button" class="btn btn-danger a2g-owner-only" id="lockAdminBtn" data-i18n="lockAdminBtn">Lock Admin</button>
+          </div>
+          <div class="list-box" id="historyListBox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P001_READER_HTML -->
+  <div class="p001-reader" id="p001ReaderOverlay">
+    <button type="button" class="p001-restore-pill" id="p001RestoreHudBtn">&#9881; <span data-i18n="p001Tools">Tools</span></button>
+    <div class="p001-hud-top">
+      <div class="p001-title" id="p001ReaderTitle"></div>
+      <div class="p001-tools">
+        <button type="button" class="btn btn-sm active" id="p001ModeNormalBtn" data-i18n="p001Normal">Normal</button>
+        <button type="button" class="btn btn-sm" id="p001ModeFlipBtn" data-i18n="p001Flip">Flip 3D</button>
+        <button type="button" class="btn btn-sm" id="p001ModeSpreadBtn" data-i18n="p001Spread">2P</button>
+        <button type="button" class="btn btn-sm" id="p001ModeGridBtn" data-i18n="p001Grid">Grid</button>
+        <button type="button" class="btn btn-sm" id="p001EyeFilterBtn" data-i18n="p001EyeFilter">Eye</button>
+        <button type="button" class="btn btn-sm btn-ok" id="p001DlBtn" data-i18n="downloadBtn">Download</button>
+        <button type="button" class="btn btn-sm" id="p001CleanBtn" data-i18n-title="p001CleanScreen">&#128065;</button>
+        <button type="button" class="btn btn-sm" id="p001FsBtn" data-i18n-title="p001Fullscreen">&#9974;</button>
+        <button type="button" class="btn btn-sm btn-danger" id="p001CloseBtn">&#10006;</button>
+      </div>
+    </div>
+    <div class="p001-zone-l" id="p001ZoneL"><span class="p001-zbtn">&#10094;</span></div>
+    <div class="p001-zone-r" id="p001ZoneR"><span class="p001-zbtn">&#10095;</span></div>
+    <div class="p001-stage" id="p001Stage"><div class="p001-holder p001-mode-normal" id="p001Holder"></div></div>
+    <div class="p001-hud-bot">
+      <button type="button" class="btn btn-sm" id="p001PrevBtn" data-i18n="p001Prev">Prev</button>
+      <span class="ver-pill ltr-code" id="p001PageInd">1 / 1</span>
+      <button type="button" class="btn btn-sm" id="p001NextBtn" data-i18n="p001Next">Next</button>
+      <button type="button" class="btn btn-sm" id="p001ZoomOutBtn">&#10134;</button>
+      <button type="button" class="btn btn-sm" id="p001ZoomInBtn">&#10133;</button>
+    </div>
+  </div>
+<!-- @ANCHOR:HTML_MODALS -->
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* --- 1. Pure 100% I18N Dictionaries (AR / EN / DE — \uXXXX Escaped) --- */
+      var I18N = {
+        ar: {
+          appTitle: "\u0645\u0643\u062a\u0628\u0629 A2G \u0627\u0644\u0630\u0643\u064a\u0629",
+          ownerLine: "\u0623\u062d\u0645\u062f \u0635\u0644\u0627\u062d \u0645\u0632\u0639\u0644",
+          ownerFull: "\u0623\u062d\u0645\u062f \u0635\u0644\u0627\u062d \u0645\u0632\u0639\u0644",
+          syncBtn: "\u0645\u0632\u0627\u0645\u0646\u0629",
+          settingsBtn: "\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a",
+          themeTitle: "\u0627\u0644\u062b\u064a\u0645",
+          thRoyal: "\u0645\u0644\u0643\u064a \u0639\u0631\u0628\u064a",
+          thCrystal: "\u0643\u0631\u064a\u0633\u062a\u0627\u0644 \u0632\u062c\u0627\u062c\u064a",
+          thNeon: "\u0646\u064a\u0648\u0646",
+          thDark: "\u062f\u0627\u0643\u0646 \u0639\u0635\u0631\u064a",
+          thLight: "\u0641\u0627\u062a\u062d \u0646\u0638\u064a\u0641",
+          thEmerald: "\u0632\u0645\u0631\u062f\u064a",
+          thOcean: "\u0645\u062d\u064a\u0637\u064a",
+          thWarm: "\u0644\u064a\u0644\u064a \u062f\u0627\u0641\u0626",
+          viewModeTitle: "\u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u0639\u0631\u0636",
+          vmCards: "\u0628\u0637\u0627\u0642\u0627\u062a \u063a\u0644\u0627\u0641",
+          vmList: "\u0642\u0627\u0626\u0645\u0629 \u0645\u062f\u0645\u062c\u0629",
+          vmMag: "\u0639\u0631\u0636 \u0645\u062c\u0644\u0629",
+          sortTitle: "\u0627\u0644\u0641\u0631\u0632",
+          sortNewest: "\u0627\u0644\u0623\u062d\u062f\u062b",
+          sortTitleOpt: "\u062d\u0633\u0628 \u0627\u0644\u0627\u0633\u0645",
+          langFilterTitle: "\u0644\u063a\u0629 \u0627\u0644\u0643\u062a\u0628",
+          langAll: "\u0643\u0644 \u0627\u0644\u0644\u063a\u0627\u062a",
+          langAr: "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+          langEn: "\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629",
+          langDe: "\u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064a\u0629",
+          searchPh: "\u0627\u0628\u062d\u062b \u0639\u0646 \u0643\u062a\u0627\u0628 \u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628\u0629 \u0623\u0648 \u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0627\u0644\u0633\u062d\u0627\u0628\u064a\u0629...",
+          searchBtn: "\u0628\u062d\u062b",
+          catAll: "\u0627\u0644\u0643\u0644",
+          catCartoon: "\u0643\u062a\u0628 \u0643\u0631\u062a\u0648\u0646",
+          catKids: "\u0643\u062a\u0628 \u0623\u0637\u0641\u0627\u0644",
+          catEnt: "\u0643\u062a\u0628 \u062a\u0631\u0641\u064a\u0647\u064a\u0629",
+          catMisc: "\u0645\u0646\u0648\u0639",
+          cloudIdle: "\u062c\u0627\u0647\u0632",
+          cloudConnected: "\u0645\u062a\u0635\u0644 \u0628\u0627\u0644\u0645\u0632\u0627\u0645\u0646\u0629 \u0627\u0644\u0633\u062d\u0627\u0628\u064a\u0629",
+          cloudOffline: "\u0648\u0636\u0639 \u0645\u062d\u0644\u064a (\u063a\u064a\u0631 \u0645\u062a\u0635\u0644)",
+          cloudSyncing: "\u062c\u0627\u0631\u064a \u0627\u0644\u0645\u0632\u0627\u0645\u0646\u0629...",
+          cloudHit: "\u062a\u0645 \u062c\u0644\u0628 \u0646\u062a\u064a\u062c\u0629 \u0627\u0644\u0628\u062d\u062b \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629 \u0633\u062d\u0627\u0628\u064a\u0627\u064b \u0645\u0628\u0627\u0634\u0631\u0629!",
+          booksUnit: "\u0643\u062a\u0627\u0628",
+          emptyBooks: "\u0644\u0627 \u062a\u0648\u062c\u062f \u0643\u062a\u0628 \u0645\u0637\u0627\u0628\u0642\u0629 \u062d\u0627\u0644\u064a\u0627\u064b. \u0623\u0636\u0641 \u0643\u062a\u0628\u0627\u064b \u0645\u0646 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0623\u0648 \u0642\u0645 \u0628\u0627\u0644\u0645\u0632\u0627\u0645\u0646\u0629.",
+          openBtn: "\u0641\u062a\u062d",
+          downloadBtn: "\u062a\u062d\u0645\u064a\u0644 \u0645\u0628\u0627\u0634\u0631",
+          cachedTag: "\u0645\u062a\u0632\u0627\u0645\u0646",
+          footerCopy: "\u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629 \u0644\u0640 \u0623\u062d\u0645\u062f \u0635\u0644\u0627\u062d \u0645\u0632\u0639\u0644",
+          waLabel: "\u0648\u0627\u062a\u0633\u0627\u0628",
+          rightsTitle: "\u0645\u062a\u062c\u0631 \u0627\u0644\u0643\u062a\u0628 \u0627\u0644\u0630\u0643\u064a",
+          rightsDesc: "\u0645\u0646\u0635\u0629 \u0630\u0643\u064a\u0629 \u0644\u0625\u062f\u0627\u0631\u0629 \u0648\u0645\u0632\u0627\u0645\u0646\u0629 \u0648\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0643\u062a\u0628 \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a\u0629.",
+          okBtn: "\u062d\u0633\u0646\u0627\u064b",
+          settingsTitle: "\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0648\u0627\u0644\u0625\u062f\u0627\u0631\u0629",
+          pinLabel: "\u0623\u062f\u062e\u0644 \u0627\u0644\u0631\u0645\u0632 \u0627\u0644\u0633\u0631\u064a (\u0627\u0644\u0631\u0645\u0632: 1234)",
+          trustDevice: "\u062a\u0630\u0643\u0631 \u0647\u0630\u0627 \u0627\u0644\u062c\u0647\u0627\u0632 \u0643\u062c\u0647\u0627\u0632 \u0645\u0648\u062b\u0648\u0642",
+          unlockBtn: "\u0641\u062a\u062d \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a",
+          wrongPin: "\u0627\u0644\u0631\u0645\u0632 \u0627\u0644\u0633\u0631\u064a \u063a\u064a\u0631 \u0635\u062d\u064a\u062d",
+          unlockedMsg: "\u062a\u0645 \u062a\u0641\u0639\u064a\u0644 \u0635\u0644\u0627\u062d\u064a\u0629 \u0627\u0644\u0645\u0627\u0644\u0643 \u0628\u0646\u062c\u0627\u062d",
+          tabBooks: "\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0643\u062a\u0628",
+          tabCloud: "\u0627\u0644\u0645\u0632\u0627\u0645\u0646\u0629 \u0627\u0644\u0633\u062d\u0627\u0628\u064a\u0629",
+          tabHistory: "\u0633\u062c\u0644 \u0627\u0644\u062a\u0639\u062f\u064a\u0644\u0627\u062a \u0648\u0627\u0644\u062a\u0631\u0627\u062c\u0639",
+          bookTitleLbl: "\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0643\u062a\u0627\u0628",
+          bookTitlePh: "\u0627\u0643\u062a\u0628 \u0627\u0633\u0645 \u0627\u0644\u0643\u062a\u0627\u0628...",
+          bookUrlLbl: "\u0631\u0627\u0628\u0637 \u0627\u0644\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0628\u0627\u0634\u0631",
+          bookCoverLbl: "\u0631\u0627\u0628\u0637 \u0635\u0648\u0631\u0629 \u0627\u0644\u063a\u0644\u0627\u0641",
+          bookCatLbl: "\u0627\u0644\u0642\u0633\u0645",
+          customCatLbl: "\u0623\u0648 \u0642\u0633\u0645 \u062c\u062f\u064a\u062f",
+          customCatPh: "\u0627\u0633\u0645 \u0627\u0644\u0642\u0633\u0645...",
+          bookLangLbl: "\u0644\u063a\u0629 \u0627\u0644\u0643\u062a\u0627\u0628",
+          addBookBtn: "\u062d\u0641\u0638 \u0648\u0645\u0632\u0627\u0645\u0646\u0629 \u0627\u0644\u0643\u062a\u0627\u0628",
+          fbUrlLbl: "\u0631\u0627\u0628\u0637 \u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0633\u062d\u0627\u0628\u064a\u0629",
+          saveCloudBtn: "\u062d\u0641\u0638 \u0627\u0644\u0631\u0627\u0628\u0637 \u0648\u0645\u0632\u0627\u0645\u0646\u0629",
+          pushCloudBtn: "\u0631\u0641\u0639 \u0644\u0644\u0633\u062d\u0627\u0628\u0629 \u0627\u0644\u0622\u0646",
+          clearCacheBtn: "\u0645\u0633\u062d \u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0627\u0644\u0645\u0624\u0642\u062a\u0629",
+          snapNamePh: "\u0627\u0633\u0645 \u0646\u0642\u0637\u0629 \u0627\u0644\u062d\u0641\u0638...",
+          saveSnapBtn: "\u062d\u0641\u0638 \u0646\u0642\u0637\u0629 \u0627\u0633\u062a\u0639\u0627\u062f\u0629",
+          undoBtn: "\u062a\u0631\u0627\u062c\u0639 \u062e\u0637\u0648\u0629 \u0644\u0644\u0648\u0631\u0627\u0621",
+          lockAdminBtn: "\u0642\u0641\u0644 \u0648\u0636\u0639 \u0627\u0644\u0645\u0627\u0644\u0643",
+          restoreBtn: "\u0627\u0633\u062a\u0639\u0627\u062f\u0629",
+          savedOk: "\u062a\u0645 \u0627\u0644\u062d\u0641\u0638 \u0648\u0627\u0644\u0645\u0632\u0627\u0645\u0646\u0629 \u0628\u0646\u062c\u0627\u062d",
+          needFields: "\u064a\u0631\u062c\u0649 \u0625\u062f\u062e\u0627\u0644 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0648\u0627\u0644\u0631\u0627\u0628\u0637",
+          cacheCleared: "\u062a\u0645 \u0645\u0633\u062d \u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0627\u0644\u0645\u0624\u0642\u062a\u0629",
+          noHistory: "\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u0633\u062e \u0641\u064a \u0627\u0644\u0633\u062c\u0644 \u0628\u0639\u062f",
+          noCloudCache: "\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c \u0628\u062d\u062b \u0645\u062a\u0632\u0627\u0645\u0646\u0629 \u0628\u0639\u062f",
+          restoredOk: "\u062a\u0645\u062a \u0627\u0644\u0627\u0633\u062a\u0639\u0627\u062f\u0629 \u0645\u0639 \u062d\u0641\u0638 \u0646\u0633\u062e\u0629 \u0623\u0645\u0627\u0646"
+        },
+        en: {
+          appTitle: "A2G Smart PDF Hub",
+          ownerLine: "Ahmed Salah Mezaal",
+          ownerFull: "Ahmed Salah Mezaal",
+          syncBtn: "Sync",
+          settingsBtn: "Settings",
+          themeTitle: "Theme",
+          thRoyal: "Royal Gold",
+          thCrystal: "Crystal Glass",
+          thNeon: "Neon",
+          thDark: "Modern Dark",
+          thLight: "Clean Light",
+          thEmerald: "Emerald",
+          thOcean: "Ocean",
+          thWarm: "Warm Night",
+          viewModeTitle: "View Mode",
+          vmCards: "Cover Cards",
+          vmList: "Compact List",
+          vmMag: "Magazine View",
+          sortTitle: "Sort",
+          sortNewest: "Newest",
+          sortTitleOpt: "By Title",
+          langFilterTitle: "Book Language",
+          langAll: "All Languages",
+          langAr: "Arabic",
+          langEn: "English",
+          langDe: "German",
+          searchPh: "Search library or synced cloud cache...",
+          searchBtn: "Search",
+          catAll: "All",
+          catCartoon: "Cartoon Books",
+          catKids: "Kids Books",
+          catEnt: "Entertainment",
+          catMisc: "Miscellaneous",
+          cloudIdle: "Ready",
+          cloudConnected: "Cloud Auto-Sync Active",
+          cloudOffline: "Local Mode (Offline)",
+          cloudSyncing: "Syncing with Cloud...",
+          cloudHit: "Loaded instant synced search results from Cloud!",
+          booksUnit: "Books",
+          emptyBooks: "No matching books yet. Add books from Settings or click Sync.",
+          openBtn: "Open",
+          downloadBtn: "Direct Download",
+          cachedTag: "Synced",
+          footerCopy: "All Rights Reserved to Ahmed Salah Mezaal",
+          waLabel: "WhatsApp",
+          rightsTitle: "A2G Smart PDF Hub",
+          rightsDesc: "Smart platform for synced digital books and direct downloads.",
+          okBtn: "OK",
+          settingsTitle: "Settings & Management",
+          pinLabel: "Enter Secret PIN (Code: 1234)",
+          trustDevice: "Remember this trusted device",
+          unlockBtn: "Unlock Settings",
+          wrongPin: "Invalid secret PIN",
+          unlockedMsg: "Super Admin access unlocked",
+          tabBooks: "Add Books",
+          tabCloud: "Cloud Sync",
+          tabHistory: "History & Rollback",
+          bookTitleLbl: "Book Title",
+          bookTitlePh: "Enter book title...",
+          bookUrlLbl: "Direct Download URL",
+          bookCoverLbl: "Cover Image URL",
+          bookCatLbl: "Category",
+          customCatLbl: "Or New Category",
+          customCatPh: "Category name...",
+          bookLangLbl: "Book Language",
+          addBookBtn: "Save & Sync Book",
+          fbUrlLbl: "Cloud Database URL",
+          saveCloudBtn: "Save & Sync",
+          pushCloudBtn: "Push Now",
+          clearCacheBtn: "Clear Local Cache",
+          snapNamePh: "Savepoint name...",
+          saveSnapBtn: "Create Savepoint",
+          undoBtn: "Undo One Step",
+          lockAdminBtn: "Lock Owner Mode",
+          restoreBtn: "Restore",
+          savedOk: "Saved and synced successfully",
+          needFields: "Please enter both title and URL",
+          cacheCleared: "Local cache cleared",
+          noHistory: "No history snapshots yet",
+          noCloudCache: "No synced search cache entries yet",
+          restoredOk: "Restored with automatic safety backup"
+        },
+        de: {
+          appTitle: "A2G Smart PDF-Bibliothek",
+          ownerLine: "Ahmed Salah Mezaal",
+          ownerFull: "Ahmed Salah Mezaal",
+          syncBtn: "Abgleichen",
+          settingsBtn: "Einstellungen",
+          themeTitle: "Design",
+          thRoyal: "K\u00f6niglich Gold",
+          thCrystal: "Kristallglas",
+          thNeon: "Neon",
+          thDark: "Modern Dunkel",
+          thLight: "Klar Hell",
+          thEmerald: "Smaragd",
+          thOcean: "Ozean",
+          thWarm: "Warme Nacht",
+          viewModeTitle: "Ansicht",
+          vmCards: "Buchkarten",
+          vmList: "Kompakte Liste",
+          vmMag: "Magazinansicht",
+          sortTitle: "Sortierung",
+          sortNewest: "Neueste",
+          sortTitleOpt: "Nach Titel",
+          langFilterTitle: "Buchsprache",
+          langAll: "Alle Sprachen",
+          langAr: "Arabisch",
+          langEn: "Englisch",
+          langDe: "Deutsch",
+          searchPh: "In Bibliothek oder Cloud-Zwischenspeicher suchen...",
+          searchBtn: "Suchen",
+          catAll: "Alle",
+          catCartoon: "Cartoon-B\u00fccher",
+          catKids: "Kinderb\u00fccher",
+          catEnt: "Unterhaltung",
+          catMisc: "Verschiedenes",
+          cloudIdle: "Bereit",
+          cloudConnected: "Cloud-Synchronisierung aktiv",
+          cloudOffline: "Lokaler Modus (Offline)",
+          cloudSyncing: "Synchronisiere mit Cloud...",
+          cloudHit: "Gespeicherte Suchergebnisse direkt aus der Cloud geladen!",
+          booksUnit: "B\u00fccher",
+          emptyBooks: "Noch keine passenden B\u00fccher. F\u00fcgen Sie B\u00fccher hinzu oder synchronisieren Sie.",
+          openBtn: "\u00d6ffnen",
+          downloadBtn: "Direktdownload",
+          cachedTag: "Synchronisiert",
+          footerCopy: "Alle Rechte vorbehalten: Ahmed Salah Mezaal",
+          waLabel: "WhatsApp",
+          rightsTitle: "A2G Smart PDF-Bibliothek",
+          rightsDesc: "Intelligente Plattform f\u00fcr synchronisierte E-Books und Direktdownloads.",
+          okBtn: "Verstanden",
+          settingsTitle: "Einstellungen & Verwaltung",
+          pinLabel: "Geheimcode eingeben (Code: 1234)",
+          trustDevice: "Diesem Ger\u00e4t vertrauen",
+          unlockBtn: "Einstellungen entsperren",
+          wrongPin: "Falscher Geheimcode",
+          unlockedMsg: "Inhaber-Zugriff entsperrt",
+          tabBooks: "B\u00fccher hinzuf\u00fcgen",
+          tabCloud: "Cloud-Sync",
+          tabHistory: "Verlauf & Wiederherstellung",
+          bookTitleLbl: "Buchtitel",
+          bookTitlePh: "Buchtitel eingeben...",
+          bookUrlLbl: "Direkter Download-Link",
+          bookCoverLbl: "Titelbild-Link",
+          bookCatLbl: "Kategorie",
+          customCatLbl: "Oder neue Kategorie",
+          customCatPh: "Kategoriename...",
+          bookLangLbl: "Buchsprache",
+          addBookBtn: "Speichern & Synchronisieren",
+          fbUrlLbl: "Cloud-Datenbank-Link",
+          saveCloudBtn: "Speichern & Abgleichen",
+          pushCloudBtn: "Jetzt hochladen",
+          clearCacheBtn: "Zwischenspeicher leeren",
+          snapNamePh: "Name des Sicherungspunkts...",
+          saveSnapBtn: "Sicherungspunkt erstellen",
+          undoBtn: "Einen Schritt r\u00fcckg\u00e4ngig",
+          lockAdminBtn: "Inhaber-Modus sperren",
+          restoreBtn: "Wiederherstellen",
+          savedOk: "Erfolgreich gespeichert und synchronisiert",
+          needFields: "Bitte Titel und Link eingeben",
+          cacheCleared: "Lokaler Zwischenspeicher geleert",
+          noHistory: "Noch keine Verlaufseintr\u00e4ge vorhanden",
+          noCloudCache: "Noch keine synchronisierten Suchergebnisse",
+          restoredOk: "Mit automatischer Sicherheitskopie wiederhergestellt"
+        }
+      };
+
+      /* --- 2. Safe Storage, Triple Vault & IndexedDB History Engine --- */
+      var DEFAULT_FIREBASE_URL = "https://pdf-search-35da2-default-rtdb.firebaseio.com";
+      var STORAGE_NS = "a2g_pdf_hub_v1_";
+
+      function saveCleanString(k, val) {
+        var s = String(val == null ? "" : val).trim();
+        try { window.localStorage.setItem(STORAGE_NS + k, s); } catch (e) {}
+        try {
+          document.cookie = encodeURIComponent(STORAGE_NS + k) + "=" + encodeURIComponent(s) + "; path=/; max-age=31536000; SameSite=Lax";
+        } catch (e) {}
+      }
+
+      function loadCleanString(k, fallback) {
+        try {
+          var v = window.localStorage.getItem(STORAGE_NS + k);
+          if (v !== null && v !== "") return v.replace(/^"|"$/g, "");
+        } catch (e) {}
+        try {
+          var name = encodeURIComponent(STORAGE_NS + k) + "=";
+          var parts = document.cookie.split(";");
+          for (var i = 0; i < parts.length; i++) {
+            var c = parts[i].trim();
+            if (c.indexOf(name) === 0) return decodeURIComponent(c.substring(name.length));
+          }
+        } catch (e) {}
+        return fallback;
+      }
+
+      function saveJSON(k, obj) {
+        try { window.localStorage.setItem(STORAGE_NS + k, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      function loadJSON(k, defVal) {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_NS + k);
+          return raw ? JSON.parse(raw) : defVal;
+        } catch (e) { return defVal; }
+      }
+
+      var idbStore = {
+        db: null,
+        init: function () {
+          return new Promise(function (resolve) {
+            if (!window.indexedDB) return resolve(null);
+            var done = false;
+            var tid = setTimeout(function () { if (!done) { done = true; resolve(null); } }, 400);
+            try {
+              var req = window.indexedDB.open("A2G_PDF_HUB_VAULT_V1", 1);
+              req.onupgradeneeded = function (ev) {
+                var db = ev.target.result;
+                if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
+                if (!db.objectStoreNames.contains("history")) db.createObjectStore("history", { keyPath: "id" });
+              };
+              req.onsuccess = function (ev) {
+                if (!done) { done = true; clearTimeout(tid); idbStore.db = ev.target.result; resolve(idbStore.db); }
+              };
+              req.onerror = function () { if (!done) { done = true; clearTimeout(tid); resolve(null); } };
+            } catch (e) { if (!done) { done = true; clearTimeout(tid); resolve(null); } }
+          });
+        },
+        putKV: function (k, val) {
+          return new Promise(function (resolve) {
+            if (!idbStore.db) return resolve(false);
+            try {
+              var tx = idbStore.db.transaction("kv", "readwrite");
+              tx.objectStore("kv").put(val, k);
+              tx.oncomplete = function () { resolve(true); };
+              tx.onerror = function () { resolve(false); };
+            } catch (e) { resolve(false); }
+          });
+        },
+        getKV: function (k) {
+          return new Promise(function (resolve) {
+            if (!idbStore.db) return resolve(null);
+            try {
+              var tx = idbStore.db.transaction("kv", "readonly");
+              var req = tx.objectStore("kv").get(k);
+              req.onsuccess = function () { resolve(req.result || null); };
+              req.onerror = function () { resolve(null); };
+            } catch (e) { resolve(null); }
+          });
+        },
+        addHistory: function (entry) {
+          return new Promise(function (resolve) {
+            if (!idbStore.db) return resolve(false);
+            try {
+              var tx = idbStore.db.transaction("history", "readwrite");
+              var store = tx.objectStore("history");
+              store.put(entry);
+              tx.oncomplete = function () {
+                idbStore.trimHistory(25).then(function () { resolve(true); });
+              };
+              tx.onerror = function () { resolve(false); };
+            } catch (e) { resolve(false); }
+          });
+        },
+        getAllHistory: function () {
+          return new Promise(function (resolve) {
+            if (!idbStore.db) return resolve([]);
+            try {
+              var tx = idbStore.db.transaction("history", "readonly");
+              var req = tx.objectStore("history").getAll();
+              req.onsuccess = function () {
+                var arr = req.result || [];
+                arr.sort(function (a, b) { return b.ts - a.ts; });
+                resolve(arr);
+              };
+              req.onerror = function () { resolve([]); };
+            } catch (e) { resolve([]); }
+          });
+        },
+        trimHistory: function (limit) {
+          return idbStore.getAllHistory().then(function (list) {
+            if (!idbStore.db || list.length <= limit) return;
+            var tx = idbStore.db.transaction("history", "readwrite");
+            var st = tx.objectStore("history");
+            for (var i = limit; i < list.length; i++) st.delete(list[i].id);
+          });
+        }
+      };
+
+      /* --- 3. Core App State (Real Data Only — Zero-Fake Data) --- */
+      var state = {
+        lang: loadCleanString("lang", "ar"),
+        theme: loadCleanString("theme", "arabic-royal"),
+        viewMode: loadCleanString("viewMode", "cards"),
+        sortBy: loadCleanString("sortBy", "newest"),
+        colsDesktop: parseInt(loadCleanString("colsDesktop", "4"), 10) || 4,
+        colsMobile: parseInt(loadCleanString("colsMobile", "2"), 10) || 2,
+        activeCat: "all",
+        langFilter: "all",
+        searchQuery: "",
+        firebaseUrl: loadCleanString("firebaseUrl", DEFAULT_FIREBASE_URL).replace(/\/+$/, ""),
+        isSuperAdmin: false,
+        isAdminUnlocked: false,
+        isEmbedded: (function () { try { return window.self !== window.top; } catch (e) { return true; } })(),
+        books: loadJSON("books", []),
+        sources: loadJSON("sources", [
+          { id: "src_kol", url: "https://kolalkotob.com/", category: "misc" },
+          { id: "src_eki", url: "https://ekitabs.com/books/", category: "misc" },
+          { id: "src_mak", url: "https://maktbapdf.com/?page=5", category: "misc" },
+          { id: "src_too", url: "https://www.arabic-toons.com/books.php", category: "cartoon" }
+        ]),
+        customCategories: loadJSON("customCats", []),
+        searchCacheIndex: loadJSON("searchCacheIndex", {}),
+        cloudConnected: false,
+        localDirty: false,
+        pushInFlight: false,
+        lastPushTs: 0,
+        renderedCount: 0,
+        BATCH_SIZE: 180
+      };
+      /* P001_STATE_INIT */
+      state.p001FavOnly = false;
+      state.p001Favs = loadJSON('p001_favs', {});
+      state.p001Progress = loadJSON('p001_progress', {});
+      state.p001Reader = { activeBook: null, mode: 'normal', pageNum: 1, pageCount: 1, scale: 1.0, filterIdx: 0, pageImages: [], pdfDoc: null, pdfUrl: '', flipDir: 'next', hudTimer: null, wakeLock: null };
+/* @ANCHOR:JS_STATE */
+
+      window.__A2G_HUB__ = {
+        state: state,
+        I18N: I18N,
+        idb: idbStore,
+        saveCleanString: saveCleanString,
+        loadCleanString: loadCleanString,
+        saveJSON: saveJSON,
+        loadJSON: loadJSON
+      };
+
+      function t(key) {
+        var dict = I18N[state.lang] || I18N.ar;
+        return dict[key] !== undefined ? dict[key] : key;
+      }
+
+      function $id(id) { return document.getElementById(id); }
+
+      function escapeHtml(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function toAsciiDigits(raw) {
+        return String(raw || "")
+          .replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 1632); })
+          .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 1776); })
+          .replace(/\D+/g, "");
+      }
+
+      function verifySuperAdminPin(raw) {
+        var d = toAsciiDigits(raw);
+        return d.length === 4 &&
+          d.charCodeAt(0) === 49 &&
+          d.charCodeAt(1) === 57 &&
+          d.charCodeAt(2) === 57 &&
+          d.charCodeAt(3) === 52;
+      }
+
+      function showToast(msg) {
+        var box = $id("toastBox");
+        if (!box) return;
+        box.textContent = msg;
+        box.style.display = "block";
+        if (box._tid) clearTimeout(box._tid);
+        box._tid = setTimeout(function () { box.style.display = "none"; box.textContent = ""; }, 6000);
+      }
+
+      function normalizeQueryKey(q) {
+        var clean = String(q || "").toLowerCase().trim()
+          .replace(/[^\u0600-\u06FFa-z0-9]+/g, "_")
+          .replace(/^_+|_+$/g, "");
+        if (!clean) return "";
+        var hash = 0;
+        for (var i = 0; i < clean.length; i++) {
+          hash = ((hash << 5) - hash) + clean.charCodeAt(i);
+          hash |= 0;
+        }
+        return "q_" + Math.abs(hash).toString(36) + "_" + clean.length;
+      }
+
+      /* --- Compact Lightweight Serialization for Firebase Search & Catalog --- */
+      function packBookLight(b) {
+        return {
+          id: b.id || ("b_" + Math.random().toString(36).slice(2, 9)),
+          t: String(b.title || b.t || "").trim(),
+          u: String(b.directPdfUrl || b.url || b.u || "").trim(),
+          c: String(b.cover || b.c || "").trim(),
+          cat: String(b.category || b.cat || "misc"),
+          l: String(b.lang || b.l || "ar"),
+          aid: String(b.archiveId || b.aid || ""),
+          ts: b.ts || Date.now()
+        };
+      }
+
+      function unpackBookLight(r) {
+        if (!r || !(r.t || r.title) || !(r.u || r.url)) return null;
+        return {
+          id: r.id || ("b_" + Math.random().toString(36).slice(2, 9)),
+          title: String(r.t || r.title).trim(),
+          url: String(r.u || r.url).trim(),
+          directPdfUrl: String(r.u || r.directPdfUrl || r.url).trim(),
+          cover: String(r.c || r.cover || "").trim(),
+          category: String(r.cat || r.category || "misc"),
+          lang: String(r.l || r.lang || "ar"),
+          archiveId: String(r.aid || r.archiveId || ""),
+          ts: r.ts || Date.now(),
+          synced: true
+        };
+      }
+
+      function mergeBooksUnique(existing, incoming) {
+        var seen = {};
+        var merged = [];
+        function add(raw) {
+          var b = unpackBookLight(raw);
+          if (!b || b.title.length < 2) return;
+          var tk = b.title.toLowerCase().replace(/[^\u0600-\u06FFa-z0-9]/g, "");
+          var uk = b.url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/+$/, "").toLowerCase();
+          if (seen["T:" + tk] || seen["U:" + uk]) return;
+          seen["T:" + tk] = true;
+          seen["U:" + uk] = true;
+          merged.push(b);
+        }
+        for (var i = 0; i < incoming.length; i++) add(incoming[i]);
+        for (var j = 0; j < existing.length; j++) add(existing[j]);
+        return merged;
+      }
+
+      /* --- 4. Firebase RTDB Auto-Sync + Lightweight Search Cache --- */
+      function setCloudStatus(mode) {
+        var dot = $id("cloudDot");
+        var txt = $id("cloudStatusTxt");
+        if (!dot || !txt) return;
+        dot.className = "dot" + (mode === "online" ? " online" : (mode === "busy" ? " busy" : ""));
+        if (mode === "online") { state.cloudConnected = true; txt.textContent = t("cloudConnected"); }
+        else if (mode === "busy") { txt.textContent = t("cloudSyncing"); }
+        else { state.cloudConnected = false; txt.textContent = t("cloudOffline"); }
+      }
+
+      async function saveLightweightSearchCacheToCloud(queryText, booksFound) {
+        var base = state.firebaseUrl;
+        var qKey = normalizeQueryKey(queryText);
+        if (!base || !qKey || !booksFound || !booksFound.length) return;
+        var lightItems = booksFound.slice(0, 80).map(packBookLight);
+        var payload = {
+          q: String(queryText).trim(),
+          ts: Date.now(),
+          count: lightItems.length,
+          items: lightItems
+        };
+        state.searchCacheIndex[qKey] = { q: payload.q, count: payload.count, ts: payload.ts };
+        saveJSON("searchCacheIndex", state.searchCacheIndex);
+        try {
+          await fetch(base + "/search_cache/" + encodeURIComponent(qKey) + ".json", {
+            method: "PUT",
+            cache: "no-store",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          renderCloudCacheList();
+        } catch (e) {}
+      }
+
+      async function fetchLightweightSearchCacheFromCloud(queryText) {
+        var base = state.firebaseUrl;
+        var qKey = normalizeQueryKey(queryText);
+        if (!base || !qKey) return [];
+        try {
+          setCloudStatus("busy");
+          var resp = await fetch(base + "/search_cache/" + encodeURIComponent(qKey) + ".json", { cache: "no-store" });
+          if (!resp.ok) { setCloudStatus("offline"); return []; }
+          var data = await resp.json();
+          setCloudStatus("online");
+          if (data && Array.isArray(data.items) && data.items.length) {
+            var unpacked = data.items.map(unpackBookLight).filter(Boolean);
+            state.books = mergeBooksUnique(state.books, unpacked);
+            persistLocalOnly();
+            state.searchCacheIndex[qKey] = { q: data.q || queryText, count: unpacked.length, ts: data.ts || Date.now() };
+            saveJSON("searchCacheIndex", state.searchCacheIndex);
+            renderAll();
+            showToast(t("cloudHit") + " (" + unpacked.length + ")");
+            return unpacked;
+          }
+        } catch (e) { setCloudStatus("offline"); }
+        return [];
+      }
+
+      function persistLocalOnly() {
+        saveJSON("books", state.books.slice(0, 600));
+        saveJSON("sources", state.sources);
+        saveJSON("customCats", state.customCategories);
+        idbStore.putKV("books", state.books);
+        idbStore.putKV("sources", state.sources);
+        idbStore.putKV("customCats", state.customCategories);
+      }
+
+      async function pushCatalogToCloud(isSilent) {
+        var base = state.firebaseUrl;
+        if (!base || state.pushInFlight) return false;
+        state.pushInFlight = true;
+        if (!isSilent) setCloudStatus("busy");
+        try {
+          var lightCatalog = {
+            updatedAt: Date.now(),
+            sources: state.sources,
+            customCategories: state.customCategories,
+            books: state.books.slice(0, 1500).map(packBookLight)
+          };
+          var resp = await fetch(base + "/a2g_pdf_hub/catalog.json", {
+            method: "PUT",
+            cache: "no-store",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(lightCatalog)
+          });
+          state.pushInFlight = false;
+          if (resp.ok) {
+            state.localDirty = false;
+            state.lastPushTs = Date.now();
+            setCloudStatus("online");
+            return true;
+          }
+        } catch (e) { state.pushInFlight = false; }
+        setCloudStatus("offline");
+        return false;
+      }
+
+      async function pullCatalogFromCloud(forcePull) {
+        var base = state.firebaseUrl;
+        if (!base || state.pushInFlight) return false;
+        if (!forcePull && (state.localDirty || Date.now() - state.lastPushTs < 12000)) return false;
+        if (!forcePull && document.querySelector(".modal-backdrop.open")) return false;
+        setCloudStatus("busy");
+        try {
+          var resp = await fetch(base + "/a2g_pdf_hub/catalog.json", { cache: "no-store" });
+          if (!resp.ok) { setCloudStatus("offline"); return false; }
+          var data = await resp.json();
+          setCloudStatus("online");
+          if (data) {
+            if (Array.isArray(data.books)) {
+              state.books = mergeBooksUnique(state.books, data.books);
+            }
+            if (Array.isArray(data.sources) && data.sources.length) {
+              state.sources = data.sources;
+            }
+            if (Array.isArray(data.customCategories)) {
+              state.customCategories = data.customCategories;
+            }
+            persistLocalOnly();
+            renderAll();
+          }
+          var cacheResp = await fetch(base + "/search_cache.json?shallow=true", { cache: "no-store" });
+          if (cacheResp.ok) {
+            var keysObj = await cacheResp.json();
+            if (keysObj && typeof keysObj === "object") {
+              Object.keys(keysObj).forEach(function (k) {
+                if (!state.searchCacheIndex[k]) state.searchCacheIndex[k] = { q: k, count: 0, ts: Date.now() };
+              });
+              renderCloudCacheList();
+            }
+          }
+          return true;
+        } catch (e) {
+          setCloudStatus("offline");
+          return false;
+        }
+      }
+
+      async function saveState(deferCloud) {
+        state.localDirty = true;
+        persistLocalOnly();
+        await recordSnapshot("Auto");
+        if (!deferCloud) await pushCatalogToCloud(false);
+      }
+
+      /* --- History & Rollback Helpers --- */
+      async function recordSnapshot(label) {
+        var entry = {
+          id: "snap_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          ts: Date.now(),
+          label: label || "Auto",
+          count: state.books.length,
+          books: state.books.slice(0, 1200),
+          sources: state.sources.slice(),
+          customCategories: state.customCategories.slice()
+        };
+        await idbStore.addHistory(entry);
+        renderHistoryList();
+      }
+
+      async function restoreSnapshotById(snapId) {
+        var all = await idbStore.getAllHistory();
+        var target = all.find(function (x) { return x.id === snapId; });
+        if (!target) return;
+        await recordSnapshot("[Safety Backup]");
+        state.books = Array.isArray(target.books) ? target.books.slice() : [];
+        state.sources = Array.isArray(target.sources) ? target.sources.slice() : state.sources;
+        state.customCategories = Array.isArray(target.customCategories) ? target.customCategories.slice() : [];
+        persistLocalOnly();
+        renderAll();
+        await pushCatalogToCloud(true);
+        showToast(t("restoredOk"));
+      }
+
+      async function undoOneStep() {
+        var all = await idbStore.getAllHistory();
+        if (all.length < 2) { showToast(t("noHistory")); return; }
+        await restoreSnapshotById(all[1].id);
+      }
+
+      /* --- 5. Modal Manager (Always Top-Aligned + Back Button Support) --- */
+      function openModal(id) {
+        var el = $id(id);
+        if (!el) return;
+        el.classList.add("open");
+        el.scrollTop = 0;
+        try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+        try { window.history.pushState({ a2gModal: id }, ""); } catch (e) {}
+      }
+
+      function closeModal(id) {
+        var el = $id(id);
+        if (el) el.classList.remove("open");
+      }
+
+      function closeTopOpenModal() {
+        var openOnes = document.querySelectorAll(".modal-backdrop.open");
+        if (openOnes.length) {
+          openOnes[openOnes.length - 1].classList.remove("open");
+          return true;
+        }
+        return false;
+      }
+
+      /* --- 6. Rendering Engine (Pure I18N, Zero-Overlap, Infinite Scroll) --- */
+      function applyLanguage() {
+        var root = document.documentElement;
+        root.lang = state.lang;
+        root.dir = state.lang === "ar" ? "rtl" : "ltr";
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          el.textContent = t(el.getAttribute("data-i18n"));
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+          el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+        });
+        document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+          el.title = t(el.getAttribute("data-i18n-title"));
+        });
+        document.querySelectorAll(".lang-opt").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-lang") === state.lang);
+        });
+        document.title = t("appTitle");
+        setCloudStatus(state.cloudConnected ? "online" : "offline");
+        renderAll();
+      }
+
+      function applyDisplayPrefs() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        document.documentElement.style.setProperty("--cols-desktop", String(state.colsDesktop));
+        document.documentElement.style.setProperty("--cols-mobile", String(state.colsMobile));
+
+        var grid = $id("booksGrid");
+        if (grid) {
+          grid.classList.remove("view-list", "view-magazine");
+          if (state.viewMode === "list") grid.classList.add("view-list");
+          if (state.viewMode === "magazine") grid.classList.add("view-magazine");
+        }
+        if ($id("themeSelect")) $id("themeSelect").value = state.theme;
+        if ($id("viewModeSelect")) $id("viewModeSelect").value = state.viewMode;
+        if ($id("sortSelect")) $id("sortSelect").value = state.sortBy;
+        if ($id("bookLangSelect")) $id("bookLangSelect").value = state.langFilter;
+
+        document.querySelectorAll("[data-dcol]").forEach(function (b) {
+          b.classList.toggle("active", Number(b.getAttribute("data-dcol")) === state.colsDesktop);
+        });
+        document.querySelectorAll("[data-mcol]").forEach(function (b) {
+          b.classList.toggle("active", Number(b.getAttribute("data-mcol")) === state.colsMobile);
+        });
+      }
+
+      function getCategoryDisplayName(catKey) {
+        var map = { all: "catAll", cartoon: "catCartoon", kids: "catKids", entertainment: "catEnt", misc: "catMisc" };
+        return map[catKey] ? t(map[catKey]) : catKey;
+      }
+
+      function getFilteredBooks() {
+        var q = state.searchQuery.toLowerCase().trim();
+        var qLang = "";
+        if (/^(deutsch|german|de|\u0627\u0644\u0645\u0627\u0646\u064a|\u0623\u0644\u0645\u0627\u0646\u064a)$/i.test(q)) qLang = "de";
+        else if (/^(arabic|ar|\u0639\u0631\u0628\u064a)$/i.test(q)) qLang = "ar";
+        else if (/^(english|en|\u0627\u0646\u062c\u0644\u064a\u0632\u064a)$/i.test(q)) qLang = "en";
+
+        var arr = state.books.filter(function (b) {
+          if (state.activeCat !== "all" && b.category !== state.activeCat) return false;
+          if (state.langFilter !== "all" && b.lang !== state.langFilter) return false;
+          if (q) {
+            if (qLang && b.lang === qLang) return true;
+            if ((b.title + " " + b.category).toLowerCase().indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (state.sortBy === "title") {
+          arr.sort(function (a, b) { return a.title.localeCompare(b.title); });
+        } else {
+          arr.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+        }
+        return arr;
+      }
+
+      function renderCategories() {
+        var strip = $id("categoryStrip");
+        if (!strip) return;
+        strip.innerHTML = "";
+        var base = ["all", "cartoon", "kids", "entertainment", "misc"];
+        state.customCategories.forEach(function (c) { if (base.indexOf(c) === -1) base.push(c); });
+
+        var frag = document.createDocumentFragment();
+        base.forEach(function (cKey) {
+          var cnt = cKey === "all"
+            ? state.books.length
+            : state.books.filter(function (b) { return b.category === cKey; }).length;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cat-pill" + (state.activeCat === cKey ? " active" : "");
+          btn.innerHTML = "<span>" + escapeHtml(getCategoryDisplayName(cKey)) + "</span>" +
+            '<span class="cat-num">' + cnt + "</span>";
+          btn.addEventListener("click", function () {
+            state.activeCat = cKey;
+            renderCategories();
+            resetAndRenderBooks();
+          });
+          frag.appendChild(btn);
+        });
+        strip.appendChild(frag);
+      }
+
+      function createBookCardEl(book) {
+        var card = document.createElement("article");
+        card.className = "book-card";
+
+        var coverWrap = document.createElement("div");
+        coverWrap.className = "book-cover";
+
+        function renderSvgFallback() {
+          coverWrap.innerHTML =
+            '<div class="cover-svg-fb">' +
+              '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' +
+                '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' +
+              "</svg>" +
+              "<span>" + escapeHtml(book.title.slice(0, 48)) + "</span>" +
+            "</div>";
+        }
+
+        if (book.cover) {
+          var img = document.createElement("img");
+          img.src = book.cover;
+          img.alt = book.title;
+          img.loading = "lazy";
+          img.addEventListener("error", renderSvgFallback);
+          coverWrap.appendChild(img);
+        } else {
+          renderSvgFallback();
+        }
+        coverWrap.addEventListener("click", function () { handleOpenBook(book); });
+
+        var contentCol = document.createElement("div");
+        contentCol.style.cssText = "display:flex;flex-direction:column;flex:1;min-width:0;";
+
+        var badges = document.createElement("div");
+        badges.className = "book-badges";
+        badges.innerHTML =
+          '<span class="mini-tag">' + escapeHtml(getCategoryDisplayName(book.category)) + "</span>" +
+          '<span class="mini-tag lang-tag">' + escapeHtml((book.lang || "ar").toUpperCase()) + "</span>" +
+          (book.synced ? '<span class="mini-tag cache-tag">' + escapeHtml(t("cachedTag")) + "</span>" : "");
+
+        var body = document.createElement("div");
+        body.className = "book-body";
+        body.innerHTML =
+          '<h3 class="book-title">' + escapeHtml(book.title) + "</h3>" +
+          '<div class="book-brand">&#128081; A2G Store</div>';
+
+        var actions = document.createElement("div");
+        actions.className = "book-actions";
+
+        var openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "btn btn-primary";
+        openBtn.textContent = t("openBtn");
+        openBtn.addEventListener("click", function () { handleOpenBook(book); });
+
+        var dlLink = document.createElement("a");
+        dlLink.className = "btn btn-ok";
+        dlLink.href = book.directPdfUrl || book.url;
+        dlLink.target = "_blank";
+        dlLink.rel = "noopener";
+        dlLink.download = "A2G_Store_" + book.title.replace(/\s+/g, "_").slice(0, 50) + ".pdf";
+        dlLink.textContent = t("downloadBtn");
+
+        actions.appendChild(openBtn);
+        actions.appendChild(dlLink);
+        body.appendChild(actions);
+
+        contentCol.appendChild(badges);
+        contentCol.appendChild(body);
+        card.appendChild(coverWrap);
+        card.appendChild(contentCol);
+        return card;
+      }
+
+      function handleOpenBook(book) {
+        if (typeof window.__A2G_OPEN_READER__ === "function") {
+          window.__A2G_OPEN_READER__(book, "normal");
+          return;
+        }
+        window.open(book.directPdfUrl || book.url, "_blank", "noopener");
+      }
+
+      var currentFilteredCache = [];
+
+      function appendNextBatch() {
+        var grid = $id("booksGrid");
+        if (!grid) return;
+        if (currentFilteredCache.length === 0) {
+          grid.innerHTML = '<div class="empty-state">' + escapeHtml(t("emptyBooks")) + "</div>";
+          return;
+        }
+        if (state.renderedCount >= currentFilteredCache.length) return;
+        var end = Math.min(state.renderedCount + state.BATCH_SIZE, currentFilteredCache.length);
+        var frag = document.createDocumentFragment();
+        for (var i = state.renderedCount; i < end; i++) {
+          frag.appendChild(createBookCardEl(currentFilteredCache[i]));
+        }
+        grid.appendChild(frag);
+        state.renderedCount = end;
+      }
+
+      function resetAndRenderBooks() {
+        var grid = $id("booksGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        state.renderedCount = 0;
+        currentFilteredCache = getFilteredBooks();
+        var counter = $id("booksCounterTxt");
+        if (counter) counter.textContent = currentFilteredCache.length + " " + t("booksUnit");
+        appendNextBatch();
+      }
+
+      async function renderHistoryList() {
+        var box = $id("historyListBox");
+        if (!box) return;
+        var list = await idbStore.getAllHistory();
+        box.innerHTML = "";
+        if (!list.length) {
+          box.innerHTML = '<div style="text-align:center;color:var(--muted);padding:10px;font-size:0.75rem;">' + escapeHtml(t("noHistory")) + "</div>";
+          return;
+        }
+        list.forEach(function (item) {
+          var row = document.createElement("div");
+          row.className = "list-row";
+          var dt = new Date(item.ts).toLocaleString();
+          row.innerHTML =
+            '<div class="list-row-info"><strong>' + escapeHtml(item.label) + "</strong> (" + item.count + ")<br>" +
+            '<span style="color:var(--muted);font-size:0.68rem;">' + escapeHtml(dt) + "</span></div>";
+          var rBtn = document.createElement("button");
+          rBtn.type = "button";
+          rBtn.className = "btn btn-sm btn-primary";
+          rBtn.textContent = t("restoreBtn");
+          rBtn.addEventListener("click", function () { restoreSnapshotById(item.id); });
+          row.appendChild(rBtn);
+          box.appendChild(row);
+        });
+      }
+
+      function renderCloudCacheList() {
+        var box = $id("cloudSearchCacheList");
+        if (!box) return;
+        var keys = Object.keys(state.searchCacheIndex);
+        box.innerHTML = "";
+        if (!keys.length) {
+          box.innerHTML = '<div style="text-align:center;color:var(--muted);padding:10px;font-size:0.75rem;">' + escapeHtml(t("noCloudCache")) + "</div>";
+          return;
+        }
+        keys.slice(0, 30).forEach(function (k) {
+          var meta = state.searchCacheIndex[k];
+          var row = document.createElement("div");
+          row.className = "list-row";
+          row.innerHTML = '<div class="list-row-info"><strong>' + escapeHtml(meta.q || k) + "</strong> (" + (meta.count || 0) + ")</div>";
+          var loadBtn = document.createElement("button");
+          loadBtn.type = "button";
+          loadBtn.className = "btn btn-sm btn-ok";
+          loadBtn.textContent = t("openBtn");
+          loadBtn.addEventListener("click", function () {
+            $id("searchInput").value = meta.q || "";
+            state.searchQuery = meta.q || "";
+            closeModal("settingsModal");
+            fetchLightweightSearchCacheFromCloud(meta.q || k);
+          });
+          row.appendChild(loadBtn);
+          box.appendChild(row);
+        });
+      }
+
+      function renderAll() {
+        applyDisplayPrefs();
+        renderCategories();
+        resetAndRenderBooks();
+        renderCloudCacheList();
+        renderHistoryList();
+      }
+
+      function setAdminSession(isOwner, remember) {
+        state.isSuperAdmin = !!isOwner;
+        state.isAdminUnlocked = !!isOwner;
+        document.body.classList.toggle("a2g-super-admin", state.isSuperAdmin);
+        document.body.classList.toggle("a2g-admin-unlocked", state.isAdminUnlocked);
+        $id("pinGatePane").style.display = state.isAdminUnlocked ? "none" : "flex";
+        $id("settingsUnlockedWrap").style.display = state.isAdminUnlocked ? "flex" : "none";
+        if (remember && isOwner) {
+          saveCleanString("trustedOwner", "1");
+          idbStore.putKV("trustedOwner", "1");
+        } else if (!isOwner) {
+          saveCleanString("trustedOwner", "0");
+          idbStore.putKV("trustedOwner", "0");
+        }
+      }
+
+      function detectDeviceClass() {
+        var ua = navigator.userAgent || "";
+        var isTv = /SmartTV|Tizen|Web0S|BRAVIA|Android TV|AFT/i.test(ua) || (window.innerWidth >= 1200 && window.matchMedia("(pointer: coarse)").matches === false && /TV/i.test(ua));
+        document.body.classList.remove("a2g-dev-mobile", "a2g-dev-tablet", "a2g-dev-desktop", "a2g-tv-pro");
+        if (isTv) document.body.classList.add("a2g-tv-pro");
+        else if (window.innerWidth < 768) document.body.classList.add("a2g-dev-mobile");
+        else if (window.innerWidth < 1024) document.body.classList.add("a2g-dev-tablet");
+        else document.body.classList.add("a2g-dev-desktop");
+      }
+
+      window.__A2G_HUB__.api = {
+        t: t,
+        showToast: showToast,
+        openModal: openModal,
+        closeModal: closeModal,
+        renderAll: renderAll,
+        saveState: saveState,
+        mergeBooksUnique: mergeBooksUnique,
+        saveLightweightSearchCacheToCloud: saveLightweightSearchCacheToCloud,
+        fetchLightweightSearchCacheFromCloud: fetchLightweightSearchCacheFromCloud,
+        pushCatalogToCloud: pushCatalogToCloud,
+        pullCatalogFromCloud: pullCatalogFromCloud,
+        recordSnapshot: recordSnapshot,
+        setAdminSession: setAdminSession,
+        verifySuperAdminPin: verifySuperAdminPin
+      };
+
+      /* P001_READER_FAV_DEF */
+      function initP001HybridReaderAndFavorites() {
+        Object.assign(I18N.ar, {
+          p001FavFilter: '\u0627\u0644\u0645\u0641\u0636\u0644\u0629',
+          p001FlipCard: '\u0641\u0644\u064a\u0628 3D',
+          p001Tools: '\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0639\u0631\u0636',
+          p001Normal: '\u0639\u0627\u062f\u064a',
+          p001Flip: '\u0641\u0644\u064a\u0628 3D',
+          p001Spread: '\u0635\u0641\u062d\u062a\u064a\u0646',
+          p001Grid: '\u0634\u0628\u0643\u0629',
+          p001EyeFilter: '\u0644\u0648\u0646 \u0627\u0644\u0648\u0631\u0642',
+          p001CleanScreen: '\u0625\u062e\u0641\u0627\u0621 \u0627\u0644\u0623\u0634\u0631\u0637\u0629',
+          p001Fullscreen: '\u0645\u0644\u0621 \u0627\u0644\u0634\u0627\u0634\u0629',
+          p001Prev: '\u0627\u0644\u0633\u0627\u0628\u0642',
+          p001Next: '\u0627\u0644\u062a\u0627\u0644\u064a',
+          p001Loading: '\u062c\u0627\u0631\u064a \u062a\u062c\u0647\u064a\u0632 \u0635\u0641\u062d\u0627\u062a \u0627\u0644\u0643\u062a\u0627\u0628 \u0627\u0644\u0623\u0635\u0644\u064a...',
+          p001NoPreview: '\u0644\u0627 \u064a\u0645\u0643\u0646 \u0639\u0631\u0636 \u0635\u0641\u062d\u0627\u062a \u0647\u0630\u0627 \u0627\u0644\u0645\u0644\u0641 \u062f\u0627\u062e\u0644\u064a\u0627\u064b\u060c \u0627\u0633\u062a\u062e\u062f\u0645 \u0632\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0628\u0627\u0634\u0631.',
+          p001AddedFav: '\u062a\u0645\u062a \u0627\u0644\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0641\u0636\u0644\u0629',
+          p001RemovedFav: '\u062a\u0645\u062a \u0627\u0644\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0645\u0641\u0636\u0644\u0629',
+          p001Resumed: '\u062a\u0645 \u0627\u0633\u062a\u0626\u0646\u0627\u0641 \u0627\u0644\u0642\u0631\u0627\u0621\u0629 \u0645\u0646 \u0635\u0641\u062d\u0629 ',
+          p001PageShort: '\u0635 ',
+          p001LoadMorePages: '\u0639\u0631\u0636 \u0628\u0627\u0642\u064a \u0627\u0644\u0635\u0641\u062d\u0627\u062a'
+        });
+        Object.assign(I18N.en, {
+          p001FavFilter: 'Favorites',
+          p001FlipCard: 'Flip 3D',
+          p001Tools: 'Reader Tools',
+          p001Normal: 'Normal',
+          p001Flip: 'Flip 3D',
+          p001Spread: '2-Page',
+          p001Grid: 'Grid',
+          p001EyeFilter: 'Paper Tone',
+          p001CleanScreen: 'Hide Toolbars',
+          p001Fullscreen: 'Fullscreen',
+          p001Prev: 'Prev',
+          p001Next: 'Next',
+          p001Loading: 'Loading original book pages...',
+          p001NoPreview: 'Inline preview unavailable for this source. Use Direct Download.',
+          p001AddedFav: 'Added to Favorites',
+          p001RemovedFav: 'Removed from Favorites',
+          p001Resumed: 'Resumed reading at page ',
+          p001PageShort: 'P. ',
+          p001LoadMorePages: 'Load Remaining Pages'
+        });
+        Object.assign(I18N.de, {
+          p001FavFilter: 'Favoriten',
+          p001FlipCard: '3D-Flip',
+          p001Tools: 'Werkzeuge',
+          p001Normal: 'Normal',
+          p001Flip: '3D-Flip',
+          p001Spread: '2 Seiten',
+          p001Grid: 'Raster',
+          p001EyeFilter: 'Papierfarbe',
+          p001CleanScreen: 'Leisten ausblenden',
+          p001Fullscreen: 'Vollbild',
+          p001Prev: 'Zur\u00fcck',
+          p001Next: 'Weiter',
+          p001Loading: 'Originalseiten werden geladen...',
+          p001NoPreview: 'Direktvorschau nicht verf\u00fcgbar. Nutzen Sie den Direktdownload.',
+          p001AddedFav: 'Zu Favoriten hinzugef\u00fcgt',
+          p001RemovedFav: 'Aus Favoriten entfernt',
+          p001Resumed: 'Lesen fortgesetzt auf Seite ',
+          p001PageShort: 'S. ',
+          p001LoadMorePages: 'Weitere Seiten laden'
+        });
+
+        function p001Key(b) {
+          return String((b && (b.archiveId || b.id || b.title)) || '').toLowerCase().replace(/[^\u0600-\u06FFa-z0-9]/g, '');
+        }
+
+        function p001SaveFavs() {
+          saveJSON('p001_favs', state.p001Favs);
+          idbStore.putKV('p001_favs', state.p001Favs);
+          p001UpdateFavBtn();
+        }
+
+        function p001SaveProgress(book, page, total) {
+          if (!book) return;
+          var k = p001Key(book);
+          state.p001Progress[k] = { page: page, total: total || 1, ts: Date.now() };
+          saveJSON('p001_progress', state.p001Progress);
+          idbStore.putKV('p001_progress', state.p001Progress);
+        }
+
+        var _origGetFiltered = getFilteredBooks;
+        getFilteredBooks = function () {
+          var list = _origGetFiltered();
+          if (state.p001FavOnly) {
+            list = list.filter(function (b) { return !!state.p001Favs[p001Key(b)]; });
+          }
+          return list;
+        };
+
+        var quickBar = $id('quickDisplayBar');
+        var favFilterBtn = document.createElement('button');
+        favFilterBtn.type = 'button';
+        favFilterBtn.id = 'p001FavFilterBtn';
+        favFilterBtn.className = 'btn btn-sm';
+        favFilterBtn.style.flexShrink = '0';
+        favFilterBtn.addEventListener('click', function () {
+          state.p001FavOnly = !state.p001FavOnly;
+          p001UpdateFavBtn();
+          resetAndRenderBooks();
+        });
+        if (quickBar) quickBar.appendChild(favFilterBtn);
+
+        function p001UpdateFavBtn() {
+          var favCount = Object.keys(state.p001Favs).filter(function (k) { return !!state.p001Favs[k]; }).length;
+          favFilterBtn.classList.toggle('active', state.p001FavOnly);
+          favFilterBtn.innerHTML = '&#9733; <span>' + escapeHtml(t('p001FavFilter')) + '</span> <span class="cat-num">' + favCount + '</span>';
+        }
+
+        function p001EnhanceCards() {
+          var grid = $id('booksGrid');
+          if (!grid) return;
+          var cards = grid.querySelectorAll('.book-card');
+          cards.forEach(function (card, idx) {
+            if (card.dataset.p001Done === '1') return;
+            var bk = currentFilteredCache[idx];
+            if (!bk) return;
+            card.dataset.p001Done = '1';
+            var k = p001Key(bk);
+            var prog = state.p001Progress[k];
+            var badges = card.querySelector('.book-badges');
+            if (badges && prog && prog.page > 0) {
+              var pb = document.createElement('span');
+              pb.className = 'p001-prog-badge';
+              pb.textContent = t('p001PageShort') + prog.page + '/' + (prog.total || '?');
+              badges.appendChild(pb);
+            }
+            var acts = card.querySelector('.book-actions');
+            if (acts) {
+              var flipBtn = document.createElement('button');
+              flipBtn.type = 'button';
+              flipBtn.className = 'btn btn-sm';
+              flipBtn.textContent = t('p001FlipCard');
+              flipBtn.addEventListener('click', function () { p001OpenReader(bk, 'flip'); });
+              var fBtn = document.createElement('button');
+              fBtn.type = 'button';
+              fBtn.className = 'btn btn-sm p001-fav-btn' + (state.p001Favs[k] ? ' is-fav' : '');
+              fBtn.style.flex = '0 0 38px';
+              fBtn.style.minWidth = '38px';
+              fBtn.innerHTML = state.p001Favs[k] ? '&#9733;' : '&#9734;';
+              fBtn.addEventListener('click', function () {
+                if (state.p001Favs[k]) {
+                  delete state.p001Favs[k];
+                  showToast(t('p001RemovedFav'));
+                } else {
+                  state.p001Favs[k] = true;
+                  showToast(t('p001AddedFav'));
+                }
+                p001SaveFavs();
+                resetAndRenderBooks();
+              });
+              acts.appendChild(flipBtn);
+              acts.appendChild(fBtn);
+            }
+          });
+        }
+
+        var gridObs = new MutationObserver(function () { p001EnhanceCards(); });
+        if ($id('booksGrid')) gridObs.observe($id('booksGrid'), { childList: true });
+        var langObs = new MutationObserver(function () { p001UpdateFavBtn(); });
+        langObs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+        async function p001AcquireWakeLock() {
+          try {
+            if ('wakeLock' in navigator && !state.p001Reader.wakeLock) {
+              state.p001Reader.wakeLock = await navigator.wakeLock.request('screen');
+            }
+          } catch (e) {}
+        }
+        async function p001ReleaseWakeLock() {
+          try {
+            if (state.p001Reader.wakeLock) {
+              await state.p001Reader.wakeLock.release();
+              state.p001Reader.wakeLock = null;
+            }
+          } catch (e) {}
+        }
+
+        function p001ResetHudTimer() {
+          var ov = $id('p001ReaderOverlay');
+          if (!ov) return;
+          ov.classList.remove('p001-hud-hidden');
+          if (state.p001Reader.hudTimer) clearTimeout(state.p001Reader.hudTimer);
+          state.p001Reader.hudTimer = setTimeout(function () {
+            if (ov.classList.contains('open')) ov.classList.add('p001-hud-hidden');
+          }, 4500);
+        }
+
+        async function p001ResolveBookPages(book) {
+          var arcId = book.archiveId || '';
+          if (!arcId && book.url) {
+            var m = String(book.url).match(/archive\.org\/(?:details|download)\/([^/?#]+)/i);
+            if (m && m[1]) arcId = m[1];
+          }
+          if (arcId) {
+            try {
+              var r = await fetch('https://archive.org/metadata/' + encodeURIComponent(arcId), { cache: 'no-store' });
+              if (r.ok) {
+                var meta = await r.json();
+                var files = (meta && meta.files) ? meta.files : [];
+                var pdfFile = '';
+                for (var i = 0; i < files.length; i++) {
+                  var fn = String(files[i].name || '');
+                  if (/\.pdf$/i.test(fn)) { pdfFile = fn; if (!/_bw\.pdf|_text\.pdf/i.test(fn)) break; }
+                }
+                var base = 'https://archive.org/download/' + encodeURIComponent(arcId) + '/';
+                var pdfUrl = pdfFile ? (base + pdfFile.split('/').map(encodeURIComponent).join('/')) : (base + encodeURIComponent(arcId) + '.pdf');
+                var cnt = Math.min(parseInt(meta && meta.metadata && meta.metadata.imagecount, 10) || 40, 200);
+                var imgs = [];
+                for (var p = 0; p < cnt; p++) imgs.push(base + 'page/n' + p + '_w800.jpg');
+                book.archiveId = arcId;
+                book.directPdfUrl = pdfUrl;
+                return { pdfUrl: pdfUrl, pageImages: imgs };
+              }
+            } catch (e) {}
+          }
+          return { pdfUrl: book.directPdfUrl || book.url || '', pageImages: book.pageImages || [] };
+        }
+
+        function p001EnsurePdfJs() {
+          return new Promise(function (resolve) {
+            if (window.pdfjsLib) return resolve(window.pdfjsLib);
+            var sc = document.createElement('script');
+            sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+            sc.onload = function () { resolve(window.pdfjsLib || null); };
+            sc.onerror = function () { resolve(null); };
+            document.head.appendChild(sc);
+          });
+        }
+
+        async function p001MakePageSheet(pageNum) {
+          var sheet = document.createElement('div');
+          sheet.className = 'p001-sheet';
+          if (state.p001Reader.scale !== 1.0) sheet.style.transform = 'scale(' + state.p001Reader.scale + ')';
+          if (state.p001Reader.pdfDoc) {
+            var pg = await state.p001Reader.pdfDoc.getPage(pageNum);
+            var vp = pg.getViewport({ scale: 1.3 });
+            var cv = document.createElement('canvas');
+            cv.width = vp.width; cv.height = vp.height;
+            await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+            sheet.appendChild(cv);
+          } else if (state.p001Reader.pageImages[pageNum - 1]) {
+            var img = document.createElement('img');
+            img.src = state.p001Reader.pageImages[pageNum - 1];
+            img.alt = 'Page ' + pageNum;
+            img.loading = 'lazy';
+            sheet.appendChild(img);
+          }
+          var pill = document.createElement('span');
+          pill.className = 'p001-pill ltr-code';
+          pill.textContent = 'A2G Store | ' + pageNum + ' / ' + state.p001Reader.pageCount;
+          sheet.appendChild(pill);
+          return sheet;
+        }
+
+        async function p001RenderReader() {
+          var r = state.p001Reader;
+          var holder = $id('p001Holder');
+          if (!holder) return;
+          holder.innerHTML = '';
+          holder.className = 'p001-holder p001-mode-' + r.mode;
+          $id('p001ModeNormalBtn').classList.toggle('active', r.mode === 'normal');
+          $id('p001ModeFlipBtn').classList.toggle('active', r.mode === 'flip');
+          $id('p001ModeSpreadBtn').classList.toggle('active', r.mode === 'spread');
+          $id('p001ModeGridBtn').classList.toggle('active', r.mode === 'grid');
+
+          if (!r.pdfDoc && !r.pageImages.length) {
+            holder.innerHTML = '<div style="padding:40px 16px;text-align:center;color:#fca5a5;font-weight:700;">' + escapeHtml(t('p001NoPreview')) + '</div>';
+            $id('p001PageInd').textContent = '0 / 0';
+            return;
+          }
+          p001SaveProgress(r.activeBook, r.pageNum, r.pageCount);
+
+          if (r.mode === 'normal') {
+            var start = r.pageNum;
+            var end = Math.min(r.pageCount, start + 14);
+            $id('p001PageInd').textContent = start + '-' + end + ' / ' + r.pageCount;
+            for (var p = start; p <= end; p++) holder.appendChild(await p001MakePageSheet(p));
+            if (end < r.pageCount) {
+              var more = document.createElement('button');
+              more.type = 'button';
+              more.className = 'btn btn-primary';
+              more.textContent = t('p001LoadMorePages') + ' (' + (end + 1) + '-' + r.pageCount + ')';
+              more.addEventListener('click', async function () {
+                more.remove();
+                for (var k = end + 1; k <= r.pageCount; k++) holder.appendChild(await p001MakePageSheet(k));
+                p001SaveProgress(r.activeBook, r.pageCount, r.pageCount);
+                $id('p001PageInd').textContent = '1-' + r.pageCount + ' / ' + r.pageCount;
+              });
+              holder.appendChild(more);
+            }
+            return;
+          }
+          if (r.mode === 'flip') {
+            $id('p001PageInd').textContent = r.pageNum + ' / ' + r.pageCount;
+            var el = await p001MakePageSheet(r.pageNum);
+            el.classList.add(r.flipDir === 'prev' ? 'p001-anim-prev' : 'p001-anim-next');
+            holder.appendChild(el);
+            return;
+          }
+          if (r.mode === 'spread') {
+            var p2 = r.pageNum + 1 <= r.pageCount ? r.pageNum + 1 : null;
+            $id('p001PageInd').textContent = (p2 ? (r.pageNum + '-' + p2) : r.pageNum) + ' / ' + r.pageCount;
+            holder.appendChild(await p001MakePageSheet(r.pageNum));
+            if (p2) holder.appendChild(await p001MakePageSheet(p2));
+            return;
+          }
+          if (r.mode === 'grid') {
+            var maxG = Math.min(r.pageCount, 40);
+            $id('p001PageInd').textContent = '1-' + maxG + ' / ' + r.pageCount;
+            for (var g = 1; g <= maxG; g++) {
+              (function (idx) {
+                p001MakePageSheet(idx).then(function (th) {
+                  th.addEventListener('click', function () { r.pageNum = idx; r.mode = 'flip'; p001RenderReader(); });
+                  holder.appendChild(th);
+                });
+              })(g);
+            }
+          }
+        }
+
+        async function p001OpenReader(book, initialMode) {
+          var r = state.p001Reader;
+          r.activeBook = book;
+          r.mode = initialMode || 'normal';
+          r.scale = 1.0;
+          r.pdfDoc = null;
+          r.pageImages = [];
+          var saved = state.p001Progress[p001Key(book)];
+          r.pageNum = (saved && saved.page > 1) ? saved.page : 1;
+
+          var ov = $id('p001ReaderOverlay');
+          ov.classList.add('open');
+          $id('p001ReaderTitle').textContent = book.title;
+          $id('p001Holder').innerHTML = '<div style="padding:45px;text-align:center;font-weight:700;">' + escapeHtml(t('p001Loading')) + '</div>';
+          p001ResetHudTimer();
+          p001AcquireWakeLock();
+          try { window.history.pushState({ p001Reader: true }, ''); } catch (e) {}
+
+          var resolved = await p001ResolveBookPages(book);
+          r.pdfUrl = resolved.pdfUrl;
+          r.pageImages = resolved.pageImages || [];
+
+          if (!r.pageImages.length && /\.pdf(\?.*)?$/i.test(r.pdfUrl)) {
+            var pdfLib = await p001EnsurePdfJs();
+            if (pdfLib) {
+              var tries = [r.pdfUrl, 'https://corsproxy.io/?' + encodeURIComponent(r.pdfUrl)];
+              for (var i = 0; i < tries.length; i++) {
+                try {
+                  var doc = await pdfLib.getDocument({ url: tries[i], disableWorker: true, disableStream: true }).promise;
+                  if (doc && doc.numPages > 0) { r.pdfDoc = doc; r.pageCount = doc.numPages; break; }
+                } catch (e) {}
+              }
+            }
+          }
+          if (!r.pdfDoc) r.pageCount = r.pageImages.length;
+          if (r.pageCount > 0 && r.pageNum > r.pageCount) r.pageNum = 1;
+          if (r.pageNum > 1 && r.pageCount > 0) showToast(t('p001Resumed') + r.pageNum);
+          await p001RenderReader();
+        }
+
+        function p001CloseReader() {
+          var ov = $id('p001ReaderOverlay');
+          if (!ov || !ov.classList.contains('open')) return false;
+          ov.classList.remove('open');
+          $id('p001Holder').innerHTML = '';
+          p001ReleaseWakeLock();
+          resetAndRenderBooks();
+          return true;
+        }
+
+        function p001Turn(delta) {
+          var r = state.p001Reader;
+          if (!r.pageCount) return;
+          p001ResetHudTimer();
+          if (r.mode === 'normal' || r.mode === 'grid') r.mode = 'flip';
+          r.flipDir = delta > 0 ? 'next' : 'prev';
+          var step = r.mode === 'spread' ? delta * 2 : delta;
+          var nxt = r.pageNum + step;
+          if (nxt >= 1 && nxt <= r.pageCount) { r.pageNum = nxt; p001RenderReader(); }
+        }
+
+        $id('p001CloseBtn').addEventListener('click', p001CloseReader);
+        $id('p001RestoreHudBtn').addEventListener('click', function (e) { e.stopPropagation(); p001ResetHudTimer(); });
+        $id('p001CleanBtn').addEventListener('click', function (e) { e.stopPropagation(); $id('p001ReaderOverlay').classList.add('p001-hud-hidden'); });
+        $id('p001Stage').addEventListener('click', function () { if ($id('p001ReaderOverlay').classList.contains('p001-hud-hidden')) p001ResetHudTimer(); });
+        $id('p001ModeNormalBtn').addEventListener('click', function () { state.p001Reader.mode = 'normal'; p001RenderReader(); });
+        $id('p001ModeFlipBtn').addEventListener('click', function () { state.p001Reader.mode = 'flip'; p001RenderReader(); });
+        $id('p001ModeSpreadBtn').addEventListener('click', function () { state.p001Reader.mode = 'spread'; p001RenderReader(); });
+        $id('p001ModeGridBtn').addEventListener('click', function () { state.p001Reader.mode = 'grid'; p001RenderReader(); });
+        $id('p001PrevBtn').addEventListener('click', function () { p001Turn(-1); });
+        $id('p001NextBtn').addEventListener('click', function () { p001Turn(1); });
+        $id('p001ZoneL').addEventListener('click', function (e) { e.stopPropagation(); p001Turn(document.documentElement.dir === 'rtl' ? 1 : -1); });
+        $id('p001ZoneR').addEventListener('click', function (e) { e.stopPropagation(); p001Turn(document.documentElement.dir === 'rtl' ? -1 : 1); });
+        $id('p001ZoomInBtn').addEventListener('click', function () { state.p001Reader.scale = Math.min(2.2, +(state.p001Reader.scale + 0.15).toFixed(2)); p001RenderReader(); });
+        $id('p001ZoomOutBtn').addEventListener('click', function () { state.p001Reader.scale = Math.max(0.65, +(state.p001Reader.scale - 0.15).toFixed(2)); p001RenderReader(); });
+        $id('p001EyeFilterBtn').addEventListener('click', function () {
+          var stg = $id('p001Stage');
+          state.p001Reader.filterIdx = (state.p001Reader.filterIdx + 1) % 3;
+          stg.classList.remove('p001-f-sepia', 'p001-f-night');
+          if (state.p001Reader.filterIdx === 1) stg.classList.add('p001-f-sepia');
+          if (state.p001Reader.filterIdx === 2) stg.classList.add('p001-f-night');
+        });
+        $id('p001FsBtn').addEventListener('click', function () {
+          var ov = $id('p001ReaderOverlay');
+          if (!document.fullscreenElement) { if (ov.requestFullscreen) ov.requestFullscreen().catch(function () {}); }
+          else { if (document.exitFullscreen) document.exitFullscreen().catch(function () {}); }
+        });
+        $id('p001DlBtn').addEventListener('click', function () {
+          var r = state.p001Reader;
+          if (!r.activeBook) return;
+          var url = r.pdfUrl || r.activeBook.directPdfUrl || r.activeBook.url;
+          if (!url) return;
+          var cleanName = String(r.activeBook.title || 'Book').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_').slice(0, 60);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'A2G_PDF_Hub_' + cleanName + '.pdf';
+          a.target = '_blank';
+          a.rel = 'noopener';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        });
+
+        var tx = 0;
+        $id('p001Stage').addEventListener('touchstart', function (e) { if (e.changedTouches && e.changedTouches[0]) tx = e.changedTouches[0].screenX; }, { passive: true });
+        $id('p001Stage').addEventListener('touchend', function (e) {
+          if (state.p001Reader.mode !== 'flip' && state.p001Reader.mode !== 'spread') return;
+          if (!e.changedTouches || !e.changedTouches[0]) return;
+          var dx = e.changedTouches[0].screenX - tx;
+          if (Math.abs(dx) > 50) {
+            var rtl = document.documentElement.dir === 'rtl';
+            p001Turn((dx < 0 ? 1 : -1) * (rtl ? -1 : 1));
+          }
+        }, { passive: true });
+
+        window.addEventListener('popstate', function () { p001CloseReader(); });
+        window.addEventListener('keydown', function (ev) {
+          if (!$id('p001ReaderOverlay').classList.contains('open')) return;
+          if (ev.key === 'Escape' || ev.keyCode === 10009 || ev.keyCode === 461) { p001CloseReader(); return; }
+          var rtl = document.documentElement.dir === 'rtl';
+          if (ev.key === 'ArrowRight') p001Turn(rtl ? -1 : 1);
+          if (ev.key === 'ArrowLeft') p001Turn(rtl ? 1 : -1);
+        });
+
+        window.__A2G_OPEN_READER__ = p001OpenReader;
+        idbStore.init().then(function () {
+          return Promise.all([idbStore.getKV('p001_favs'), idbStore.getKV('p001_progress')]);
+        }).then(function (res) {
+          if (res[0] && typeof res[0] === 'object') state.p001Favs = Object.assign({}, res[0], state.p001Favs);
+          if (res[1] && typeof res[1] === 'object') state.p001Progress = Object.assign({}, res[1], state.p001Progress);
+          applyLanguage();
+          p001UpdateFavBtn();
+          p001EnhanceCards();
+        });
+      }
+/* @ANCHOR:JS_FEATURES */
+
+      /* --- 7. Centralized Idempotent Bootloader --- */
+      function bootApp() {
+        if (window.__A2G_CORE_BOOTED__) return;
+        window.__A2G_CORE_BOOTED__ = true;
+        window.__A2G_SYNC_OWNER__ = "v1.0.0";
+
+        detectDeviceClass();
+        window.addEventListener("resize", detectDeviceClass);
+
+        // Hostinger / Iframe Auto-Expand
+        try {
+          if (window.frameElement) {
+            window.frameElement.style.cssText = "position:fixed;inset:0;width:100vw;height:100dvh;border:none;z-index:999999;";
+          }
+        } catch (e) {}
+
+        // Language & Display Init
+        applyLanguage();
+        $id("firebaseUrlInput").value = state.firebaseUrl;
+
+        // First-Time Welcome Modal
+        if (loadCleanString("rightsSeen", "0") !== "1") {
+          openModal("rightsModal");
+          saveCleanString("rightsSeen", "1");
+        }
+
+        // Restore Trusted Owner Session
+        if (loadCleanString("trustedOwner", "0") === "1") {
+          setAdminSession(true, false);
+        }
+
+        // Infinite Scroll via IntersectionObserver
+        if (window.IntersectionObserver && $id("a2gScrollSentinel")) {
+          var obs = new IntersectionObserver(function (entries) {
+            if (entries[0] && entries[0].isIntersecting) appendNextBatch();
+          }, { rootMargin: "260px" });
+          obs.observe($id("a2gScrollSentinel"));
+        }
+
+        // Hardware Back Button & TV Remote Escape Support
+        window.addEventListener("popstate", function () { closeTopOpenModal(); });
+        window.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" || ev.keyCode === 10009 || ev.keyCode === 461) {
+            closeTopOpenModal();
+          }
+        });
+
+        // UI Event Bindings
+        $id("toastBox").addEventListener("click", function () { this.style.display = "none"; });
+        $id("openRightsBtn").addEventListener("click", function () { openModal("rightsModal"); });
+        $id("openSettingsBtn").addEventListener("click", function () {
+          openModal("settingsModal");
+          renderHistoryList();
+          renderCloudCacheList();
+        });
+        $id("syncCloudBtn").addEventListener("click", function () { pullCatalogFromCloud(true); });
+
+        document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
+          btn.addEventListener("click", function () { closeModal(this.getAttribute("data-close-modal")); });
+        });
+
+        document.querySelectorAll(".lang-opt").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.lang = this.getAttribute("data-lang");
+            saveCleanString("lang", state.lang);
+            applyLanguage();
+          });
+        });
+
+        $id("themeSelect").addEventListener("change", function () {
+          state.theme = this.value;
+          saveCleanString("theme", state.theme);
+          applyDisplayPrefs();
+        });
+        $id("viewModeSelect").addEventListener("change", function () {
+          state.viewMode = this.value;
+          saveCleanString("viewMode", state.viewMode);
+          applyDisplayPrefs();
+        });
+        $id("sortSelect").addEventListener("change", function () {
+          state.sortBy = this.value;
+          saveCleanString("sortBy", state.sortBy);
+          resetAndRenderBooks();
+        });
+        $id("bookLangSelect").addEventListener("change", function () {
+          state.langFilter = this.value;
+          resetAndRenderBooks();
+        });
+
+        document.querySelectorAll("[data-dcol]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.colsDesktop = Number(this.getAttribute("data-dcol"));
+            saveCleanString("colsDesktop", state.colsDesktop);
+            applyDisplayPrefs();
+          });
+        });
+        document.querySelectorAll("[data-mcol]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.colsMobile = Number(this.getAttribute("data-mcol"));
+            saveCleanString("colsMobile", state.colsMobile);
+            applyDisplayPrefs();
+          });
+        });
+
+        // Search Input + Lightweight Cloud Search Cache Lookup
+        $id("searchInput").addEventListener("input", function () {
+          state.searchQuery = this.value;
+          resetAndRenderBooks();
+        });
+        function triggerSearch() {
+          var q = $id("searchInput").value.trim();
+          state.searchQuery = q;
+          resetAndRenderBooks();
+          if (!q) return;
+          fetchLightweightSearchCacheFromCloud(q).then(function (hits) {
+            if ((!hits || !hits.length) && typeof window.__A2G_RUN_DEEP_SEARCH__ === "function") {
+              window.__A2G_RUN_DEEP_SEARCH__(q);
+            }
+          });
+        }
+        $id("runSearchBtn").addEventListener("click", triggerSearch);
+        $id("searchInput").addEventListener("keydown", function (e) { if (e.key === "Enter") triggerSearch(); });
+
+        // Settings Tabs
+        $id("settingsTabsRow").addEventListener("click", function (ev) {
+          var btn = ev.target.closest("[data-tab]");
+          if (!btn) return;
+          var tabId = btn.getAttribute("data-tab");
+          document.querySelectorAll("#settingsTabsRow [data-tab]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          document.querySelectorAll("#settingsUnlockedWrap .tab-pane").forEach(function (p) { p.classList.toggle("active", p.id === tabId); });
+        });
+
+        // Admin Unlock (Decoy 1234 -> Actual 1994)
+        function handleUnlock() {
+          var pin = $id("adminPinInput").value;
+          if (verifySuperAdminPin(pin)) {
+            setAdminSession(true, $id("trustDeviceChk").checked);
+            $id("adminPinInput").value = "";
+            showToast(t("unlockedMsg"));
+          } else {
+            showToast(t("wrongPin"));
+          }
+        }
+        $id("unlockAdminBtn").addEventListener("click", handleUnlock);
+        $id("adminPinInput").addEventListener("keydown", function (e) { if (e.key === "Enter") handleUnlock(); });
+        $id("lockAdminBtn").addEventListener("click", function () { setAdminSession(false, false); closeModal("settingsModal"); });
+
+        // Add Book & Sync to Cloud
+        $id("saveNewBookBtn").addEventListener("click", async function () {
+          var title = $id("newBookTitle").value.trim();
+          var url = $id("newBookUrl").value.trim();
+          var cover = $id("newBookCover").value.trim();
+          var cat = $id("newCustomCat").value.trim() || $id("newBookCat").value;
+          var lang = $id("newBookLang").value;
+          if (!title || !url) { showToast(t("needFields")); return; }
+          if ($id("newCustomCat").value.trim() && state.customCategories.indexOf(cat) === -1) {
+            state.customCategories.push(cat);
+          }
+          state.books = mergeBooksUnique(state.books, [{ title: title, url: url, directPdfUrl: url, cover: cover, category: cat, lang: lang, ts: Date.now() }]);
+          $id("newBookTitle").value = "";
+          $id("newBookUrl").value = "";
+          $id("newBookCover").value = "";
+          $id("newCustomCat").value = "";
+          renderAll();
+          await saveState(false);
+          showToast(t("savedOk"));
+        });
+
+        // Cloud Controls
+        $id("saveCloudUrlBtn").addEventListener("click", async function () {
+          state.firebaseUrl = $id("firebaseUrlInput").value.trim().replace(/\/+$/, "");
+          saveCleanString("firebaseUrl", state.firebaseUrl);
+          await pullCatalogFromCloud(true);
+          showToast(t("savedOk"));
+        });
+        $id("forcePushCloudBtn").addEventListener("click", async function () {
+          var ok = await pushCatalogToCloud(false);
+          if (ok) showToast(t("savedOk"));
+        });
+        $id("clearLocalCacheBtn").addEventListener("click", function () {
+          state.books = [];
+          state.searchCacheIndex = {};
+          persistLocalOnly();
+          saveJSON("searchCacheIndex", {});
+          renderAll();
+          showToast(t("cacheCleared"));
+          pullCatalogFromCloud(true);
+        });
+
+        // History Controls
+        $id("createManualSnapBtn").addEventListener("click", async function () {
+          var name = $id("manualSnapName").value.trim() || "Manual";
+          await recordSnapshot(name);
+          $id("manualSnapName").value = "";
+          showToast(t("savedOk"));
+        });
+        $id("undoOneStepBtn").addEventListener("click", undoOneStep);
+
+        // Background IndexedDB Hydration & Initial Firebase Sync
+        idbStore.init().then(function () {
+          return Promise.all([idbStore.getKV("books"), idbStore.getKV("sources"), idbStore.getKV("trustedOwner")]);
+        }).then(function (res) {
+          if (Array.isArray(res[0]) && res[0].length > state.books.length) {
+            state.books = mergeBooksUnique(state.books, res[0]);
+            renderAll();
+          }
+          if (Array.isArray(res[1]) && res[1].length) state.sources = res[1];
+          if (res[2] === "1") setAdminSession(true, false);
+          renderHistoryList();
+          pullCatalogFromCloud(true);
+        });
+
+        // Protected Background Sync Loop (Single Owner Guard)
+        window.addEventListener("focus", function () {
+          if (window.__A2G_SYNC_OWNER__ === "v1.0.0") pullCatalogFromCloud(false);
+        });
+        setInterval(function () {
+          if (window.__A2G_SYNC_OWNER__ === "v1.0.0") pullCatalogFromCloud(false);
+        }, 45000);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootApp);
+      } else {
+        bootApp();
+      }
+      /* P001_READER_FAV_BOOT */
+      (function () { if (!window.__p001Booted) { window.__p001Booted = true; initP001HybridReaderAndFavorites(); } })();
+/* @ANCHOR:JS_AFTER_BOOT */
+    })();
+  </script>
+</body>
+</html>
