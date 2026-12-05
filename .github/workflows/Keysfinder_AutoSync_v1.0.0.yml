@@ -1,0 +1,42 @@
+name: Keysfinder AutoSync (Every 6 Hours)
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-keysfinder-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Keysfinder Collector
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          if [ -f "02_PLUGINS/A2G_Plugin_Keysfinder_v1.0.0.py" ]; then
+            python3 02_PLUGINS/A2G_Plugin_Keysfinder_v1.0.0.py --sync
+          elif [ -f "apps/keysfinder/A2G_Plugin_Keysfinder_v1.0.0.py" ]; then
+            python3 apps/keysfinder/A2G_Plugin_Keysfinder_v1.0.0.py --sync
+          else
+            python3 A2G_Plugin_Keysfinder_v1.0.0.py --sync
+          fi
+
+      - name: Commit & Push data.json
+        run: |
+          git config user.name "A2G AutoSync Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add apps/keysfinder/data/data.json
+          git diff --staged --quiet || git commit -m "[Keysfinder] Scheduled AutoSync data.json"
+          git push
