@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot" data-theme="crystal">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- A2G-META: {"appId":"a2g-contact-extractor","appName":"A2G Contact Extractor","currentVersion":"1.0.1","appliedPatches":[]} -->
+<title>A2G Contact Extractor</title>
+<style>
+/* ===== 1. SEVEN DISTINCT THEMES (CSS VARIABLES) ===== */
+:root, [data-theme="crystal"] {
+  --bg: #081121;
+  --bg2: rgba(15, 28, 52, 0.88);
+  --card: rgba(20, 36, 66, 0.72);
+  --elev: rgba(30, 50, 88, 0.85);
+  --border: rgba(125, 211, 252, 0.24);
+  --text: #f0f9ff;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent2: #818cf8;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --blur: blur(12px);
+  --radius: 14px;
+  --desk-cols: 3;
+  --mob-cols: 1;
+}
+[data-theme="neon"] {
+  --bg: #05030d;
+  --bg2: #0d0720;
+  --card: #130b2e;
+  --elev: #1e1247;
+  --border: rgba(217, 70, 239, 0.42);
+  --text: #fdf4ff;
+  --muted: #c4b5fd;
+  --accent: #e879f9;
+  --accent2: #22d3ee;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --danger: #fb7185;
+  --blur: none;
+}
+[data-theme="arabic-royal"] {
+  --bg: #0c0a07;
+  --bg2: #17120a;
+  --card: #1f170d;
+  --elev: #2c2112;
+  --border: rgba(217, 169, 64, 0.42);
+  --text: #fefce8;
+  --muted: #d6c5a3;
+  --accent: #eab308;
+  --accent2: #f59e0b;
+  --ok: #22c55e;
+  --warn: #f97316;
+  --danger: #ef4444;
+  --blur: none;
+}
+[data-theme="dark"] {
+  --bg: #090d16;
+  --bg2: #111827;
+  --card: #161f30;
+  --elev: #1f2937;
+  --border: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #f59e0b;
+  --accent2: #3b82f6;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --blur: none;
+}
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --bg2: #ffffff;
+  --card: #ffffff;
+  --elev: #e2e8f0;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent2: #2563eb;
+  --ok: #059669;
+  --warn: #d97706;
+  --danger: #dc2626;
+  --blur: none;
+}
+[data-theme="ocean"] {
+  --bg: #04151f;
+  --bg2: #072233;
+  --card: #0b2d42;
+  --elev: #113c57;
+  --border: rgba(45, 212, 191, 0.34);
+  --text: #ecfeff;
+  --muted: #99f6e4;
+  --accent: #14b8a6;
+  --accent2: #0ea5e9;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --danger: #f43f5e;
+  --blur: none;
+}
+[data-theme="emerald"] {
+  --bg: #03140e;
+  --bg2: #072419;
+  --card: #0c3123;
+  --elev: #134431;
+  --border: rgba(52, 211, 153, 0.35);
+  --text: #ecfdf5;
+  --muted: #a7f3d0;
+  --accent: #10b981;
+  --accent2: #34d399;
+  --ok: #22c55e;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --blur: none;
+}
+
+/* ===== 2. ZERO-OVERLAP & CRISP BASE RESET ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+[dir="rtl"] * {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  padding-bottom: calc(105px + env(safe-area-inset-bottom, 20px));
+}
+body.a2g-tv-pro * {
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+.flex, .grid, .topbar-row, .quick-bar, .filter-row, .action-row, .stats-grid, .results-grid, .modal-card, .biz-card {
+  min-width: 0;
+  min-height: 0;
+}
+.ltr-mono {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ===== 3. ROLE GUARDS (OWNER-ONLY CODE EXPORT BY DEFAULT) ===== */
+body:not(.a2g-super-admin) .a2g-owner-only { display: none !important; }
+body:not(.a2g-admin-unlocked) .a2g-admin-only { display: none !important; }
+
+/* ===== 4. HEADER & QUICK DISPLAY BAR ===== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg2);
+  backdrop-filter: var(--blur);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-svg {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.brand-name-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.brand-title {
+  font-size: 16.5px;
+  font-weight: 900;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.ver-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--elev);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+.brand-sub {
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.lang-switch {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 9px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.lang-btn.active {
+  background: var(--accent);
+  color: #04101a;
+}
+
+.quick-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+.quick-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.quick-sel {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  outline: none;
+}
+.col-pills {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.col-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.col-btn.active {
+  background: var(--accent);
+  color: #04101a;
+}
+
+/* ===== 5. BUTTONS & FORMS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  position: relative;
+}
+.btn-sm { padding: 6px 10px; font-size: 11.5px; }
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #04101a;
+  border: none;
+}
+.btn-ok { background: var(--ok); color: #04130d; border: none; }
+.btn-warn { background: var(--warn); color: #1a1000; border: none; }
+.btn-danger {
+  background: rgba(239, 68, 68, 0.16);
+  color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+.badge-dot {
+  background: var(--danger);
+  color: #fff;
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 10.5px;
+  font-weight: 900;
+  display: none;
+}
+.badge-dot.show { display: inline-block; }
+
+/* ===== 6. MAIN CONTAINER & COMPACT SEARCH WORKSPACE ===== */
+.main-wrap {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.panel-card {
+  background: var(--card);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.geo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 12px;
+}
+.geo-label {
+  color: var(--ok);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 10px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.field label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.ctrl {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+.ctrl:focus { border-color: var(--accent); }
+
+.scope-pills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 6px;
+}
+.scope-pill {
+  padding: 7px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+}
+.scope-pill.active {
+  background: var(--accent);
+  color: #04101a;
+  border-color: var(--accent);
+}
+.cat-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chip.active {
+  background: var(--accent);
+  color: #04101a;
+  border-color: var(--accent);
+}
+.action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== 7. PROGRESS & STATS ===== */
+.progress-box {
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+.progress-box.active { display: flex; }
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--ok));
+  transition: width 0.2s ease;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+}
+.stat-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stat-val {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--accent);
+}
+.stat-lbl {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ===== 8. RESULTS GRID & VIEW MODES ===== */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--desk-cols), minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 768px) {
+  .results-grid {
+    grid-template-columns: repeat(var(--mob-cols), minmax(0, 1fr));
+  }
+}
+.results-grid.view-list {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.results-grid.view-compact .biz-details { padding: 7px; font-size: 11.5px; }
+.results-grid.view-tiles .biz-card { text-align: center; align-items: center; }
+
+.biz-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.biz-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+}
+.biz-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--elev);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.biz-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.35;
+}
+.biz-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+.tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--elev);
+  color: var(--accent);
+}
+.tag-dist { color: var(--ok); }
+.biz-details {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.biz-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.biz-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 7px;
+  border-top: 1px solid var(--border);
+}
+.empty-state {
+  grid-column: 1 / -1;
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+#a2gScrollSentinel {
+  height: 24px;
+  width: 100%;
+}
+
+/* ===== 9. TOP-ALIGNED MODALS & TOP TOAST (ZERO-SCROLL ERGONOMICS) ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: flex-start !important;
+  justify-content: center;
+  overflow-y: auto !important;
+  padding: max(14px, env(safe-area-inset-top)) 14px 36px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  width: 100%;
+  max-width: 720px;
+  background: var(--bg2);
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+.modal-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--accent);
+}
+.tabs-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: var(--accent);
+  color: #04101a;
+  border-color: var(--accent);
+}
+.tab-pane { display: none; flex-direction: column; gap: 10px; }
+.tab-pane.active { display: flex; }
+textarea.patch-box {
+  width: 100%;
+  min-height: 150px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  direction: ltr;
+  text-align: left;
+  resize: vertical;
+}
+.patch-log {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#toastBox {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+  max-width: 92vw;
+  background: var(--bg2);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-inline-start: 4px solid var(--ok);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  display: none;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* ===== 10. FOOTER & FLOATING WHATSAPP ===== */
+.app-footer {
+  max-width: 1340px;
+  margin: 14px auto 0;
+  padding: 12px 14px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+.wa-float {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  inset-inline-start: 16px;
+  z-index: 400;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+}
+
+@media print {
+  @page { margin: 0; }
+  body { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; background: #fff; color: #000; }
+  .app-header, .search-panel-hide-print, .wa-float, #toastBox, .modal-backdrop { display: none !important; }
+}
+/* @ANCHOR:CSS */
+</style>
+</head>
+<body>
+
+<!-- Top Toast -->
+<div id="toastBox" onclick="A2G_CE.hideToast()"></div>
+
+<!-- Header & Quick Display Controls -->
+<header class="app-header">
+  <div class="topbar-row">
+    <div class="brand-box">
+      <div class="brand-svg" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="2.5"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name-row">
+          <span class="brand-title" id="lblAppTitle">A2G Contact Extractor</span>
+          <span class="ver-pill ltr-mono" id="a2gTopVer">v1.0.1</span>
+        </div>
+        <span class="brand-sub" id="lblBrandSub">A2G Store</span>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="lang-switch" role="group">
+        <button class="lang-btn active" id="btnLangAr" onclick="A2G_CE.setLang('ar')">AR</button>
+        <button class="lang-btn" id="btnLangDe" onclick="A2G_CE.setLang('de')">DE</button>
+        <button class="lang-btn" id="btnLangEn" onclick="A2G_CE.setLang('en')">EN</button>
+      </div>
+      <button class="btn btn-sm btn-accent" id="btnOpenSettings" onclick="A2G_CE.openSettingsEntry()">
+        <span>&#9881;</span>
+        <span id="lblSettingsBtn">Settings</span>
+        <span class="badge-dot" id="pendingBadge">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick Display Controls Bar -->
+  <div class="quick-bar">
+    <div class="quick-group">
+      <select id="selTheme" class="quick-sel" onchange="A2G_CE.setTheme(this.value)"></select>
+      <select id="selViewMode" class="quick-sel" onchange="A2G_CE.setViewMode(this.value)"></select>
+      <select id="selSortBy" class="quick-sel" onchange="A2G_CE.setSort(this.value)"></select>
+    </div>
+    <div class="quick-group">
+      <span style="font-size:11px;color:var(--muted);font-weight:700;" id="lblColsTitle">Cols</span>
+      <div class="col-pills" id="colPillsBox"></div>
+    </div>
+  </div>
+</header>
+
+<!-- Main Workspace -->
+<main class="main-wrap" id="mainWorkspace">
+  <section class="panel-card search-panel-hide-print">
+    <div class="geo-strip">
+      <span class="geo-label" id="lblGeoStatus">Regensburg (93047) | 50 km</span>
+      <div class="quick-group">
+        <button class="btn btn-sm" id="btnRecognizeArea" onclick="A2G_CE.recognizeArea()">&#129517; <span id="lblRecognize"></span></button>
+        <button class="btn btn-sm" id="btnGps" onclick="A2G_CE.locateGps()">&#128225; <span id="lblGps"></span></button>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <div class="field">
+        <label for="inpCity" id="lblCity"></label>
+        <input type="text" id="inpCity" class="ctrl" value="Regensburg">
+      </div>
+      <div class="field">
+        <label for="inpPlz" id="lblPlz"></label>
+        <input type="text" id="inpPlz" class="ctrl ltr-mono" value="93047">
+      </div>
+      <div class="field">
+        <label for="selScope" id="lblScope"></label>
+        <select id="selScope" class="ctrl" onchange="A2G_CE.setScope(this.value)"></select>
+      </div>
+      <div class="field">
+        <label for="selCategory" id="lblCategory"></label>
+        <select id="selCategory" class="ctrl" onchange="A2G_CE.onFilterChange()"></select>
+      </div>
+      <div class="field">
+        <label for="inpKeyword" id="lblKeyword"></label>
+        <input type="text" id="inpKeyword" class="ctrl" oninput="A2G_CE.onKeywordTyping(this.value)">
+      </div>
+      <div class="field">
+        <label for="selQuality" id="lblQuality"></label>
+        <select id="selQuality" class="ctrl" onchange="A2G_CE.renderResults()"></select>
+      </div>
+    </div>
+
+    <div class="scope-pills" id="scopePillsBox"></div>
+    <div class="cat-chips" id="catChipsBox"></div>
+
+    <div class="action-row">
+      <div class="quick-group">
+        <button class="btn btn-accent" id="btnExtractNow" onclick="A2G_CE.startExtract(false)">&#128269; <span id="lblExtractNow"></span></button>
+        <button class="btn btn-ok" id="btnDeepSweep" onclick="A2G_CE.startExtract(true)">&#9889; <span id="lblDeepSweep"></span></button>
+        <button class="btn btn-warn" id="btnStopExtract" style="display:none;" onclick="A2G_CE.stopExtract()">&#9209; <span id="lblStop"></span></button>
+      </div>
+      <div class="quick-group" id="exportButtonsSlot">
+        <button class="btn btn-sm" id="btnExpCsv" onclick="A2G_CE.exportData('csv')">&#128202; <span id="lblExpCsv"></span></button>
+        <button class="btn btn-sm" id="btnExpPdf" onclick="A2G_CE.exportData('pdf')">&#128213; <span id="lblExpPdf"></span></button>
+        <button class="btn btn-sm" id="btnExpTxt" onclick="A2G_CE.exportData('txt')">&#128221; <span id="lblExpTxt"></span></button>
+        <button class="btn btn-sm btn-danger" id="btnClearData" onclick="A2G_CE.clearData()">&#128465; <span id="lblClearData"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Progress -->
+  <section class="progress-box" id="progressBox">
+    <div class="progress-head">
+      <span id="lblProgMsg"></span>
+      <span id="lblProgPct" class="ltr-mono">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </section>
+
+  <!-- Real Stats Bar (100% Real Data Only) -->
+  <section class="stats-grid">
+    <div class="stat-box"><span class="stat-val" id="statTotal">0</span><span class="stat-lbl" id="lblStatTotal"></span></div>
+    <div class="stat-box"><span class="stat-val" id="statPhones">0</span><span class="stat-lbl" id="lblStatPhones"></span></div>
+    <div class="stat-box"><span class="stat-val" id="statEmails">0</span><span class="stat-lbl" id="lblStatEmails"></span></div>
+    <div class="stat-box"><span class="stat-val" id="statBatches">0</span><span class="stat-lbl" id="lblStatBatches"></span></div>
+  </section>
+
+  <!-- Results Container + Infinite Scroll Sentinel -->
+  <section class="results-grid" id="resultsGrid"></section>
+  <div id="a2gScrollSentinel"></div>
+  <!-- @ANCHOR:HTML_MAIN -->
+</main>
+
+<footer class="app-footer">
+  <span>&#128081; &copy; Ahmed Salah Mezaal | A2G Store</span> &mdash; <span class="ltr-mono" id="a2gAppVer">v1.0.1</span>
+</footer>
+
+<!-- Floating WhatsApp Direct Contact -->
+<a href="https://wa.me/964784349434" target="_blank" rel="noopener noreferrer" class="wa-float">
+  <span>&#128172;</span>
+  <span id="lblWaFloat"></span>
+</a>
+
+<!-- MODAL 1: First-Time Royal Welcome & Rights (Top-Aligned) -->
+<div class="modal-backdrop" id="welcomeModal">
+  <div class="modal-card" style="max-width:520px;text-align:center;">
+    <div style="font-size:44px;">&#128081;</div>
+    <h2 style="color:var(--accent);" id="lblWelcomeTitle"></h2>
+    <p style="font-size:13.5px;line-height:1.65;color:var(--text);" id="lblWelcomeDesc"></p>
+    <p style="font-size:12px;color:var(--muted);" id="lblWelcomeRights"></p>
+    <button class="btn btn-accent" style="width:100%;padding:11px;" id="btnWelcomeOk" onclick="A2G_CE.acceptWelcome()"></button>
+  </div>
+</div>
+
+<!-- MODAL 2: Decoy PIN Unlock Modal (Input at very top above keyboard) -->
+<div class="modal-backdrop" id="pinModal">
+  <div class="modal-card" style="max-width:420px;">
+    <div class="modal-head">
+      <span class="modal-title" id="lblPinModalTitle"></span>
+      <button class="btn btn-sm" onclick="A2G_CE.closeModal('pinModal')">&#10005;</button>
+    </div>
+    <input type="tel" id="inpAdminPin" class="ctrl ltr-mono" placeholder="1234" autocomplete="off" style="text-align:center;font-size:20px;font-weight:900;" onkeydown="if(event.key==='Enter')A2G_CE.verifyPin()">
+    <p style="font-size:12px;color:var(--muted);" id="lblPinModalDesc"></p>
+    <div class="quick-group" style="justify-content:flex-end;">
+      <button class="btn" id="btnPinCancel" onclick="A2G_CE.closeModal('pinModal')"></button>
+      <button class="btn btn-accent" id="btnPinUnlock" onclick="A2G_CE.verifyPin()"></button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: Settings & Owner Hub (General | In-App Self-Patcher | Cloud & Export | Approvals) -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span class="modal-title" id="lblSettingsModalTitle"></span>
+      <div class="quick-group">
+        <button class="btn btn-sm btn-danger a2g-admin-only" id="btnLockAdmin" onclick="A2G_CE.lockAdmin()"></button>
+        <button class="btn btn-sm" onclick="A2G_CE.closeModal('settingsModal')">&#10005;</button>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <button class="tab-btn active" data-tab="tabGeneral" onclick="A2G_CE.switchSettingsTab('tabGeneral')" id="lblTabGeneral"></button>
+      <button class="tab-btn a2g-owner-only" data-tab="tabPatcher" onclick="A2G_CE.switchSettingsTab('tabPatcher')" id="lblTabPatcher"></button>
+      <button class="tab-btn a2g-owner-only" data-tab="tabCloud" onclick="A2G_CE.switchSettingsTab('tabCloud')" id="lblTabCloud"></button>
+      <button class="tab-btn a2g-owner-only" data-tab="tabApprovals" onclick="A2G_CE.switchSettingsTab('tabApprovals')" id="lblTabApprovals"></button>
+    </div>
+
+    <!-- Tab 1: General Settings -->
+    <div class="tab-pane active" id="tabGeneral">
+      <div class="field">
+        <label for="inpFbUrl" id="lblFbUrl"></label>
+        <input type="url" id="inpFbUrl" class="ctrl ltr-mono" value="https://contact-extractor-dd7c3-default-rtdb.europe-west1.firebasedatabase.app/">
+      </div>
+      <div class="quick-group">
+        <button class="btn btn-accent" id="btnSaveGeneral" onclick="A2G_CE.saveGeneralSettings()"></button>
+      </div>
+    </div>
+
+    <!-- Tab 2: In-App Admin Self-Patcher (Mobile-Ready, Owner Only) -->
+    <div class="tab-pane a2g-owner-only" id="tabPatcher">
+      <p style="font-size:12px;color:var(--muted);" id="lblSelfPatchHint"></p>
+      <textarea id="inpSelfPatchJson" class="patch-box" spellcheck="false"></textarea>
+      <div class="quick-group">
+        <button class="btn btn-sm" id="btnSelfDryRun" onclick="A2G_CE.runInAppPatch(true, false)"></button>
+        <button class="btn btn-sm btn-ok" id="btnSelfApplyOffline" onclick="A2G_CE.runInAppPatch(false, false)"></button>
+        <button class="btn btn-sm btn-accent" id="btnSelfApplyOnline" onclick="A2G_CE.runInAppPatch(false, true)"></button>
+        <button class="btn btn-sm btn-warn" id="btnSelfRollback" onclick="A2G_CE.rollbackInAppPatch()"></button>
+      </div>
+      <div class="patch-log" id="selfPatchLog">---</div>
+    </div>
+
+    <!-- Tab 3: Owner-Only Full HTML Export & Cloud Controls -->
+    <div class="tab-pane a2g-owner-only" id="tabCloud">
+      <p style="font-size:12px;color:var(--muted);" id="lblOwnerExportHint"></p>
+      <div class="quick-group">
+        <button class="btn btn-accent" id="btnExportCleanHtml" onclick="A2G_CE.exportCleanBakedHtml()"></button>
+        <button class="btn btn-ok" id="btnPublishCurrentCloud" onclick="A2G_CE.publishCurrentToCloud()"></button>
+      </div>
+    </div>
+
+    <!-- Tab 4: Sub-Admins & Pending Approvals Slot (Expanded by Patch p003) -->
+    <div class="tab-pane a2g-owner-only" id="tabApprovals">
+      <div id="approvalsContainer" style="font-size:12.5px;color:var(--muted);"></div>
+    </div>
+  </div>
+</div>
+<!-- @ANCHOR:HTML_MODALS -->
+
+<script>
+(function () {
+  'use strict';
+
+  var DEFAULT_FB = 'https://contact-extractor-dd7c3-default-rtdb.europe-west1.firebasedatabase.app/';
+  var APP_ID = 'a2g-contact-extractor';
+  var DB_NAME = 'a2g_ce_db_v1';
+  var STORE_DATA = 'data';
+  var STORE_CODE = 'code_restore';
+
+  /* ===== 1. PURE 100% TRILINGUAL I18N DICTIONARIES (ZERO MIXING, \uXXXX ENCODED) ===== */
+  var I18N = {
+    ar: {
+      dir: 'rtl',
+      appTitle: '\u0645\u0633\u062a\u062e\u0631\u062c \u062c\u0647\u0627\u062a \u0627\u0644\u0627\u062a\u0635\u0627\u0644 A2G',
+      brandSub: '\u0645\u062a\u062c\u0631 A2G \u2014 \u0623\u062d\u0645\u062f \u0635\u0644\u0627\u062d \u0645\u0632\u0639\u0644',
+      settings: '\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a',
+      cols: '\u0627\u0644\u0623\u0639\u0645\u062f\u0629',
+      recognize: '\u062a\u0639\u0631\u0651\u0641 \u0639\u0644\u0649 \u0627\u0644\u0645\u0646\u0637\u0642\u0629',
+      gps: '\u0645\u0648\u0642\u0639\u064a',
+      city: '\u0627\u0644\u0645\u062f\u064a\u0646\u0629 / \u0627\u0644\u0645\u0631\u0643\u0632',
+      plz: '\u0627\u0644\u0631\u0645\u0632 \u0627\u0644\u0628\u0631\u064a\u062f\u064a',
+      scope: '\u0627\u0644\u0646\u0637\u0627\u0642 \u0627\u0644\u062c\u063a\u0631\u0627\u0641\u064a',
+      category: '\u0627\u0644\u0627\u062e\u062a\u0635\u0627\u0635 / \u0627\u0644\u0642\u0637\u0627\u0639',
+      keyword: '\u0628\u062d\u062b \u062d\u0631 (\u0645\u0647\u0646\u0629 \u0623\u0648 \u0634\u0631\u0643\u0629)',
+      keywordPh: '\u0645\u062b\u0627\u0644: \u0639\u064a\u0627\u062f\u0629 \u0623\u0633\u0646\u0627\u0646\u060c \u062a\u0623\u0645\u064a\u0646\u060c \u0645\u0637\u0639\u0645...',
+      quality: '\u0646\u0645\u0637 \u0627\u0644\u0639\u0631\u0636',
+      qualAll: '\u0639\u0631\u0636 \u062c\u0645\u064a\u0639 \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0645\u0633\u062a\u062e\u0631\u062c\u0629',
+      qualPhone: '\u0627\u0644\u062c\u0647\u0627\u062a \u0630\u0627\u062a \u0631\u0642\u0645 \u0647\u0627\u062a\u0641 \u0641\u0642\u0637',
+      extractNow: '\u0627\u0633\u062a\u062e\u0631\u0627\u062c \u0641\u0648\u0631\u064a',
+      deepSweep: '\u0645\u0633\u062d \u0634\u0627\u0645\u0644 \u0644\u0644\u0646\u0637\u0627\u0642',
+      stop: '\u0625\u064a\u0642\u0627\u0641',
+      expCsv: '\u0625\u0643\u0633\u0644 / \u062c\u062f\u0648\u0644',
+      expPdf: '\u0645\u0644\u0641 \u0637\u0628\u0627\u0639\u0629',
+      expTxt: '\u0645\u0644\u0641 \u0646\u0635\u064a',
+      clearData: '\u062a\u0635\u0641\u064a\u0631 \u0627\u0644\u0646\u062a\u0627\u0626\u062c',
+      statTotal: '\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u062d\u0642\u064a\u0642\u064a\u0629',
+      statPhones: '\u0623\u0631\u0642\u0627\u0645 \u0647\u0648\u0627\u062a\u0641',
+      statEmails: '\u0628\u0631\u064a\u062f \u0648\u0645\u0648\u0627\u0642\u0639',
+      statBatches: '\u0627\u0644\u062f\u0641\u0639\u0627\u062a \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629',
+      emptyTitle: '\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c \u0645\u0633\u062a\u062e\u0631\u062c\u0629 \u0628\u0639\u062f',
+      emptyHint: '\u0627\u062e\u062a\u0631 \u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0648\u0627\u0644\u0646\u0637\u0627\u0642 \u062b\u0645 \u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0627\u0633\u062a\u062e\u0631\u0627\u062c \u0641\u0648\u0631\u064a \u0644\u062c\u0644\u0628 \u0628\u064a\u0627\u0646\u0627\u062a \u062d\u0642\u064a\u0642\u064a\u0629.',
+      waFloat: '\u0648\u0627\u062a\u0633\u0627\u0628 \u0645\u0628\u0627\u0634\u0631',
+      welcomeTitle: '\u0645\u0631\u062d\u0628\u0627\u064b \u0628\u0643 \u0641\u064a \u0645\u0633\u062a\u062e\u0631\u062c \u062c\u0647\u0627\u062a \u0627\u0644\u0627\u062a\u0635\u0627\u0644 A2G',
+      welcomeDesc: '\u0645\u0646\u0635\u0629 \u0645\u062a\u0643\u0627\u0645\u0644\u0629 \u0644\u0627\u0633\u062a\u062e\u0631\u0627\u062c \u0648\u062a\u0646\u0638\u064a\u0645 \u0637\u0631\u0642 \u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u0627\u0644\u062d\u0642\u064a\u0642\u064a\u0629 \u062d\u0633\u0628 \u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0648\u0627\u0644\u0631\u0645\u0632 \u0627\u0644\u0628\u0631\u064a\u062f\u064a \u0648\u0627\u0644\u0646\u0637\u0627\u0642 \u0627\u0644\u062c\u063a\u0631\u0627\u0641\u064a \u0645\u0639 \u0627\u0644\u062d\u0641\u0638 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a.',
+      welcomeRights: '\u062c\u0645\u064a\u0639 \u062d\u0642\u0648\u0642 \u0627\u0644\u0645\u0644\u0643\u064a\u0629 \u0645\u062d\u0641\u0648\u0638\u0629 \u0644\u0640 \u0623\u062d\u0645\u062f \u0635\u0644\u0627\u062d \u0645\u0632\u0639\u0644 \u2014 \u0645\u062a\u062c\u0631 A2G',
+      welcomeOk: '\u0627\u0644\u062f\u062e\u0648\u0644 \u0625\u0644\u0649 \u0627\u0644\u062a\u0637\u0628\u064a\u0642',
+      pinTitle: '\u062f\u062e\u0648\u0644 \u0627\u0644\u0625\u062f\u0627\u0631\u0629',
+      pinDesc: '\u0623\u062f\u062e\u0644 \u0627\u0644\u0631\u0645\u0632 \u0627\u0644\u0633\u0631\u064a \u0644\u0641\u062a\u062d \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0645\u0627\u0644\u0643 \u0648\u0627\u0644\u062a\u062d\u062f\u064a\u062b\u0627\u062a.',
+      pinCancel: '\u0625\u0644\u063a\u0627\u0621',
+      pinUnlock: '\u0641\u062a\u062d',
+      pinErr: '\u0627\u0644\u0631\u0645\u0632 \u0627\u0644\u0633\u0631\u064a \u063a\u064a\u0631 \u0635\u062d\u064a\u062d.',
+      settingsTitle: '\u0644\u0648\u062d\u0629 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0648\u0627\u0644\u0625\u062f\u0627\u0631\u0629',
+      lockAdmin: '\u0642\u0641\u0644 \u0627\u0644\u0625\u062f\u0627\u0631\u0629',
+      tabGeneral: '\u0639\u0627\u0645 \u0648\u0627\u0644\u0633\u062d\u0627\u0628\u0629',
+      tabPatcher: '\u062a\u062d\u062f\u064a\u062b \u0627\u0644\u0628\u0627\u062a\u0634',
+      tabCloud: '\u0627\u0644\u062a\u0635\u062f\u064a\u0631 \u0648\u0627\u0644\u0646\u0634\u0631',
+      tabApprovals: '\u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0627\u062a',
+      fbUrl: '\u0631\u0627\u0628\u0637 \u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0633\u062d\u0627\u0628\u064a\u0629',
+      saveGeneral: '\u062d\u0641\u0638 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a',
+      selfPatchHint: '\u0627\u0644\u0635\u0642 \u0628\u0627\u062a\u0634 \u0627\u0644\u062a\u062d\u062f\u064a\u062b \u0644\u0641\u062d\u0635\u0647 \u0648\u062a\u0637\u0628\u064a\u0642\u0647 \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u0627\u0644\u0647\u0627\u062a\u0641 \u0645\u0639 \u062d\u0641\u0638 \u0646\u0642\u0637\u0629 \u0627\u0633\u062a\u0639\u0627\u062f\u0629 \u062a\u0644\u0642\u0627\u0626\u064a\u0629.',
+      dryRun: '\u0641\u062d\u0635 \u062a\u062c\u0631\u064a\u0628\u064a',
+      applyOffline: '\u062a\u0637\u0628\u064a\u0642 \u0648\u062d\u0641\u0638 \u0645\u062d\u0644\u064a',
+      applyOnline: '\u062a\u0637\u0628\u064a\u0642 \u0648\u0646\u0634\u0631 \u0633\u062d\u0627\u0628\u064a',
+      rollback: '\u062a\u0631\u0627\u062c\u0639 \u0641\u0648\u0631\u064a',
+      ownerExportHint: '\u062a\u0635\u062f\u064a\u0631 \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0643\u0627\u0645\u0644 \u0648\u0627\u0644\u0646\u0634\u0631 \u0627\u0644\u0633\u062d\u0627\u0628\u064a \u0645\u062d\u0635\u0648\u0631 \u0628\u0627\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.',
+      exportCleanHtml: '\u062a\u0646\u0632\u064a\u0644 \u0646\u0633\u062e\u0629 \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0627\u0644\u0646\u0638\u064a\u0641\u0629',
+      publishCloud: '\u0646\u0634\u0631 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u062d\u0627\u0644\u064a\u0629 \u0633\u062d\u0627\u0628\u064a\u0627\u064b',
+      approvalsEmpty: '\u0644\u0627 \u062a\u0648\u062c\u062f \u0637\u0644\u0628\u0627\u062a \u0645\u0648\u0627\u0641\u0642\u0629 \u0645\u0639\u0644\u0651\u0642\u0629 \u062d\u0627\u0644\u064a\u0627\u064b.',
+      needPatch1: '\u064a\u0631\u062c\u0649 \u062a\u0637\u0628\u064a\u0642 \u0628\u0627\u062a\u0634 \u0645\u062d\u0631\u0643 \u0627\u0644\u0627\u0633\u062a\u062e\u0631\u0627\u062c (p001) \u0644\u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u062c\u0644\u0628 \u0627\u0644\u0645\u0628\u0627\u0634\u0631.',
+      needPatch2: '\u064a\u0631\u062c\u0649 \u062a\u0637\u0628\u064a\u0642 \u0628\u0627\u062a\u0634 \u0627\u0644\u062a\u0635\u062f\u064a\u0631 (p002) \u0644\u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u062a\u0635\u062f\u064a\u0631 \u0627\u0644\u0645\u062a\u0642\u062f\u0645.',
+      savedOk: '\u062a\u0645 \u0627\u0644\u062d\u0641\u0638 \u0628\u0646\u062c\u0627\u062d.',
+      clearedOk: '\u062a\u0645 \u062a\u0635\u0641\u064a\u0631 \u0627\u0644\u0646\u062a\u0627\u0626\u062c.',
+      callLbl: '\u0627\u062a\u0635\u0627\u0644',
+      copyLbl: '\u0646\u0633\u062e',
+      themes: {
+        crystal: '\u062b\u064a\u0645: \u0643\u0631\u064a\u0633\u062a\u0627\u0644 \u0632\u062c\u0627\u062c\u064a',
+        neon: '\u062b\u064a\u0645: \u0646\u064a\u0648\u0646',
+        'arabic-royal': '\u062b\u064a\u0645: \u0639\u0631\u0628\u064a \u0645\u0644\u0643\u064a',
+        dark: '\u062b\u064a\u0645: \u062f\u0627\u0643\u0646 \u0639\u0635\u0631\u064a',
+        light: '\u062b\u064a\u0645: \u0641\u0627\u062a\u062d \u0646\u0638\u064a\u0641',
+        ocean: '\u062b\u064a\u0645: \u0645\u062d\u064a\u0637\u064a',
+        emerald: '\u062b\u064a\u0645: \u0632\u0645\u0631\u062f\u064a'
+      },
+      views: {
+        cards: '\u0639\u0631\u0636: \u0628\u0637\u0627\u0642\u0627\u062a',
+        compact: '\u0639\u0631\u0636: \u0645\u062f\u0645\u062c',
+        tiles: '\u0639\u0631\u0636: \u0645\u0631\u0628\u0639\u0627\u062a',
+        list: '\u0639\u0631\u0636: \u0642\u0627\u0626\u0645\u0629'
+      },
+      sorts: {
+        dist: '\u0641\u0631\u0632: \u0627\u0644\u0623\u0642\u0631\u0628 \u0645\u0633\u0627\u0641\u0629',
+        phone: '\u0641\u0631\u0632: \u0627\u0644\u0647\u0627\u062a\u0641 \u0623\u0648\u0644\u0627\u064b',
+        name: '\u0641\u0631\u0632: \u0623\u0628\u062c\u062f\u064a\u0627\u064b'
+      },
+      scopes: {
+        '10': '10 \u0643\u0645',
+        '25': '25 \u0643\u0645',
+        '50': '50 \u0643\u0645',
+        '100': '100 \u0643\u0645',
+        '200': '200 \u0643\u0645',
+        '500': '500 \u0643\u0645',
+        DE: '\u0643\u0644 \u0623\u0644\u0645\u0627\u0646\u064a\u0627',
+        EU: '\u0643\u0644 \u0623\u0648\u0631\u0648\u0628\u0627'
+      },
+      cats: {
+        all: '\u062c\u0645\u064a\u0639 \u0627\u0644\u0642\u0637\u0627\u0639\u0627\u062a',
+        dentist: '\u0639\u064a\u0627\u062f\u0627\u062a \u0627\u0644\u0623\u0633\u0646\u0627\u0646',
+        insurance: '\u0634\u0631\u0643\u0627\u062a \u0627\u0644\u062a\u0623\u0645\u064a\u0646',
+        doctors: '\u0627\u0644\u0639\u064a\u0627\u062f\u0627\u062a \u0648\u0627\u0644\u0623\u0637\u0628\u0627\u0621',
+        pharmacy: '\u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0627\u062a',
+        fitness: '\u0646\u0648\u0627\u062f\u064a \u0627\u0644\u0644\u064a\u0627\u0642\u0629',
+        restaurant: '\u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0648\u0627\u0644\u0645\u0642\u0627\u0647\u064a',
+        company: '\u0627\u0644\u0634\u0631\u0643\u0627\u062a \u0648\u0627\u0644\u0645\u0643\u0627\u062a\u0628',
+        supermarket: '\u0627\u0644\u0645\u062a\u0627\u062c\u0631 \u0648\u0627\u0644\u0623\u0633\u0648\u0627\u0642',
+        hotel: '\u0627\u0644\u0641\u0646\u0627\u062f\u0642',
+        lawyer: '\u0627\u0644\u0645\u062d\u0627\u0645\u0648\u0646 \u0648\u0627\u0644\u0627\u0633\u062a\u0634\u0627\u0631\u0627\u062a',
+        car_repair: '\u0648\u0631\u0634 \u0627\u0644\u0633\u064a\u0627\u0631\u0627\u062a'
+      }
+    },
+    de: {
+      dir: 'ltr',
+      appTitle: 'A2G Kontakt-Extraktor',
+      brandSub: 'A2G Store \u2014 Ahmed Salah Mezaal',
+      settings: 'Einstellungen',
+      cols: 'Spalten',
+      recognize: 'Ort erkennen',
+      gps: 'Standort',
+      city: 'Stadt / Zentrum',
+      plz: 'Postleitzahl',
+      scope: 'Suchbereich',
+      category: 'Branche / Fachgebiet',
+      keyword: 'Freie Suche (Beruf / Firma)',
+      keywordPh: 'z.B. Zahnarzt, Versicherung, Fitness...',
+      quality: 'Anzeigemodus',
+      qualAll: 'Alle extrahierten Eintr\u00e4ge',
+      qualPhone: 'Nur mit Telefonnummer',
+      extractNow: 'Sofort extrahieren',
+      deepSweep: 'Bereich komplett scannen',
+      stop: 'Stopp',
+      expCsv: 'Excel / CSV',
+      expPdf: 'PDF-Druck',
+      expTxt: 'Textdatei',
+      clearData: 'Ergebnisse leeren',
+      statTotal: 'Reale Eintr\u00e4ge',
+      statPhones: 'Telefonnummern',
+      statEmails: 'E-Mail / Webseite',
+      statBatches: 'Gespeicherte Stapel',
+      emptyTitle: 'Noch keine Eintr\u00e4ge extrahiert',
+      emptyHint: 'Ort und Bereich w\u00e4hlen und auf Sofort extrahieren klicken, um reale Daten zu laden.',
+      waFloat: 'WhatsApp Kontakt',
+      welcomeTitle: 'Willkommen beim A2G Kontakt-Extraktor',
+      welcomeDesc: 'Professionelle Plattform zur Extraktion realer Firmen-, Praxis- und Branchenkontakte nach Stadt, Postleitzahl und Umkreis.',
+      welcomeRights: 'Alle Rechte vorbehalten f\u00fcr Ahmed Salah Mezaal \u2014 A2G Store',
+      welcomeOk: 'Plattform starten',
+      pinTitle: 'Admin-Zugang',
+      pinDesc: 'PIN eingeben, um Eigent\u00fcmer-Einstellungen und Updates zu \u00f6ffnen.',
+      pinCancel: 'Abbrechen',
+      pinUnlock: 'Entsperren',
+      pinErr: 'Ung\u00fcltige PIN.',
+      settingsTitle: 'Einstellungen & Verwaltung',
+      lockAdmin: 'Admin sperren',
+      tabGeneral: 'Allgemein & Cloud',
+      tabPatcher: 'Patch-Updater',
+      tabCloud: 'Export & Ver\u00f6ffentlichen',
+      tabApprovals: 'Freigaben',
+      fbUrl: 'Cloud-Datenbank-Adresse',
+      saveGeneral: 'Einstellungen speichern',
+      selfPatchHint: 'Patch-Code einf\u00fcgen, pr\u00fcfen und direkt vom Smartphone mit automatischer Sicherung anwenden.',
+      dryRun: 'Testlauf',
+      applyOffline: 'Lokal anwenden',
+      applyOnline: 'Online ver\u00f6ffentlichen',
+      rollback: 'Sofort zur\u00fccksetzen',
+      ownerExportHint: 'Vollst\u00e4ndiger Code-Export und Cloud-Ver\u00f6ffentlichung sind nur f\u00fcr den Eigent\u00fcmer verf\u00fcgbar.',
+      exportCleanHtml: 'Saubere HTML-Version laden',
+      publishCloud: 'Aktuelle Version online stellen',
+      approvalsEmpty: 'Keine offenen Freigabeanfragen.',
+      needPatch1: 'Bitte zuerst den Extraktions-Patch (p001) anwenden.',
+      needPatch2: 'Bitte zuerst den Export-Patch (p002) anwenden.',
+      savedOk: 'Erfolgreich gespeichert.',
+      clearedOk: 'Ergebnisse geleert.',
+      callLbl: 'Anrufen',
+      copyLbl: 'Kopieren',
+      themes: {
+        crystal: 'Design: Kristallglas',
+        neon: 'Design: Neon',
+        'arabic-royal': 'Design: K\u00f6nigsgold',
+        dark: 'Design: Modern Dunkel',
+        light: 'Design: Hell Klar',
+        ocean: 'Design: Ozean',
+        emerald: 'Design: Smaragd'
+      },
+      views: {
+        cards: 'Ansicht: Karten',
+        compact: 'Ansicht: Kompakt',
+        tiles: 'Ansicht: Kacheln',
+        list: 'Ansicht: Liste'
+      },
+      sorts: {
+        dist: 'Sortieren: N\u00e4chste zuerst',
+        phone: 'Sortieren: Telefon zuerst',
+        name: 'Sortieren: Alphabetisch'
+      },
+      scopes: {
+        '10': '10 km',
+        '25': '25 km',
+        '50': '50 km',
+        '100': '100 km',
+        '200': '200 km',
+        '500': '500 km',
+        DE: 'Ganz Deutschland',
+        EU: 'Ganz Europa'
+      },
+      cats: {
+        all: 'Alle Branchen',
+        dentist: 'Zahnarztpraxen',
+        insurance: 'Versicherungen',
+        doctors: 'Arztpraxen & Kliniken',
+        pharmacy: 'Apotheken',
+        fitness: 'Fitnessstudios',
+        restaurant: 'Restaurants & Caf\u00e9s',
+        company: 'Firmen & B\u00fcros',
+        supermarket: 'Superm\u00e4rkte',
+        hotel: 'Hotels',
+        lawyer: 'Rechtsanw\u00e4lte',
+        car_repair: 'Autowerkst\u00e4tten'
+      }
+    },
+    en: {
+      dir: 'ltr',
+      appTitle: 'A2G Contact Extractor',
+      brandSub: 'A2G Store \u2014 Ahmed Salah Mezaal',
+      settings: 'Settings',
+      cols: 'Cols',
+      recognize: 'Detect Area',
+      gps: 'My GPS',
+      city: 'City / Hub',
+      plz: 'Postal Code',
+      scope: 'Geographic Scope',
+      category: 'Sector / Specialty',
+      keyword: 'Free Search (Job / Company)',
+      keywordPh: 'e.g. Dentist, Insurance, Fitness...',
+      quality: 'Display Mode',
+      qualAll: 'All Extracted Records',
+      qualPhone: 'With Phone Number Only',
+      extractNow: 'Extract Now',
+      deepSweep: 'Full Area Sweep',
+      stop: 'Stop',
+      expCsv: 'Excel / CSV',
+      expPdf: 'Print PDF',
+      expTxt: 'Text File',
+      clearData: 'Clear Results',
+      statTotal: 'Real Extracted Entities',
+      statPhones: 'Phone Numbers',
+      statEmails: 'Email / Website',
+      statBatches: 'Saved Batches',
+      emptyTitle: 'No extracted records yet',
+      emptyHint: 'Choose a city and scope then press Extract Now to fetch real directory data.',
+      waFloat: 'Direct WhatsApp',
+      welcomeTitle: 'Welcome to A2G Contact Extractor',
+      welcomeDesc: 'Structured platform to extract and organize real business, clinic, and service contacts by city, postal code, and radius.',
+      welcomeRights: 'All Rights Reserved to Ahmed Salah Mezaal \u2014 A2G Store',
+      welcomeOk: 'Enter Application',
+      pinTitle: 'Admin Access',
+      pinDesc: 'Enter PIN to unlock owner settings, updates, and cloud publishing.',
+      pinCancel: 'Cancel',
+      pinUnlock: 'Unlock',
+      pinErr: 'Invalid PIN code.',
+      settingsTitle: 'Settings & Administration',
+      lockAdmin: 'Lock Admin',
+      tabGeneral: 'General & Cloud',
+      tabPatcher: 'Self-Patcher',
+      tabCloud: 'Export & Publish',
+      tabApprovals: 'Approvals',
+      fbUrl: 'Cloud Database URL',
+      saveGeneral: 'Save Settings',
+      selfPatchHint: 'Paste a patch package to dry-run and apply directly from mobile with automatic restore point.',
+      dryRun: 'Dry-Run',
+      applyOffline: 'Apply Offline',
+      applyOnline: 'Apply & Publish Online',
+      rollback: 'Instant Rollback',
+      ownerExportHint: 'Full HTML export and cloud publishing are restricted to the Super Admin.',
+      exportCleanHtml: 'Download Clean HTML Copy',
+      publishCloud: 'Publish Current Version Online',
+      approvalsEmpty: 'No pending approval requests.',
+      needPatch1: 'Apply the extraction engine patch (p001) to enable live harvesting.',
+      needPatch2: 'Apply the export engine patch (p002) to enable advanced exports.',
+      savedOk: 'Saved successfully.',
+      clearedOk: 'Results cleared.',
+      callLbl: 'Call',
+      copyLbl: 'Copy',
+      themes: {
+        crystal: 'Theme: Crystal Glass',
+        neon: 'Theme: Neon',
+        'arabic-royal': 'Theme: Royal Gold',
+        dark: 'Theme: Modern Dark',
+        light: 'Theme: Clean Light',
+        ocean: 'Theme: Ocean',
+        emerald: 'Theme: Emerald'
+      },
+      views: {
+        cards: 'View: Cards',
+        compact: 'View: Compact',
+        tiles: 'View: Tiles',
+        list: 'View: List'
+      },
+      sorts: {
+        dist: 'Sort: Nearest First',
+        phone: 'Sort: Phone First',
+        name: 'Sort: Alphabetical'
+      },
+      scopes: {
+        '10': '10 km',
+        '25': '25 km',
+        '50': '50 km',
+        '100': '100 km',
+        '200': '200 km',
+        '500': '500 km',
+        DE: 'All Germany',
+        EU: 'All Europe'
+      },
+      cats: {
+        all: 'All Sectors',
+        dentist: 'Dental Clinics',
+        insurance: 'Insurance Companies',
+        doctors: 'Doctors & Clinics',
+        pharmacy: 'Pharmacies',
+        fitness: 'Fitness & Gyms',
+        restaurant: 'Restaurants & Cafes',
+        company: 'Companies & Offices',
+        supermarket: 'Supermarkets',
+        hotel: 'Hotels',
+        lawyer: 'Lawyers & Legal',
+        car_repair: 'Auto Workshops'
+      }
+    }
+  };
+
+  var CAT_ICONS = {
+    dentist: '\ud83e\uddb7',
+    insurance: '\ud83d\udee1\ufe0f',
+    doctors: '\u2695\ufe0f',
+    pharmacy: '\ud83d\udc8a',
+    fitness: '\ud83c\udfcb\ufe0f',
+    restaurant: '\ud83c\udf7d\ufe0f',
+    company: '\ud83c\udfe2',
+    supermarket: '\ud83d\uded2',
+    hotel: '\ud83c\udfe8',
+    lawyer: '\u2696\ufe0f',
+    car_repair: '\ud83d\udd27'
+  };
+
+  /* ===== 2. SAFE STORAGE HELPERS & INDEXEDDB ===== */
+  var db = null;
+  function lsGet(k, fallback) {
+    try {
+      var v = localStorage.getItem(k);
+      return v === null ? (fallback || '') : v;
+    } catch (e) { return fallback || ''; }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, String(v)); } catch (e) {}
+  }
+  function lsDel(k) {
+    try { localStorage.removeItem(k); } catch (e) {}
+  }
+  function openDB() {
+    return new Promise(function (resolve) {
+      try {
+        if (!window.indexedDB) { resolve(null); return; }
+        var req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = function (e) {
+          var d = e.target.result;
+          if (!d.objectStoreNames.contains(STORE_DATA)) d.createObjectStore(STORE_DATA, { keyPath: 'key' });
+          if (!d.objectStoreNames.contains(STORE_CODE)) d.createObjectStore(STORE_CODE, { keyPath: 'key' });
+        };
+        req.onsuccess = function (e) { db = e.target.result; resolve(db); };
+        req.onerror = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+  }
+  function idbPut(storeName, key, val) {
+    return new Promise(function (resolve) {
+      if (!db) { resolve(false); return; }
+      try {
+        var tx = db.transaction([storeName], 'readwrite');
+        tx.objectStore(storeName).put({ key: key, value: val, updatedAt: Date.now() });
+        tx.oncomplete = function () { resolve(true); };
+        tx.onerror = function () { resolve(false); };
+      } catch (e) { resolve(false); }
+    });
+  }
+  function idbGet(storeName, key) {
+    return new Promise(function (resolve) {
+      if (!db) { resolve(null); return; }
+      try {
+        var tx = db.transaction([storeName], 'readonly');
+        var req = tx.objectStore(storeName).get(key);
+        req.onsuccess = function () { resolve(req.result ? req.result.value : null); };
+        req.onerror = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  /* ===== 3. CORE APPLICATION STATE (100% REAL DATA ONLY) ===== */
+  var STATE = {
+    lang: 'ar',
+    theme: 'crystal',
+    viewMode: 'cards',
+    sortBy: 'dist',
+    deskCols: 3,
+    mobCols: 1,
+    fbUrl: DEFAULT_FB,
+    centerCity: 'Regensburg',
+    centerPlz: '93047',
+    centerLat: 49.0134,
+    centerLon: 12.1016,
+    scopeMode: '50',
+    radiusKm: 50,
+    category: 'all',
+    keyword: '',
+    quality: 'all',
+    isSuperAdmin: false,
+    isAdminUnlocked: false,
+    activeRole: 'guest',
+    items: [],
+    byKey: {},
+    batchCount: 0,
+    renderedCount: 0,
+    batchSize: 180,
+    pendingApprovals: [],
+    subAdmins: []
+  };
+  /* @ANCHOR:JS_STATE */
+
+  function $(id) { return document.getElementById(id); }
+  function t() { return I18N[STATE.lang] || I18N.ar; }
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ===== 4. TOAST & TOP-ALIGNED MODAL ENGINE ===== */
+  var toastTimer = null;
+  function showToast(msg) {
+    var box = $('toastBox');
+    if (!box) return;
+    box.textContent = msg;
+    box.style.display = 'block';
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 6000);
+  }
+  function hideToast() {
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = null;
+    var box = $('toastBox');
+    if (box) { box.style.display = 'none'; box.innerHTML = ''; }
+  }
+
+  function openModal(id) {
+    var el = $(id);
+    if (!el) return;
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    el.classList.add('open');
+    el.scrollTop = 0;
+    try { history.pushState({ a2gModal: id }, ''); } catch (e) {}
+  }
+  function closeModal(id) {
+    var el = $(id);
+    if (el) el.classList.remove('open');
+  }
+  function closeTopModal() {
+    var openOnes = document.querySelectorAll('.modal-backdrop.open');
+    if (openOnes.length) {
+      openOnes[openOnes.length - 1].classList.remove('open');
+      return true;
+    }
+    return false;
+  }
+
+  /* ===== 5. DEVICE DETECTOR, THEMES, VIEWS & COLUMNS ===== */
+  function detectDevice() {
+    var ua = navigator.userAgent || '';
+    var isTv = /TV|Tizen|Web0S|SMART-TV|BRAVIA|Android TV/i.test(ua);
+    document.body.classList.toggle('a2g-tv-pro', isTv);
+    document.body.classList.toggle('a2g-mobile', window.innerWidth <= 768);
+  }
+
+  function applyLayoutVars() {
+    document.documentElement.style.setProperty('--desk-cols', String(STATE.deskCols));
+    document.documentElement.style.setProperty('--mob-cols', String(STATE.mobCols));
+    var grid = $('resultsGrid');
+    if (grid) {
+      grid.className = 'results-grid view-' + STATE.viewMode;
+    }
+    renderColButtons();
+  }
+
+  function renderColButtons() {
+    var box = $('colPillsBox');
+    if (!box) return;
+    var isMob = window.innerWidth <= 768;
+    var opts = isMob ? [1, 2, 3] : [2, 3, 4, 5];
+    var cur = isMob ? STATE.mobCols : STATE.deskCols;
+    var html = '';
+    for (var i = 0; i < opts.length; i++) {
+      var n = opts[i];
+      html += '<button class="col-btn' + (cur === n ? ' active' : '') + '" onclick="A2G_CE.setCols(' + n + ')">' + n + '</button>';
+    }
+    box.innerHTML = html;
+  }
+
+  function setCols(n) {
+    if (window.innerWidth <= 768) STATE.mobCols = n;
+    else STATE.deskCols = n;
+    applyLayoutVars();
+    savePrefs();
+  }
+
+  function setTheme(themeId) {
+    STATE.theme = themeId;
+    document.documentElement.setAttribute('data-theme', themeId);
+    if ($('selTheme')) $('selTheme').value = themeId;
+    savePrefs();
+  }
+
+  function setViewMode(mode) {
+    STATE.viewMode = mode;
+    if ($('selViewMode')) $('selViewMode').value = mode;
+    applyLayoutVars();
+    savePrefs();
+  }
+
+  function setSort(sortBy) {
+    STATE.sortBy = sortBy;
+    if ($('selSortBy')) $('selSortBy').value = sortBy;
+    savePrefs();
+    renderResults(true);
+  }
+
+  /* ===== 6. PURE I18N RENDERER ===== */
+  function fillSelect(selId, mapObj, curVal) {
+    var sel = $(selId);
+    if (!sel) return;
+    var html = '';
+    var keys = Object.keys(mapObj);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      html += '<option value="' + escHtml(k) + '"' + (k === curVal ? ' selected' : '') + '>' + escHtml(mapObj[k]) + '</option>';
+    }
+    sel.innerHTML = html;
+  }
+
+  function renderScopeAndCategoryChips() {
+    var d = t();
+    var spBox = $('scopePillsBox');
+    if (spBox) {
+      var sKeys = Object.keys(d.scopes);
+      var sHtml = '';
+      for (var i = 0; i < sKeys.length; i++) {
+        var sk = sKeys[i];
+        sHtml += '<button class="scope-pill' + (STATE.scopeMode === sk ? ' active' : '') + '" onclick="A2G_CE.setScope(\'' + sk + '\')">' + escHtml(d.scopes[sk]) + '</button>';
+      }
+      spBox.innerHTML = sHtml;
+    }
+    var cBox = $('catChipsBox');
+    if (cBox) {
+      var cKeys = Object.keys(CAT_ICONS);
+      var cHtml = '';
+      for (var j = 0; j < cKeys.length; j++) {
+        var ck = cKeys[j];
+        cHtml += '<button class="chip' + (STATE.category === ck ? ' active' : '') + '" onclick="A2G_CE.toggleCategoryChip(\'' + ck + '\')">' + CAT_ICONS[ck] + ' ' + escHtml(d.cats[ck] || ck) + '</button>';
+      }
+      cBox.innerHTML = cHtml;
+    }
+  }
+
+  function updateGeoBanner() {
+    var d = t();
+    var scopeLbl = d.scopes[STATE.scopeMode] || (STATE.radiusKm + ' km');
+    $('lblGeoStatus').textContent = STATE.centerCity + ' (' + (STATE.centerPlz || '---') + ') | ' + scopeLbl;
+  }
+
+  function setLang(code) {
+    if (!I18N[code]) return;
+    STATE.lang = code;
+    var d = t();
+    var root = $('htmlRoot');
+    root.setAttribute('lang', code);
+    root.setAttribute('dir', d.dir);
+
+    $('btnLangAr').classList.toggle('active', code === 'ar');
+    $('btnLangDe').classList.toggle('active', code === 'de');
+    $('btnLangEn').classList.toggle('active', code === 'en');
+
+    $('lblAppTitle').textContent = d.appTitle;
+    document.title = d.appTitle;
+    $('lblBrandSub').textContent = d.brandSub;
+    $('lblSettingsBtn').textContent = d.settings;
+    $('lblColsTitle').textContent = d.cols;
+    $('lblRecognize').textContent = d.recognize;
+    $('lblGps').textContent = d.gps;
+    $('lblCity').textContent = d.city;
+    $('lblPlz').textContent = d.plz;
+    $('lblScope').textContent = d.scope;
+    $('lblCategory').textContent = d.category;
+    $('lblKeyword').textContent = d.keyword;
+    $('inpKeyword').placeholder = d.keywordPh;
+    $('lblQuality').textContent = d.quality;
+    $('lblExtractNow').textContent = d.extractNow;
+    $('lblDeepSweep').textContent = d.deepSweep;
+    $('lblStop').textContent = d.stop;
+    $('lblExpCsv').textContent = d.expCsv;
+    $('lblExpPdf').textContent = d.expPdf;
+    $('lblExpTxt').textContent = d.expTxt;
+    $('lblClearData').textContent = d.clearData;
+    $('lblStatTotal').textContent = d.statTotal;
+    $('lblStatPhones').textContent = d.statPhones;
+    $('lblStatEmails').textContent = d.statEmails;
+    $('lblStatBatches').textContent = d.statBatches;
+    $('lblWaFloat').textContent = d.waFloat;
+
+    $('lblWelcomeTitle').textContent = d.welcomeTitle;
+    $('lblWelcomeDesc').textContent = d.welcomeDesc;
+    $('lblWelcomeRights').textContent = d.welcomeRights;
+    $('btnWelcomeOk').textContent = d.welcomeOk;
+
+    $('lblPinModalTitle').textContent = d.pinTitle;
+    $('lblPinModalDesc').textContent = d.pinDesc;
+    $('btnPinCancel').textContent = d.pinCancel;
+    $('btnPinUnlock').textContent = d.pinUnlock;
+
+    $('lblSettingsModalTitle').textContent = d.settingsTitle;
+    $('btnLockAdmin').textContent = d.lockAdmin;
+    $('lblTabGeneral').textContent = d.tabGeneral;
+    $('lblTabPatcher').textContent = d.tabPatcher;
+    $('lblTabCloud').textContent = d.tabCloud;
+    $('lblTabApprovals').textContent = d.tabApprovals;
+    $('lblFbUrl').textContent = d.fbUrl;
+    $('btnSaveGeneral').textContent = d.saveGeneral;
+    $('lblSelfPatchHint').textContent = d.selfPatchHint;
+    $('btnSelfDryRun').textContent = d.dryRun;
+    $('btnSelfApplyOffline').textContent = d.applyOffline;
+    $('btnSelfApplyOnline').textContent = d.applyOnline;
+    $('btnSelfRollback').textContent = d.rollback;
+    $('lblOwnerExportHint').textContent = d.ownerExportHint;
+    $('btnExportCleanHtml').textContent = d.exportCleanHtml;
+    $('btnPublishCurrentCloud').textContent = d.publishCloud;
+    if ($('approvalsContainer') && !$('approvalsContainer').dataset.managed) {
+      $('approvalsContainer').textContent = d.approvalsEmpty;
+    }
+
+    fillSelect('selTheme', d.themes, STATE.theme);
+    fillSelect('selViewMode', d.views, STATE.viewMode);
+    fillSelect('selSortBy', d.sorts, STATE.sortBy);
+    fillSelect('selScope', d.scopes, STATE.scopeMode);
+    fillSelect('selCategory', d.cats, STATE.category);
+    fillSelect('selQuality', { all: d.qualAll, phone: d.qualPhone }, STATE.quality);
+
+    renderScopeAndCategoryChips();
+    updateGeoBanner();
+    renderResults(true);
+    savePrefs();
+  }
+
+  /* ===== 7. FILTERING & BATCHED INFINITE SCROLL RENDERER ===== */
+  function getFilteredItems() {
+    var cat = $('selCategory') ? $('selCategory').value : STATE.category;
+    var qual = $('selQuality') ? $('selQuality').value : STATE.quality;
+    var kw = ($('inpKeyword') ? $('inpKeyword').value : '').toLowerCase().trim();
+    STATE.category = cat;
+    STATE.quality = qual;
+    STATE.keyword = kw;
+
+    var out = [];
+    for (var i = 0; i < STATE.items.length; i++) {
+      var it = STATE.items[i];
+      if (!it || !it.name) continue;
+      if (cat !== 'all' && it.category !== cat && !kw) continue;
+      if (qual === 'phone' && !it.phone) continue;
+      if (kw) {
+        var hay = ((it.name || '') + ' ' + (it.address || '') + ' ' + (it.city || '') + ' ' + (it.plz || '') + ' ' + (it.phone || '') + ' ' + (it.email || '') + ' ' + (it.category || '') + ' ' + (it.matchedQueries || '')).toLowerCase();
+        var toks = kw.split(/\s+/).filter(function (w) { return w.length >= 2; });
+        var hit = false;
+        for (var k = 0; k < toks.length; k++) {
+          if (hay.indexOf(toks[k]) !== -1) { hit = true; break; }
+        }
+        if (!hit) continue;
+      }
+      out.push(it);
+    }
+
+    out.sort(function (a, b) {
+      if (STATE.sortBy === 'phone') {
+        var pa = a.phone ? 0 : 1, pb = b.phone ? 0 : 1;
+        if (pa !== pb) return pa - pb;
+      } else if (STATE.sortBy === 'name') {
+        return String(a.name).localeCompare(String(b.name));
+      }
+      return (a._distKm || 0) - (b._distKm || 0);
+    });
+    return out;
+  }
+
+  function buildCardNode(it, idx, d) {
+    var art = document.createElement('article');
+    art.className = 'biz-card';
+    var ico = CAT_ICONS[it.category] || '\ud83c\udfe2';
+    var fullAddr = (it.address ? it.address + ', ' : '') + (it.plz || '') + ' ' + (it.city || '');
+    var distTxt = typeof it._distKm === 'number' ? (it._distKm.toFixed(1) + ' km') : '';
+
+    art.innerHTML =
+      '<div class="biz-head">' +
+        '<div class="biz-ico">' + ico + '</div>' +
+        '<div style="flex:1;min-width:0;">' +
+          '<div class="biz-title">' + escHtml(it.name) + '</div>' +
+          '<div class="biz-tags">' +
+            '<span class="tag">' + escHtml(d.cats[it.category] || it.category || '') + '</span>' +
+            (it.plz ? '<span class="tag ltr-mono">' + escHtml(it.plz) + '</span>' : '') +
+            (distTxt ? '<span class="tag tag-dist ltr-mono">' + escHtml(distTxt) + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="biz-details">' +
+        '<div class="biz-row">&#128205; <strong>' + escHtml(fullAddr.trim() || '---') + '</strong></div>' +
+        (it.phone ? '<div class="biz-row">&#128222; <span class="ltr-mono" style="color:var(--ok);font-weight:800;">' + escHtml(it.phone) + '</span></div>' : '') +
+        (it.email ? '<div class="biz-row">&#9993; <span class="ltr-mono" style="color:var(--accent);">' + escHtml(it.email) + '</span></div>' : '') +
+        (it.hours ? '<div class="biz-row">&#128338; <span>' + escHtml(it.hours) + '</span></div>' : '') +
+      '</div>' +
+      '<div class="biz-foot">' +
+        '<span style="font-size:10.5px;color:var(--muted);font-weight:700;">A2G Store</span>' +
+        '<div class="quick-group">' +
+          (it.phone ? '<a class="btn btn-sm btn-ok" href="tel:' + encodeURIComponent(it.phone) + '">&#128222; ' + escHtml(d.callLbl) + '</a>' : '') +
+          '<button class="btn btn-sm" onclick="A2G_CE.copyItem(' + idx + ')">&#128203; ' + escHtml(d.copyLbl) + '</button>' +
+        '</div>' +
+      '</div>';
+    return art;
+  }
+
+  var lastFilteredCache = [];
+  function renderResults(reset) {
+    var grid = $('resultsGrid');
+    if (!grid) return;
+    var d = t();
+    if (reset !== false) {
+      lastFilteredCache = getFilteredItems();
+      STATE.renderedCount = 0;
+      grid.innerHTML = '';
+
+      var phones = 0, emails = 0;
+      for (var i = 0; i < lastFilteredCache.length; i++) {
+        if (lastFilteredCache[i].phone) phones++;
+        if (lastFilteredCache[i].email || lastFilteredCache[i].website) emails++;
+      }
+      $('statTotal').textContent = String(lastFilteredCache.length);
+      $('statPhones').textContent = String(phones);
+      $('statEmails').textContent = String(emails);
+      $('statBatches').textContent = String(STATE.batchCount);
+
+      if (!lastFilteredCache.length) {
+        grid.innerHTML = '<div class="empty-state"><div style="font-size:32px;">&#128269;</div><strong>' + escHtml(d.emptyTitle) + '</strong><span style="font-size:12.5px;">' + escHtml(d.emptyHint) + '</span></div>';
+        return;
+      }
+    }
+    appendNextBatch();
+  }
+
+  function appendNextBatch() {
+    var grid = $('resultsGrid');
+    if (!grid || STATE.renderedCount >= lastFilteredCache.length) return;
+    var d = t();
+    var frag = document.createDocumentFragment();
+    var end = Math.min(lastFilteredCache.length, STATE.renderedCount + STATE.batchSize);
+    for (var i = STATE.renderedCount; i < end; i++) {
+      frag.appendChild(buildCardNode(lastFilteredCache[i], i, d));
+    }
+    grid.appendChild(frag);
+    STATE.renderedCount = end;
+  }
+
+  function setupInfiniteScroll() {
+    var sentinel = $('a2gScrollSentinel');
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return;
+    var obs = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) appendNextBatch();
+      }
+    }, { rootMargin: '250px' });
+    obs.observe(sentinel);
+  }
+
+  /* ===== 8. DECOY PIN SECURITY (1234 PLACEHOLDER / 1994 ASCII CHECK) ===== */
+  function normalizeDigits(raw) {
+    var s = String(raw || ''), out = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c >= 1632 && c <= 1641) out += String.fromCharCode(48 + (c - 1632));
+      else if (c >= 1776 && c <= 1785) out += String.fromCharCode(48 + (c - 1776));
+      else out += s.charAt(i);
+    }
+    return out.replace(/\D+/g, '');
+  }
+
+  function applyAdminBodyClasses() {
+    document.body.classList.toggle('a2g-super-admin', !!STATE.isSuperAdmin);
+    document.body.classList.toggle('a2g-admin-unlocked', !!STATE.isAdminUnlocked);
+  }
+
+  function openSettingsEntry() {
+    if (STATE.isAdminUnlocked) {
+      openModal('settingsModal');
+    } else {
+      $('inpAdminPin').value = '';
+      openModal('pinModal');
+      setTimeout(function () { try { $('inpAdminPin').focus(); } catch (e) {} }, 120);
+    }
+  }
+
+  function verifyPin() {
+    var clean = normalizeDigits($('inpAdminPin').value);
+    var isOwner = (
+      clean.length === 4 &&
+      clean.charCodeAt(0) === 49 &&
+      clean.charCodeAt(1) === 57 &&
+      clean.charCodeAt(2) === 57 &&
+      clean.charCodeAt(3) === 52
+    );
+    if (isOwner) {
+      STATE.isSuperAdmin = true;
+      STATE.isAdminUnlocked = true;
+      STATE.activeRole = 'owner';
+      applyAdminBodyClasses();
+      closeModal('pinModal');
+      openModal('settingsModal');
+      return;
+    }
+    if (typeof window.A2G_CE_SUBADMIN_CHECK === 'function' && window.A2G_CE_SUBADMIN_CHECK(clean)) {
+      closeModal('pinModal');
+      openModal('settingsModal');
+      return;
+    }
+    $('inpAdminPin').value = '';
+    showToast(t().pinErr);
+  }
+
+  function lockAdmin() {
+    STATE.isSuperAdmin = false;
+    STATE.isAdminUnlocked = false;
+    STATE.activeRole = 'guest';
+    applyAdminBodyClasses();
+    closeModal('settingsModal');
+  }
+
+  function switchSettingsTab(tabId) {
+    var btns = document.querySelectorAll('#settingsModal .tab-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === tabId);
+    }
+    var panes = document.querySelectorAll('#settingsModal .tab-pane');
+    for (var j = 0; j < panes.length; j++) {
+      panes[j].classList.toggle('active', panes[j].id === tabId);
+    }
+  }
+
+  /* ===== 9. IN-APP ADMIN SELF-PATCHER (ANCHOR-SAFE, ATOMIC DRY-RUN + ROLLBACK) ===== */
+  function parseMeta(html) {
+    var m = String(html || '').match(/<!--\s*A2G-META:\s*(\{[\s\S]*?\})\s*-->/);
+    if (!m) return { appId: APP_ID, appName: 'A2G Contact Extractor', currentVersion: '1.0.1', appliedPatches: [] };
+    try { return JSON.parse(m[1]); } catch (e) {
+      return { appId: APP_ID, appName: 'A2G Contact Extractor', currentVersion: '1.0.1', appliedPatches: [] };
+    }
+  }
+
+  function updateMetaHtml(html, meta) {
+    var tag = '<!-- A2G-META: ' + JSON.stringify(meta) + ' -->';
+    var out = html.replace(/<!--\s*A2G-META:\s*\{[\s\S]*?\}\s*-->/, tag);
+    var v = 'v' + String(meta.currentVersion).replace(/^v/i, '');
+    out = out.replace(/(id=["']a2gTopVer["'][^>]*>)([^<]*)(<\/)/gi, '$1' + v + '$3');
+    out = out.replace(/(id=["']a2gAppVer["'][^>]*>)([^<]*)(<\/)/gi, '$1' + v + '$3');
+    return out;
+  }
+
+  function buildCleanSnapshotHtml() {
+    hideToast();
+    var clone = document.documentElement.cloneNode(true);
+    var openModals = clone.querySelectorAll('.modal-backdrop');
+    for (var i = 0; i < openModals.length; i++) openModals[i].classList.remove('open');
+    var tb = clone.querySelector('#toastBox');
+    if (tb) { tb.style.display = 'none'; tb.innerHTML = ''; }
+    var b = clone.querySelector('body');
+    if (b) b.classList.remove('a2g-super-admin', 'a2g-admin-unlocked');
+    var grid = clone.querySelector('#resultsGrid');
+    if (grid) grid.innerHTML = '';
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  async function getCleanSourceForPatching() {
+    var featAnchor = '/* @ANCHOR:' + 'JS_FEATURES */';
+    var cached = lsGet('a2g_cb_' + APP_ID, '');
+    if (cached && cached.indexOf(featAnchor) !== -1) return cached;
+    var idbSrc = await idbGet(STORE_CODE, 'current_source');
+    if (idbSrc && idbSrc.indexOf(featAnchor) !== -1) return idbSrc;
+    try {
+      var fb = STATE.fbUrl.replace(/\/+$/, '');
+      var r = await fetch(fb + '/__app_code_body__.json', { cache: 'no-store' });
+      if (r.ok) {
+        var cloudHtml = await r.json();
+        if (typeof cloudHtml === 'string' && cloudHtml.indexOf(featAnchor) !== -1) return cloudHtml;
+      }
+    } catch (e) {}
+    return buildCleanSnapshotHtml();
+  }
+
+  function applyPatchAtomic(sourceHtml, rawPatchText) {
+    var parsed = JSON.parse(rawPatchText);
+    var patches = Array.isArray(parsed.patches) ? parsed.patches : [parsed];
+    var meta = parseMeta(sourceHtml);
+    if (!Array.isArray(meta.appliedPatches)) meta.appliedPatches = [];
+    var code = sourceHtml;
+    var logs = [];
+
+    for (var p = 0; p < patches.length; p++) {
+      var patch = patches[p];
+      if (patch.appId && patch.appId !== meta.appId) {
+        throw new Error('appId mismatch: ' + patch.appId);
+      }
+      var reqs = Array.isArray(patch.requires) ? patch.requires : [];
+      for (var r = 0; r < reqs.length; r++) {
+        if (meta.appliedPatches.indexOf(reqs[r]) === -1) {
+          throw new Error('Missing required patch: ' + reqs[r]);
+        }
+      }
+      var ops = Array.isArray(patch.operations) ? patch.operations : [];
+      for (var i = 0; i < ops.length; i++) {
+        var op = ops[i];
+        if (op.skipIfPresent && code.indexOf(op.skipIfPresent) !== -1) continue;
+        if (op.type === 'insertBefore') {
+          var idxB = code.indexOf(op.anchor);
+          if (idxB === -1) throw new Error('Anchor missing: ' + op.anchor);
+          code = code.slice(0, idxB) + op.code + '\n' + code.slice(idxB);
+        } else if (op.type === 'insertAfter') {
+          var idxA = code.indexOf(op.anchor);
+          if (idxA === -1) throw new Error('Anchor missing: ' + op.anchor);
+          code = code.slice(0, idxA + op.anchor.length) + '\n' + op.code + code.slice(idxA + op.anchor.length);
+        } else if (op.type === 'replace') {
+          var tStr = op.target || op.find || op.anchor;
+          var idxR = code.indexOf(tStr);
+          if (idxR === -1) throw new Error('Target missing: ' + tStr);
+          code = code.slice(0, idxR) + op.code + code.slice(idxR + tStr.length);
+        } else if (op.type === 'replaceBlock') {
+          var sM = op.startAnchor || op.start, eM = op.endAnchor || op.end;
+          var iS = code.indexOf(sM), iE = code.indexOf(eM, iS + sM.length);
+          if (iS === -1 || iE === -1) throw new Error('Block missing: ' + sM);
+          code = op.inclusive
+            ? (code.slice(0, iS) + op.code + code.slice(iE + eM.length))
+            : (code.slice(0, iS + sM.length) + '\n' + op.code + '\n' + code.slice(iE));
+        }
+      }
+      if (patch.patchId && meta.appliedPatches.indexOf(patch.patchId) === -1) meta.appliedPatches.push(patch.patchId);
+      if (patch.targetVersion) meta.currentVersion = patch.targetVersion;
+      logs.push('[OK] ' + (patch.patchId || 'patch') + ' -> v' + meta.currentVersion);
+    }
+    code = updateMetaHtml(code, meta);
+    return { html: code, meta: meta, logs: logs };
+  }
+
+  async function runInAppPatch(isDryRun, publishOnline) {
+    if (!STATE.isSuperAdmin) return;
+    var raw = ($('inpSelfPatchJson').value || '').trim();
+    var logEl = $('selfPatchLog');
+    if (!raw) { logEl.textContent = 'Empty Patch JSON'; return; }
+    try {
+      var src = await getCleanSourceForPatching();
+      var res = applyPatchAtomic(src, raw);
+      if (isDryRun) {
+        logEl.textContent = 'Dry-Run OK:\n' + res.logs.join('\n');
+        return;
+      }
+      await idbPut(STORE_CODE, 'prev_source', src);
+      await idbPut(STORE_CODE, 'current_source', res.html);
+      lsSet('a2g_cb_prev_' + APP_ID, src);
+      lsSet('a2g_cb_' + APP_ID, res.html);
+
+      if (publishOnline) {
+        await publishHtmlToFirebase(res.html, src, res.meta);
+      }
+      logEl.textContent = 'Applied v' + res.meta.currentVersion + ':\n' + res.logs.join('\n');
+      showToast('v' + res.meta.currentVersion);
+      setTimeout(function () {
+        document.open();
+        document.write(res.html);
+        document.close();
+      }, 600);
+    } catch (err) {
+      logEl.textContent = 'Error: ' + err.message;
+    }
+  }
+
+  async function rollbackInAppPatch() {
+    if (!STATE.isSuperAdmin) return;
+    var prev = (await idbGet(STORE_CODE, 'prev_source')) || lsGet('a2g_cb_prev_' + APP_ID, '');
+    if (!prev) { $('selfPatchLog').textContent = 'No local restore point.'; return; }
+    lsSet('a2g_cb_' + APP_ID, prev);
+    await idbPut(STORE_CODE, 'current_source', prev);
+    try {
+      var meta = parseMeta(prev);
+      await publishHtmlToFirebase(prev, '', meta);
+    } catch (e) {}
+    document.open();
+    document.write(prev);
+    document.close();
+  }
+
+  async function publishHtmlToFirebase(html, prevHtml, meta) {
+    var fb = STATE.fbUrl.replace(/\/+$/, '');
+    if (prevHtml) {
+      try {
+        await fetch(fb + '/__app_code_prev__.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(prevHtml)
+        });
+      } catch (e) {}
+    }
+    var r1 = await fetch(fb + '/__app_code_body__.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(html)
+    });
+    if (!r1.ok) throw new Error('Body PUT HTTP ' + r1.status);
+    var now = Date.now();
+    var r2 = await fetch(fb + '/__app_code_meta__.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        appId: meta.appId,
+        appName: meta.appName,
+        version: meta.currentVersion,
+        appliedPatches: meta.appliedPatches || [],
+        updatedAt: now
+      })
+    });
+    if (!r2.ok) throw new Error('Meta PUT HTTP ' + r2.status);
+    lsSet('a2g_cm_' + APP_ID, String(now));
+  }
+
+  async function publishCurrentToCloud() {
+    if (!STATE.isSuperAdmin) return;
+    try {
+      var html = await getCleanSourceForPatching();
+      var meta = parseMeta(html);
+      await publishHtmlToFirebase(html, '', meta);
+      showToast('Published v' + meta.currentVersion);
+    } catch (e) {
+      showToast(e.message);
+    }
+  }
+
+  async function exportCleanBakedHtml() {
+    if (!STATE.isSuperAdmin) return;
+    var html = await getCleanSourceForPatching();
+    var meta = parseMeta(html);
+    var fname = 'A2GContactExtractor_Baked_v' + meta.currentVersion + '.html';
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+  }
+
+  /* ===== 10. PERSISTENCE & SHARED API HOOKS FOR UPCOMING PATCHES ===== */
+  function savePrefs() {
+    var p = {
+      lang: STATE.lang,
+      theme: STATE.theme,
+      viewMode: STATE.viewMode,
+      sortBy: STATE.sortBy,
+      deskCols: STATE.deskCols,
+      mobCols: STATE.mobCols,
+      fbUrl: STATE.fbUrl,
+      centerCity: STATE.centerCity,
+      centerPlz: STATE.centerPlz,
+      centerLat: STATE.centerLat,
+      centerLon: STATE.centerLon,
+      scopeMode: STATE.scopeMode,
+      radiusKm: STATE.radiusKm
+    };
+    lsSet('a2g_ce_prefs_v1', JSON.stringify(p));
+  }
+
+  async function saveItemsLocal() {
+    await idbPut(STORE_DATA, 'items_snapshot', {
+      items: STATE.items,
+      batchCount: STATE.batchCount
+    });
+  }
+
+  async function loadAllLocal() {
+    try {
+      var raw = lsGet('a2g_ce_prefs_v1', '');
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p.lang && I18N[p.lang]) STATE.lang = p.lang;
+        if (p.theme) STATE.theme = p.theme;
+        if (p.viewMode) STATE.viewMode = p.viewMode;
+        if (p.sortBy) STATE.sortBy = p.sortBy;
+        if (p.deskCols) STATE.deskCols = p.deskCols;
+        if (p.mobCols) STATE.mobCols = p.mobCols;
+        if (p.fbUrl) STATE.fbUrl = p.fbUrl;
+        if (p.centerCity) STATE.centerCity = p.centerCity;
+        if (p.centerPlz) STATE.centerPlz = p.centerPlz;
+        if (typeof p.centerLat === 'number') STATE.centerLat = p.centerLat;
+        if (typeof p.centerLon === 'number') STATE.centerLon = p.centerLon;
+        if (p.scopeMode) STATE.scopeMode = p.scopeMode;
+        if (p.radiusKm) STATE.radiusKm = p.radiusKm;
+      }
+    } catch (e) {}
+
+    var snap = await idbGet(STORE_DATA, 'items_snapshot');
+    if (snap && Array.isArray(snap.items)) {
+      STATE.items = snap.items;
+      STATE.batchCount = snap.batchCount || 0;
+      for (var i = 0; i < STATE.items.length; i++) {
+        if (STATE.items[i] && STATE.items[i]._key) STATE.byKey[STATE.items[i]._key] = STATE.items[i];
+      }
+    }
+  }
+
+  function setScope(sc) {
+    STATE.scopeMode = String(sc);
+    STATE.radiusKm = sc === 'DE' ? 1200 : (sc === 'EU' ? 4500 : (parseInt(sc, 10) || 50));
+    if ($('selScope')) $('selScope').value = STATE.scopeMode;
+    renderScopeAndCategoryChips();
+    updateGeoBanner();
+    savePrefs();
+    renderResults(true);
+  }
+
+  function toggleCategoryChip(catId) {
+    STATE.category = STATE.category === catId ? 'all' : catId;
+    if ($('selCategory')) $('selCategory').value = STATE.category;
+    renderScopeAndCategoryChips();
+    renderResults(true);
+  }
+
+  function saveGeneralSettings() {
+    var fb = ($('inpFbUrl').value || DEFAULT_FB).trim();
+    STATE.fbUrl = fb;
+    savePrefs();
+    showToast(t().savedOk);
+  }
+
+  function clearData() {
+    STATE.items = [];
+    STATE.byKey = {};
+    STATE.batchCount = 0;
+    saveItemsLocal();
+    renderResults(true);
+    showToast(t().clearedOk);
+  }
+
+  function copyItem(idx) {
+    var it = lastFilteredCache[idx];
+    if (!it) return;
+    var txt = it.name + '\n' + (it.address || '') + ' ' + (it.plz || '') + ' ' + (it.city || '') + '\n' + (it.phone || '') + '\n' + (it.email || '');
+    try { if (navigator.clipboard) navigator.clipboard.writeText(txt); } catch (e) {}
+    showToast(t().savedOk);
+  }
+
+  function acceptWelcome() {
+    lsSet('a2g_ce_welcome_v1', '1');
+    closeModal('welcomeModal');
+  }
+
+  /* Public API Bridge for Patch p001, p002, p003 */
+  window.A2G_CE = {
+    STATE: STATE,
+    I18N: I18N,
+    $: $,
+    t: t,
+    escHtml: escHtml,
+    lsGet: lsGet,
+    lsSet: lsSet,
+    idbGet: idbGet,
+    idbPut: idbPut,
+    showToast: showToast,
+    hideToast: hideToast,
+    openModal: openModal,
+    closeModal: closeModal,
+    setLang: setLang,
+    setTheme: setTheme,
+    setViewMode: setViewMode,
+    setSort: setSort,
+    setCols: setCols,
+    setScope: setScope,
+    toggleCategoryChip: toggleCategoryChip,
+    updateGeoBanner: updateGeoBanner,
+    onFilterChange: function () { renderScopeAndCategoryChips(); renderResults(true); },
+    onKeywordTyping: function () { renderResults(true); },
+    renderResults: renderResults,
+    getFilteredItems: getFilteredItems,
+    savePrefs: savePrefs,
+    saveItemsLocal: saveItemsLocal,
+    openSettingsEntry: openSettingsEntry,
+    verifyPin: verifyPin,
+    lockAdmin: lockAdmin,
+    switchSettingsTab: switchSettingsTab,
+    saveGeneralSettings: saveGeneralSettings,
+    runInAppPatch: runInAppPatch,
+    rollbackInAppPatch: rollbackInAppPatch,
+    publishCurrentToCloud: publishCurrentToCloud,
+    exportCleanBakedHtml: exportCleanBakedHtml,
+    clearData: clearData,
+    copyItem: copyItem,
+    acceptWelcome: acceptWelcome,
+    recognizeArea: function () { showToast(t().needPatch1); },
+    locateGps: function () { showToast(t().needPatch1); },
+    startExtract: function () { showToast(t().needPatch1); },
+    stopExtract: function () {},
+    exportData: function () { showToast(t().needPatch2); }
+  };
+  /* @ANCHOR:JS_FEATURES */
+
+  /* ===== 11. CENTRALIZED IDEMPOTENT BOOTLOADER ===== */
+  async function bootApp() {
+    if (window.__A2G_CORE_BOOTED__) return;
+    window.__A2G_CORE_BOOTED__ = true;
+
+    detectDevice();
+    window.addEventListener('resize', function () { detectDevice(); renderColButtons(); });
+    window.addEventListener('popstate', function () { closeTopModal(); });
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.keyCode === 10009 || e.keyCode === 461) {
+        if (closeTopModal()) e.preventDefault();
+      }
+    });
+
+    await openDB();
+    await loadAllLocal();
+
+    $('inpCity').value = STATE.centerCity;
+    $('inpPlz').value = STATE.centerPlz;
+    $('inpFbUrl').value = STATE.fbUrl;
+
+    setTheme(STATE.theme);
+    applyLayoutVars();
+    setLang(STATE.lang);
+    setupInfiniteScroll();
+
+    if (lsGet('a2g_ce_welcome_v1', '') !== '1') {
+      openModal('welcomeModal');
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp);
+  else bootApp();
+  /* @ANCHOR:JS_AFTER_BOOT */
+})();
+</script>
+</body>
+</html>
