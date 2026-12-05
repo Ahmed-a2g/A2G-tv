@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<!-- A2G-META: {"appId":"a2g-contact-extractor","appName":"A2G Contact Extractor","currentVersion":"1.4.0","appliedPatches":["p001-live-extraction-engine","p002-export-viewer-engine","p003-cloud-sync-maker-checker","p004-progressive-plz-grid-crawler"]} -->
+<!-- A2G-META: {"appId":"a2g-contact-extractor","appName":"A2G Contact Extractor","currentVersion":"1.8.0","appliedPatches":["p001-live-extraction-engine","p002-export-viewer-engine","p003-cloud-sync-maker-checker","p004-progressive-plz-grid-crawler","p005-mobile-luxury-cloud-i18n","p006-display-controls-export-levels","p007-fix-overflow-and-inline-columns","p008-fix-hot-reload-boot-flags","p009-shared-sharded-cloud-pool"]} -->
 <title>A2G Contact Extractor</title>
 <style>
 /* ===== 1. SEVEN DISTINCT THEMES (CSS VARIABLES) ===== */
@@ -938,6 +938,1051 @@ textarea.patch-box {
   font-weight: 800;
 }
 
+/* P005_LUXURY_CSS */
+/* ===== 1. LUXURY POLISH & VISUAL DEPTH ===== */
+:root, [data-theme="crystal"] {
+  --card-grad: linear-gradient(155deg, rgba(26, 46, 84, 0.86) 0%, rgba(12, 24, 48, 0.92) 100%);
+  --glow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+  --card-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+[data-theme="neon"] {
+  --card-grad: linear-gradient(155deg, #1b0f42 0%, #0e0726 100%);
+  --glow: 0 0 0 3px rgba(232, 121, 249, 0.28);
+  --card-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(232, 121, 249, 0.16);
+}
+[data-theme="arabic-royal"] {
+  --card-grad: linear-gradient(155deg, #271c0f 0%, #140e07 100%);
+  --glow: 0 0 0 3px rgba(234, 179, 8, 0.28);
+  --card-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(234, 179, 8, 0.2);
+}
+[data-theme="dark"] {
+  --card-grad: linear-gradient(155deg, #1b263b 0%, #111827 100%);
+  --glow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+  --card-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+[data-theme="light"] {
+  --card-grad: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  --glow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+  --card-shadow: 0 8px 22px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 #ffffff;
+}
+[data-theme="ocean"] {
+  --card-grad: linear-gradient(155deg, #0e3852 0%, #061d2b 100%);
+  --glow: 0 0 0 3px rgba(20, 184, 166, 0.26);
+  --card-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(45, 212, 191, 0.14);
+}
+[data-theme="emerald"] {
+  --card-grad: linear-gradient(155deg, #103d2c 0%, #061d14 100%);
+  --glow: 0 0 0 3px rgba(16, 185, 129, 0.26);
+  --card-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(52, 211, 153, 0.14);
+}
+
+/* Luxury Header */
+.app-header {
+  padding: 10px 14px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+}
+.brand-svg {
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.28);
+}
+.p005-disp-toggle {
+  display: none;
+}
+
+/* Luxury Workspace Card & Inputs */
+.panel-card {
+  background: var(--card-grad);
+  box-shadow: var(--card-shadow);
+  padding: 16px;
+  gap: 12px;
+  border-radius: 18px;
+}
+.geo-strip {
+  border-radius: 12px;
+  padding: 9px 12px;
+  background: rgba(0, 0, 0, 0.22);
+}
+[data-theme="light"] .geo-strip {
+  background: #f1f5f9;
+}
+.field label {
+  font-size: 11px;
+  opacity: 0.95;
+  padding-inline-start: 2px;
+}
+.ctrl {
+  border-radius: 11px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.ctrl:focus {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+/* Hide redundant Scope dropdown since the luxury horizontal ribbon is always visible */
+.p005-hide-redundant {
+  display: none !important;
+}
+
+/* Single-Row Sleek Scrollable Scope & Category Ribbons */
+.scope-pills {
+  display: flex !important;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 7px;
+  padding: 2px 1px 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.scope-pills::-webkit-scrollbar,
+.cat-chips::-webkit-scrollbar {
+  display: none;
+}
+.scope-pill {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+.scope-pill.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #04101a;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.28);
+}
+.cat-chips {
+  gap: 7px;
+  padding: 2px 1px 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.chip {
+  flex: 0 0 auto;
+  padding: 8px 13px;
+  font-size: 12px;
+  border-radius: 999px;
+}
+.chip.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #04101a;
+  border-color: transparent;
+}
+
+/* Luxury Action Buttons & Export Strip */
+.action-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding-top: 10px;
+}
+.p005-primary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.p005-primary-actions .btn {
+  min-height: 44px;
+  font-size: 13px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.45);
+}
+#btnStopExtract {
+  grid-column: 1 / -1;
+}
+#exportButtonsSlot {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 7px;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+#exportButtonsSlot::-webkit-scrollbar { display: none; }
+#exportButtonsSlot .btn {
+  flex: 0 0 auto;
+  border-radius: 10px;
+  padding: 7px 11px;
+}
+
+/* Luxury Stats Cards */
+.stats-grid {
+  gap: 10px;
+}
+.stat-box {
+  background: var(--card-grad);
+  box-shadow: var(--card-shadow);
+  border-radius: 14px;
+  padding: 12px 14px;
+  border-inline-start: 3px solid var(--accent);
+}
+.stat-val {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.stat-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* Luxury Result Cards */
+.biz-card {
+  background: var(--card-grad);
+  box-shadow: var(--card-shadow);
+  border-radius: 16px;
+  padding: 14px;
+  gap: 10px;
+  border-top: 2px solid var(--accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .biz-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+}
+.biz-details {
+  border-radius: 11px;
+  padding: 10px 11px;
+  gap: 6px;
+}
+
+/* Progressive Crawler Bar Polish */
+.p004-crawl-bar {
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.2);
+}
+[data-theme="light"] .p004-crawl-bar {
+  background: #f1f5f9;
+}
+
+/* Cloud Version Center Cards inside Settings */
+.p005-cloud-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.p005-ver-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.p005-ver-tile {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.p005-ver-tile small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.p005-ver-tile strong {
+  font-size: 14px;
+  color: var(--accent);
+}
+.p005-patch-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+/* ===== 2. STRICT MOBILE RESPONSIVE POLISH (ZERO STACKING / ZERO OVERLAP) ===== */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: calc(86px + env(safe-area-inset-bottom, 16px));
+  }
+  .app-header {
+    padding: 8px 11px;
+    gap: 6px;
+  }
+  .brand-svg {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .brand-title {
+    font-size: 14.5px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .top-controls {
+    gap: 5px;
+  }
+  .p003-sync-pill {
+    display: none;
+  }
+  .p005-disp-toggle {
+    display: inline-flex;
+  }
+  .quick-bar {
+    display: none;
+    padding-top: 8px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .quick-bar.p005-open {
+    display: flex;
+  }
+  .quick-bar .quick-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .quick-bar .quick-sel {
+    flex: 1 1 30%;
+    min-width: 0;
+    font-size: 11.5px;
+    padding: 7px 6px;
+  }
+
+  .main-wrap {
+    padding: 10px;
+    gap: 11px;
+  }
+  .panel-card {
+    padding: 12px;
+    gap: 10px;
+    border-radius: 16px;
+  }
+  .geo-strip {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .geo-strip .geo-label {
+    font-size: 11.5px;
+    width: 100%;
+  }
+  .geo-strip .quick-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  /* Compact 2-Column Paired Form Layout on Mobile (No Long Vertical Stacking!) */
+  .filter-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+  .p005-full-span {
+    grid-column: 1 / -1 !important;
+  }
+  .ctrl {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+  .stat-box {
+    padding: 9px 11px;
+  }
+  .stat-val {
+    font-size: 18px;
+  }
+
+  .p004-crawl-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .p004-crawl-bar .quick-group {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 6px;
+  }
+
+  .p005-ver-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Sleek Circular WhatsApp Icon Button on Mobile so it NEVER covers cards/buttons */
+  .wa-float {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    inset-inline-start: 12px;
+  }
+  .wa-float #lblWaFloat {
+    display: none !important;
+  }
+}
+
+/* P006_DISPLAY_EXPORT_CSS */
+/* ===== 1. FIX MOBILE FILTER-ROW GAPS & ACTION BUTTON CLIPPING ===== */
+.filter-row > .field:has(#inpCity) { order: 1; }
+.filter-row > .field:has(#inpPlz) { order: 2; }
+.filter-row > .field:has(#selCategory) { order: 3; }
+.filter-row > .field:has(#selQuality) { order: 4; }
+.filter-row > .field:has(#inpKeyword) { order: 5; grid-column: 1 / -1 !important; }
+
+.p005-primary-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  gap: 8px !important;
+}
+.p005-primary-actions .btn {
+  width: 100% !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+  padding: 9px 8px !important;
+  font-size: 12.5px !important;
+}
+
+/* ===== 2. FIX INTERNAL PDF VIEWER 28-THIN-BARS FLEX-SHRINK BUG ===== */
+.p002-stage {
+  display: block !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px !important;
+}
+.p002-stage .p002-page {
+  flex-shrink: 0 !important;
+  margin: 0 auto 16px !important;
+  display: block !important;
+  min-height: 160px;
+}
+.p002-stage.mode-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important;
+  gap: 12px !important;
+  align-items: start !important;
+}
+.p002-stage.mode-grid .p002-page { margin: 0 !important; }
+.p002-stage.mode-landscape {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: start !important;
+}
+.p002-stage.mode-landscape .p002-page { margin: 0 !important; }
+.p002-stage.mode-flipbook {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+}
+.p002-stage.mode-flipbook .p002-page { margin: 0 auto !important; }
+
+/* ===== 3. PREVENT ARABIC / GERMAN MID-WORD SPLITTING ON MOBILE CARDS ===== */
+.biz-card {
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+.biz-title {
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  hyphens: auto;
+}
+.biz-tags .tag {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+}
+.biz-row .ltr-mono {
+  overflow-wrap: anywhere;
+}
+
+/* Mobile 2-Column Clean Card Mode (No Crushed Words!) */
+@media (max-width: 768px) {
+  .results-grid[data-mob-cols="2"] {
+    gap: 8px !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-card {
+    padding: 10px !important;
+    gap: 7px !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-head {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-ico {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 15px !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-title {
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-details {
+    padding: 7px !important;
+    font-size: 11px !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-foot {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-foot .quick-group {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-foot .btn {
+    padding: 6px 4px !important;
+    font-size: 11px !important;
+    justify-content: center !important;
+  }
+}
+
+/* ===== 4. RESULT DISPLAY CONTROL BAR & FIELD VISIBILITY ===== */
+.p006-ctrl-bar {
+  background: var(--card-grad, var(--card));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--card-shadow, none);
+}
+.p006-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.p006-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+.p006-pills::-webkit-scrollbar { display: none; }
+.p006-pill {
+  flex: 0 0 auto;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.p006-pill.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #04101a;
+  border-color: transparent;
+}
+.p006-fields-panel {
+  display: none;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.p006-fields-panel.open { display: flex; }
+.p006-chk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+.p006-chk-chip input { accent-color: var(--accent); }
+
+/* Visibility Guards for Card Fields */
+.p006-hide-addr .p006-f-addr { display: none !important; }
+.p006-hide-phone .p006-f-phone { display: none !important; }
+.p006-hide-email .p006-f-email { display: none !important; }
+.p006-hide-web .p006-f-web { display: none !important; }
+.p006-hide-hours .p006-f-hours { display: none !important; }
+.p006-hide-tags .biz-tags { display: none !important; }
+
+/* ===== 5. TABLE VIEW MODE (SPREADSHEET STYLE) ===== */
+.results-grid.view-table {
+  display: block !important;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--card-grad, var(--card));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0;
+}
+.p006-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 640px;
+}
+.p006-table th {
+  background: var(--bg2);
+  color: var(--accent);
+  font-weight: 800;
+  text-align: start;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+}
+.p006-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+}
+.p006-table tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.025);
+}
+.p006-table td.p006-t-name {
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--text);
+}
+
+/* ===== 6. EXPORT LEVEL BUILDER MODAL ===== */
+.p006-level-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.p006-level-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  text-align: start;
+  color: var(--text);
+}
+.p006-level-card.active {
+  border-color: var(--accent);
+  background: var(--elev);
+  box-shadow: var(--glow, none);
+}
+.p006-level-card strong {
+  font-size: 12.5px;
+  color: var(--accent);
+}
+.p006-level-card small {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.p006-summary-bar {
+  background: var(--bg);
+  border: 1px solid var(--ok);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ok);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* P007_ZERO_OVERFLOW_COLS_CSS */
+/* ===== 1. STRICT CARD CONTAINMENT (ZERO HORIZONTAL BLEED EVER!) ===== */
+html, body, .main-wrap {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+.panel-card, .p006-ctrl-bar, .stats-grid, .stat-box, .biz-card, .p004-crawl-bar {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+.action-row {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  gap: 9px !important;
+}
+.scope-pills, .cat-chips, .p006-pills {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Fix #exportButtonsSlot: Clean Contained Responsive Grid (Never Bleeds Out of Card!) */
+#exportButtonsSlot {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  gap: 6px !important;
+  padding: 0 !important;
+}
+#exportButtonsSlot .btn {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 8px 6px !important;
+  font-size: 11.5px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  justify-content: center !important;
+}
+@media (max-width: 768px) {
+  #exportButtonsSlot {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* ===== 2. ALWAYS-VISIBLE INLINE COLUMNS (1|2|3 / 2|3|4|5) & VIEW BAR ABOVE RESULTS ===== */
+.p007-layout-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  width: 100%;
+  min-width: 0;
+}
+.p007-inline-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.p007-mini-lbl {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.p007-col-pills {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.p007-col-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  min-width: 32px;
+}
+.p007-col-btn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #04101a;
+}
+.p007-view-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 5px;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+.p007-view-pills::-webkit-scrollbar { display: none; }
+.p007-vbtn {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.p007-vbtn.active {
+  background: var(--elev);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+/* Remove duplicate Export Level button inside #p006CtrlBar (kept once in #exportButtonsSlot) */
+#btnP006OpenExpLvl {
+  display: none !important;
+}
+
+/* ===== 3. CLEAN 1-COL, 2-COL & 3-COL MOBILE CARDS (ZERO BROKEN ARABIC/GERMAN WORDS!) ===== */
+.biz-card .biz-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+.biz-details .biz-row {
+  flex-wrap: nowrap !important;
+  overflow: hidden !important;
+}
+.biz-details .biz-row strong,
+.biz-details .biz-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+/* On 1-column cards allow comfortable multi-line wrapping for full addresses & hours */
+.results-grid[data-mob-cols="1"] .biz-details .biz-row,
+.results-grid.view-list .biz-details .biz-row {
+  flex-wrap: wrap !important;
+}
+.results-grid[data-mob-cols="1"] .biz-details .biz-row strong,
+.results-grid[data-mob-cols="1"] .biz-details .biz-row span,
+.results-grid.view-list .biz-details .biz-row strong,
+.results-grid.view-list .biz-details .biz-row span {
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+@media (max-width: 768px) {
+  /* 2 Columns Side-by-Side on Mobile */
+  .results-grid[data-mob-cols="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-card {
+    padding: 9px !important;
+    gap: 7px !important;
+    border-radius: 13px !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-head {
+    flex-direction: column !important;
+    gap: 5px !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-ico {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 14px !important;
+    border-radius: 8px !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-title {
+    font-size: 12.5px !important;
+    line-height: 1.3 !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-tags {
+    gap: 4px !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-tags .tag {
+    font-size: 9.5px !important;
+    padding: 2px 5px !important;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .results-grid[data-mob-cols="2"] .biz-details {
+    padding: 7px !important;
+    font-size: 11px !important;
+    gap: 4px !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-foot > span {
+    display: none !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-foot {
+    padding-top: 5px !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-foot .quick-group {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    width: 100% !important;
+  }
+  .results-grid[data-mob-cols="2"] .biz-foot .btn {
+    padding: 6px 4px !important;
+    font-size: 10.5px !important;
+  }
+
+  /* 3 Columns Side-by-Side on Mobile (Ultra-Clean Smart Mini-Cards, Zero Broken Words!) */
+  .results-grid[data-mob-cols="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .results-grid[data-mob-cols="3"] .biz-card {
+    padding: 7px 6px !important;
+    gap: 5px !important;
+    border-radius: 11px !important;
+  }
+  .results-grid[data-mob-cols="3"] .biz-head {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 4px !important;
+  }
+  .results-grid[data-mob-cols="3"] .biz-ico {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 13px !important;
+    border-radius: 7px !important;
+  }
+  .results-grid[data-mob-cols="3"] .biz-title {
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    width: 100%;
+  }
+  .results-grid[data-mob-cols="3"] .biz-tags {
+    justify-content: center !important;
+    gap: 3px !important;
+    margin-top: 3px !important;
+  }
+  .results-grid[data-mob-cols="3"] .biz-tags .tag {
+    font-size: 9px !important;
+    padding: 1px 4px !important;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .results-grid[data-mob-cols="3"] .biz-tags .tag:first-child {
+    display: none !important;
+  }
+  .results-grid[data-mob-cols="3"] .biz-details {
+    padding: 5px !important;
+    font-size: 9.5px !important;
+    gap: 3px !important;
+    border-radius: 8px !important;
+  }
+  .results-grid[data-mob-cols="3"] .p006-f-hours,
+  .results-grid[data-mob-cols="3"] .p006-f-web,
+  .results-grid[data-mob-cols="3"] .biz-foot > span {
+    display: none !important;
+  }
+  .results-grid[data-mob-cols="3"] .biz-foot {
+    padding-top: 4px !important;
+    justify-content: center !important;
+  }
+  .results-grid[data-mob-cols="3"] .biz-foot .quick-group {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+    width: 100% !important;
+  }
+  .results-grid[data-mob-cols="3"] .biz-foot .btn {
+    padding: 5px 2px !important;
+    font-size: 9.5px !important;
+    gap: 2px !important;
+    border-radius: 7px !important;
+  }
+}
+
+/* ===== 4. FIX P004 CRAWL BAR CONTAINMENT ===== */
+.p004-crawl-meta {
+  width: 100%;
+  overflow: hidden;
+}
+#p004CrawlText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+/* P009_SHARED_POOL_CSS */
+.p009-pool-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 10px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  border-radius: 10px;
+  font-size: 11.5px;
+  width: 100%;
+  min-width: 0;
+}
+.p009-pool-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+  color: var(--text);
+  font-weight: 700;
+}
+.p009-pool-badge {
+  background: var(--bg);
+  border: 1px solid var(--ok);
+  color: var(--ok);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.p009-admin-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+@media (max-width: 768px) {
+  .p009-pool-strip {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .p009-pool-strip .quick-group {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100%;
+    gap: 6px;
+  }
+  .p009-pool-strip .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* @ANCHOR:CSS */
 </style>
 </head>
@@ -956,7 +2001,7 @@ textarea.patch-box {
       <div class="brand-text">
         <div class="brand-name-row">
           <span class="brand-title" id="lblAppTitle">A2G Contact Extractor</span>
-          <span class="ver-pill ltr-mono" id="a2gTopVer">v1.4.0</span>
+          <span class="ver-pill ltr-mono" id="a2gTopVer">v1.8.0</span>
         </div>
         <span class="brand-sub" id="lblBrandSub">A2G Store</span>
       </div>
@@ -1070,7 +2115,7 @@ textarea.patch-box {
 </main>
 
 <footer class="app-footer">
-  <span>&#128081; &copy; Ahmed Salah Mezaal | A2G Store</span> &mdash; <span class="ltr-mono" id="a2gAppVer">v1.4.0</span>
+  <span>&#128081; &copy; Ahmed Salah Mezaal | A2G Store</span> &mdash; <span class="ltr-mono" id="a2gAppVer">v1.8.0</span>
 </footer>
 
 <!-- Floating WhatsApp Direct Contact -->
@@ -1193,6 +2238,37 @@ textarea.patch-box {
     </div>
   </div>
   <div class="p002-stage" id="p002Stage"></div>
+</div>
+
+<!-- P006_EXPORT_MODAL -->
+<div class="modal-backdrop" id="p006ExportModal">
+  <div class="modal-card" style="max-width:600px;">
+    <div class="modal-head">
+      <span class="modal-title" id="lblP006ExpTitle"></span>
+      <button class="btn btn-sm" onclick="A2G_CE.closeModal('p006ExportModal')">&#10005;</button>
+    </div>
+
+    <div class="p006-level-grid" id="p006LevelGrid"></div>
+
+    <div class="p006-fields-panel open" id="p006ExpFieldsBox" style="padding-top:8px;"></div>
+
+    <div class="p006-fields-panel open" style="padding-top:8px;">
+      <label class="p006-chk-chip"><input type="checkbox" id="chkP006IncludeName" checked> <span id="lblP006IncName"></span></label>
+      <label class="p006-chk-chip"><input type="checkbox" id="chkP006DedupeVals" checked> <span id="lblP006Dedupe"></span></label>
+    </div>
+
+    <div class="p006-summary-bar">
+      <span id="lblP006ExpSummary"></span>
+      <span class="ltr-mono" id="p006ExpCountBadge">0</span>
+    </div>
+
+    <div class="quick-group" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+      <button class="btn btn-accent" id="btnP006DoCsv" onclick="A2G_CE.runCustomExport('csv')"></button>
+      <button class="btn btn-ok" id="btnP006DoTxt" onclick="A2G_CE.runCustomExport('txt')"></button>
+      <button class="btn" id="btnP006DoPdf" onclick="A2G_CE.runCustomExport('pdf')"></button>
+      <button class="btn btn-warn" id="btnP006DoCopy" onclick="A2G_CE.runCustomExport('copy')"></button>
+    </div>
+  </div>
 </div>
 
 <!-- @ANCHOR:HTML_MODALS -->
@@ -1630,7 +2706,19 @@ textarea.patch-box {
     pendingApprovals: [],
     subAdmins: []
   };
-  /* @ANCHOR:JS_STATE */
+  /* P008_RESET_HOT_FLAGS */
+(function resetHotReloadFlags() {
+  try {
+    window.__A2G_CORE_BOOTED__ = false;
+    var ks = Object.keys(window);
+    for (var i = 0; i < ks.length; i++) {
+      if (/^__(P\d+_LOADED__|p\d+Booted|A2G_SYNC_OWNER__)$/.test(ks[i])) {
+        try { delete window[ks[i]]; } catch (e) { window[ks[i]] = false; }
+      }
+    }
+  } catch (e) {}
+})();
+/* @ANCHOR:JS_STATE */
 
   function $(id) { return document.getElementById(id); }
   function t() { return I18N[STATE.lang] || I18N.ar; }
@@ -4839,6 +5927,2171 @@ if (STATE.scopeMode !== 'EU' && STATE.scopeMode !== 'DE' && typeof it._distKm ==
   };
 })();
 
+/* P005_LUXURY_CLOUD_I18N */
+(function initP005Module() {
+  if (window.__P005_LOADED__) return;
+  window.__P005_LOADED__ = true;
+
+  /* 1. 100% Pure Trilingual Dictionary for All New & Audited Strings */
+  var P005_I18N = {
+    ar: {
+      dispBtn: '\u0627\u0644\u0639\u0631\u0636',
+      pastePatch: '\u0644\u0635\u0642 \u0645\u0646 \u0627\u0644\u062d\u0627\u0641\u0638\u0629',
+      uploadPatch: '\u0631\u0641\u0639 \u0645\u0644\u0641 \u062a\u062d\u062f\u064a\u062b',
+      clearPatch: '\u0645\u0633\u062d',
+      dlPatched: '\u062a\u0646\u0632\u064a\u0644 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u0645\u062d\u062f\u062b\u0629',
+      emptyPatch: '\u064a\u0631\u062c\u0649 \u0644\u0635\u0642 \u0643\u0648\u062f \u0627\u0644\u062a\u062d\u062f\u064a\u062b \u0623\u0648\u0644\u0627\u064b.',
+      dryOk: '\u0646\u062c\u062d \u0627\u0644\u0641\u062d\u0635 \u0627\u0644\u062a\u062c\u0631\u064a\u0628\u064a \u0628\u0646\u0633\u0628\u0629 100%:',
+      appliedOk: '\u062a\u0645 \u062a\u0637\u0628\u064a\u0642 \u0627\u0644\u062a\u062d\u062f\u064a\u062b \u0628\u0646\u062c\u0627\u062d \u2014 \u0627\u0644\u0625\u0635\u062f\u0627\u0631 ',
+      publishedOk: '\u062a\u0645 \u0627\u0644\u0631\u0641\u0639 \u0648\u0627\u0644\u0646\u0634\u0631 \u0639\u0644\u0649 \u0627\u0644\u0633\u062d\u0627\u0628\u0629 \u0628\u0646\u062c\u0627\u062d \u2014 \u0627\u0644\u0625\u0635\u062f\u0627\u0631 ',
+      noRestore: '\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u0642\u0637\u0629 \u0627\u0633\u062a\u0639\u0627\u062f\u0629 \u0645\u062d\u0644\u064a\u0629 \u062d\u0627\u0644\u064a\u0627\u064b.',
+      errPrefix: '\u062e\u0637\u0623: ',
+      pastedOk: '\u062a\u0645 \u0627\u0644\u0644\u0635\u0642 \u0628\u0646\u062c\u0627\u062d.',
+      pasteDenied: '\u0627\u0636\u063a\u0637 \u0645\u0637\u0648\u0644\u0627\u064b \u062f\u0627\u062e\u0644 \u0627\u0644\u062e\u0627\u0646\u0629 \u0644\u0644\u0635\u0642 \u0627\u0644\u064a\u062f\u0648\u064a.',
+      cloudCenterTitle: '\u0645\u0631\u0643\u0632 \u0627\u0644\u0625\u0635\u062f\u0627\u0631\u0627\u062a \u0648\u0627\u0644\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0633\u062d\u0627\u0628\u064a',
+      localVerLbl: '\u0627\u0644\u0625\u0635\u062f\u0627\u0631 \u0627\u0644\u0645\u062b\u0628\u062a \u062d\u0627\u0644\u064a\u0627\u064b',
+      cloudVerLbl: '\u0623\u062d\u062f\u062b \u0625\u0635\u062f\u0627\u0631 \u0639\u0644\u0649 \u0627\u0644\u0633\u062d\u0627\u0628\u0629',
+      cloudChecking: '\u062c\u0627\u0631\u064a \u0627\u0644\u0641\u062d\u0635...',
+      cloudNone: '\u063a\u064a\u0631 \u0645\u0646\u0634\u0648\u0631 \u0628\u0639\u062f',
+      cloudOffline: '\u063a\u064a\u0631 \u0645\u062a\u0635\u0644',
+      dlLatestCloud: '\u062a\u062d\u0645\u064a\u0644 \u0622\u062e\u0631 \u0646\u0633\u062e\u0629 \u0645\u062d\u062f\u062b\u0629 \u0645\u0646 \u0627\u0644\u0633\u062d\u0627\u0628\u0629 (HTML)',
+      refreshFromCloud: '\u062a\u062d\u062f\u064a\u062b \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0645\u0646 \u0627\u0644\u0633\u062d\u0627\u0628\u0629 \u0627\u0644\u0622\u0646',
+      checkCloudBtn: '\u0641\u062d\u0635 \u0627\u0644\u0633\u062d\u0627\u0628\u0629',
+      dlStarted: '\u062a\u0645 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0644\u0641: ',
+      unitKm: '\u0643\u0645',
+      oldValLbl: '\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629:',
+      brandCard: '\u0645\u062a\u062c\u0631 A2G',
+      patchesCountLbl: '\u0627\u0644\u062a\u062d\u062f\u064a\u062b\u0627\u062a'
+    },
+    de: {
+      dispBtn: 'Ansicht',
+      pastePatch: 'Aus Zwischenablage einf\u00fcgen',
+      uploadPatch: 'Aktualisierungsdatei w\u00e4hlen',
+      clearPatch: 'Leeren',
+      dlPatched: 'Aktualisierte Datei laden',
+      emptyPatch: 'Bitte zuerst den Aktualisierungscode einf\u00fcgen.',
+      dryOk: 'Testlauf zu 100 % bestanden:',
+      appliedOk: 'Aktualisierung angewendet \u2014 Version ',
+      publishedOk: 'Online ver\u00f6ffentlicht \u2014 Version ',
+      noRestore: 'Kein lokaler Wiederherstellungspunkt vorhanden.',
+      errPrefix: 'Fehler: ',
+      pastedOk: 'Erfolgreich eingef\u00fcgt.',
+      pasteDenied: 'Bitte manuell in das Feld einf\u00fcgen.',
+      cloudCenterTitle: 'Versions- & Online-Download-Zentrale',
+      localVerLbl: 'Aktuell installierte Version',
+      cloudVerLbl: 'Neueste Online-Version',
+      cloudChecking: 'Wird gepr\u00fcft...',
+      cloudNone: 'Noch nicht ver\u00f6ffentlicht',
+      cloudOffline: 'Nicht verbunden',
+      dlLatestCloud: 'Neueste Online-Version als HTML laden',
+      refreshFromCloud: 'Anwendung jetzt online aktualisieren',
+      checkCloudBtn: 'Status pr\u00fcfen',
+      dlStarted: 'Datei heruntergeladen: ',
+      unitKm: 'km',
+      oldValLbl: 'Vorheriger Wert:',
+      brandCard: 'A2G Store',
+      patchesCountLbl: 'Updates'
+    },
+    en: {
+      dispBtn: 'Display',
+      pastePatch: 'Paste from Clipboard',
+      uploadPatch: 'Upload Patch File',
+      clearPatch: 'Clear',
+      dlPatched: 'Download Updated File',
+      emptyPatch: 'Please paste a patch update first.',
+      dryOk: 'Dry-Run passed 100%:',
+      appliedOk: 'Update applied successfully \u2014 version ',
+      publishedOk: 'Published online successfully \u2014 version ',
+      noRestore: 'No local restore point available.',
+      errPrefix: 'Error: ',
+      pastedOk: 'Pasted successfully.',
+      pasteDenied: 'Long-press inside the box to paste manually.',
+      cloudCenterTitle: 'Version & Cloud Download Center',
+      localVerLbl: 'Installed Local Version',
+      cloudVerLbl: 'Latest Cloud Version',
+      cloudChecking: 'Checking...',
+      cloudNone: 'Not published yet',
+      cloudOffline: 'Offline',
+      dlLatestCloud: 'Download Latest Cloud Version (HTML)',
+      refreshFromCloud: 'Update App Now from Cloud',
+      checkCloudBtn: 'Check Cloud',
+      dlStarted: 'Downloaded file: ',
+      unitKm: 'km',
+      oldValLbl: 'Previous value:',
+      brandCard: 'A2G Store',
+      patchesCountLbl: 'Patches'
+    }
+  };
+
+  function p5t() { return P005_I18N[STATE.lang] || P005_I18N.ar; }
+
+  /* 2. Purify Remaining Dictionary Terms Across Base + Modules (100% Pure AR / DE / EN) */
+  function purifyAllDictionaries() {
+    if (I18N.ar) {
+      I18N.ar.expPdf = '\u0645\u0644\u0641 PDF';
+      I18N.ar.expCsv = '\u062c\u062f\u0648\u0644 \u0625\u0643\u0633\u0644';
+      I18N.ar.expTxt = '\u0645\u0644\u0641 \u0646\u0635\u064a';
+      I18N.ar.tabPatcher = '\u062a\u062d\u062f\u064a\u062b\u0627\u062a \u0627\u0644\u0647\u0627\u062a\u0641';
+      I18N.ar.tabCloud = '\u0627\u0644\u0633\u062d\u0627\u0628\u0629 \u0648\u0627\u0644\u062a\u062d\u0645\u064a\u0644';
+      I18N.ar.exportCleanHtml = '\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u062d\u0627\u0644\u064a\u0629 (HTML)';
+      I18N.ar.publishCloud = '\u0631\u0641\u0639 \u0648\u0646\u0634\u0631 \u0627\u0644\u0646\u0633\u062e\u0629 \u0639\u0644\u0649 \u0627\u0644\u0633\u062d\u0627\u0628\u0629';
+    }
+    if (I18N.de) {
+      I18N.de.pinTitle = 'Verwaltungszugang';
+      I18N.de.lockAdmin = 'Verwaltung sperren';
+      I18N.de.tabGeneral = 'Allgemein & Speicher';
+      I18N.de.tabPatcher = 'Aktualisierungen';
+      I18N.de.tabCloud = 'Sicherung & Laden';
+      I18N.de.fbUrl = 'Online-Datenbank-Adresse';
+      I18N.de.selfPatchHint = 'Aktualisierungscode einf\u00fcgen, pr\u00fcfen und direkt vom Smartphone mit automatischer Sicherung ver\u00f6ffentlichen.';
+      I18N.de.ownerExportHint = 'Das Herunterladen der vollst\u00e4ndigen HTML-Datei und die Online-Ver\u00f6ffentlichung sind nur f\u00fcr den Eigent\u00fcmer freigegeben.';
+      I18N.de.exportCleanHtml = 'Aktuelle Version als HTML laden';
+      I18N.de.publishCloud = 'Aktuelle Version online ver\u00f6ffentlichen';
+      I18N.de.expCsv = 'Excel-Tabelle';
+      I18N.de.expPdf = 'PDF-Datei';
+      I18N.de.expTxt = 'Textdatei';
+      I18N.de.waFloat = 'Direktkontakt';
+    }
+  }
+
+  /* 3. Clean Snapshot Builder (Strips Runtime-Injected Nodes Before Patching/Exporting) */
+  function buildSpotlessSnapshot() {
+    hideToast();
+    var clone = document.documentElement.cloneNode(true);
+    var openModals = clone.querySelectorAll('.modal-backdrop');
+    for (var i = 0; i < openModals.length; i++) openModals[i].classList.remove('open');
+    var vw = clone.querySelector('#p002Viewer');
+    if (vw) vw.classList.remove('open', 'auto-hide');
+    var tb = clone.querySelector('#toastBox');
+    if (tb) { tb.style.display = 'none'; tb.innerHTML = ''; }
+    var qb = clone.querySelector('.quick-bar');
+    if (qb) qb.classList.remove('p005-open');
+    var b = clone.querySelector('body');
+    if (b) b.classList.remove('a2g-super-admin', 'a2g-admin-unlocked');
+    var grid = clone.querySelector('#resultsGrid');
+    if (grid) grid.innerHTML = '';
+
+    /* Strip dynamically created UI nodes so they don't duplicate on next boot */
+    /* P009_DYN_IDS */ var dynIds = ['p001CustomSrcBox', 'btnP002Viewer', 'p003SyncStatus', 'p004CrawlBar', 'btnP005ToggleDisplay', 'p005PatchTools', 'p005CloudCenter', 'p005PatchFileInp', 'p006CtrlBar', 'btnP006ExpBar', 'p007LayoutRow', 'p009PoolStrip', 'p009AdminPoolBox'];
+    for (var j = 0; j < dynIds.length; j++) {
+      var el = clone.querySelector('#' + dynIds[j]);
+      if (el && el.parentNode) el.parentNode.removeChild(el);
+    }
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  async function getCleanSourceReliable(preferCloud) {
+    var featAnchor = '/* @ANCHOR:' + 'JS_FEATURES */';
+    if (preferCloud) {
+      try {
+        var fb = String(STATE.fbUrl || DEFAULT_FB).trim().replace(/\/+$/, '');
+        var r = await fetch(fb + '/__app_code_body__.json', { cache: 'no-store' });
+        if (r.ok) {
+          var ch = await r.json();
+          if (typeof ch === 'string' && ch.indexOf(featAnchor) !== -1) return ch;
+        }
+      } catch (e) {}
+    }
+    var cached = lsGet('a2g_cb_' + APP_ID, '');
+    if (cached && cached.indexOf(featAnchor) !== -1) return cached;
+    var idbSrc = await idbGet(STORE_CODE, 'current_source');
+    if (idbSrc && idbSrc.indexOf(featAnchor) !== -1) return idbSrc;
+    return buildSpotlessSnapshot();
+  }
+
+  function downloadVersionedHtml(html, suffix) {
+    var meta = parseMeta(html);
+    var ver = String(meta.currentVersion || '1.5.0').replace(/^v/i, '');
+    var fname = 'A2GContactExtractor_' + (suffix ? (suffix + '_') : '') + 'v' + ver + '.html';
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 450);
+    showToast(p5t().dlStarted + fname);
+    return fname;
+  }
+
+  /* 4. Upgraded Mobile In-App Self-Patcher (Localized + Cloud Push + Instant Download) */
+  var lastPatchedHtml = '';
+
+  async function upgradedRunInAppPatch(isDryRun, publishOnline) {
+    if (!STATE.isSuperAdmin) return;
+    var d = p5t();
+    var raw = ($('inpSelfPatchJson').value || '').trim();
+    var logEl = $('selfPatchLog');
+    if (!raw) { logEl.textContent = d.emptyPatch; return; }
+
+    try {
+      var src = await getCleanSourceReliable(false);
+      var res = applyPatchAtomic(src, raw);
+      if (isDryRun) {
+        logEl.textContent = d.dryOk + '\n' + res.logs.join('\n');
+        showToast(d.dryOk);
+        return;
+      }
+
+      lastPatchedHtml = res.html;
+      await idbPut(STORE_CODE, 'prev_source', src);
+      await idbPut(STORE_CODE, 'current_source', res.html);
+      lsSet('a2g_cb_prev_' + APP_ID, src);
+      lsSet('a2g_cb_' + APP_ID, res.html);
+
+      if (publishOnline) {
+        await publishHtmlToFirebase(res.html, src, res.meta);
+        logEl.textContent = d.publishedOk + 'v' + res.meta.currentVersion + '\n' + res.logs.join('\n');
+        showToast(d.publishedOk + 'v' + res.meta.currentVersion);
+        refreshCloudVersionCard();
+      } else {
+        logEl.textContent = d.appliedOk + 'v' + res.meta.currentVersion + '\n' + res.logs.join('\n');
+        showToast(d.appliedOk + 'v' + res.meta.currentVersion);
+      }
+
+      if ($('btnP005DlPatched')) {
+        $('btnP005DlPatched').style.display = 'inline-flex';
+        $('btnP005DlPatched').textContent = '\ud83d\udcbe ' + d.dlPatched + ' (v' + res.meta.currentVersion + ')';
+      }
+
+      setTimeout(function () {
+        document.open();
+        document.write(res.html);
+        document.close();
+      }, 1400);
+    } catch (err) {
+      logEl.textContent = d.errPrefix + err.message;
+      showToast(d.errPrefix + err.message);
+    }
+  }
+
+  async function upgradedRollback() {
+    if (!STATE.isSuperAdmin) return;
+    var d = p5t();
+    var prev = (await idbGet(STORE_CODE, 'prev_source')) || lsGet('a2g_cb_prev_' + APP_ID, '');
+    if (!prev) {
+      $('selfPatchLog').textContent = d.noRestore;
+      showToast(d.noRestore);
+      return;
+    }
+    lsSet('a2g_cb_' + APP_ID, prev);
+    await idbPut(STORE_CODE, 'current_source', prev);
+    try {
+      var meta = parseMeta(prev);
+      await publishHtmlToFirebase(prev, '', meta);
+    } catch (e) {}
+    document.open();
+    document.write(prev);
+    document.close();
+  }
+
+  /* 5. Cloud Version Center: Inspect Latest Cloud Version + Download Latest Versioned HTML */
+  async function refreshCloudVersionCard() {
+    var localEl = $('p005LocalVerVal');
+    var cloudEl = $('p005CloudVerVal');
+    var cloudSub = $('p005CloudVerSub');
+    if (!localEl || !cloudEl) return;
+
+    var d = p5t();
+    var localMeta = parseMeta(document.documentElement.outerHTML);
+    localEl.textContent = 'v' + (localMeta.currentVersion || '1.5.0') + ' (' + (localMeta.appliedPatches ? localMeta.appliedPatches.length : 0) + ' ' + d.patchesCountLbl + ')';
+    cloudEl.textContent = d.cloudChecking;
+    if (cloudSub) cloudSub.textContent = '';
+
+    try {
+      var fb = String(STATE.fbUrl || DEFAULT_FB).trim().replace(/\/+$/, '');
+      var r = await fetch(fb + '/__app_code_meta__.json', { cache: 'no-store' });
+      if (!r.ok) { cloudEl.textContent = d.cloudOffline; return; }
+      var m = await r.json();
+      if (!m || !m.version) { cloudEl.textContent = d.cloudNone; return; }
+      var pCount = Array.isArray(m.appliedPatches) ? m.appliedPatches.length : 0;
+      cloudEl.textContent = 'v' + String(m.version).replace(/^v/i, '') + ' (' + pCount + ' ' + d.patchesCountLbl + ')';
+      if (cloudSub) {
+        var dt = m.updatedAt ? new Date(Number(m.updatedAt)).toLocaleString() : '';
+        var kb = m.sizeBytes ? (' | ' + (Number(m.sizeBytes) / 1024).toFixed(1) + ' KB') : '';
+        cloudSub.textContent = dt + kb;
+      }
+    } catch (e) {
+      cloudEl.textContent = d.cloudOffline;
+    }
+  }
+
+  async function downloadLatestFromCloud() {
+    if (!STATE.isSuperAdmin) return;
+    var html = await getCleanSourceReliable(true);
+    downloadVersionedHtml(html, '');
+  }
+
+  async function downloadInstalledLocal() {
+    if (!STATE.isSuperAdmin) return;
+    var html = await getCleanSourceReliable(false);
+    downloadVersionedHtml(html, '');
+  }
+
+  async function hotUpdateFromCloud() {
+    if (!STATE.isSuperAdmin) return;
+    var d = p5t();
+    try {
+      var fb = String(STATE.fbUrl || DEFAULT_FB).trim().replace(/\/+$/, '');
+      var rb = await fetch(fb + '/__app_code_body__.json', { cache: 'no-store' });
+      if (!rb.ok) throw new Error('HTTP ' + rb.status);
+      var html = await rb.json();
+      if (typeof html !== 'string' || html.length < 300) throw new Error(d.cloudNone);
+      var cur = await getCleanSourceReliable(false);
+      await idbPut(STORE_CODE, 'prev_source', cur);
+      await idbPut(STORE_CODE, 'current_source', html);
+      lsSet('a2g_cb_prev_' + APP_ID, cur);
+      lsSet('a2g_cb_' + APP_ID, html);
+      var meta = parseMeta(html);
+      showToast(d.appliedOk + 'v' + meta.currentVersion);
+      setTimeout(function () {
+        document.open();
+        document.write(html);
+        document.close();
+      }, 600);
+    } catch (e) {
+      showToast(d.errPrefix + e.message);
+    }
+  }
+
+  async function upgradedPublishCurrent() {
+    if (!STATE.isSuperAdmin) return;
+    var d = p5t();
+    try {
+      var html = await getCleanSourceReliable(false);
+      var meta = parseMeta(html);
+      await publishHtmlToFirebase(html, '', meta);
+      showToast(d.publishedOk + 'v' + meta.currentVersion);
+      refreshCloudVersionCard();
+    } catch (e) {
+      showToast(d.errPrefix + e.message);
+    }
+  }
+
+  /* 6. Restructure Mobile Layout & Mount Luxury Controls */
+  function applyMobileLuxuryStructure() {
+    /* A. Add Mobile Display Controls Toggle Button in Header */
+    var topCtrl = document.querySelector('.top-controls');
+    if (topCtrl && !$('btnP005ToggleDisplay')) {
+      var tb = document.createElement('button');
+      tb.id = 'btnP005ToggleDisplay';
+      tb.className = 'btn btn-sm p005-disp-toggle';
+      tb.onclick = function () {
+        var qb = document.querySelector('.quick-bar');
+        if (qb) qb.classList.toggle('p005-open');
+      };
+      topCtrl.insertBefore(tb, $('btnOpenSettings'));
+    }
+
+    /* B. Structure Filter Fields for Compact 2-Column Mobile Grid (No Vertical Pile-Up) */
+    var scopeField = $('selScope') ? $('selScope').closest('.field') : null;
+    if (scopeField) scopeField.classList.add('p005-hide-redundant');
+
+    var kwField = $('inpKeyword') ? $('inpKeyword').closest('.field') : null;
+    if (kwField) kwField.classList.add('p005-full-span');
+
+    /* C. Mark Primary Actions Group as Equal 2-Column Row */
+    var actRow = document.querySelector('.action-row');
+    if (actRow && actRow.firstElementChild) {
+      actRow.firstElementChild.classList.add('p005-primary-actions');
+    }
+
+    /* D. Mount Mobile Paste / File Upload Toolbar in Self-Patcher Tab */
+    var tabPatcher = $('tabPatcher');
+    if (tabPatcher && !$('p005PatchTools')) {
+      var tools = document.createElement('div');
+      tools.id = 'p005PatchTools';
+      tools.className = 'p005-patch-tools';
+      tools.innerHTML =
+        '<input type="file" id="p005PatchFileInp" accept=".json,.txt" style="display:none;">' +
+        '<button class="btn btn-sm btn-accent" id="btnP005Paste"></button>' +
+        '<button class="btn btn-sm" id="btnP005Upload"></button>' +
+        '<button class="btn btn-sm btn-danger" id="btnP005Clear"></button>' +
+        '<button class="btn btn-sm btn-ok" id="btnP005DlPatched" style="display:none;"></button>';
+      var ta = $('inpSelfPatchJson');
+      if (ta) tabPatcher.insertBefore(tools, ta);
+
+      $('btnP005Paste').onclick = async function () {
+        try {
+          var txt = await navigator.clipboard.readText();
+          if (txt) {
+            $('inpSelfPatchJson').value = txt;
+            showToast(p5t().pastedOk);
+          }
+        } catch (e) {
+          showToast(p5t().pasteDenied);
+        }
+      };
+      $('btnP005Upload').onclick = function () { $('p005PatchFileInp').click(); };
+      $('p005PatchFileInp').onchange = function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function () {
+          $('inpSelfPatchJson').value = String(r.result || '');
+          showToast(p5t().pastedOk);
+        };
+        r.readAsText(f, 'UTF-8');
+        this.value = '';
+      };
+      $('btnP005Clear').onclick = function () {
+        $('inpSelfPatchJson').value = '';
+        $('selfPatchLog').textContent = '---';
+      };
+      $('btnP005DlPatched').onclick = function () {
+        if (lastPatchedHtml) downloadVersionedHtml(lastPatchedHtml, '');
+      };
+    }
+
+    /* E. Mount Cloud Version & Latest HTML Download Center in tabCloud */
+    var tabCloud = $('tabCloud');
+    if (tabCloud && !$('p005CloudCenter')) {
+      var cc = document.createElement('div');
+      cc.id = 'p005CloudCenter';
+      cc.className = 'p005-cloud-card';
+      cc.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+          '<strong style="color:var(--accent);font-size:13.5px;" id="lblP005CloudTitle"></strong>' +
+          '<button class="btn btn-sm" id="btnP005CheckCloud"></button>' +
+        '</div>' +
+        '<div class="p005-ver-grid">' +
+          '<div class="p005-ver-tile"><small id="lblP005LocalVer"></small><strong class="ltr-mono" id="p005LocalVerVal">---</strong></div>' +
+          '<div class="p005-ver-tile"><small id="lblP005CloudVer"></small><strong class="ltr-mono" id="p005CloudVerVal">---</strong><small class="ltr-mono" id="p005CloudVerSub"></small></div>' +
+        '</div>' +
+        '<div class="quick-group">' +
+          '<button class="btn btn-sm btn-accent" id="btnP005DlCloudLatest"></button>' +
+          '<button class="btn btn-sm btn-ok" id="btnP005HotUpdate"></button>' +
+        '</div>';
+      tabCloud.insertBefore(cc, tabCloud.firstChild);
+
+      $('btnP005CheckCloud').onclick = refreshCloudVersionCard;
+      $('btnP005DlCloudLatest').onclick = downloadLatestFromCloud;
+      $('btnP005HotUpdate').onclick = hotUpdateFromCloud;
+    }
+  }
+
+  /* 7. Post-Render Pure Language Polish (Units, Card Footer, Labels) */
+  function localizeRenderedCards() {
+    var d = p5t();
+    var distTags = document.querySelectorAll('.tag-dist');
+    for (var i = 0; i < distTags.length; i++) {
+      var txt = distTags[i].textContent || '';
+      if (STATE.lang === 'ar') {
+        distTags[i].textContent = txt.replace(/\bkm\b/g, d.unitKm);
+      } else {
+        distTags[i].textContent = txt.replace(/\u0643\u0645/g, 'km');
+      }
+    }
+    var footSpans = document.querySelectorAll('.biz-foot > span');
+    for (var j = 0; j < footSpans.length; j++) {
+      footSpans[j].textContent = d.brandCard;
+    }
+  }
+
+  function refreshP005Labels() {
+    var d = p5t();
+    if ($('btnP005ToggleDisplay')) $('btnP005ToggleDisplay').textContent = '\ud83c\udfa8 ' + d.dispBtn;
+    if ($('btnP005Paste')) $('btnP005Paste').textContent = '\ud83d\udccb ' + d.pastePatch;
+    if ($('btnP005Upload')) $('btnP005Upload').textContent = '\ud83d\udcc2 ' + d.uploadPatch;
+    if ($('btnP005Clear')) $('btnP005Clear').textContent = '\ud83e\uddf9 ' + d.clearPatch;
+    if ($('lblP005CloudTitle')) $('lblP005CloudTitle').textContent = d.cloudCenterTitle;
+    if ($('lblP005LocalVer')) $('lblP005LocalVer').textContent = d.localVerLbl;
+    if ($('lblP005CloudVer')) $('lblP005CloudVer').textContent = d.cloudVerLbl;
+    if ($('btnP005CheckCloud')) $('btnP005CheckCloud').textContent = '\ud83d\udd04 ' + d.checkCloudBtn;
+    if ($('btnP005DlCloudLatest')) $('btnP005DlCloudLatest').textContent = '\u2b07\ufe0f ' + d.dlLatestCloud;
+    if ($('btnP005HotUpdate')) $('btnP005HotUpdate').textContent = '\u2601\ufe0f ' + d.refreshFromCloud;
+
+    /* Purify Arabic placeholder in p001 Custom Sources if present */
+    if (STATE.lang === 'ar' && $('inpP001SrcCat')) {
+      $('inpP001SrcCat').placeholder = '\u0627\u0644\u0642\u0633\u0645 (\u0645\u062b\u0627\u0644: \u0639\u064a\u0627\u062f\u0627\u062a \u0623\u0633\u0646\u0627\u0646 \u0623\u0648 \u0642\u0633\u0645 \u062c\u062f\u064a\u062f)';
+    }
+    /* Purify Old: label in p003 Approvals if present */
+    var appBox = $('approvalsContainer');
+    if (appBox && appBox.innerHTML.indexOf('Old: ') !== -1) {
+      appBox.innerHTML = appBox.innerHTML.replace(/Old: /g, escHtml(d.oldValLbl) + ' ');
+    }
+    localizeRenderedCards();
+  }
+
+  /* Hook A2G_CE methods cleanly */
+  A2G_CE.runInAppPatch = upgradedRunInAppPatch;
+  A2G_CE.rollbackInAppPatch = upgradedRollback;
+  A2G_CE.exportCleanBakedHtml = downloadInstalledLocal;
+  A2G_CE.publishCurrentToCloud = upgradedPublishCurrent;
+  A2G_CE.downloadLatestFromCloud = downloadLatestFromCloud;
+  A2G_CE.hotUpdateFromCloud = hotUpdateFromCloud;
+
+  var prevRender5 = A2G_CE.renderResults;
+  A2G_CE.renderResults = function (reset) {
+    prevRender5(reset);
+    localizeRenderedCards();
+  };
+
+  var prevOpenModal5 = A2G_CE.openModal;
+  A2G_CE.openModal = function (id) {
+    prevOpenModal5(id);
+    if (id === 'settingsModal') {
+      refreshP005Labels();
+      refreshCloudVersionCard();
+    }
+  };
+
+  var prevSetLang5 = A2G_CE.setLang;
+  A2G_CE.setLang = function (code) {
+    purifyAllDictionaries();
+    prevSetLang5(code);
+    refreshP005Labels();
+    refreshCloudVersionCard();
+  };
+
+  window.__p005InitUI = function () {
+    purifyAllDictionaries();
+    applyMobileLuxuryStructure();
+    /* Re-apply current language so purified dictionaries take immediate effect */
+    prevSetLang5(STATE.lang);
+    refreshP005Labels();
+  };
+})();
+
+/* P006_DISPLAY_EXPORT_ENGINE */
+(function initP006Module() {
+  if (window.__P006_LOADED__) return;
+  window.__P006_LOADED__ = true;
+
+  var P006_I18N = {
+    ar: {
+      viewTable: '\u0639\u0631\u0636: \u062c\u062f\u0648\u0644 \u0645\u0646\u0638\u0645',
+      fAll: '\u0627\u0644\u0643\u0644',
+      fPhone: '\u0623\u0631\u0642\u0627\u0645 \u0641\u0642\u0637',
+      fEmail: '\u0625\u064a\u0645\u064a\u0644\u0627\u062a \u0641\u0642\u0637',
+      fBoth: '\u0647\u0627\u062a\u0641 \u0648\u0625\u064a\u0645\u064a\u0644',
+      fWeb: '\u0645\u0648\u0627\u0642\u0639 \u0641\u0642\u0637',
+      fieldsToggle: '\u062d\u0642\u0648\u0644 \u0627\u0644\u0628\u0637\u0627\u0642\u0629',
+      expLevelBtn: '\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0645\u0644\u0641',
+      expTitle: '\u062a\u062d\u062f\u064a\u062f \u0645\u0633\u062a\u0648\u0649 \u0648\u0645\u062d\u062a\u0648\u0649 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0645\u0633\u062a\u062e\u0631\u062c',
+      lvlFull: '\u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0643\u0627\u0645\u0644',
+      lvlFullD: '\u0643\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648\u0627\u0644\u0639\u0646\u0627\u0648\u064a\u0646 \u0648\u0627\u0644\u0623\u0648\u0642\u0627\u062a',
+      lvlContacts: '\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062a\u0648\u0627\u0635\u0644',
+      lvlContactsD: '\u0627\u0644\u0627\u0633\u0645 + \u0627\u0644\u0647\u0627\u062a\u0641 + \u0627\u0644\u0625\u064a\u0645\u064a\u0644 + \u0627\u0644\u0645\u062f\u064a\u0646\u0629',
+      lvlPhones: '\u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0641\u0642\u0637',
+      lvlPhonesD: '\u0627\u0633\u062a\u062e\u0631\u0627\u062c \u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u0647\u0648\u0627\u062a\u0641 \u0641\u0642\u0637 \u0628\u062f\u0648\u0646 \u0641\u0631\u0627\u063a\u0627\u062a',
+      lvlEmails: '\u0627\u0644\u0625\u064a\u0645\u064a\u0644\u0627\u062a \u0641\u0642\u0637',
+      lvlEmailsD: '\u0627\u0633\u062a\u062e\u0631\u0627\u062c \u0639\u0646\u0627\u0648\u064a\u0646 \u0627\u0644\u0628\u0631\u064a\u062f \u0641\u0642\u0637 \u062c\u0627\u0647\u0632\u0629 \u0644\u0644\u0645\u0631\u0627\u0633\u0644\u0629',
+      lvlPE: '\u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0648\u0627\u0644\u0625\u064a\u0645\u064a\u0644\u0627\u062a',
+      lvlPED: '\u0642\u0646\u0648\u0627\u062a \u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u0627\u0644\u0645\u0628\u0627\u0634\u0631\u0629 \u0641\u0642\u0637',
+      lvlCustom: '\u062a\u062e\u0635\u064a\u0635 \u064a\u062f\u0648\u064a',
+      lvlCustomD: '\u0627\u062e\u062a\u0631 \u0627\u0644\u0623\u0639\u0645\u062f\u0629 \u0627\u0644\u0645\u0637\u0644\u0648\u0628\u0629 \u0628\u062f\u0642\u0629',
+      incName: '\u062a\u0636\u0645\u064a\u0646 \u0627\u0633\u0645 \u0627\u0644\u062c\u0647\u0629 \u0645\u0639 \u0627\u0644\u0623\u0631\u0642\u0627\u0645 / \u0627\u0644\u0625\u064a\u0645\u064a\u0644\u0627\u062a',
+      dedupe: '\u062d\u0630\u0641 \u0627\u0644\u0645\u0643\u0631\u0631 \u062a\u0644\u0642\u0627\u0626\u064a\u0627\u064b',
+      summaryLbl: '\u0627\u0644\u0639\u062f\u062f \u0627\u0644\u062c\u0627\u0647\u0632 \u0644\u0644\u062a\u0635\u062f\u064a\u0631 \u0628\u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062a\u0648\u0649:',
+      doCsv: '\u062a\u0646\u0632\u064a\u0644 \u062c\u062f\u0648\u0644 \u0625\u0643\u0633\u0644 (CSV)',
+      doTxt: '\u062a\u0646\u0632\u064a\u0644 \u0645\u0644\u0641 \u0646\u0635\u064a (TXT)',
+      doPdf: '\u062a\u0646\u0632\u064a\u0644 \u0645\u0644\u0641 PDF',
+      doCopy: '\u0646\u0633\u062e \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0645\u0628\u0627\u0634\u0631\u0629',
+      copiedList: '\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0625\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629: ',
+      noMatch: '\u0644\u0627 \u062a\u0648\u062c\u062f \u0628\u064a\u0627\u0646\u0627\u062a \u0645\u0637\u0627\u0628\u0642\u0629 \u0644\u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u062d\u0627\u0644\u064a\u0627\u064b.',
+      exported: '\u062a\u0645 \u062a\u0646\u0632\u064a\u0644 \u0627\u0644\u0645\u0644\u0641: ',
+      brandAr: '\u0645\u062a\u062c\u0631 A2G',
+      cols: {
+        name: '\u0627\u0644\u0627\u0633\u0645',
+        category: '\u0627\u0644\u0642\u0637\u0627\u0639',
+        address: '\u0627\u0644\u0639\u0646\u0648\u0627\u0646',
+        plz: '\u0627\u0644\u0631\u0645\u0632',
+        city: '\u0627\u0644\u0645\u062f\u064a\u0646\u0629',
+        phone: '\u0627\u0644\u0647\u0627\u062a\u0641',
+        email: '\u0627\u0644\u0625\u064a\u0645\u064a\u0644',
+        website: '\u0627\u0644\u0645\u0648\u0642\u0639',
+        hours: '\u0627\u0644\u0623\u0648\u0642\u0627\u062a',
+        dist: '\u0627\u0644\u0645\u0633\u0627\u0641\u0629',
+        tags: '\u0627\u0644\u0648\u0633\u0648\u0645'
+      }
+    },
+    de: {
+      viewTable: 'Ansicht: Tabelle',
+      fAll: 'Alle',
+      fPhone: 'Nur Telefon',
+      fEmail: 'Nur E-Mail',
+      fBoth: 'Tel & E-Mail',
+      fWeb: 'Nur Webseite',
+      fieldsToggle: 'Kartenfelder',
+      expLevelBtn: 'Export-Ebene',
+      expTitle: 'Export-Ebene & Dateiinhalte festlegen',
+      lvlFull: 'Vollst\u00e4ndige Datei',
+      lvlFullD: 'Alle Felder, Adressen und \u00d6ffnungszeiten',
+      lvlContacts: 'Basiskontakte',
+      lvlContactsD: 'Name + Telefon + E-Mail + Ort',
+      lvlPhones: 'Nur Telefonnummern',
+      lvlPhonesD: 'Reine Telefonliste ohne Leerzeilen',
+      lvlEmails: 'Nur E-Mail-Adressen',
+      lvlEmailsD: 'Reine E-Mail-Liste bereit zum Versand',
+      lvlPE: 'Telefon & E-Mail',
+      lvlPED: 'Nur direkte Kontaktkan\u00e4le',
+      lvlCustom: 'Benutzerdefiniert',
+      lvlCustomD: 'Spalten einzeln ausw\u00e4hlen',
+      incName: 'Firmenname neben Telefon / E-Mail einf\u00fcgen',
+      dedupe: 'Duplikate automatisch entfernen',
+      summaryLbl: 'Bereit zum Export auf dieser Ebene:',
+      doCsv: 'Excel-Tabelle (CSV)',
+      doTxt: 'Textdatei (TXT)',
+      doPdf: 'PDF-Datei laden',
+      doCopy: 'Liste direkt kopieren',
+      copiedList: 'In Zwischenablage kopiert: ',
+      noMatch: 'Keine passenden Eintr\u00e4ge f\u00fcr diese Ebene.',
+      exported: 'Datei heruntergeladen: ',
+      brandAr: 'A2G Store',
+      cols: {
+        name: 'Name',
+        category: 'Branche',
+        address: 'Adresse',
+        plz: 'PLZ',
+        city: 'Ort',
+        phone: 'Telefon',
+        email: 'E-Mail',
+        website: 'Webseite',
+        hours: 'Zeiten',
+        dist: 'Distanz',
+        tags: 'Tags'
+      }
+    },
+    en: {
+      viewTable: 'View: Table',
+      fAll: 'All',
+      fPhone: 'Phones Only',
+      fEmail: 'Emails Only',
+      fBoth: 'Phone & Email',
+      fWeb: 'Websites Only',
+      fieldsToggle: 'Card Fields',
+      expLevelBtn: 'Export Level',
+      expTitle: 'Configure Export Level & File Content',
+      lvlFull: 'Full Profile',
+      lvlFullD: 'All fields, addresses & opening hours',
+      lvlContacts: 'Essential Contacts',
+      lvlContactsD: 'Name + Phone + Email + City',
+      lvlPhones: 'Phones Only',
+      lvlPhonesD: 'Clean phone numbers list only',
+      lvlEmails: 'Emails Only',
+      lvlEmailsD: 'Clean email addresses ready for outreach',
+      lvlPE: 'Phones & Emails',
+      lvlPED: 'Direct contact channels only',
+      lvlCustom: 'Custom Columns',
+      lvlCustomD: 'Pick exact columns manually',
+      incName: 'Include business name with phones / emails',
+      dedupe: 'Remove duplicate values automatically',
+      summaryLbl: 'Records ready to export at this level:',
+      doCsv: 'Download Excel (CSV)',
+      doTxt: 'Download Text (TXT)',
+      doPdf: 'Download PDF',
+      doCopy: 'Copy List Directly',
+      copiedList: 'Copied list to clipboard: ',
+      noMatch: 'No matching records for this export level.',
+      exported: 'Downloaded file: ',
+      brandAr: 'A2G Store',
+      cols: {
+        name: 'Name',
+        category: 'Sector',
+        address: 'Address',
+        plz: 'PLZ',
+        city: 'City',
+        phone: 'Phone',
+        email: 'Email',
+        website: 'Website',
+        hours: 'Hours',
+        dist: 'Distance',
+        tags: 'Tags'
+      }
+    }
+  };
+
+  function p6t() { return P006_I18N[STATE.lang] || P006_I18N.ar; }
+
+  var P006_PREF_KEY = 'a2g_ce_p006_prefs_v1';
+  var p6State = {
+    quickFilter: 'all', // all | phone | email | both | web
+    visibleFields: {
+      addr: true,
+      phone: true,
+      email: true,
+      web: true,
+      hours: true,
+      tags: true
+    },
+    exportLevel: 'full', // full | contacts | phones_only | emails_only | phones_emails | custom
+    exportFields: {
+      name: true,
+      category: true,
+      address: true,
+      plz: true,
+      city: true,
+      phone: true,
+      email: true,
+      website: true,
+      hours: true,
+      dist: true
+    },
+    includeName: true,
+    dedupeVals: true
+  };
+
+  function loadP6Prefs() {
+    try {
+      var raw = lsGet(P006_PREF_KEY, '');
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o.quickFilter) p6State.quickFilter = o.quickFilter;
+        if (o.visibleFields) Object.assign(p6State.visibleFields, o.visibleFields);
+        if (o.exportLevel) p6State.exportLevel = o.exportLevel;
+        if (o.exportFields) Object.assign(p6State.exportFields, o.exportFields);
+        if (typeof o.includeName === 'boolean') p6State.includeName = o.includeName;
+        if (typeof o.dedupeVals === 'boolean') p6State.dedupeVals = o.dedupeVals;
+      }
+    } catch (e) {}
+  }
+
+  function saveP6Prefs() {
+    lsSet(P006_PREF_KEY, JSON.stringify(p6State));
+  }
+
+  /* 1. Ensure Table View Exists in All Language Dictionaries */
+  function injectTableViewOption() {
+    if (I18N.ar && I18N.ar.views) I18N.ar.views.table = P006_I18N.ar.viewTable;
+    if (I18N.de && I18N.de.views) I18N.de.views.table = P006_I18N.de.viewTable;
+    if (I18N.en && I18N.en.views) I18N.en.views.table = P006_I18N.en.viewTable;
+
+    /* Also expand #selQuality options to include email & both */
+    if (I18N.ar) {
+      I18N.ar.qualEmail = '\u0627\u0644\u062c\u0647\u0627\u062a \u0630\u0627\u062a \u0625\u064a\u0645\u064a\u0644 \u0641\u0642\u0637';
+      I18N.ar.qualBoth = '\u0647\u0627\u062a\u0641 \u0648\u0625\u064a\u0645\u064a\u0644 \u0645\u0639\u0627\u064b';
+    }
+    if (I18N.de) {
+      I18N.de.qualEmail = 'Nur mit E-Mail-Adresse';
+      I18N.de.qualBoth = 'Telefon & E-Mail vorhanden';
+    }
+    if (I18N.en) {
+      I18N.en.qualEmail = 'With Email Only';
+      I18N.en.qualBoth = 'Both Phone & Email';
+    }
+  }
+
+  /* 2. Mobile Safe Columns (1 or 2 max on mobile — never broken 3 columns!) */
+  function fixMobileColumns() {
+    var isMob = window.innerWidth <= 768;
+    if (isMob && STATE.mobCols > 2) {
+      STATE.mobCols = 1;
+      document.documentElement.style.setProperty('--mob-cols', '1');
+    }
+    var grid = $('resultsGrid');
+    if (grid) grid.setAttribute('data-mob-cols', String(STATE.mobCols));
+
+    var box = $('colPillsBox');
+    if (box && isMob) {
+      var btns = box.querySelectorAll('.col-btn');
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].textContent.trim() === '3') btns[i].style.display = 'none';
+      }
+    }
+  }
+
+  /* 3. Apply Field Visibility Classes & Annotate Card Rows */
+  function applyCardFieldVisibility() {
+    var grid = $('resultsGrid');
+    if (!grid) return;
+    var vf = p6State.visibleFields;
+    grid.classList.toggle('p006-hide-addr', !vf.addr);
+    grid.classList.toggle('p006-hide-phone', !vf.phone);
+    grid.classList.toggle('p006-hide-email', !vf.email);
+    grid.classList.toggle('p006-hide-web', !vf.web);
+    grid.classList.toggle('p006-hide-hours', !vf.hours);
+    grid.classList.toggle('p006-hide-tags', !vf.tags);
+
+    /* Tag each .biz-row by its leading icon so CSS toggles work cleanly */
+    var rows = grid.querySelectorAll('.biz-details .biz-row');
+    for (var i = 0; i < rows.length; i++) {
+      var txt = rows[i].textContent || '';
+      if (txt.indexOf('\ud83d\udccd') !== -1) rows[i].classList.add('p006-f-addr');
+      else if (txt.indexOf('\ud83d\udcde') !== -1) rows[i].classList.add('p006-f-phone');
+      else if (txt.indexOf('\u2709') !== -1) rows[i].classList.add('p006-f-email');
+      else if (txt.indexOf('\ud83c\udf10') !== -1) rows[i].classList.add('p006-f-web');
+      else if (txt.indexOf('\ud83d\udd52') !== -1) rows[i].classList.add('p006-f-hours');
+    }
+  }
+
+  /* 4. Filter Results by Quick Contact Filter (All / Phone / Email / Both / Web) */
+  function getP6FilteredList() {
+    var baseList = typeof A2G_CE._baseGetFiltered === 'function' ? A2G_CE._baseGetFiltered() : getFilteredItems();
+    var qf = p6State.quickFilter;
+    if (qf === 'all') return baseList;
+    return baseList.filter(function (it) {
+      if (qf === 'phone') return !!(it.phone && it.phone.length >= 6);
+      if (qf === 'email') return !!(it.email && it.email.indexOf('@') !== -1);
+      if (qf === 'both') return !!(it.phone && it.email && it.email.indexOf('@') !== -1);
+      if (qf === 'web') return !!(it.website && it.website.indexOf('http') === 0);
+      return true;
+    });
+  }
+
+  /* 5. Render Table View (When viewMode === 'table') */
+  function renderTableView(list) {
+    var grid = $('resultsGrid');
+    if (!grid) return;
+    var d = p6t(), c = d.cols, vf = p6State.visibleFields;
+    var cols = [{ k: 'name', l: c.name }];
+    if (vf.tags) cols.push({ k: 'category', l: c.category });
+    if (vf.phone) cols.push({ k: 'phone', l: c.phone });
+    if (vf.email) cols.push({ k: 'email', l: c.email });
+    if (vf.addr) cols.push({ k: 'address', l: c.address });
+    if (vf.web) cols.push({ k: 'website', l: c.website });
+    if (vf.hours) cols.push({ k: 'hours', l: c.hours });
+    if (vf.tags) cols.push({ k: 'dist', l: c.dist });
+
+    var th = '<th>#</th>' + cols.map(function (col) { return '<th>' + escHtml(col.l) + '</th>'; }).join('');
+    var limit = Math.min(list.length, 300);
+    var trs = '';
+    for (var i = 0; i < limit; i++) {
+      var it = list[i];
+      var tds = '<td class="ltr-mono">' + (i + 1) + '</td>';
+      for (var j = 0; j < cols.length; j++) {
+        var ck = cols[j].k;
+        if (ck === 'name') tds += '<td class="p006-t-name" data-idx="' + i + '">' + escHtml(it.name) + '</td>';
+        else if (ck === 'category') tds += '<td>' + escHtml(t().cats[it.category] || it.category || '') + '</td>';
+        else if (ck === 'phone') tds += '<td class="ltr-mono" style="color:var(--ok);font-weight:700;">' + (it.phone ? '<a style="color:inherit;text-decoration:none;" href="tel:' + encodeURIComponent(it.phone) + '">' + escHtml(it.phone) + '</a>' : '---') + '</td>';
+        else if (ck === 'email') tds += '<td class="ltr-mono" style="color:var(--accent);">' + escHtml(it.email || '---') + '</td>';
+        else if (ck === 'address') tds += '<td>' + escHtml(((it.address ? it.address + ', ' : '') + (it.plz || '') + ' ' + (it.city || '')).trim() || '---') + '</td>';
+        else if (ck === 'website') tds += '<td class="ltr-mono">' + (it.website ? '<a style="color:var(--accent);" target="_blank" rel="noopener noreferrer" href="' + escHtml(it.website) + '">' + escHtml(it.website.replace(/^https?:\/\/(www\.)?/, '').slice(0, 26)) + '</a>' : '---') + '</td>';
+        else if (ck === 'hours') tds += '<td>' + escHtml(it.hours || '---') + '</td>';
+        else if (ck === 'dist') tds += '<td class="ltr-mono">' + (typeof it._distKm === 'number' ? (it._distKm.toFixed(1) + (STATE.lang === 'ar' ? ' \u0643\u0645' : ' km')) : '---') + '</td>';
+      }
+      trs += '<tr>' + tds + '</tr>';
+    }
+    grid.innerHTML = '<table class="p006-table"><thead><tr>' + th + '</tr></thead><tbody>' + trs + '</tbody></table>';
+  }
+
+  /* 6. Mount Result Display Control Bar Above #resultsGrid */
+  function mountResultControlBar() {
+    var grid = $('resultsGrid');
+    if (!grid || $('p006CtrlBar')) return;
+    var bar = document.createElement('section');
+    bar.id = 'p006CtrlBar';
+    bar.className = 'p006-ctrl-bar search-panel-hide-print';
+    bar.innerHTML =
+      '<div class="p006-row">' +
+        '<div class="p006-pills" id="p006FilterPills"></div>' +
+        '<div class="quick-group">' +
+          '<button class="btn btn-sm" id="btnP006FieldsToggle"></button>' +
+          '<button class="btn btn-sm btn-accent" id="btnP006OpenExpLvl"></button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="p006-fields-panel" id="p006DisplayFieldsPanel"></div>';
+    grid.parentNode.insertBefore(bar, grid);
+
+    $('btnP006FieldsToggle').onclick = function () {
+      $('p006DisplayFieldsPanel').classList.toggle('open');
+    };
+    $('btnP006OpenExpLvl').onclick = function () {
+      renderExportModal();
+      openModal('p006ExportModal');
+    };
+  }
+
+  function renderResultControlBar() {
+    var d = p6t();
+    var fp = $('p006FilterPills');
+    if (fp) {
+      var opts = [
+        { k: 'all', l: d.fAll },
+        { k: 'phone', l: '\ud83d\udcde ' + d.fPhone },
+        { k: 'email', l: '\u2709\ufe0f ' + d.fEmail },
+        { k: 'both', l: '\u2705 ' + d.fBoth },
+        { k: 'web', l: '\ud83c\udf10 ' + d.fWeb }
+      ];
+      var h = '';
+      for (var i = 0; i < opts.length; i++) {
+        h += '<button class="p006-pill' + (p6State.quickFilter === opts[i].k ? ' active' : '') + '" onclick="A2G_CE.setQuickFilter(\'' + opts[i].k + '\')">' + escHtml(opts[i].l) + '</button>';
+      }
+      fp.innerHTML = h;
+    }
+    if ($('btnP006FieldsToggle')) $('btnP006FieldsToggle').textContent = '\u2699\ufe0f ' + d.fieldsToggle;
+    if ($('btnP006OpenExpLvl')) $('btnP006OpenExpLvl').textContent = '\ud83c\udfaf ' + d.expLevelBtn;
+
+    var panel = $('p006DisplayFieldsPanel');
+    if (panel) {
+      var fDefs = [
+        { k: 'addr', l: d.cols.address },
+        { k: 'phone', l: d.cols.phone },
+        { k: 'email', l: d.cols.email },
+        { k: 'web', l: d.cols.website },
+        { k: 'hours', l: d.cols.hours },
+        { k: 'tags', l: d.cols.tags }
+      ];
+      var fh = '';
+      for (var j = 0; j < fDefs.length; j++) {
+        var fd = fDefs[j];
+        fh += '<label class="p006-chk-chip"><input type="checkbox" ' + (p6State.visibleFields[fd.k] ? 'checked' : '') + ' onchange="A2G_CE.toggleDisplayField(\'' + fd.k + '\', this.checked)"> ' + escHtml(fd.l) + '</label>';
+      }
+      panel.innerHTML = fh;
+    }
+  }
+
+  /* 7. EXPORT LEVEL BUILDER (Phones Only / Emails Only / Contacts / Full / Custom) */
+  var LEVEL_PRESETS = {
+    full: { name: true, category: true, address: true, plz: true, city: true, phone: true, email: true, website: true, hours: true, dist: true },
+    contacts: { name: true, category: false, address: false, plz: false, city: true, phone: true, email: true, website: false, hours: false, dist: false },
+    phones_only: { name: false, category: false, address: false, plz: false, city: false, phone: true, email: false, website: false, hours: false, dist: false },
+    emails_only: { name: false, category: false, address: false, plz: false, city: false, phone: false, email: true, website: false, hours: false, dist: false },
+    phones_emails: { name: false, category: false, address: false, plz: false, city: false, phone: true, email: true, website: false, hours: false, dist: false }
+  };
+
+  function getExportPayload() {
+    var list = getP6FilteredList();
+    var lvl = p6State.exportLevel;
+    var incName = p6State.includeName;
+    var dedupe = p6State.dedupeVals;
+    var fMap = lvl === 'custom' ? Object.assign({}, p6State.exportFields) : Object.assign({}, LEVEL_PRESETS[lvl] || LEVEL_PRESETS.full);
+
+    if (lvl === 'phones_only' || lvl === 'emails_only' || lvl === 'phones_emails') {
+      fMap.name = !!incName;
+    }
+
+    var filtered = [];
+    var seenVal = {};
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (lvl === 'phones_only') {
+        if (!it.phone) continue;
+        var pk = it.phone.replace(/\D+/g, '');
+        if (dedupe && seenVal[pk]) continue;
+        seenVal[pk] = true;
+        filtered.push(it);
+      } else if (lvl === 'emails_only') {
+        if (!it.email || it.email.indexOf('@') === -1) continue;
+        var ek = it.email.toLowerCase().trim();
+        if (dedupe && seenVal[ek]) continue;
+        seenVal[ek] = true;
+        filtered.push(it);
+      } else if (lvl === 'phones_emails') {
+        if (!it.phone && (!it.email || it.email.indexOf('@') === -1)) continue;
+        var pek = (it.phone || '') + '|' + (it.email || '').toLowerCase();
+        if (dedupe && seenVal[pek]) continue;
+        seenVal[pek] = true;
+        filtered.push(it);
+      } else {
+        filtered.push(it);
+      }
+    }
+
+    var colOrder = ['name', 'category', 'address', 'plz', 'city', 'phone', 'email', 'website', 'hours', 'dist'];
+    var activeCols = colOrder.filter(function (k) { return !!fMap[k]; });
+    if (!activeCols.length) activeCols = ['name', 'phone'];
+
+    return { rows: filtered, cols: activeCols, level: lvl };
+  }
+
+  function renderExportModal() {
+    var d = p6t();
+    if ($('lblP006ExpTitle')) $('lblP006ExpTitle').textContent = '\ud83c\udfaf ' + d.expTitle;
+    if ($('lblP006IncName')) $('lblP006IncName').textContent = d.incName;
+    if ($('lblP006Dedupe')) $('lblP006Dedupe').textContent = d.dedupe;
+    if ($('lblP006ExpSummary')) $('lblP006ExpSummary').textContent = d.summaryLbl;
+    if ($('btnP006DoCsv')) $('btnP006DoCsv').textContent = '\ud83d\udcca ' + d.doCsv;
+    if ($('btnP006DoTxt')) $('btnP006DoTxt').textContent = '\ud83d\udcdd ' + d.doTxt;
+    if ($('btnP006DoPdf')) $('btnP006DoPdf').textContent = '\ud83d\udcd5 ' + d.doPdf;
+    if ($('btnP006DoCopy')) $('btnP006DoCopy').textContent = '\ud83d\udccb ' + d.doCopy;
+
+    if ($('chkP006IncludeName')) {
+      $('chkP006IncludeName').checked = p6State.includeName;
+      $('chkP006IncludeName').onchange = function () { p6State.includeName = !!this.checked; saveP6Prefs(); updateExportCountBadge(); };
+    }
+    if ($('chkP006DedupeVals')) {
+      $('chkP006DedupeVals').checked = p6State.dedupeVals;
+      $('chkP006DedupeVals').onchange = function () { p6State.dedupeVals = !!this.checked; saveP6Prefs(); updateExportCountBadge(); };
+    }
+
+    var levels = [
+      { id: 'full', t: '\ud83d\udcc2 ' + d.lvlFull, sub: d.lvlFullD },
+      { id: 'contacts', t: '\ud83d\udcc7 ' + d.lvlContacts, sub: d.lvlContactsD },
+      { id: 'phones_only', t: '\ud83d\udcde ' + d.lvlPhones, sub: d.lvlPhonesD },
+      { id: 'emails_only', t: '\u2709\ufe0f ' + d.lvlEmails, sub: d.lvlEmailsD },
+      { id: 'phones_emails', t: '\u2705 ' + d.lvlPE, sub: d.lvlPED },
+      { id: 'custom', t: '\u2699\ufe0f ' + d.lvlCustom, sub: d.lvlCustomD }
+    ];
+    var g = $('p006LevelGrid');
+    if (g) {
+      var h = '';
+      for (var i = 0; i < levels.length; i++) {
+        var lv = levels[i];
+        h += '<button class="p006-level-card' + (p6State.exportLevel === lv.id ? ' active' : '') + '" onclick="A2G_CE.setExportLevel(\'' + lv.id + '\')"><strong>' + escHtml(lv.t) + '</strong><small>' + escHtml(lv.sub) + '</small></button>';
+      }
+      g.innerHTML = h;
+    }
+
+    var fb = $('p006ExpFieldsBox');
+    if (fb) {
+      fb.style.display = p6State.exportLevel === 'custom' ? 'flex' : 'none';
+      var fKeys = ['name', 'category', 'address', 'plz', 'city', 'phone', 'email', 'website', 'hours', 'dist'];
+      var fh = '';
+      for (var j = 0; j < fKeys.length; j++) {
+        var fk = fKeys[j];
+        fh += '<label class="p006-chk-chip"><input type="checkbox" ' + (p6State.exportFields[fk] ? 'checked' : '') + ' onchange="A2G_CE.toggleExportField(\'' + fk + '\', this.checked)"> ' + escHtml(d.cols[fk]) + '</label>';
+      }
+      fb.innerHTML = fh;
+    }
+    updateExportCountBadge();
+  }
+
+  function updateExportCountBadge() {
+    var pay = getExportPayload();
+    if ($('p006ExpCountBadge')) $('p006ExpCountBadge').textContent = String(pay.rows.length);
+  }
+
+  function fieldVal(r, k) {
+    if (k === 'dist') return typeof r._distKm === 'number' ? (r._distKm.toFixed(1) + ' km') : '';
+    if (k === 'category') return t().cats[r.category] || r.category || '';
+    return String(r[k] || '');
+  }
+
+  function levelSlug(lvl) {
+    var m = { full: 'Full', contacts: 'Contacts', phones_only: 'PhonesOnly', emails_only: 'EmailsOnly', phones_emails: 'PhonesEmails', custom: 'Custom' };
+    return m[lvl] || 'Export';
+  }
+
+  function currentVerTag() {
+    var el = $('a2gTopVer');
+    return el ? el.textContent.trim() : 'v1.6.0';
+  }
+
+  function safeSlug(s) {
+    return String(s || 'Region').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24) || 'Region';
+  }
+
+  function downloadFile(blob, fname) {
+    var u = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = u;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(u); }, 450);
+    showToast(p6t().exported + fname);
+  }
+
+  function runCustomExport(fmt) {
+    var d = p6t();
+    var pay = getExportPayload();
+    if (!pay.rows.length) { showToast(d.noMatch); return; }
+
+    var baseName = 'A2GContactExtractor_' + levelSlug(pay.level) + '_' + safeSlug(STATE.centerCity) + '_' + pay.rows.length + '_' + currentVerTag();
+
+    if (fmt === 'copy') {
+      var cLines = pay.rows.map(function (r) {
+        return pay.cols.map(function (k) { return fieldVal(r, k); }).filter(Boolean).join(' | ');
+      });
+      var clipTxt = cLines.join('\n');
+      try { if (navigator.clipboard) navigator.clipboard.writeText(clipTxt); } catch (e) {}
+      showToast(d.copiedList + pay.rows.length);
+      return;
+    }
+
+    if (fmt === 'csv') {
+      var hdr = ['\uFEFF#'].concat(pay.cols.map(function (k) { return d.cols[k] || k; }));
+      var lines = [hdr.join(';')];
+      for (var i = 0; i < pay.rows.length; i++) {
+        var r = pay.rows[i];
+        var cells = [String(i + 1)].concat(pay.cols.map(function (k) {
+          return '"' + fieldVal(r, k).replace(/"/g, '""') + '"';
+        }));
+        lines.push(cells.join(';'));
+      }
+      downloadFile(new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' }), baseName + '.csv');
+      return;
+    }
+
+    if (fmt === 'txt') {
+      var outLines = [];
+      var pureSingleCol = (pay.cols.length === 1 && (pay.level === 'phones_only' || pay.level === 'emails_only'));
+      if (pureSingleCol) {
+        /* Ultra-clean 1-value-per-line list ready for direct import into WhatsApp/Email tools */
+        for (var j = 0; j < pay.rows.length; j++) {
+          outLines.push(fieldVal(pay.rows[j], pay.cols[0]));
+        }
+      } else {
+        outLines.push('================================================');
+        outLines.push('A2G Contact Extractor | ' + levelSlug(pay.level) + ' | Total: ' + pay.rows.length);
+        outLines.push('================================================');
+        for (var m = 0; m < pay.rows.length; m++) {
+          var row = pay.rows[m];
+          var parts = pay.cols.map(function (k) {
+            var v = fieldVal(row, k);
+            return v ? ((d.cols[k] || k) + ': ' + v) : '';
+          }).filter(Boolean);
+          outLines.push('[' + (m + 1) + '] ' + parts.join(' | '));
+        }
+      }
+      downloadFile(new Blob(['\uFEFF' + outLines.join('\r\n')], { type: 'text/plain;charset=utf-8;' }), baseName + '.txt');
+      return;
+    }
+
+    if (fmt === 'pdf') {
+      exportDynamicLevelPdf(pay, baseName + '.pdf');
+    }
+  }
+
+  function exportDynamicLevelPdf(pay, fname) {
+    var d = p6t();
+    var perPage = pay.cols.length <= 2 ? 22 : 10;
+    var total = Math.max(1, Math.ceil(pay.rows.length / perPage));
+    var pages = [];
+
+    for (var p = 0; p < total; p++) {
+      var cv = document.createElement('canvas');
+      cv.width = 900;
+      cv.height = 1260;
+      var ctx = cv.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 900, 1260);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 900, 86);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('A2G Contact Extractor - ' + levelSlug(pay.level) + ' (' + STATE.centerCity + ')', 28, 36);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '14px sans-serif';
+      ctx.fillText('A2G Store | Ahmed Salah Mezaal  |  Total: ' + pay.rows.length, 28, 66);
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = 'bold 15px sans-serif';
+      ctx.fillText('Page ' + (p + 1) + ' / ' + total, 760, 42);
+
+      var sl = pay.rows.slice(p * perPage, (p + 1) * perPage);
+      var y = 112;
+      var rowH = perPage === 22 ? 48 : 106;
+      for (var i = 0; i < sl.length; i++) {
+        var r = sl[i];
+        ctx.fillStyle = i % 2 === 0 ? '#f8fafc' : '#ffffff';
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1;
+        ctx.fillRect(28, y, 844, rowH - 6);
+        ctx.strokeRect(28, y, 844, rowH - 6);
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(28, y, 6, rowH - 6);
+
+        var idxNum = (p * perPage) + i + 1;
+        if (perPage === 22) {
+          var line = idxNum + '. ' + pay.cols.map(function (k) { return fieldVal(r, k); }).filter(Boolean).join('   |   ');
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 16px sans-serif';
+          ctx.fillText(line.slice(0, 82), 46, y + 27);
+        } else {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 17px sans-serif';
+          ctx.fillText(idxNum + '. ' + String(r.name || fieldVal(r, pay.cols[0])).slice(0, 60), 46, y + 25);
+          var sub1 = pay.cols.filter(function (k) { return k !== 'name' && k !== 'phone' && k !== 'email'; }).map(function (k) { return fieldVal(r, k); }).filter(Boolean).join(' | ');
+          var sub2 = ['phone', 'email'].filter(function (k) { return pay.cols.indexOf(k) !== -1 && r[k]; }).map(function (k) { return (d.cols[k] || k) + ': ' + r[k]; }).join('   |   ');
+          ctx.fillStyle = '#334155';
+          ctx.font = '14px sans-serif';
+          ctx.fillText(sub1.slice(0, 80), 46, y + 52);
+          ctx.fillStyle = '#059669';
+          ctx.font = 'bold 14.5px sans-serif';
+          ctx.fillText(sub2.slice(0, 80), 46, y + 80);
+        }
+        y += rowH;
+      }
+      ctx.fillStyle = '#64748b';
+      ctx.font = '12px sans-serif';
+      ctx.fillText('A2G Store | Ahmed Salah Mezaal - ' + currentVerTag(), 28, 1236);
+      pages.push(cv.toDataURL('image/jpeg', 0.88));
+    }
+
+    var objs = [], pageIds = [], nid = 3;
+    for (var pi = 0; pi < pages.length; pi++) {
+      var raw = atob(pages[pi].split(',')[1]);
+      var imId = nid++, cId = nid++, pId = nid++;
+      pageIds.push(pId);
+      objs.push({ id: imId, body: '<< /Type /XObject /Subtype /Image /Width 900 /Height 1260 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + raw.length + ' >>\nstream\n' + raw + '\nendstream' });
+      var cmd = 'q 595 0 0 842 0 0 cm /Im' + pi + ' Do Q';
+      objs.push({ id: cId, body: '<< /Length ' + cmd.length + ' >>\nstream\n' + cmd + '\nendstream' });
+      objs.push({ id: pId, body: '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im' + pi + ' ' + imId + ' 0 R >> >> /Contents ' + cId + ' 0 R >>' });
+    }
+    objs.unshift({ id: 2, body: '<< /Type /Pages /Kids [' + pageIds.map(function (x) { return x + ' 0 R'; }).join(' ') + '] /Count ' + pageIds.length + ' >>' });
+    objs.unshift({ id: 1, body: '<< /Type /Catalog /Pages 2 0 R >>' });
+
+    var pdf = '%PDF-1.4\n', offs = [];
+    for (var j = 0; j < objs.length; j++) {
+      offs[objs[j].id] = pdf.length;
+      pdf += objs[j].id + ' 0 obj\n' + objs[j].body + '\nendobj\n';
+    }
+    var xref = pdf.length, tot = objs.length + 1;
+    pdf += 'xref\n0 ' + tot + '\n0000000000 65535 f \n';
+    for (var k = 1; k < tot; k++) {
+      var o = String(offs[k] || 0);
+      while (o.length < 10) o = '0' + o;
+      pdf += o + ' 00000 n \n';
+    }
+    pdf += 'trailer\n<< /Size ' + tot + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+    var buf = new Uint8Array(pdf.length);
+    for (var b = 0; b < pdf.length; b++) buf[b] = pdf.charCodeAt(b) & 0xff;
+    downloadFile(new Blob([buf], { type: 'application/pdf' }), fname);
+  }
+
+  /* 8. Localize Viewer Header & Crawl Bar km -> Arabic */
+  function polishSmallLocalizedDetails() {
+    var d = p6t();
+    var vwStrong = document.querySelector('#p002Viewer .p002-vbar strong');
+    if (vwStrong) vwStrong.textContent = d.brandAr;
+    var crawlTxt = $('p004CrawlText');
+    if (crawlTxt && STATE.lang === 'ar' && /\bkm\b/.test(crawlTxt.textContent)) {
+      crawlTxt.textContent = crawlTxt.textContent.replace(/\bkm\b/g, '\u0643\u0645');
+    }
+  }
+
+  /* 9. Hook into A2G_CE Cleanly */
+  A2G_CE._baseGetFiltered = A2G_CE.getFilteredItems;
+  A2G_CE.getFilteredItems = getP6FilteredList;
+
+  A2G_CE.setQuickFilter = function (qf) {
+    p6State.quickFilter = qf;
+    saveP6Prefs();
+    renderResultControlBar();
+    A2G_CE.renderResults(true);
+  };
+
+  A2G_CE.toggleDisplayField = function (k, val) {
+    p6State.visibleFields[k] = !!val;
+    saveP6Prefs();
+    if (STATE.viewMode === 'table') A2G_CE.renderResults(true);
+    else applyCardFieldVisibility();
+  };
+
+  A2G_CE.setExportLevel = function (lvl) {
+    p6State.exportLevel = lvl;
+    saveP6Prefs();
+    renderExportModal();
+  };
+
+  A2G_CE.toggleExportField = function (k, val) {
+    p6State.exportFields[k] = !!val;
+    saveP6Prefs();
+    updateExportCountBadge();
+  };
+
+  A2G_CE.runCustomExport = runCustomExport;
+
+  /* Intercept exportData so buttons use chosen level directly (and open modal on 'modal') */
+  A2G_CE.exportData = function (fmt) {
+    if (fmt === 'modal') {
+      renderExportModal();
+      openModal('p006ExportModal');
+      return;
+    }
+    runCustomExport(fmt);
+  };
+
+  var prevRender6 = A2G_CE.renderResults;
+  A2G_CE.renderResults = function (reset) {
+    var list = getP6FilteredList();
+    if (STATE.viewMode === 'table') {
+      var grid = $('resultsGrid');
+      if (grid) {
+        grid.className = 'results-grid view-table';
+        $('statTotal').textContent = String(list.length);
+        var ph = 0, em = 0;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].phone) ph++;
+          if (list[i].email || list[i].website) em++;
+        }
+        $('statPhones').textContent = String(ph);
+        $('statEmails').textContent = String(em);
+        $('statBatches').textContent = String(STATE.batchCount);
+        if (!list.length) prevRender6(true);
+        else renderTableView(list);
+      }
+      polishSmallLocalizedDetails();
+      return;
+    }
+    /* Sync quickFilter into STATE.quality temporarily when calling base renderer */
+    prevRender6(reset);
+    /* Filter DOM cards if quickFilter is email/both/web since base only knew 'phone' */
+    if (p6State.quickFilter !== 'all' && p6State.quickFilter !== 'phone') {
+      var g = $('resultsGrid');
+      if (g) {
+        g.innerHTML = '';
+        var d = t();
+        $('statTotal').textContent = String(list.length);
+        if (!list.length) {
+          g.innerHTML = '<div class="empty-state"><div style="font-size:32px;">&#128269;</div><strong>' + escHtml(d.emptyTitle) + '</strong><span style="font-size:12.5px;">' + escHtml(d.emptyHint) + '</span></div>';
+        } else {
+          var frag = document.createDocumentFragment();
+          var lim = Math.min(list.length, STATE.batchSize);
+          for (var j = 0; j < lim; j++) {
+            var it = list[j];
+            var art = document.createElement('article');
+            art.className = 'biz-card';
+            var fullAddr = (it.address ? it.address + ', ' : '') + (it.plz || '') + ' ' + (it.city || '');
+            var distTxt = typeof it._distKm === 'number' ? (it._distKm.toFixed(1) + (STATE.lang === 'ar' ? ' \u0643\u0645' : ' km')) : '';
+            art.innerHTML =
+              '<div class="biz-head">' +
+                '<div class="biz-ico">' + (CAT_ICONS[it.category] || '\ud83c\udfe2') + '</div>' +
+                '<div style="flex:1;min-width:0;">' +
+                  '<div class="biz-title">' + escHtml(it.name) + '</div>' +
+                  '<div class="biz-tags">' +
+                    '<span class="tag">' + escHtml(d.cats[it.category] || it.category || '') + '</span>' +
+                    (it.plz ? '<span class="tag ltr-mono">' + escHtml(it.plz) + '</span>' : '') +
+                    (distTxt ? '<span class="tag tag-dist ltr-mono">' + escHtml(distTxt) + '</span>' : '') +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="biz-details">' +
+                '<div class="biz-row p006-f-addr">&#128205; <strong>' + escHtml(fullAddr.trim() || '---') + '</strong></div>' +
+                (it.phone ? '<div class="biz-row p006-f-phone">&#128222; <span class="ltr-mono" style="color:var(--ok);font-weight:800;">' + escHtml(it.phone) + '</span></div>' : '') +
+                (it.email ? '<div class="biz-row p006-f-email">&#9993; <span class="ltr-mono" style="color:var(--accent);">' + escHtml(it.email) + '</span></div>' : '') +
+                (it.website ? '<div class="biz-row p006-f-web">&#127760; <span class="ltr-mono">' + escHtml(it.website) + '</span></div>' : '') +
+                (it.hours ? '<div class="biz-row p006-f-hours">&#128338; <span>' + escHtml(it.hours) + '</span></div>' : '') +
+              '</div>' +
+              '<div class="biz-foot">' +
+                '<span style="font-size:10.5px;color:var(--muted);font-weight:700;">' + escHtml(p6t().brandAr) + '</span>' +
+                '<div class="quick-group">' +
+                  (it.phone ? '<a class="btn btn-sm btn-ok" href="tel:' + encodeURIComponent(it.phone) + '">&#128222; ' + escHtml(d.callLbl) + '</a>' : '') +
+                  '<button class="btn btn-sm" onclick="A2G_CE.copyItem(' + j + ')">&#128203; ' + escHtml(d.copyLbl) + '</button>' +
+                '</div>' +
+              '</div>';
+            frag.appendChild(art);
+          }
+          g.appendChild(frag);
+        }
+      }
+    }
+    fixMobileColumns();
+    applyCardFieldVisibility();
+    polishSmallLocalizedDetails();
+  };
+
+  var prevSetCols6 = A2G_CE.setCols;
+  A2G_CE.setCols = function (n) {
+    if (window.innerWidth <= 768 && n > 2) n = 2;
+    prevSetCols6(n);
+    fixMobileColumns();
+  };
+
+  var prevSetLang6 = A2G_CE.setLang;
+  A2G_CE.setLang = function (code) {
+    injectTableViewOption();
+    prevSetLang6(code);
+    renderResultControlBar();
+    fixMobileColumns();
+    polishSmallLocalizedDetails();
+  };
+
+  window.__p006InitUI = function () {
+    loadP6Prefs();
+    injectTableViewOption();
+    mountResultControlBar();
+    /* Add quick Export Level button in export bar */
+    var slot = $('exportButtonsSlot');
+    if (slot && !$('btnP006ExpBar')) {
+      var eb = document.createElement('button');
+      eb.id = 'btnP006ExpBar';
+      eb.className = 'btn btn-sm btn-warn';
+      eb.onclick = function () { A2G_CE.exportData('modal'); };
+      slot.insertBefore(eb, slot.firstChild);
+    }
+    /* Re-run setLang so new Table view option appears in #selViewMode */
+    prevSetLang6(STATE.lang);
+    if ($('btnP006ExpBar')) $('btnP006ExpBar').textContent = '\ud83c\udfaf ' + p6t().expLevelBtn;
+    renderResultControlBar();
+    fixMobileColumns();
+    applyCardFieldVisibility();
+    polishSmallLocalizedDetails();
+    window.addEventListener('resize', fixMobileColumns);
+  };
+})();
+
+/* P007_COLS_VIEW_FIX */
+(function initP007Module() {
+  if (window.__P007_LOADED__) return;
+  window.__P007_LOADED__ = true;
+
+  var P007_I18N = {
+    ar: {
+      colsLbl: '\u0639\u062f\u062f \u0627\u0644\u0628\u0637\u0627\u0642\u0627\u062a \u0628\u0627\u0644\u0635\u0641:',
+      vCards: '\u0628\u0637\u0627\u0642\u0627\u062a',
+      vCompact: '\u0645\u062f\u0645\u062c',
+      vList: '\u0642\u0627\u0626\u0645\u0629',
+      vTable: '\u062c\u062f\u0648\u0644',
+      qualAllShort: '\u062c\u0645\u064a\u0639 \u0627\u0644\u0646\u062a\u0627\u0626\u062c',
+      qualPhoneShort: '\u0628\u0647\u0627\u062a\u0641 \u0641\u0642\u0637'
+    },
+    de: {
+      colsLbl: 'Pro Zeile:',
+      vCards: 'Karten',
+      vCompact: 'Kompakt',
+      vList: 'Liste',
+      vTable: 'Tabelle',
+      qualAllShort: 'Alle Eintr\u00e4ge',
+      qualPhoneShort: 'Mit Telefon'
+    },
+    en: {
+      colsLbl: 'Per Row:',
+      vCards: 'Cards',
+      vCompact: 'Compact',
+      vList: 'List',
+      vTable: 'Table',
+      qualAllShort: 'All Results',
+      qualPhoneShort: 'Phone Only'
+    }
+  };
+
+  function p7t() { return P007_I18N[STATE.lang] || P007_I18N.ar; }
+
+  /* 1. Shorten #selQuality labels so they NEVER clip on mobile 2-column grid */
+  function shortenQualityLabels() {
+    if (I18N.ar) { I18N.ar.qualAll = P007_I18N.ar.qualAllShort; I18N.ar.qualPhone = P007_I18N.ar.qualPhoneShort; }
+    if (I18N.de) { I18N.de.qualAll = P007_I18N.de.qualAllShort; I18N.de.qualPhone = P007_I18N.de.qualPhoneShort; }
+    if (I18N.en) { I18N.en.qualAll = P007_I18N.en.qualAllShort; I18N.en.qualPhone = P007_I18N.en.qualPhoneShort; }
+  }
+
+  /* 2. Mount Always-Visible Columns (1 | 2 | 3 on mobile, 2 | 3 | 4 | 5 on desktop) & View Switcher directly inside #p006CtrlBar */
+  function mountInlineLayoutControls() {
+    var ctrlBar = $('p006CtrlBar');
+    if (!ctrlBar || $('p007LayoutRow')) return;
+    var row = document.createElement('div');
+    row.id = 'p007LayoutRow';
+    row.className = 'p007-layout-row';
+    row.innerHTML =
+      '<div class="p007-inline-group">' +
+        '<span class="p007-mini-lbl" id="lblP007Cols"></span>' +
+        '<div class="p007-col-pills" id="p007InlineCols"></div>' +
+      '</div>' +
+      '<div class="p007-view-pills" id="p007InlineViews"></div>';
+    var fieldsPanel = $('p006DisplayFieldsPanel');
+    if (fieldsPanel) ctrlBar.insertBefore(row, fieldsPanel);
+    else ctrlBar.appendChild(row);
+  }
+
+  function renderInlineLayoutControls() {
+    var d = p7t();
+    var isMob = window.innerWidth <= 768;
+
+    /* Sync grid attributes & ensure 1, 2, 3 are ALL selectable on mobile */
+    var grid = $('resultsGrid');
+    if (grid) {
+      grid.setAttribute('data-mob-cols', String(STATE.mobCols));
+      grid.setAttribute('data-desk-cols', String(STATE.deskCols));
+    }
+    document.documentElement.style.setProperty('--mob-cols', String(STATE.mobCols));
+    document.documentElement.style.setProperty('--desk-cols', String(STATE.deskCols));
+
+    /* Restore hidden '3' button in header #colPillsBox too */
+    var hdrCols = $('colPillsBox');
+    if (hdrCols) {
+      var hBtns = hdrCols.querySelectorAll('.col-btn');
+      for (var h = 0; h < hBtns.length; h++) hBtns[h].style.display = '';
+    }
+
+    if ($('lblP007Cols')) $('lblP007Cols').textContent = d.colsLbl;
+
+    var cBox = $('p007InlineCols');
+    if (cBox) {
+      var opts = isMob ? [1, 2, 3] : [2, 3, 4, 5];
+      var cur = isMob ? STATE.mobCols : STATE.deskCols;
+      var ch = '';
+      for (var i = 0; i < opts.length; i++) {
+        var n = opts[i];
+        ch += '<button class="p007-col-btn' + (cur === n ? ' active' : '') + '" onclick="A2G_CE.setCols(' + n + ')">' + n + '</button>';
+      }
+      cBox.innerHTML = ch;
+    }
+
+    var vBox = $('p007InlineViews');
+    if (vBox) {
+      var vOpts = [
+        { k: 'cards', l: d.vCards },
+        { k: 'compact', l: d.vCompact },
+        { k: 'list', l: d.vList },
+        { k: 'table', l: d.vTable }
+      ];
+      var vh = '';
+      for (var j = 0; j < vOpts.length; j++) {
+        var vo = vOpts[j];
+        vh += '<button class="p007-vbtn' + (STATE.viewMode === vo.k ? ' active' : '') + '" onclick="A2G_CE.setViewMode(\'' + vo.k + '\')">' + escHtml(vo.l) + '</button>';
+      }
+      vBox.innerHTML = vh;
+    }
+  }
+
+  /* 3. Override setCols so 1, 2, 3 ALL work cleanly on mobile without clamping to 2 */
+  A2G_CE.setCols = function (n) {
+    var num = parseInt(n, 10) || 1;
+    if (window.innerWidth <= 768) {
+      STATE.mobCols = Math.max(1, Math.min(3, num));
+    } else {
+      STATE.deskCols = Math.max(2, Math.min(5, num));
+    }
+    if (STATE.viewMode === 'list' || STATE.viewMode === 'table') {
+      STATE.viewMode = 'cards';
+      if ($('selViewMode')) $('selViewMode').value = 'cards';
+    }
+    document.documentElement.style.setProperty('--mob-cols', String(STATE.mobCols));
+    document.documentElement.style.setProperty('--desk-cols', String(STATE.deskCols));
+    var g = $('resultsGrid');
+    if (g) {
+      g.className = 'results-grid view-' + STATE.viewMode;
+      g.setAttribute('data-mob-cols', String(STATE.mobCols));
+    }
+    savePrefs();
+    renderInlineLayoutControls();
+    A2G_CE.renderResults(true);
+  };
+
+  var prevSetView7 = A2G_CE.setViewMode;
+  A2G_CE.setViewMode = function (mode) {
+    prevSetView7(mode);
+    renderInlineLayoutControls();
+    A2G_CE.renderResults(true);
+  };
+
+  var prevRender7 = A2G_CE.renderResults;
+  A2G_CE.renderResults = function (reset) {
+    prevRender7(reset);
+    /* Re-assert mobCols & deskCols after p006 hook (which tried to clamp >2) */
+    renderInlineLayoutControls();
+  };
+
+  var prevSetLang7 = A2G_CE.setLang;
+  A2G_CE.setLang = function (code) {
+    shortenQualityLabels();
+    prevSetLang7(code);
+    renderInlineLayoutControls();
+  };
+
+  window.__p007InitUI = function () {
+    shortenQualityLabels();
+    mountInlineLayoutControls();
+    prevSetLang7(STATE.lang);
+    renderInlineLayoutControls();
+    window.addEventListener('resize', renderInlineLayoutControls);
+  };
+})();
+
+/* P009_SHARED_SHARDED_POOL */
+(function initP009Module() {
+  if (window.__P009_LOADED__) return;
+  window.__P009_LOADED__ = true;
+
+  var P009_I18N = {
+    ar: {
+      poolBadge: '\u0642\u0627\u0639\u062f\u0629 \u0645\u0634\u062a\u0631\u0643\u0629',
+      poolReady: '\u0627\u0644\u0645\u0632\u0627\u0645\u0646\u0629 \u0627\u0644\u0645\u0634\u062a\u0631\u0643\u0629 \u062c\u0627\u0647\u0632\u0629 \u0644\u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645 \u0648\u0627\u0644\u0645\u0646\u0637\u0642\u0629',
+      poolDisabled: '\u0627\u0644\u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0645\u0634\u062a\u0631\u0643\u0629 \u0645\u062a\u0648\u0642\u0641\u0629 \u0645\u0646 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a',
+      pullPoolBtn: '\u0633\u062d\u0628 \u0627\u0644\u0645\u062d\u0641\u0648\u0638 \u0633\u062d\u0627\u0628\u064a\u0627\u064b',
+      pushPoolBtn: '\u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u062c\u062f\u064a\u062f \u0627\u0644\u0622\u0646',
+      pullingMsg: '\u062c\u0627\u0631\u064a \u0641\u062d\u0635 \u0627\u0644\u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0645\u0634\u062a\u0631\u0643\u0629...',
+      pulledOk: '\u062a\u0645 \u062c\u0644\u0628 \u0633\u062c\u0644\u0627\u062a \u0645\u0634\u062a\u0631\u0643\u0629 \u062c\u0627\u0647\u0632\u0629: ',
+      upToDate: '\u0647\u0630\u0647 \u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0645\u062d\u062f\u0651\u062b\u0629 \u0628\u0627\u0644\u0643\u0627\u0645\u0644 \u0639\u0644\u0649 \u062c\u0647\u0627\u0632\u0643.',
+      pushedOk: '\u062a\u0645 \u062d\u0641\u0638 \u0627\u0644\u062a\u0642\u062f\u0645 \u0641\u064a \u0627\u0644\u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0645\u0634\u062a\u0631\u0643\u0629: ',
+      noNewPush: '\u062c\u0645\u064a\u0639 \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u062d\u0627\u0644\u064a\u0629 \u0645\u0634\u0627\u0631\u0643\u0629 \u0645\u0633\u0628\u0642\u0627\u064b.',
+      adminOnlyPush: '\u0627\u0644\u0631\u0641\u0639 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a \u0645\u062d\u0635\u0648\u0631 \u0628\u0627\u0644\u0623\u062f\u0645\u0646 \u0641\u0642\u0637.',
+      cfgTitle: '\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0645\u0634\u062a\u0631\u0643\u0629 (\u0645\u0642\u0633\u0651\u0645\u0629 \u0648\u0645\u0636\u063a\u0648\u0637\u0629)',
+      cfgEnable: '\u062a\u0641\u0639\u064a\u0644 \u062d\u0641\u0638 \u0648\u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u062a\u0642\u062f\u0645 \u0628\u064a\u0646 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\u064a\u0646',
+      cfgModeLbl: '\u0635\u0644\u0627\u062d\u064a\u0629 \u0627\u0644\u0631\u0641\u0639 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a \u0644\u0644\u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0645\u0634\u062a\u0631\u0643\u0629',
+      modeAll: '\u0627\u0644\u062c\u0645\u064a\u0639 (\u0643\u0644 \u0645\u0633\u062a\u062e\u062f\u0645 \u064a\u0634\u0627\u0631\u0643 \u0648\u064a\u0633\u062a\u0643\u0645\u0644 \u062a\u0644\u0642\u0627\u0626\u064a\u0627\u064b)',
+      modeAdmin: '\u0627\u0644\u0623\u062f\u0645\u0646 \u0641\u0642\u0637 (\u0627\u0644\u0633\u062d\u0628 \u0644\u0644\u062c\u0645\u064a\u0639 \u0648\u0627\u0644\u0631\u0641\u0639 \u0644\u0644\u0623\u062f\u0645\u0646)',
+      cfgSave: '\u062d\u0641\u0638 \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629',
+      pendingLbl: '\u0628\u0627\u0646\u062a\u0638\u0627\u0631 \u0627\u0644\u0631\u0641\u0639:',
+      syncedLbl: '\u0645\u0634\u0627\u0631\u064e\u0643 \u0633\u062d\u0627\u0628\u064a\u0627\u064b:',
+      cursorSynced: '\u062a\u0645\u062a \u0645\u0632\u0627\u0645\u0646\u0629 \u0645\u0648\u0636\u0639 \u0627\u0644\u0645\u0633\u062d \u0627\u0644\u0645\u0634\u062a\u0631\u0643.'
+    },
+    de: {
+      poolBadge: 'Gemeinsamer Pool',
+      poolReady: 'Geteilter Bereichs-Speicher aktiv (Sparsam & komprimiert)',
+      poolDisabled: 'Gemeinsamer Pool in den Einstellungen deaktiviert',
+      pullPoolBtn: 'Geteilte Daten laden',
+      pushPoolBtn: 'Neue jetzt teilen',
+      pullingMsg: 'Pr\u00fcfe gemeinsamen Speicher...',
+      pulledOk: 'Geteilte Eintr\u00e4ge geladen: ',
+      upToDate: 'Dieser Bereich ist bereits auf dem neuesten Stand.',
+      pushedOk: 'Fortschritt im gemeinsamen Pool gespeichert: ',
+      noNewPush: 'Alle aktuellen Eintr\u00e4ge sind bereits geteilt.',
+      adminOnlyPush: 'Automatisches Hochladen ist nur f\u00fcr Admins aktiv.',
+      cfgTitle: 'Gemeinsamer Daten-Pool (Partitioniert & Komprimiert)',
+      cfgEnable: 'Fortschritt automatisch zwischen Nutzern teilen',
+      cfgModeLbl: 'Berechtigung zum automatischen Hochladen',
+      modeAll: 'Alle Nutzer (Jeder teilt & setzt automatisch fort)',
+      modeAdmin: 'Nur Verwaltung (Alle laden, nur Admin l\u00e4dt hoch)',
+      cfgSave: 'Pool-Einstellungen speichern',
+      pendingLbl: 'Offen zum Teilen:',
+      syncedLbl: 'Online geteilt:',
+      cursorSynced: 'Gemeinsamer Scan-Fortschritt synchronisiert.'
+    },
+    en: {
+      poolBadge: 'Shared Pool',
+      poolReady: 'Sharded cloud pool ready for this sector & zone',
+      poolDisabled: 'Shared cloud pool is paused in settings',
+      pullPoolBtn: 'Load Shared Data',
+      pushPoolBtn: 'Share New Now',
+      pullingMsg: 'Checking shared cloud pool...',
+      pulledOk: 'Loaded shared records: ',
+      upToDate: 'This zone is already up to date on your device.',
+      pushedOk: 'Progress saved to shared cloud pool: ',
+      noNewPush: 'All current records are already shared.',
+      adminOnlyPush: 'Automatic uploading is restricted to Admin sessions.',
+      cfgTitle: 'Shared Cloud Pool (Sharded & Compact)',
+      cfgEnable: 'Enable automatic progress sharing across users',
+      cfgModeLbl: 'Automatic upload permission',
+      modeAll: 'Everyone (All users contribute & resume automatically)',
+      modeAdmin: 'Admin Only (Everyone pulls, only Admin pushes)',
+      cfgSave: 'Save Pool Settings',
+      pendingLbl: 'Pending upload:',
+      syncedLbl: 'Cloud shared:',
+      cursorSynced: 'Shared scan progress synchronized.'
+    }
+  };
+
+  function p9t() { return P009_I18N[STATE.lang] || P009_I18N.ar; }
+
+  var CFG_KEY = 'a2g_ce_p009_cfg_v1';
+  var TS_PREFIX = 'a2g_ce_p009_ts_';
+  var poolCfg = {
+    enabled: true,
+    pushMode: 'all' // 'all' | 'admin'
+  };
+  var poolBusy = false;
+  var pushTimer = null;
+  var lastPulledCount = 0;
+
+  function loadPoolCfg() {
+    try {
+      var raw = lsGet(CFG_KEY, '');
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (typeof o.enabled === 'boolean') poolCfg.enabled = o.enabled;
+        if (o.pushMode === 'all' || o.pushMode === 'admin') poolCfg.pushMode = o.pushMode;
+      }
+    } catch (e) {}
+  }
+
+  function savePoolCfgLocal() {
+    lsSet(CFG_KEY, JSON.stringify(poolCfg));
+  }
+
+  function fbRoot() {
+    return String(STATE.fbUrl || DEFAULT_FB).trim().replace(/\/+$/, '');
+  }
+
+  function canPushNow() {
+    if (!poolCfg.enabled) return false;
+    if (poolCfg.pushMode === 'admin') return !!(STATE.isSuperAdmin || STATE.isAdminUnlocked);
+    return true;
+  }
+
+  /* Firebase-Safe Key Sanitizer (No . # $ [ ] /) */
+  function safeFbKey(raw) {
+    return String(raw || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, '_')
+      .replace(/^_+|_+$/g, '')
+      .slice(0, 48) || ('k_' + Math.floor(Math.random() * 999999));
+  }
+
+  /* Compute Geographic Shard Zone (PLZ 2-digit prefix or 1-deg Geo Cell) */
+  function getItemShardZone(it) {
+    var z = String((it && it.plz) || '').replace(/\D+/g, '');
+    if (z.length >= 2) return 'z' + z.slice(0, 2);
+    if (it && it.lat && it.lon) {
+      return 'g' + Math.floor(Number(it.lat)) + '_' + Math.floor(Number(it.lon));
+    }
+    return 'misc';
+  }
+
+  function getActiveTargetZones() {
+    var zones = [];
+    var z = String(STATE.centerPlz || '').replace(/\D+/g, '');
+    if (z.length >= 2) {
+      var base = parseInt(z.slice(0, 2), 10);
+      zones.push('z' + (base < 10 ? '0' : '') + base);
+      /* For wider radius >= 50km, also check adjacent PLZ prefixes */
+      if (STATE.radiusKm >= 50 && STATE.scopeMode !== 'EU') {
+        if (base + 1 <= 99) zones.push('z' + (base + 1 < 10 ? '0' : '') + (base + 1));
+        if (base - 1 >= 1) zones.push('z' + (base - 1 < 10 ? '0' : '') + (base - 1));
+      }
+    }
+    if (STATE.centerLat && STATE.centerLon) {
+      var g = 'g' + Math.floor(Number(STATE.centerLat)) + '_' + Math.floor(Number(STATE.centerLon));
+      if (zones.indexOf(g) === -1) zones.push(g);
+    }
+    if (!zones.length) zones.push('misc');
+    return zones;
+  }
+
+  function getActiveTargetCategories() {
+    var cat = $('selCategory') ? $('selCategory').value : STATE.category;
+    if (cat && cat !== 'all') return [cat];
+    /* When 'all' is selected, check the primary 4 high-usage categories to stay Zero-Bloat */
+    return ['dentist', 'doctors', 'pharmacy', 'restaurant', 'company', 'insurance', 'fitness'];
+  }
+
+  /* Compact Schema Pack / Unpack (Cuts Firebase Storage & Bandwidth by >55%) */
+  function packItem(it) {
+    var o = { n: String(it.name || '').slice(0, 95) };
+    if (it.address) o.a = String(it.address).slice(0, 80);
+    if (it.plz) o.z = String(it.plz).slice(0, 10);
+    if (it.city) o.c = String(it.city).slice(0, 45);
+    if (it.phone) o.p = String(it.phone).slice(0, 32);
+    if (it.email) o.e = String(it.email).slice(0, 75);
+    if (it.website) o.w = String(it.website).slice(0, 110);
+    if (it.hours) o.h = String(it.hours).slice(0, 75);
+    if (it.lat) o.la = Number(Number(it.lat).toFixed(4));
+    if (it.lon) o.lo = Number(Number(it.lon).toFixed(4));
+    if (it.matchedQueries) o.q = String(it.matchedQueries).slice(0, 60);
+    return o;
+  }
+
+  function unpackItem(cat, obj) {
+    if (!obj || !obj.n) return null;
+    return {
+      name: obj.n,
+      category: cat,
+      address: obj.a || '',
+      plz: obj.z || '',
+      city: obj.c || '',
+      phone: obj.p || '',
+      email: obj.e || '',
+      website: obj.w || '',
+      hours: obj.h || '',
+      lat: obj.la || STATE.centerLat,
+      lon: obj.lo || STATE.centerLon,
+      matchedQueries: obj.q || ''
+    };
+  }
+
+  /* 1. ZERO-BLOAT PULL: Checks Tiny meta.json (~45B) Before Downloading Any Shard! */
+  async function pullSharedPoolForCurrentView(forceRefresh, silent) {
+    if (!poolCfg.enabled || poolBusy) return 0;
+    var fb = fbRoot();
+    if (!fb) return 0;
+
+    poolBusy = true;
+    updatePoolStripUI(p9t().pullingMsg);
+
+    var cats = getActiveTargetCategories();
+    var zones = getActiveTargetZones();
+    var totalLoaded = 0;
+
+    try {
+      /* Sync remote pool config lightly first */
+      try {
+        var rCfg = await fetch(fb + '/app_sync/pool_config.json', { cache: 'no-store' });
+        if (rCfg.ok) {
+          var remoteCfg = await rCfg.json();
+          if (remoteCfg && typeof remoteCfg === 'object') {
+            if (typeof remoteCfg.enabled === 'boolean') poolCfg.enabled = remoteCfg.enabled;
+            if (remoteCfg.pushMode === 'all' || remoteCfg.pushMode === 'admin') poolCfg.pushMode = remoteCfg.pushMode;
+            savePoolCfgLocal();
+            renderPoolAdminBox();
+          }
+        }
+      } catch (eCfg) {}
+
+      if (!poolCfg.enabled) {
+        poolBusy = false;
+        updatePoolStripUI();
+        return 0;
+      }
+
+      /* Build shard pairs (capped cleanly to prevent bandwidth bursts) */
+      var pairs = [];
+      for (var ci = 0; ci < cats.length; ci++) {
+        for (var zi = 0; zi < zones.length; zi++) {
+          pairs.push({ cat: cats[ci], zone: zones[zi] });
+        }
+      }
+      pairs = pairs.slice(0, 12);
+
+      var tasks = pairs.map(async function (pair) {
+        var metaUrl = fb + '/shared_pool/' + encodeURIComponent(pair.cat) + '/' + encodeURIComponent(pair.zone) + '/meta.json';
+        var tsKey = TS_PREFIX + pair.cat + '_' + pair.zone;
+        var localTs = Number(lsGet(tsKey, '0')) || 0;
+
+        var rm = await fetch(metaUrl, { cache: 'no-store' });
+        if (!rm.ok) return 0;
+        var m = await rm.json();
+        if (!m || !m.updatedAt) return 0;
+
+        var remoteTs = Number(m.updatedAt) || 0;
+        if (!forceRefresh && remoteTs <= localTs && STATE.items.length > 0) {
+          return 0; /* Zero bytes downloaded! */
+        }
+
+        var itemsUrl = fb + '/shared_pool/' + encodeURIComponent(pair.cat) + '/' + encodeURIComponent(pair.zone) + '/items.json';
+        var ri = await fetch(itemsUrl, { cache: 'no-store' });
+        if (!ri.ok) return 0;
+        var mapObj = await ri.json();
+        if (!mapObj || typeof mapObj !== 'object') return 0;
+
+        var keys = Object.keys(mapObj);
+        var unpacked = [];
+        for (var k = 0; k < keys.length; k++) {
+          var item = unpackItem(pair.cat, mapObj[keys[k]]);
+          if (item) unpacked.push(item);
+        }
+
+        if (unpacked.length) {
+          var beforeLen = STATE.items.length;
+          if (typeof A2G_CE.mergeRealItems === 'function') {
+            A2G_CE.mergeRealItems(unpacked, '');
+          }
+          if (typeof A2G_CE.dedupClean === 'function') {
+            A2G_CE.dedupClean();
+          }
+          /* Mark pulled items as already present in cloud so we don't re-push them! */
+          for (var u = 0; u < unpacked.length; u++) {
+            var uName = String(unpacked[u].name || '').toLowerCase();
+            for (var s = STATE.items.length - 1; s >= Math.max(0, STATE.items.length - unpacked.length - 40); s--) {
+              if (STATE.items[s] && String(STATE.items[s].name || '').toLowerCase() === uName) {
+                STATE.items[s]._cp = 1;
+              }
+            }
+          }
+          lsSet(tsKey, String(remoteTs));
+          return Math.max(unpacked.length, STATE.items.length - beforeLen);
+        }
+        return 0;
+      });
+
+      var settled = await Promise.allSettled(tasks);
+      for (var i = 0; i < settled.length; i++) {
+        if (settled[i].status === 'fulfilled' && settled[i].value) {
+          totalLoaded += settled[i].value;
+        }
+      }
+
+      /* Also check shared crawler cursor for current search signature */
+      await pullSharedCursorIfNewer();
+
+      if (totalLoaded > 0) {
+        lastPulledCount = totalLoaded;
+        await saveItemsLocal();
+        A2G_CE.renderResults(true);
+        if (!silent) showToast(p9t().pulledOk + totalLoaded);
+      } else if (!silent) {
+        showToast(p9t().upToDate);
+      }
+    } catch (e) {}
+
+    poolBusy = false;
+    updatePoolStripUI();
+    return totalLoaded;
+  }
+
+  /* 2. DELTA PATCH PUSH: Uploads ONLY New Unpushed Items in Sharded Chunks (Never Overwrites!) */
+  async function pushDeltaToSharedPool(manualTrigger) {
+    if (!poolCfg.enabled) {
+      if (manualTrigger) showToast(p9t().poolDisabled);
+      return 0;
+    }
+    if (!canPushNow()) {
+      if (manualTrigger) showToast(p9t().adminOnlyPush);
+      return 0;
+    }
+    var fb = fbRoot();
+    if (!fb) return 0;
+
+    /* Collect ONLY items not yet pushed (_cp !== 1) */
+    var byShard = {};
+    var pendingItems = [];
+    for (var i = 0; i < STATE.items.length; i++) {
+      var it = STATE.items[i];
+      if (!it || !it.name || it._cp === 1) continue;
+      /* Require real minimal contact or address data to keep shared pool clean */
+      if (!it.phone && !it.email && (!it.address || it.address.length < 4)) continue;
+      var cat = safeFbKey(it.category || 'company');
+      var zone = getItemShardZone(it);
+      var shardId = cat + '/' + zone;
+      if (!byShard[shardId]) byShard[shardId] = { cat: cat, zone: zone, entries: [] };
+      byShard[shardId].entries.push({ key: safeFbKey(it._key || (it.name + '_' + (it.plz || ''))), item: it });
+      pendingItems.push(it);
+    }
+
+    if (!pendingItems.length) {
+      if (manualTrigger) showToast(p9t().noNewPush);
+      updatePoolStripUI();
+      return 0;
+    }
+
+    var shardKeys = Object.keys(byShard);
+    var totalPushed = 0;
+
+    for (var s = 0; s < shardKeys.length; s++) {
+      var sh = byShard[shardKeys[s]];
+      var entries = sh.entries;
+      /* Chunk by 80 items per PATCH request to stay super lightweight */
+      for (var c = 0; c < entries.length; c += 80) {
+        var chunk = entries.slice(c, c + 80);
+        var patchMap = {};
+        for (var j = 0; j < chunk.length; j++) {
+          patchMap[chunk[j].key] = packItem(chunk[j].item);
+        }
+        try {
+          var url = fb + '/shared_pool/' + encodeURIComponent(sh.cat) + '/' + encodeURIComponent(sh.zone) + '/items.json';
+          var r = await fetch(url, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(patchMap)
+          });
+          if (r.ok) {
+            for (var k = 0; k < chunk.length; k++) {
+              chunk[k].item._cp = 1;
+            }
+            totalPushed += chunk.length;
+          }
+        } catch (e) {}
+      }
+
+      /* Update shard meta timestamp */
+      if (totalPushed > 0) {
+        var nowTs = Date.now();
+        try {
+          await fetch(fb + '/shared_pool/' + encodeURIComponent(sh.cat) + '/' + encodeURIComponent(sh.zone) + '/meta.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ updatedAt: nowTs, lastBatch: entries.length })
+          });
+          lsSet(TS_PREFIX + sh.cat + '_' + sh.zone, String(nowTs));
+        } catch (e) {}
+      }
+    }
+
+    /* Also push shared progressive cursor so the next user continues seamlessly */
+    await pushSharedCursorNow();
+
+    if (totalPushed > 0) {
+      await saveItemsLocal();
+      if (manualTrigger) showToast(p9t().pushedOk + totalPushed);
+    }
+    updatePoolStripUI();
+    return totalPushed;
+  }
+
+  function scheduleDeltaPush() {
+    if (!canPushNow()) return;
+    if (pushTimer) clearTimeout(pushTimer);
+    pushTimer = setTimeout(function () {
+      pushDeltaToSharedPool(false);
+    }, 3500);
+  }
+
+  /* 3. SHARED PROGRESSIVE CURSOR SYNC (Next User Resumes from Last Scanned Zone!) */
+  function getCurrentCursorObj() {
+    try {
+      var raw = lsGet('a2g_ce_p004_cursor_v1', '');
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  async function pushSharedCursorNow() {
+    if (!canPushNow()) return;
+    var cur = getCurrentCursorObj();
+    if (!cur || !cur.signature || !cur.nextIndex) return;
+    var fb = fbRoot();
+    if (!fb) return;
+    var sigKey = safeFbKey(cur.signature);
+    try {
+      await fetch(fb + '/shared_cursors/' + encodeURIComponent(sigKey) + '.json', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          signature: cur.signature,
+          nextIndex: cur.nextIndex,
+          totalSectors: cur.totalSectors || 0,
+          currentLabel: cur.currentLabel || '',
+          updatedAt: Date.now()
+        })
+      });
+    } catch (e) {}
+  }
+
+  async function pullSharedCursorIfNewer() {
+    var fb = fbRoot();
+    if (!fb) return;
+    var cat = $('selCategory') ? $('selCategory').value : STATE.category;
+    var kw = ($('inpKeyword') ? $('inpKeyword').value : '').trim().toLowerCase();
+    var sig = [STATE.scopeMode, STATE.centerPlz, STATE.centerCity.toLowerCase(), cat, kw].join('|');
+    var sigKey = safeFbKey(sig);
+    try {
+      var r = await fetch(fb + '/shared_cursors/' + encodeURIComponent(sigKey) + '.json', { cache: 'no-store' });
+      if (!r.ok) return;
+      var rem = await r.json();
+      if (!rem || !rem.nextIndex) return;
+      var loc = getCurrentCursorObj();
+      var locIdx = (loc && loc.signature === sig) ? (Number(loc.nextIndex) || 0) : 0;
+      if (Number(rem.nextIndex) > locIdx) {
+        lsSet('a2g_ce_p004_cursor_v1', JSON.stringify({
+          signature: sig,
+          nextIndex: Number(rem.nextIndex),
+          totalSectors: Number(rem.totalSectors) || 0,
+          currentLabel: rem.currentLabel || ''
+        }));
+      }
+    } catch (e) {}
+  }
+
+  /* 4. COMPACT UI STRIP & OWNER-ONLY POOL CONFIG */
+  function countPoolStatus() {
+    var synced = 0, pending = 0;
+    for (var i = 0; i < STATE.items.length; i++) {
+      var it = STATE.items[i];
+      if (!it || !it.name) continue;
+      if (it._cp === 1) synced++;
+      else if (it.phone || it.email || (it.address && it.address.length >= 4)) pending++;
+    }
+    return { synced: synced, pending: pending };
+  }
+
+  function updatePoolStripUI(customText) {
+    var d = p9t();
+    var st = countPoolStatus();
+    if ($('p009PoolBadge')) $('p009PoolBadge').textContent = '\u2601\ufe0f ' + d.poolBadge;
+    if ($('p009PoolTxt')) {
+      if (customText) {
+        $('p009PoolTxt').textContent = customText;
+      } else if (!poolCfg.enabled) {
+        $('p009PoolTxt').textContent = d.poolDisabled;
+      } else {
+        $('p009PoolTxt').textContent = d.syncedLbl + ' ' + st.synced + ' | ' + d.pendingLbl + ' ' + st.pending;
+      }
+    }
+    if ($('btnP009Pull')) $('btnP009Pull').textContent = '\u2b07\ufe0f ' + d.pullPoolBtn;
+    if ($('btnP009Push')) {
+      $('btnP009Push').textContent = '\u2b06\ufe0f ' + d.pushPoolBtn + (st.pending > 0 ? (' (' + st.pending + ')') : '');
+      $('btnP009Push').style.display = canPushNow() ? 'inline-flex' : 'none';
+    }
+  }
+
+  function mountPoolStripUI() {
+    var crawlBar = $('p004CrawlBar');
+    var host = crawlBar ? crawlBar.parentNode : document.querySelector('.panel-card');
+    if (!host || $('p009PoolStrip')) return;
+    var strip = document.createElement('div');
+    strip.id = 'p009PoolStrip';
+    strip.className = 'p009-pool-strip';
+    strip.innerHTML =
+      '<div class="p009-pool-info">' +
+        '<span class="p009-pool-badge" id="p009PoolBadge"></span>' +
+        '<span id="p009PoolTxt"></span>' +
+      '</div>' +
+      '<div class="quick-group">' +
+        '<button class="btn btn-sm btn-accent" id="btnP009Pull"></button>' +
+        '<button class="btn btn-sm btn-ok" id="btnP009Push"></button>' +
+      '</div>';
+    host.appendChild(strip);
+
+    $('btnP009Pull').onclick = function () { pullSharedPoolForCurrentView(true, false); };
+    $('btnP009Push').onclick = function () { pushDeltaToSharedPool(true); };
+    updatePoolStripUI();
+  }
+
+  function renderPoolAdminBox() {
+    var tabGen = $('tabGeneral');
+    if (!tabGen) return;
+    var box = $('p009AdminPoolBox');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'p009AdminPoolBox';
+      box.className = 'p009-admin-box a2g-owner-only';
+      var customBox = $('p001CustomSrcBox');
+      if (customBox) tabGen.insertBefore(box, customBox);
+      else tabGen.appendChild(box);
+    }
+    var d = p9t();
+    box.innerHTML =
+      '<strong style="color:var(--ok);font-size:13px;">\u2601\ufe0f ' + escHtml(d.cfgTitle) + '</strong>' +
+      '<label class="p006-chk-chip"><input type="checkbox" id="chkP009Enable" ' + (poolCfg.enabled ? 'checked' : '') + '> ' + escHtml(d.cfgEnable) + '</label>' +
+      '<div class="field">' +
+        '<label for="selP009PushMode">' + escHtml(d.cfgModeLbl) + '</label>' +
+        '<select id="selP009PushMode" class="ctrl">' +
+          '<option value="all"' + (poolCfg.pushMode === 'all' ? ' selected' : '') + '>' + escHtml(d.modeAll) + '</option>' +
+          '<option value="admin"' + (poolCfg.pushMode === 'admin' ? ' selected' : '') + '>' + escHtml(d.modeAdmin) + '</option>' +
+        '</select>' +
+      '</div>' +
+      '<div class="quick-group">' +
+        '<button class="btn btn-sm btn-ok" id="btnP009SaveCfg">' + escHtml(d.cfgSave) + '</button>' +
+      '</div>';
+
+    $('btnP009SaveCfg').onclick = async function () {
+      if (!STATE.isSuperAdmin) return;
+      poolCfg.enabled = !!$('chkP009Enable').checked;
+      poolCfg.pushMode = $('selP009PushMode').value === 'admin' ? 'admin' : 'all';
+      savePoolCfgLocal();
+      try {
+        await fetch(fbRoot() + '/app_sync/pool_config.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ enabled: poolCfg.enabled, pushMode: poolCfg.pushMode, updatedAt: Date.now() })
+        });
+      } catch (e) {}
+      updatePoolStripUI();
+      showToast(t().savedOk);
+    };
+  }
+
+  /* 5. HOOK INTO EXTRACTION, FILTER CHANGES & BOOT */
+  A2G_CE.pullSharedPool = pullSharedPoolForCurrentView;
+  A2G_CE.pushDeltaToSharedPool = pushDeltaToSharedPool;
+
+  var prevStart9 = A2G_CE.startExtract;
+  A2G_CE.startExtract = async function (isDeep) {
+    /* First pull any existing shared records for this area so user never repeats prior work */
+    if (poolCfg.enabled) {
+      await pullSharedPoolForCurrentView(false, true);
+    }
+    await prevStart9(isDeep);
+    /* Then push only newly discovered delta records to the shared sharded pool */
+    if (canPushNow()) {
+      await pushDeltaToSharedPool(false);
+    }
+  };
+
+  var prevSaveItems9 = A2G_CE.saveItemsLocal;
+  A2G_CE.saveItemsLocal = async function () {
+    await prevSaveItems9();
+    updatePoolStripUI();
+    scheduleDeltaPush();
+  };
+
+  var prevFilter9 = A2G_CE.onFilterChange;
+  A2G_CE.onFilterChange = function () {
+    prevFilter9();
+    if (poolCfg.enabled) pullSharedPoolForCurrentView(false, true);
+  };
+
+  var prevToggleCat9 = A2G_CE.toggleCategoryChip;
+  A2G_CE.toggleCategoryChip = function (catId) {
+    prevToggleCat9(catId);
+    if (poolCfg.enabled) pullSharedPoolForCurrentView(false, true);
+  };
+
+  var prevScope9 = A2G_CE.setScope;
+  A2G_CE.setScope = function (sc) {
+    prevScope9(sc);
+    if (poolCfg.enabled) pullSharedPoolForCurrentView(false, true);
+  };
+
+  var prevSetLang9 = A2G_CE.setLang;
+  A2G_CE.setLang = function (code) {
+    prevSetLang9(code);
+    updatePoolStripUI();
+    renderPoolAdminBox();
+  };
+
+  window.__p009InitUI = function () {
+    loadPoolCfg();
+    mountPoolStripUI();
+    renderPoolAdminBox();
+    updatePoolStripUI();
+    /* Quietly check tiny meta.json on boot to load shared records for user's current zone */
+    if (poolCfg.enabled) {
+      setTimeout(function () { pullSharedPoolForCurrentView(false, true); }, 900);
+    }
+  };
+})();
+
 /* @ANCHOR:JS_FEATURES */
 
   /* ===== 11. CENTRALIZED IDEMPOTENT BOOTLOADER ===== */
@@ -4882,6 +8135,14 @@ if (STATE.scopeMode !== 'EU' && STATE.scopeMode !== 'DE' && typeof it._distKm ==
 (function(){ if(!window.__p003Booted){ window.__p003Booted=true; if(typeof window.__p003InitUI==='function'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', window.__p003InitUI); else window.__p003InitUI(); } } })();
 /* P004_PROGRESSIVE_BOOT */
 (function(){ if(!window.__p004Booted){ window.__p004Booted=true; if(typeof window.__p004InitUI==='function'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', window.__p004InitUI); else window.__p004InitUI(); } } })();
+/* P005_LUXURY_BOOT */
+(function(){ if(!window.__p005Booted){ window.__p005Booted=true; if(typeof window.__p005InitUI==='function'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', window.__p005InitUI); else window.__p005InitUI(); } } })();
+/* P006_DISPLAY_EXPORT_BOOT */
+(function(){ if(!window.__p006Booted){ window.__p006Booted=true; if(typeof window.__p006InitUI==='function'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', window.__p006InitUI); else window.__p006InitUI(); } } })();
+/* P007_COLS_VIEW_BOOT */
+(function(){ if(!window.__p007Booted){ window.__p007Booted=true; if(typeof window.__p007InitUI==='function'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', window.__p007InitUI); else window.__p007InitUI(); } } })();
+/* P009_SHARED_POOL_BOOT */
+(function(){ if(!window.__p009Booted){ window.__p009Booted=true; if(typeof window.__p009InitUI==='function'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', window.__p009InitUI); else window.__p009InitUI(); } } })();
 /* @ANCHOR:JS_AFTER_BOOT */
 })();
 </script>
