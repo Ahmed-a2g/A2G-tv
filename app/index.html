@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.15.1","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token","p045-fix-scroll-freeze-drag-select-full-row","p046-fix-github-put-404-token-scope-verify"]} -->
+  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.15.2","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token","p045-fix-scroll-freeze-drag-select-full-row","p046-fix-github-put-404-token-scope-verify","p047-fix-fullscreen-rotate-freeze"]} -->
   <meta charset="UTF-8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1704,6 +1704,46 @@
     }
     body.a2g-v213-select-mode .a2g-v215-row-btn { display: inline-flex; }
     .a2g-v215-row-btn:hover { background: #0284c7; color: #fff; }
+
+/* ===== p047 (v2.15.2): Anti-Freeze Fullscreen & Mobile Orientation Shield ===== */
+html.a2g-fs-lock,
+html.a2g-fs-lock body,
+html.a2g-rotating,
+html.a2g-rotating body {
+  scroll-behavior: auto !important;
+}
+html.a2g-rotating *,
+html.a2g-fs-lock .player-wrapper,
+html.a2g-fs-lock .player-wrapper * {
+  transition: none !important;
+  animation-play-state: paused !important;
+}
+html.a2g-fs-lock .player-wrapper,
+.player-wrapper:fullscreen,
+.player-wrapper:-webkit-full-screen,
+:fullscreen .player-wrapper,
+:-webkit-full-screen .player-wrapper {
+  position: static !important;
+  transform: none !important;
+  will-change: auto !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: visible !important;
+  max-height: none !important;
+  z-index: auto !important;
+}
+.player-wrapper:fullscreen video,
+.player-wrapper:-webkit-full-screen video,
+video:fullscreen,
+video:-webkit-full-screen {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100vw !important;
+  max-height: 100dvh !important;
+  object-fit: contain !important;
+  background: #000 !important;
+  transform: none !important;
+}
 /* @ANCHOR:CSS */
   </style>
 </head>
@@ -1982,7 +2022,7 @@
 
   <footer class="app-footer-contact">
     <div class="footer-brand-info">
-      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.15.1</span></strong>
+      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.15.2</span></strong>
       <span id="footerSubText">للدعم الفني وإضافة القنوات والاشتراكات</span>
     </div>
     <a class="wa-inline-btn" id="waContactLink" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer">
@@ -15428,7 +15468,223 @@
         bindDragAndRowSelection();
       };
     })();
-    /* @ANCHOR:JS_FEATURES */
+    
+/* ===== p047 (v2.15.2): Mobile Fullscreen & Orientation Anti-Freeze Guard ===== */
+(function initA2gFullscreenRotateShield() {
+  if (window.__A2G_FS_SHIELD_V2152__) return;
+  window.__A2G_FS_SHIELD_V2152__ = true;
+
+  var fsTransitionUntil = 0;
+  var rotateTimer = null;
+  var exitRecoveryTimer = null;
+  var wasPlayingBeforeTransition = false;
+  var lastKnownWidth = window.innerWidth || 0;
+  var lastKnownHeight = window.innerHeight || 0;
+
+  function getActiveVideo() {
+    return document.querySelector('.player-wrapper video') || document.querySelector('video');
+  }
+
+  function isFullscreenNow() {
+    var v = getActiveVideo();
+    return Boolean(
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      document.mozFullScreenElement ||
+      document.msFullscreenElement ||
+      (v && v.webkitDisplayingFullscreen)
+    );
+  }
+
+  function isInShieldWindow() {
+    return isFullscreenNow() || Date.now() < fsTransitionUntil;
+  }
+
+  function stripStuckMiniPlayer() {
+    var pw = document.querySelector('.player-wrapper');
+    if (!pw) return;
+    var miniClasses = ['mini', 'mini-player', 'is-mini', 'player-mini', 'floating', 'sticky-mini', 'shrunk'];
+    for (var i = 0; i < miniClasses.length; i++) {
+      if (pw.classList.contains(miniClasses[i])) {
+        pw.classList.remove(miniClasses[i]);
+      }
+    }
+  }
+
+  function hasVisibleModal() {
+    var modals = document.querySelectorAll('.modal.open, .modal.show, .modal.active, [role="dialog"][aria-hidden="false"]');
+    for (var i = 0; i < modals.length; i++) {
+      var cs = window.getComputedStyle(modals[i]);
+      if (cs && cs.display !== 'none' && cs.visibility !== 'hidden') return true;
+    }
+    return false;
+  }
+
+  function unlockBodyAndResume(shouldResumeVideo) {
+    var root = document.documentElement;
+    root.classList.remove('a2g-rotating');
+    if (!isFullscreenNow()) {
+      root.classList.remove('a2g-fs-lock');
+      if (!hasVisibleModal()) {
+        if (root.style.overflow === 'hidden') root.style.overflow = '';
+        if (document.body) {
+          if (document.body.style.overflow === 'hidden') document.body.style.overflow = '';
+          if (document.body.style.position === 'fixed') document.body.style.position = '';
+          if (document.body.style.pointerEvents === 'none') document.body.style.pointerEvents = '';
+          if (document.body.style.touchAction === 'none') document.body.style.touchAction = '';
+        }
+      }
+      try {
+        if (screen && screen.orientation && typeof screen.orientation.unlock === 'function') {
+          screen.orientation.unlock();
+        }
+      } catch (e) {}
+    }
+
+    if (shouldResumeVideo && wasPlayingBeforeTransition) {
+      var v = getActiveVideo();
+      if (v && v.paused && !v.ended && v.readyState >= 2) {
+        try {
+          var p = v.play();
+          if (p && typeof p.catch === 'function') p.catch(function() {});
+        } catch (e2) {}
+      }
+    }
+    wasPlayingBeforeTransition = false;
+  }
+
+  function beginTransitionShield(durationMs, markRotating) {
+    var v = getActiveVideo();
+    if (v && !v.paused && !v.ended) {
+      wasPlayingBeforeTransition = true;
+    }
+    fsTransitionUntil = Math.max(fsTransitionUntil, Date.now() + (durationMs || 550));
+    var root = document.documentElement;
+    if (markRotating) root.classList.add('a2g-rotating');
+    if (isFullscreenNow()) {
+      root.classList.add('a2g-fs-lock');
+      stripStuckMiniPlayer();
+    }
+    clearTimeout(rotateTimer);
+    rotateTimer = setTimeout(function() {
+      requestAnimationFrame(function() {
+        unlockBodyAndResume(true);
+      });
+    }, durationMs || 550);
+  }
+
+  /* 1) Capture-phase shield: stops scroll/resize reflow storms during fullscreen & phone rotation */
+  window.addEventListener('scroll', function(e) {
+    if (isInShieldWindow()) {
+      e.stopImmediatePropagation();
+    }
+  }, { capture: true, passive: true });
+
+  window.addEventListener('resize', function(e) {
+    var w = window.innerWidth || 0;
+    var h = window.innerHeight || 0;
+    var orientationFlipped = (lastKnownWidth > lastKnownHeight) !== (w > h);
+    lastKnownWidth = w;
+    lastKnownHeight = h;
+
+    if (orientationFlipped) {
+      stripStuckMiniPlayer();
+      beginTransitionShield(600, true);
+      e.stopImmediatePropagation();
+      return;
+    }
+    if (isInShieldWindow()) {
+      e.stopImmediatePropagation();
+    }
+  }, { capture: true, passive: true });
+
+  /* 2) Native orientationchange & Screen Orientation API guard */
+  window.addEventListener('orientationchange', function() {
+    stripStuckMiniPlayer();
+    beginTransitionShield(650, true);
+  }, { capture: true, passive: true });
+
+  if (screen && screen.orientation && typeof screen.orientation.addEventListener === 'function') {
+    try {
+      screen.orientation.addEventListener('change', function() {
+        stripStuckMiniPlayer();
+        beginTransitionShield(650, true);
+      });
+    } catch (e) {}
+  }
+
+  /* 3) Fullscreen enter/exit lifecycle guard (Standard + WebKit + iOS Safari/WebView) */
+  function onFullscreenChange() {
+    var active = isFullscreenNow();
+    var root = document.documentElement;
+    clearTimeout(exitRecoveryTimer);
+
+    if (active) {
+      root.classList.add('a2g-fs-lock');
+      stripStuckMiniPlayer();
+      beginTransitionShield(550, false);
+    } else {
+      fsTransitionUntil = Date.now() + 450;
+      exitRecoveryTimer = setTimeout(function() {
+        requestAnimationFrame(function() {
+          unlockBodyAndResume(true);
+        });
+      }, 380);
+    }
+  }
+
+  document.addEventListener('fullscreenchange', onFullscreenChange, true);
+  document.addEventListener('webkitfullscreenchange', onFullscreenChange, true);
+  document.addEventListener('mozfullscreenchange', onFullscreenChange, true);
+  document.addEventListener('MSFullscreenChange', onFullscreenChange, true);
+
+  function bindVideoFsHooks() {
+    var v = getActiveVideo();
+    if (!v || v.__a2gFsHooked) return;
+    v.__a2gFsHooked = true;
+    v.addEventListener('webkitbeginfullscreen', function() {
+      document.documentElement.classList.add('a2g-fs-lock');
+      stripStuckMiniPlayer();
+      beginTransitionShield(600, false);
+    }, { passive: true });
+    v.addEventListener('webkitendfullscreen', function() {
+      fsTransitionUntil = Date.now() + 450;
+      clearTimeout(exitRecoveryTimer);
+      exitRecoveryTimer = setTimeout(function() {
+        requestAnimationFrame(function() {
+          unlockBodyAndResume(true);
+        });
+      }, 380);
+    }, { passive: true });
+  }
+
+  /* 4) Safe wrapper around screen.orientation.lock so rejected promises never stall WebView */
+  try {
+    if (screen && screen.orientation && typeof screen.orientation.lock === 'function' && !screen.orientation.__a2gSafeLock) {
+      var origLock = screen.orientation.lock.bind(screen.orientation);
+      screen.orientation.lock = function(mode) {
+        try {
+          var res = origLock(mode);
+          if (res && typeof res.catch === 'function') {
+            return res.catch(function() { return false; });
+          }
+          return Promise.resolve(res);
+        } catch (err) {
+          return Promise.resolve(false);
+        }
+      };
+      screen.orientation.__a2gSafeLock = true;
+    }
+  } catch (e) {}
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindVideoFsHooks);
+  } else {
+    bindVideoFsHooks();
+  }
+  setTimeout(bindVideoFsHooks, 1200);
+})();
+/* @ANCHOR:JS_FEATURES */
 
     // تشغيل فوري للواجهة
     applyAppTheme(appThemeConfig.id || 'midnight_ocean');
