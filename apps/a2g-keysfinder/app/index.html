@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Keysfinder & GitHub Simplifier | A2G Store</title>
-  <!-- A2G-META: {"appId":"a2g-keysfinder","appName":"Keysfinder","currentVersion":"3.0.0","appliedPatches":[]} -->
+  <!-- A2G-META: {"appId":"a2g-keysfinder","appName":"Keysfinder","currentVersion":"3.1.0","appliedPatches":[]} -->
   <style>
     :root {
       --bg-main: #09111e;
@@ -22,13 +22,9 @@
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0;
-      background: var(--bg-main);
-      color: var(--text-main);
+      background: var(--bg-main); color: var(--text-main);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-      word-break: normal;
-      overflow-wrap: break-word;
+      min-height: 100vh; overflow-x: hidden; word-break: normal; overflow-wrap: break-word;
     }
     [dir="rtl"] * { letter-spacing: 0 !important; text-transform: none !important; }
     .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 14px; min-width: 0; overflow: hidden; }
@@ -63,36 +59,28 @@
     .btn-primary:hover { background: #2563eb; }
     .btn-ok { background: #15803d; border-color: #22c55e; color: #fff; text-decoration: none; }
     .btn-ok:hover { background: #16a34a; }
+    .btn-translate { background: #0f766e; border-color: #14b8a6; color: #fff; }
+    .btn-translate:hover { background: #0d9488; }
 
-    /* التبويب الرئيسي بين القسمين */
-    .main-nav {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
-      margin-bottom: 14px;
-    }
+    .main-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
     .nav-tab {
       background: var(--bg-card); color: var(--text-muted);
       border: 1px solid var(--border); border-radius: var(--radius);
       padding: 12px 14px; cursor: pointer; font-size: 15px; font-weight: 700;
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      transition: all .15s;
     }
-    .nav-tab.active {
-      background: linear-gradient(135deg, #1d4ed8, #0284c7);
-      color: #fff; border-color: var(--accent);
-    }
+    .nav-tab.active { background: linear-gradient(135deg, #1d4ed8, #0284c7); color: #fff; border-color: var(--accent); }
 
     .live-banner {
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; flex-wrap: wrap;
       background: linear-gradient(90deg, rgba(29,78,216,0.22), rgba(14,165,233,0.12));
       border: 1px solid rgba(56,189,248,0.4);
-      border-radius: var(--radius); padding: 10px 14px; margin-bottom: 12px;
-      font-size: 13px;
+      border-radius: var(--radius); padding: 10px 14px; margin-bottom: 12px; font-size: 13px;
     }
     .pulse-dot {
       width: 9px; height: 9px; border-radius: 50%; background: var(--ok);
-      display: inline-block; margin-inline-end: 6px;
-      box-shadow: 0 0 0 4px rgba(34,197,94,0.22);
+      display: inline-block; margin-inline-end: 6px; box-shadow: 0 0 0 4px rgba(34,197,94,0.22);
     }
     .program-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: thin; }
     .prog-chip {
@@ -147,7 +135,7 @@
     .pill-guide { color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
     .snippet {
       margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.5;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
     .codes-header { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--accent); font-weight: 700; }
     .codes-box { display: flex; flex-direction: column; gap: 6px; max-height: 250px; overflow-y: auto; padding-inline-end: 4px; }
@@ -178,7 +166,7 @@
       color: var(--text-muted);
     }
 
-    /* قسم مبسّط مشاريع GitHub */
+    /* قسم مبسّط مشاريع GitHub المطور */
     .step-card {
       background: var(--bg-card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
@@ -188,10 +176,25 @@
       width: 28px; height: 28px; border-radius: 50%; background: #1d4ed8; color: #fff;
       font-weight: 800; font-size: 14px; margin-inline-end: 8px; flex-shrink: 0;
     }
-    .dl-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .dl-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
     .dl-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      background: var(--bg-main); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    }
+    .dl-item.recommended { border-color: #22c55e; background: rgba(34,197,94,0.08); }
+    .os-tag {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      background: var(--bg-elev); color: var(--accent); border: 1px solid var(--border); margin-inline-end: 6px;
+    }
+    .os-tag.rec { background: #14532d; color: #4ade80; border-color: #22c55e; }
+    .cmd-block {
+      background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 10px;
+    }
+    .cmd-explain { font-size: 13px; color: #cbd5e1; margin: 0 0 8px 0; line-height: 1.5; }
+    .where-box {
+      background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.35);
+      border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; line-height: 1.6;
     }
     .history-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
     .hidden { display: none !important; }
@@ -209,14 +212,12 @@
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
       z-index: 9000; display: none; justify-content: center;
-      align-items: flex-start !important; overflow-y: auto !important;
-      padding: 20px 12px;
+      align-items: flex-start !important; overflow-y: auto !important; padding: 20px 12px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
       width: min(96vw, 560px); background: var(--bg-card);
-      border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px; margin-top: 8px;
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-top: 8px;
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     /* @ANCHOR:CSS */
@@ -230,7 +231,7 @@
       <div class="brand">
         <div class="brand-icon">🔑</div>
         <div>
-          <h1>Keysfinder <span id="a2gTopVer" class="badge" dir="ltr">v3.0.0</span></h1>
+          <h1>Keysfinder <span id="a2gTopVer" class="badge" dir="ltr">v3.1.0</span></h1>
           <div id="subTitle" style="font-size:12px;color:var(--text-muted);"></div>
         </div>
       </div>
@@ -240,12 +241,12 @@
           <option value="en">English</option>
           <option value="de">Deutsch</option>
         </select>
+        <button id="translatePageBtn" class="btn btn-translate" type="button">🌐 <span data-i18n="translateContent"></span></button>
         <button id="refreshCloudBtn" class="btn" type="button">🔄 <span data-i18n="refresh"></span></button>
         <button id="aboutBtn" class="btn" type="button">ℹ️ <span data-i18n="about"></span></button>
       </div>
     </header>
 
-    <!-- شريط التبديل بين القسمين -->
     <div class="main-nav">
       <button id="navKeysBtn" class="nav-tab active" type="button">🔑 <span data-i18n="tabKeys"></span></button>
       <button id="navGhBtn" class="nav-tab" type="button">🧭 <span data-i18n="tabGh"></span></button>
@@ -301,7 +302,7 @@
     <!-- @ANCHOR:HTML_MAIN -->
 
     <footer class="footer">
-      👑 © Ahmed Salah Mezaal | A2G Store — <span id="a2gAppVer" dir="ltr">v3.0.0</span>
+      👑 © Ahmed Salah Mezaal | A2G Store — <span id="a2gAppVer" dir="ltr">v3.1.0</span>
     </footer>
   </div>
 
@@ -334,10 +335,10 @@
       function parseA2GMeta() {
         const m = document.documentElement.innerHTML.match(/A2G-META:\s*(\{[\s\S]*?\})/);
         if (m) { try { return JSON.parse(m[1]); } catch (_) {} }
-        return { appId: APP_ID, appName: "Keysfinder", currentVersion: "3.0.0", appliedPatches: [] };
+        return { appId: APP_ID, appName: "Keysfinder", currentVersion: "3.1.0", appliedPatches: [] };
       }
       const A2G_META = parseA2GMeta();
-      const verLabel = "v" + (A2G_META.currentVersion || "3.0.0");
+      const verLabel = "v" + (A2G_META.currentVersion || "3.1.0");
       document.getElementById("a2gTopVer").textContent = verLabel;
       document.getElementById("a2gAppVer").textContent = verLabel;
 
@@ -347,9 +348,12 @@
       const I18N = {
         ar: {
           dir: "rtl",
-          subTitle: "زاحف الأكواد التلقائي + مبسّط مشاريع GitHub للمبتدئين",
+          subTitle: "زاحف الأكواد المستمر + مبسّط مشاريع GitHub بالترجمة الفورية",
           tabKeys: "الباحث عن الأكواد",
           tabGh: "مبسّط مشاريع GitHub",
+          translateContent: "ترجمة المحتوى",
+          translating: "⏳ جاري ترجمة الشرح والخطوات إلى العربية...",
+          translatedOk: "✅ تمت ترجمة المحتوى بنجاح",
           searchPlaceholder: "اكتب اسم أي برنامج أو أداة وسنزحف ونجلب الأكواد تلقائياً...",
           liveSearch: "زحف وبحث حي",
           refresh: "تحديث السحابة",
@@ -373,34 +377,51 @@
           liveEmpty: "لم يتم العثور على نتائج جديدة لهذا الاستعلام",
           enterQuery: "اكتب اسم البرنامج أولاً",
           noResults: "لا توجد نتائج مطابقة حالياً. جاري الزحف الحي تلقائياً...",
-          aboutTitle: "حول Keysfinder v3.0.0",
-          aboutBody: "منصة مزدوجة: (1) زاحف تلقائي للأكواد ومصادر التفعيل يعمل مع إضافة البايثون بالخلفية والبحث الحي، و(2) مبسّط مشاريع GitHub الذي يحوّل أي رابط مستودع معقد إلى خطوات 1-2-3 وروابط تحميل مباشرة بضغطة زر.",
+          aboutTitle: "حول Keysfinder v3.1.0",
+          aboutBody: "منصة مزدوجة مع ترجمة فورية: (1) زاحف مستمر دوّار يوسّع القاعدة كل 3 دقائق تلقائياً، و(2) مبسّط مشاريع GitHub يحدد الملف المناسب لجهازك ويشرح أين تلصق كل أمر خطوة بخطوة.",
           sourceLabel: "المصدر:",
           ghHeading: "🧭 مبسّط مشاريع GitHub (للمستخدم العادي بدون أي خبرة برمجية)",
-          ghSub: "ضع أي رابط مشروع من GitHub هنا، وسنقرأه تلقائياً ونشرحه لك ببساطة مع أزرار تحميل مباشرة بضغطة زر.",
+          ghSub: "ضع أي رابط مشروع من GitHub هنا، وسنحدد لك الملف المناسب لجهازك ونشرح لك أين تلصق كل أمر بالعربي خطوة بخطوة.",
           ghPlaceholder: "https://github.com/owner/repo",
           ghAnalyze: "تحليل وتبسيط الآن",
           ghInvalid: "الرجاء إدخال رابط GitHub صحيح (مثل: https://github.com/owner/repo)",
-          ghLoading: "⏳ جاري قراءة المشروع وجلب روابط التحميل المباشرة...",
+          ghLoading: "⏳ جاري قراءة المشروع وتصنيف الملفات حسب جهازك...",
           ghFail: "تعذر قراءة المشروع. تأكد أن الرابط عام وصحيح.",
           ghStep1Title: "ما هو هذا المشروع؟",
-          ghStep2Title: "الخطوة 1: التحميل المباشر (بضغطة زر واحدة)",
-          ghStep3Title: "الخطوة 2: أوامر التشغيل السريع (انسخ والصق)",
-          ghStep4Title: "الخطوة 3: ملخص مبسّط لطريقة الاستخدام",
-          ghDirectZip: "تحميل المشروع كامل (ملف ZIP مباشر)",
+          ghStep2Title: "الخطوة 1: أي ملف تحمّل لجهازك؟ (مناسب لنظامك)",
+          ghStep3Title: "الخطوة 2: كيف وأين تشغّل الأوامر؟ (شرح مبسط جداً)",
+          ghStep4Title: "الخطوة 3: خلاصة طريقة الاستخدام",
+          ghDirectZip: "تحميل الكود المصدري كامل (ملف ZIP عام لجميع الأنظمة)",
           ghDownloadBtn: "⬇️ تحميل مباشر",
-          ghNoRelease: "هذا المشروع لا يحتوي على ملف تنفيذي جاهز في Releases، يمكنك تحميله كملف ZIP مباشر أو استخدام أوامر التشغيل بالأسفل.",
-          ghNoCmd: "لا توجد أوامر تشغيل سطرية مطلوبة — يكفي تحميل الملف من الخطوة 1 وتشغيله مباشرة.",
-          ghOpenOrig: "فتح الصفحة الأصلية على GitHub ↗",
+          ghNoRelease: "هذا المشروع لا يحتوي على ملف تثبيت جاهز، يمكنك تحميل الـ ZIP أو اتباع أوامر الخطوة 2 بالأسفل.",
+          ghNoCmd: "لا تحتاج لكتابة أي أوامر! فقط حمّل الملف المناسب لجهازك من الخطوة 1 واضغط عليه مرتين لتشغيله.",
+          ghWhereToPaste: "💡 أين تلصق هذه الأوامر؟ على ويندوز: اضغط زر (Start / ابدأ) ← اكتب (PowerShell) وافتحه ← الصق الأمر بزر الفأرة الأيمن واضغط Enter.",
+          ghOpenOrig: "فتح الصفحة الأصلية ↗",
           ghStars: "النجوم:",
           ghUpdated: "آخر تحديث:",
-          ghLang: "النوع:"
+          ghLang: "النوع:",
+          recBadge: "⭐ مناسب لجهازك",
+          osWin: "🪟 لويندوز (Windows)",
+          osMacArm: "🍎 لماك الحديث (Mac M1/M2/M3)",
+          osMacIntel: "🍎 لماك القديم (Mac Intel)",
+          osLinux: "🐧 للينكس (Linux)",
+          osAndroid: "📱 للأندرويد (Android)",
+          osGeneral: "📦 حزمة عامة / ملف مضغوط",
+          cmdNpx: "تشغيل فوري بدون تثبيت (يتطلب وجود Node.js على جهازك):",
+          cmdNpm: "تثبيت الأداة بشكل دائم على جهازك (يتطلب Node.js):",
+          cmdPip: "تثبيت عبر بايثون (يتطلب وجود Python على جهازك):",
+          cmdIrm: "أمر تشغيل مباشر في Windows PowerShell (انسخه والصقه في الشاشة الزرقاء):",
+          cmdWinget: "تثبيت رسمي سريع عبر متجر أوامر ويندوز (Winget):",
+          cmdGeneric: "أمر تشغيل سريع (انسخه والصقه في PowerShell أو الطرفية):"
         },
         en: {
           dir: "ltr",
-          subTitle: "Auto Code Crawler + Beginner-Friendly GitHub Project Simplifier",
+          subTitle: "Continuous Code Crawler + Beginner GitHub Simplifier with Live Translation",
           tabKeys: "Keys Finder",
           tabGh: "GitHub Simplifier",
+          translateContent: "Translate Content",
+          translating: "⏳ Translating descriptions & steps...",
+          translatedOk: "✅ Content translated successfully",
           searchPlaceholder: "Type any software or tool name to crawl & extract codes...",
           liveSearch: "Live Crawl",
           refresh: "Sync Cloud",
@@ -424,34 +445,51 @@
           liveEmpty: "No new live results found",
           enterQuery: "Enter a software name first",
           noResults: "No matching results yet. Triggering live crawl...",
-          aboutTitle: "About Keysfinder v3.0.0",
-          aboutBody: "Dual-purpose platform: (1) Autonomous code crawler with Python background daemon & live search, and (2) GitHub Simplifier that turns any complex GitHub repository into simple 1-2-3 steps with direct one-click download buttons.",
+          aboutTitle: "About Keysfinder v3.1.0",
+          aboutBody: "Dual-purpose platform with instant translation: (1) Continuous rotating crawler every 3 minutes, and (2) GitHub Simplifier that recommends the exact file for your OS and explains where to paste commands.",
           sourceLabel: "Source:",
-          ghHeading: "🧭 GitHub Project Simplifier (No Coding Experience Needed)",
-          ghSub: "Paste any GitHub repository link below. We automatically explain what it does and give you direct one-click download buttons.",
+          ghHeading: "🧭 GitHub Project Simplifier (Zero Coding Required)",
+          ghSub: "Paste any GitHub repository link below. We recommend the right download for your device and explain every command simply.",
           ghPlaceholder: "https://github.com/owner/repo",
           ghAnalyze: "Analyze & Simplify",
-          ghInvalid: "Please enter a valid GitHub repository URL (e.g. https://github.com/owner/repo)",
-          ghLoading: "⏳ Reading repository & fetching direct download links...",
-          ghFail: "Could not read repository. Make sure it is public and valid.",
+          ghInvalid: "Please enter a valid GitHub URL (e.g. https://github.com/owner/repo)",
+          ghLoading: "⏳ Reading repository & matching files to your device...",
+          ghFail: "Could not read repository. Make sure it is public.",
           ghStep1Title: "What is this project?",
-          ghStep2Title: "Step 1: One-Click Direct Download",
-          ghStep3Title: "Step 2: Quick Run Commands (Copy & Paste)",
-          ghStep4Title: "Step 3: Simple Usage Highlights",
-          ghDirectZip: "Download Full Project (Direct ZIP)",
+          ghStep2Title: "Step 1: Which file should you download?",
+          ghStep3Title: "Step 2: Where & how to run commands",
+          ghStep4Title: "Step 3: Simple Usage Summary",
+          ghDirectZip: "Download Full Source Code (Universal ZIP)",
           ghDownloadBtn: "⬇️ Direct Download",
-          ghNoRelease: "No pre-built executable found in Releases. You can download the direct ZIP or use the quick commands below.",
-          ghNoCmd: "No terminal commands needed — just download the file in Step 1 and run it.",
-          ghOpenOrig: "Open Original GitHub Page ↗",
+          ghNoRelease: "No pre-built installer found. Download the ZIP or follow the commands in Step 2.",
+          ghNoCmd: "No commands needed! Just download the file from Step 1 and double-click it.",
+          ghWhereToPaste: "💡 Where to paste? On Windows: Click Start → type PowerShell → open it → right-click to paste and press Enter.",
+          ghOpenOrig: "Open on GitHub ↗",
           ghStars: "Stars:",
           ghUpdated: "Updated:",
-          ghLang: "Type:"
+          ghLang: "Type:",
+          recBadge: "⭐ Best for your device",
+          osWin: "🪟 For Windows",
+          osMacArm: "🍎 For Modern Mac (M1/M2/M3)",
+          osMacIntel: "🍎 For Older Mac (Intel)",
+          osLinux: "🐧 For Linux",
+          osAndroid: "📱 For Android",
+          osGeneral: "📦 Universal Bundle / Archive",
+          cmdNpx: "Run immediately without installing (requires Node.js):",
+          cmdNpm: "Install permanently on your computer (requires Node.js):",
+          cmdPip: "Install via Python (requires Python):",
+          cmdIrm: "Direct PowerShell script (paste into Windows PowerShell):",
+          cmdWinget: "Quick install via Windows Package Manager (Winget):",
+          cmdGeneric: "Quick run command (paste into PowerShell / Terminal):"
         },
         de: {
           dir: "ltr",
-          subTitle: "Auto Code-Crawler + Einfacher GitHub-Projekt-Erklärer",
+          subTitle: "Dauer-Crawler + Einfacher GitHub-Erklärer mit Übersetzung",
           tabKeys: "Code-Finder",
           tabGh: "GitHub-Erklärer",
+          translateContent: "Inhalt übersetzen",
+          translating: "⏳ Inhalte werden ins Deutsche übersetzt...",
+          translatedOk: "✅ Inhalte erfolgreich übersetzt",
           searchPlaceholder: "Programmnamen eingeben für automatischen Crawl...",
           liveSearch: "Live-Crawl",
           refresh: "Cloud laden",
@@ -475,28 +513,42 @@
           liveEmpty: "Keine neuen Treffer gefunden",
           enterQuery: "Bitte zuerst einen Namen eingeben",
           noResults: "Keine Treffer. Live-Suche startet...",
-          aboutTitle: "Über Keysfinder v3.0.0",
-          aboutBody: "Doppel-Plattform: (1) Automatischer Code-Crawler mit Python-Hintergrunddienst und (2) GitHub-Erklärer mit 1-2-3 Schritten und Direkt-Downloads.",
+          aboutTitle: "Über Keysfinder v3.1.0",
+          aboutBody: "Doppel-Plattform mit Übersetzung: (1) Dauer-Crawler alle 3 Minuten und (2) GitHub-Erklärer mit Geräte-Empfehlung und Schritt-für-Schritt-Hilfe.",
           sourceLabel: "Quelle:",
-          ghHeading: "🧭 GitHub-Projekt-Erklärer (Für Einsteiger ohne Programmierkenntnisse)",
-          ghSub: "Füge einen beliebigen GitHub-Link ein — wir erklären das Projekt einfach und zeigen direkte Download-Buttons.",
+          ghHeading: "🧭 GitHub-Projekt-Erklärer (Ohne Programmierkenntnisse)",
+          ghSub: "Füge einen GitHub-Link ein — wir zeigen dir die richtige Datei für dein Gerät und erklären jeden Befehl einfach.",
           ghPlaceholder: "https://github.com/owner/repo",
           ghAnalyze: "Analysieren",
-          ghInvalid: "Bitte eine gültige GitHub-URL eingeben (z. B. https://github.com/owner/repo)",
-          ghLoading: "⏳ Projekt wird gelesen und Download-Links werden geladen...",
+          ghInvalid: "Bitte gültige GitHub-URL eingeben (z. B. https://github.com/owner/repo)",
+          ghLoading: "⏳ Projekt wird analysiert...",
           ghFail: "Projekt konnte nicht geladen werden.",
           ghStep1Title: "Worum geht es in diesem Projekt?",
-          ghStep2Title: "Schritt 1: Direkter Download (1 Klick)",
-          ghStep3Title: "Schritt 2: Schnellstart-Befehle (Kopieren & Einfügen)",
+          ghStep2Title: "Schritt 1: Welche Datei passt zu deinem Gerät?",
+          ghStep3Title: "Schritt 2: Wo und wie Befehle ausführen?",
           ghStep4Title: "Schritt 3: Einfache Kurzanleitung",
-          ghDirectZip: "Komplettes Projekt als ZIP herunterladen",
+          ghDirectZip: "Kompletten Quellcode laden (ZIP für alle Systeme)",
           ghDownloadBtn: "⬇️ Direkt laden",
-          ghNoRelease: "Keine fertige Datei in Releases gefunden. Nutze den ZIP-Download oder die Befehle unten.",
-          ghNoCmd: "Keine Terminal-Befehle nötig — einfach die Datei aus Schritt 1 starten.",
-          ghOpenOrig: "Original auf GitHub öffnen ↗",
+          ghNoRelease: "Keine fertige Installationsdatei gefunden. Nutze ZIP oder Schritt 2.",
+          ghNoCmd: "Keine Befehle nötig — einfach die Datei aus Schritt 1 starten.",
+          ghWhereToPaste: "💡 Wo einfügen? Unter Windows: Start drücken → PowerShell eintippen → öffnen → Rechtsklick zum Einfügen und Enter drücken.",
+          ghOpenOrig: "Auf GitHub öffnen ↗",
           ghStars: "Sterne:",
           ghUpdated: "Aktualisiert:",
-          ghLang: "Typ:"
+          ghLang: "Typ:",
+          recBadge: "⭐ Passend für dein Gerät",
+          osWin: "🪟 Für Windows",
+          osMacArm: "🍎 Für neueren Mac (M1/M2/M3)",
+          osMacIntel: "🍎 Für älteren Mac (Intel)",
+          osLinux: "🐧 Für Linux",
+          osAndroid: "📱 Für Android",
+          osGeneral: "📦 Allgemeines Paket / Archiv",
+          cmdNpx: "Sofort ausführen ohne Installation (benötigt Node.js):",
+          cmdNpm: "Dauerhaft installieren (benötigt Node.js):",
+          cmdPip: "Über Python installieren (benötigt Python):",
+          cmdIrm: "Direktes PowerShell-Skript (in Windows PowerShell einfügen):",
+          cmdWinget: "Schnellinstallation über Windows Winget:",
+          cmdGeneric: "Schnellbefehl (in PowerShell / Terminal einfügen):"
         }
       };
 
@@ -533,11 +585,39 @@
       function toast(msg) {
         const box = document.getElementById("toastBox");
         if (!box) return;
-        const el = document.createElement("div");
-        el.className = "toast";
-        el.textContent = msg;
+        const el = document.createElement("div"); el.className = "toast"; el.textContent = msg;
         box.appendChild(el);
         setTimeout(() => el.remove(), 2800);
+      }
+
+      // محرك الترجمة الفورية المجاني (يترجم الشروحات والخطوات إلى اللغة المختارة)
+      async function translateText(text, targetLang) {
+        const clean = (text || "").trim();
+        if (!clean || clean.length < 3) return clean;
+        try {
+          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(clean)}`;
+          const r = await fetch(url);
+          if (!r.ok) return clean;
+          const data = await r.json();
+          if (Array.isArray(data) && Array.isArray(data[0])) {
+            return data[0].map(part => part[0] || "").join("");
+          }
+        } catch (_) {}
+        return clean;
+      }
+
+      async function translateVisibleContent() {
+        const nodes = Array.from(document.querySelectorAll(".translatable"));
+        if (!nodes.length) return;
+        toast(t("translating"));
+        const target = state.lang;
+        for (const el of nodes.slice(0, 25)) {
+          const orig = el.getAttribute("data-orig") || el.textContent;
+          el.setAttribute("data-orig", orig);
+          const translated = await translateText(orig, target);
+          if (translated) el.textContent = translated;
+        }
+        toast(t("translatedOk"));
       }
 
       function copyText(text) {
@@ -554,17 +634,14 @@
         } catch (_) {}
       }
 
-      function setLiveStatus(msg) {
-        const el = document.getElementById("liveStatusText");
-        if (el) el.textContent = msg;
-      }
+      function setLiveStatus(msg) { const el = document.getElementById("liveStatusText"); if (el) el.textContent = msg; }
 
       function saveLocalCache() {
-        try { localStorage.setItem(STORAGE_PREFIX + "cache_v3", JSON.stringify({ updatedAt: state.updatedAt, items: state.items.slice(0, 300) })); } catch (_) {}
+        try { localStorage.setItem(STORAGE_PREFIX + "cache_v31", JSON.stringify({ updatedAt: state.updatedAt, items: state.items.slice(0, 350) })); } catch (_) {}
       }
       function loadLocalCache() {
         try {
-          const raw = localStorage.getItem(STORAGE_PREFIX + "cache_v3");
+          const raw = localStorage.getItem(STORAGE_PREFIX + "cache_v31");
           if (!raw) return;
           const p = JSON.parse(raw);
           if (p && Array.isArray(p.items)) { state.items = p.items; state.updatedAt = p.updatedAt || ""; }
@@ -642,18 +719,16 @@
       }
 
       function buildCard(item) {
-        const card = document.createElement("article");
-        card.className = "card";
+        const card = document.createElement("article"); card.className = "card";
         const head = document.createElement("div"); head.className = "card-head";
         const h3 = document.createElement("h3"); h3.className = "card-title"; h3.textContent = item.title || item.program || "Item";
         const pill = document.createElement("span");
         const cat = item.category || "guide";
-        pill.className = "pill pill-" + cat;
-        pill.textContent = item.program || cat;
+        pill.className = "pill pill-" + cat; pill.textContent = item.program || cat;
         head.appendChild(h3); head.appendChild(pill); card.appendChild(head);
 
         if (item.snippet) {
-          const p = document.createElement("p"); p.className = "snippet"; p.textContent = item.snippet; card.appendChild(p);
+          const p = document.createElement("p"); p.className = "snippet translatable"; p.textContent = item.snippet; card.appendChild(p);
         }
         const codes = Array.isArray(item.extractedCodes) ? item.extractedCodes : [];
         if (codes.length) {
@@ -732,7 +807,6 @@
         }
         buildProgramBar();
         filterItems();
-        // إذا كانت السحابة فارغة تماماً، يبدأ زحف حي تلقائي فوري حتى لا تبقى الصفحة فارغة أبداً
         if (!loaded && state.items.length === 0) {
           await runLiveSearch("Windows Office activation scripts", true);
         }
@@ -791,7 +865,44 @@
         }
       }
 
-      // ================= محرك القسم 2: مبسّط مشاريع GitHub =================
+      // ================= القسم 2: مبسّط مشاريع GitHub الذكي =================
+      function detectUserOS() {
+        const ua = (navigator.userAgent || "").toLowerCase();
+        if (ua.includes("android")) return "android";
+        if (ua.includes("win")) return "windows";
+        if (ua.includes("mac")) return "mac";
+        if (ua.includes("linux")) return "linux";
+        return "windows";
+      }
+
+      function classifyAsset(filename, userOS) {
+        const f = (filename || "").toLowerCase();
+        if (f.includes("win") || f.endsWith(".exe") || f.endsWith(".msi")) {
+          return { label: t("osWin"), rec: userOS === "windows" };
+        }
+        if (f.includes("darwin") || f.includes("mac") || f.endsWith(".dmg")) {
+          if (f.includes("arm64") || f.includes("aarch64")) return { label: t("osMacArm"), rec: userOS === "mac" };
+          return { label: t("osMacIntel"), rec: userOS === "mac" };
+        }
+        if (f.includes("linux") || f.endsWith(".deb") || f.endsWith(".appimage") || f.endsWith(".rpm")) {
+          return { label: t("osLinux"), rec: userOS === "linux" };
+        }
+        if (f.endsWith(".apk")) {
+          return { label: t("osAndroid"), rec: userOS === "android" };
+        }
+        return { label: t("osGeneral"), rec: false };
+      }
+
+      function explainCommand(cmd) {
+        const low = cmd.toLowerCase();
+        if (low.startsWith("npx ")) return t("cmdNpx");
+        if (low.startsWith("npm ")) return t("cmdNpm");
+        if (low.startsWith("pip")) return t("cmdPip");
+        if (low.startsWith("irm ") || low.startsWith("iwr ")) return t("cmdIrm");
+        if (low.startsWith("winget ")) return t("cmdWinget");
+        return t("cmdGeneric");
+      }
+
       function parseGitHubRepo(input) {
         const clean = (input || "").trim().replace(/\/+$/, "");
         const m = clean.match(/(?:https?:\/\/)?(?:www\.)?github\.com\/([^\/\s]+)\/([^\/\s#?]+)/i);
@@ -809,27 +920,25 @@
 
       function extractQuickCommands(readme) {
         if (!readme) return [];
-        const cmds = [];
-        const seen = new Set();
-        const patterns = [
-          /^(?:\$\s*)?(?:irm\s+https?:\/\/[^\n\r]+|iwr\s+[^\n\r]+|winget\s+install[^\n\r]+|choco\s+install[^\n\r]+|pip3?\s+install[^\n\r]+|npm\s+install[^\n\r]+|npx\s+[^\n\r]+|curl\s+[^\n\r]+|docker\s+run[^\n\r]+)/gim
-        ];
-        for (const rx of patterns) {
-          const ms = readme.match(rx) || [];
-          for (const m of ms) {
-            const v = m.replace(/^\$\s*/, "").trim();
-            if (v.length >= 10 && v.length <= 180 && !seen.has(v)) { seen.add(v); cmds.push(v); }
-          }
+        const cmds = []; const seen = new Set();
+        const rx = /^(?:\$\s*)?(?:irm\s+https?:\/\/[^\n\r]+|iwr\s+[^\n\r]+|winget\s+install[^\n\r]+|choco\s+install[^\n\r]+|pip3?\s+install[^\n\r]+|npm\s+install[^\n\r]+|npx\s+[^\n\r]+|curl\s+[^\n\r]+|docker\s+run[^\n\r]+)/gim;
+        const ms = readme.match(rx) || [];
+        for (const m of ms) {
+          const v = m.replace(/^\$\s*/, "").trim();
+          if (v.length >= 10 && v.length <= 160 && !seen.has(v)) { seen.add(v); cmds.push(v); }
         }
-        return cmds.slice(0, 6);
+        return cmds.slice(0, 5);
       }
 
-      function extractSimpleReadmeLines(readme) {
+      function extractCleanSummaryLines(readme) {
         if (!readme) return [];
         const lines = readme.split(/\r?\n/)
-          .map(l => l.replace(/!\[.*?\]\(.*?\)/g, "").replace(/\[([^\]]+)\]\([^\)]+\)/g, "$1").replace(/[#*`>_]/g, "").trim())
-          .filter(l => l.length > 24 && !l.startsWith("http") && !l.startsWith("<"));
-        return lines.slice(0, 6);
+          .map(l => l.trim())
+          // حذف شارات GitHub وروابط الصور والأكواد الخام نهائياً
+          .filter(l => l && !l.startsWith("![") && !l.startsWith("[![") && !l.startsWith("<") && !l.includes("shields.io") && !l.includes("/actions/workflows/") && !l.startsWith("```") && !l.startsWith("|"))
+          .map(l => l.replace(/\[([^\]]+)\]\([^\)]+\)/g, "$1").replace(/[#*`>_]/g, "").replace(/\s+/g, " ").trim())
+          .filter(l => l.length >= 30 && l.length <= 220 && !/^https?:\/\//i.test(l));
+        return lines.slice(0, 5);
       }
 
       function saveGhHistory(slug) {
@@ -863,6 +972,7 @@
 
         area.innerHTML = `<div class="step-card">${t("ghLoading")}</div>`;
         const slug = `${parsed.owner}/${parsed.repo}`;
+        const userOS = detectUserOS();
 
         try {
           const [repoRes, relRes] = await Promise.all([
@@ -882,7 +992,7 @@
 
           saveGhHistory(slug);
           const cmds = extractQuickCommands(readme);
-          const highlights = extractSimpleReadmeLines(readme);
+          const highlights = extractCleanSummaryLines(readme);
           const assets = (release && Array.isArray(release.assets)) ? release.assets : [];
           const zipUrl = `https://github.com/${slug}/archive/refs/heads/${repo.default_branch || "main"}.zip`;
 
@@ -895,8 +1005,8 @@
               <h3 style="margin:0;display:flex;align-items:center;"><span class="step-num">i</span>${t("ghStep1Title")}</h3>
               <a class="source-link" href="${repo.html_url}" target="_blank" rel="noopener noreferrer">${t("ghOpenOrig")}</a>
             </div>
-            <h4 style="margin:10px 0 4px 0;color:var(--accent);" dir="ltr">${repo.full_name}</h4>
-            <p style="margin:0 0 10px 0;font-size:14px;line-height:1.6;">${repo.description || "—"}</p>
+            <h4 style="margin:10px 0 6px 0;color:var(--accent);" dir="ltr">${repo.full_name}</h4>
+            <p class="translatable" style="margin:0 0 10px 0;font-size:14px;line-height:1.6;">${repo.description || "—"}</p>
             <div class="meta-strip">
               <span>⭐ ${t("ghStars")} ${repo.stargazers_count || 0}</span>
               <span>💻 ${t("ghLang")} ${repo.language || "General"}</span>
@@ -905,7 +1015,7 @@
           `;
           area.appendChild(s1);
 
-          // بطاقة 2: الخطوة 1 — التحميل المباشر بضغطة زر
+          // بطاقة 2: الخطوة 1 — التحميل الذكي المصنف حسب النظام
           const s2 = document.createElement("div"); s2.className = "step-card";
           const s2Head = document.createElement("h3");
           s2Head.style.cssText = "margin:0 0 8px 0;display:flex;align-items:center;";
@@ -914,24 +1024,33 @@
 
           const dlList = document.createElement("div"); dlList.className = "dl-list";
           if (assets.length) {
-            assets.slice(0, 8).forEach(a => {
-              const row = document.createElement("div"); row.className = "dl-item";
-              const info = document.createElement("div");
-              info.innerHTML = `<strong dir="ltr">${a.name}</strong> <span style="font-size:12px;color:var(--text-muted);">(${formatBytes(a.size)})</span>`;
+            const enriched = assets.slice(0, 8).map(a => ({ asset: a, info: classifyAsset(a.name, userOS) }))
+              .sort((x, y) => Number(y.info.rec) - Number(x.info.rec));
+
+            enriched.forEach(({ asset, info }) => {
+              const row = document.createElement("div");
+              row.className = "dl-item" + (info.rec ? " recommended" : "");
+              const left = document.createElement("div");
+              left.innerHTML = `
+                <div style="margin-bottom:4px;">
+                  <span class="os-tag">${info.label}</span>
+                  ${info.rec ? `<span class="os-tag rec">${t("recBadge")}</span>` : ""}
+                </div>
+                <strong dir="ltr">${asset.name}</strong>
+                <span style="font-size:12px;color:var(--text-muted);">(${formatBytes(asset.size)})</span>
+              `;
               const btn = document.createElement("a");
-              btn.className = "btn btn-ok";
-              btn.href = a.browser_download_url;
-              btn.target = "_blank"; btn.rel = "noopener noreferrer";
-              btn.textContent = t("ghDownloadBtn");
-              row.appendChild(info); row.appendChild(btn); dlList.appendChild(row);
+              btn.className = "btn btn-ok"; btn.href = asset.browser_download_url;
+              btn.target = "_blank"; btn.rel = "noopener noreferrer"; btn.textContent = t("ghDownloadBtn");
+              row.appendChild(left); row.appendChild(btn); dlList.appendChild(row);
             });
           } else {
             const p = document.createElement("p"); p.style.cssText = "margin:0 0 8px 0;font-size:13px;color:var(--text-muted);";
-            p.textContent = t("ghNoRelease");
-            s2.appendChild(p);
+            p.textContent = t("ghNoRelease"); s2.appendChild(p);
           }
+
           const zipRow = document.createElement("div"); zipRow.className = "dl-item";
-          zipRow.innerHTML = `<strong>📦 ${t("ghDirectZip")}</strong>`;
+          zipRow.innerHTML = `<div><span class="os-tag">${t("osGeneral")}</span><div style="margin-top:4px;"><strong>📦 ${t("ghDirectZip")}</strong></div></div>`;
           const zipBtn = document.createElement("a");
           zipBtn.className = "btn btn-primary"; zipBtn.href = zipUrl; zipBtn.target = "_blank"; zipBtn.rel = "noopener noreferrer";
           zipBtn.textContent = t("ghDownloadBtn");
@@ -939,39 +1058,55 @@
           s2.appendChild(dlList);
           area.appendChild(s2);
 
-          // بطاقة 3: الخطوة 2 — أوامر التشغيل السريع
+          // بطاقة 3: الخطوة 2 — أوامر التشغيل مع شرح أين تلصقها وماذا تفعل
           const s3 = document.createElement("div"); s3.className = "step-card";
           const s3Head = document.createElement("h3");
-          s3Head.style.cssText = "margin:0 0 8px 0;display:flex;align-items:center;";
+          s3Head.style.cssText = "margin:0 0 10px 0;display:flex;align-items:center;";
           s3Head.innerHTML = `<span class="step-num">2</span>${t("ghStep3Title")}`;
           s3.appendChild(s3Head);
+
           if (cmds.length) {
-            const box = document.createElement("div"); box.className = "codes-box";
+            const whereBox = document.createElement("div"); whereBox.className = "where-box";
+            whereBox.textContent = t("ghWhereToPaste");
+            s3.appendChild(whereBox);
+
             cmds.forEach(c => {
+              const blk = document.createElement("div"); blk.className = "cmd-block";
+              const exp = document.createElement("p"); exp.className = "cmd-explain";
+              exp.textContent = explainCommand(c);
               const row = document.createElement("div"); row.className = "code-row";
               const sp = document.createElement("span"); sp.className = "code-val"; sp.textContent = c;
               const cb = document.createElement("button"); cb.type = "button"; cb.className = "copy-btn"; cb.textContent = t("copy");
               cb.onclick = () => copyText(c);
-              row.appendChild(sp); row.appendChild(cb); box.appendChild(row);
+              row.appendChild(sp); row.appendChild(cb);
+              blk.appendChild(exp); blk.appendChild(row);
+              s3.appendChild(blk);
             });
-            s3.appendChild(box);
           } else {
             const p = document.createElement("p"); p.style.cssText = "margin:0;font-size:13px;color:var(--text-muted);";
             p.textContent = t("ghNoCmd"); s3.appendChild(p);
           }
           area.appendChild(s3);
 
-          // بطاقة 4: الخطوة 3 — ملخص مبسط
+          // بطاقة 4: الخطوة 3 — ملخص نظيف جداً بدون أي روابط مشوّهة
           if (highlights.length) {
             const s4 = document.createElement("div"); s4.className = "step-card";
             const s4Head = document.createElement("h3");
-            s4Head.style.cssText = "margin:0 0 8px 0;display:flex;align-items:center;";
+            s4Head.style.cssText = "margin:0 0 10px 0;display:flex;align-items:center;";
             s4Head.innerHTML = `<span class="step-num">3</span>${t("ghStep4Title")}`;
             s4.appendChild(s4Head);
-            const ul = document.createElement("ul"); ul.style.cssText = "margin:0;padding-inline-start:20px;font-size:13px;line-height:1.7;color:var(--text-muted);";
-            highlights.forEach(line => { const li = document.createElement("li"); li.textContent = line; ul.appendChild(li); });
+            const ul = document.createElement("ul"); ul.style.cssText = "margin:0;padding-inline-start:20px;font-size:13.5px;line-height:1.8;color:#cbd5e1;";
+            highlights.forEach(line => {
+              const li = document.createElement("li"); li.className = "translatable"; li.textContent = line;
+              ul.appendChild(li);
+            });
             s4.appendChild(ul);
             area.appendChild(s4);
+          }
+
+          // إذا كانت اللغة عربية أو ألمانية، ترجمة تلقائية فورية للوصف والملخص
+          if (state.lang !== "en") {
+            translateVisibleContent();
           }
         } catch (_) {
           area.innerHTML = `<div class="step-card" style="color:#f87171;">❌ ${t("ghFail")}</div>`;
@@ -1014,6 +1149,7 @@
       document.getElementById("navGhBtn").addEventListener("click", () => switchSection("gh"));
       document.getElementById("ghAnalyzeBtn").addEventListener("click", analyzeGitHubProject);
       document.getElementById("ghUrlInput").addEventListener("keydown", e => { if (e.key === "Enter") analyzeGitHubProject(); });
+      document.getElementById("translatePageBtn").addEventListener("click", translateVisibleContent);
 
       document.getElementById("langSelect").addEventListener("change", e => {
         state.lang = e.target.value; saveStr("lang", state.lang); applyLanguage();
