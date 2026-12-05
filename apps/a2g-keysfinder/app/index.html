@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Keysfinder | A2G Store</title>
+  <!-- A2G-META: {"appId":"keysfinder","appName":"Keysfinder","currentVersion":"1.0.0","appliedPatches":[]} -->
+  <style>
+    :root {
+      --bg-main: #0b1320;
+      --bg-card: #131f33;
+      --bg-elev: #1b2a44;
+      --border: #2c3e5e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #8d99ae;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    [dir="rtl"] * { letter-spacing: 0 !important; text-transform: none !important; }
+    .container {
+      width: 100%; max-width: 1120px; margin: 0 auto;
+      padding: 14px; min-width: 0; overflow: hidden;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 16px; margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 18px; line-height: 1.2; }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      color: var(--accent); font-size: 12px; font-weight: 600;
+    }
+    .controls-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    select, input, button { font-family: inherit; font-size: 14px; }
+    .lang-select {
+      background: var(--bg-elev); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px;
+      cursor: pointer;
+    }
+    .btn {
+      background: var(--bg-elev); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 13px; cursor: pointer; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background .15s, border-color .15s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: #1d4ed8; border-color: #2563eb; color: #fff;
+    }
+    .btn-primary:hover { background: #2563eb; }
+    .search-panel {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 14px;
+    }
+    .search-box {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch;
+    }
+    .search-input {
+      flex: 1 1 240px; min-width: 0;
+      background: var(--bg-main); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 14px; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .suggestion-bar {
+      margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35);
+      display: none; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px;
+    }
+    .suggestion-chip {
+      background: var(--bg-elev); color: var(--accent);
+      border: 1px solid var(--accent); border-radius: 999px;
+      padding: 4px 10px; cursor: pointer; font-weight: 600;
+    }
+    .filters-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-top: 12px;
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab {
+      background: var(--bg-main); color: var(--text-muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 12px; cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+    .tab.active { background: #1d4ed8; color: #fff; border-color: #2563eb; }
+    .meta-strip {
+      display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted);
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px; min-width: 0;
+    }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+      min-width: 0; max-width: 100%; overflow: hidden;
+    }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    }
+    .card-title {
+      margin: 0; font-size: 15px; font-weight: 700; line-height: 1.35;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .pill {
+      padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700;
+      flex-shrink: 0; background: var(--bg-elev); color: var(--accent-2); border: 1px solid var(--border);
+    }
+    .pill-key { color: #4ade80; border-color: rgba(74, 222, 128, 0.35); }
+    .pill-script { color: #fbbf24; border-color: rgba(251, 191, 36, 0.35); }
+    .pill-guide { color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
+    .snippet {
+      margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .codes-box { display: flex; flex-direction: column; gap: 6px; }
+    .code-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #070d17; border: 1px solid var(--border); border-radius: 9px;
+      padding: 7px 10px; min-width: 0;
+    }
+    .code-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; color: #38bdf8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      direction: ltr; unicode-bidi: isolate;
+    }
+    .copy-btn {
+      background: #1d4ed8; color: #fff; border: none; border-radius: 7px;
+      padding: 5px 9px; font-size: 12px; cursor: pointer; flex-shrink: 0; font-weight: 600;
+    }
+    .card-foot {
+      margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 12px; color: var(--text-muted);
+    }
+    .source-link {
+      color: var(--accent); text-decoration: none; font-weight: 600;
+      direction: ltr; unicode-bidi: isolate;
+    }
+    .source-link:hover { text-decoration: underline; }
+    .empty-state {
+      grid-column: 1 / -1; text-align: center; padding: 36px 16px;
+      background: var(--bg-card); border: 1px dashed var(--border); border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+    .footer {
+      margin-top: 22px; padding: 14px; text-align: center;
+      font-size: 13px; color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+    #toastBox {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 9999; display: flex; flex-direction: column; gap: 8px;
+      width: min(92vw, 420px); pointer-events: none;
+    }
+    .toast {
+      background: #1e293b; color: #fff; border: 1px solid var(--accent);
+      border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,.45); text-align: center;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      z-index: 9000; display: none; justify-content: center;
+      align-items: flex-start !important; overflow-y: auto !important;
+      padding: 20px 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(96vw, 560px); background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; margin-top: 8px;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 12px;
+    }
+    /* @ANCHOR:CSS */
+  </style>
+</head>
+<body>
+  <div id="toastBox" aria-live="polite"></div>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🔑</div>
+        <div>
+          <h1>Keysfinder <span id="a2gTopVer" class="badge" dir="ltr">v1.0.0</span></h1>
+          <div id="subTitle" style="font-size:12px;color:var(--text-muted);"></div>
+        </div>
+      </div>
+      <div class="controls-row">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <button id="refreshCloudBtn" class="btn" type="button">🔄 <span data-i18n="refresh"></span></button>
+        <button id="aboutBtn" class="btn" type="button">ℹ️ <span data-i18n="about"></span></button>
+      </div>
+    </header>
+
+    <section class="search-panel">
+      <div class="search-box">
+        <input id="searchInput" class="search-input" type="search" autocomplete="off" />
+        <button id="liveSearchBtn" class="btn btn-primary" type="button">🌐 <span data-i18n="liveSearch"></span></button>
+      </div>
+      <div id="suggestionBar" class="suggestion-bar"></div>
+      <div class="filters-bar">
+        <div class="tabs" id="catTabs">
+          <button class="tab active" data-cat="all" type="button" data-i18n="catAll"></button>
+          <button class="tab" data-cat="key" type="button" data-i18n="catKey"></button>
+          <button class="tab" data-cat="script" type="button" data-i18n="catScript"></button>
+          <button class="tab" data-cat="guide" type="button" data-i18n="catGuide"></button>
+        </div>
+        <div class="meta-strip">
+          <span id="statCount"></span>
+          <span id="statUpdated"></span>
+        </div>
+      </div>
+    </section>
+
+    <main id="resultsGrid" class="grid"></main>
+    <div id="scrollSentinel" style="height:24px;"></div>
+
+    <!-- @ANCHOR:HTML_MAIN -->
+
+    <footer class="footer">
+      👑 © Ahmed Salah Mezaal | A2G Store — <span id="a2gAppVer" dir="ltr">v1.0.0</span>
+    </footer>
+  </div>
+
+  <!-- نافذة المعلومات (تفتح بأعلى الشاشة دائماً) -->
+  <div id="aboutModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="margin:0;" data-i18n="aboutTitle"></h3>
+        <button id="closeAboutBtn" class="btn" type="button">✕</button>
+      </div>
+      <p id="aboutBody" style="font-size:14px;line-height:1.6;color:var(--text-muted);margin:0 0 12px 0;"></p>
+      <div style="font-size:12px;color:var(--text-muted);" dir="ltr">
+        Data Source: https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/keysfinder/data/data.json
+      </div>
+    </div>
+  </div>
+
+  <!-- @ANCHOR:HTML_MODALS -->
+
+  <script>
+    (function () {
+      "use strict";
+
+      const APP_ID = "keysfinder";
+      const STORAGE_PREFIX = APP_ID + "_";
+      const DATA_URL = "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/keysfinder/data/data.json";
+
+      // قراءة A2G-META ومزامنة الإصدار تلقائياً
+      function parseA2GMeta() {
+        const htmlText = document.documentElement.innerHTML;
+        const m = htmlText.match(/A2G-META:\s*(\{[\s\S]*?\})/);
+        if (m) {
+          try { return JSON.parse(m[1]); } catch (_) {}
+        }
+        return { appId: APP_ID, appName: "Keysfinder", currentVersion: "1.0.0", appliedPatches: [] };
+      }
+      const A2G_META = parseA2GMeta();
+      const verLabel = "v" + (A2G_META.currentVersion || "1.0.0");
+      const topVerEl = document.getElementById("a2gTopVer");
+      const appVerEl = document.getElementById("a2gAppVer");
+      if (topVerEl) topVerEl.textContent = verLabel;
+      if (appVerEl) appVerEl.textContent = verLabel;
+
+      // خزنة تخزين معزولة (localStorage + Cookie + IndexedDB)
+      function cleanStoredStr(val) {
+        return typeof val === "string" ? val.trim() : "";
+      }
+      function saveCleanString(key, val) {
+        const fullKey = STORAGE_PREFIX + key;
+        const clean = cleanStoredStr(String(val || ""));
+        try { localStorage.setItem(fullKey, clean); } catch (_) {}
+        try {
+          document.cookie = encodeURIComponent(fullKey) + "=" + encodeURIComponent(clean) + "; path=/; max-age=31536000; SameSite=Lax";
+        } catch (_) {}
+      }
+      function readCleanString(key, fallback) {
+        const fullKey = STORAGE_PREFIX + key;
+        try {
+          const v = localStorage.getItem(fullKey);
+          if (v !== null) return cleanStoredStr(v);
+        } catch (_) {}
+        try {
+          const parts = document.cookie.split(";").map(s => s.trim());
+          const prefix = encodeURIComponent(fullKey) + "=";
+          for (const p of parts) {
+            if (p.startsWith(prefix)) return cleanStoredStr(decodeURIComponent(p.slice(prefix.length)));
+          }
+        } catch (_) {}
+        return fallback || "";
+      }
+
+      // مترجم مركزي نقي 100% (AR / EN / DE)
+      const I18N = {
+        ar: {
+          dir: "rtl",
+          subTitle: "الباحث الذكي عن الأكواد ومصادر التفعيل الحقيقية",
+          searchPlaceholder: "اكتب اسم البرنامج بأي لغة (مثلاً: فوتوشوب، win11، offce)...",
+          liveSearch: "بحث حي بالإنترنت",
+          refresh: "تحديث السحابة",
+          about: "حول",
+          catAll: "الكل",
+          catKey: "مفاتيح",
+          catScript: "سكربتات",
+          catGuide: "مصادر وطرق",
+          didYouMean: "هل تقصد:",
+          copy: "نسخ",
+          copied: "تم نسخ الكود بنجاح",
+          copyFail: "تعذر النسخ التلقائي",
+          openSource: "فتح المصدر ↗",
+          itemsCount: "النتائج: {n}",
+          lastSync: "آخر تحديث: {t}",
+          loadingCloud: "جاري جلب قاعدة البيانات السحابية...",
+          cloudLoaded: "تم تحميل {n} نتيجة حقيقية",
+          cloudEmpty: "لا توجد بيانات سحابية بعد، يمكنك استخدام البحث الحي الآن.",
+          liveSearching: "جاري البحث الحي في المصادر المفتوحة...",
+          liveDone: "تم العثور على {n} نتيجة حية جديدة",
+          liveEmpty: "لم يتم العثور على نتائج حية لهذا الاستعلام",
+          enterQueryFirst: "اكتب اسم البرنامج أولاً للبحث الحي",
+          noResults: "لا توجد نتائج مطابقة. جرّب البحث الحي بالإنترنت.",
+          aboutTitle: "حول أداة Keysfinder",
+          aboutBody: "أداة هجينة متوافقة مع منظومة A2G Control Center v4.0.0. تقرأ البيانات المفحوصة تلقائياً من GitHub وتوفر بحثاً حياً مباشراً مع تصحيح إملائي متعدد اللغات بدون أي بيانات وهمية.",
+          sourceLabel: "المصدر:",
+          checkedLabel: "الفحص:"
+        },
+        en: {
+          dir: "ltr",
+          subTitle: "Smart Finder for Real Activation Codes & Sources",
+          searchPlaceholder: "Type software name in any language (e.g. Photoshop, win11, offce)...",
+          liveSearch: "Live Web Search",
+          refresh: "Sync Cloud",
+          about: "About",
+          catAll: "All",
+          catKey: "Keys",
+          catScript: "Scripts",
+          catGuide: "Guides & Sources",
+          didYouMean: "Did you mean:",
+          copy: "Copy",
+          copied: "Code copied to clipboard",
+          copyFail: "Automatic copy failed",
+          openSource: "Open Source ↗",
+          itemsCount: "Results: {n}",
+          lastSync: "Updated: {t}",
+          loadingCloud: "Loading cloud database...",
+          cloudLoaded: "Loaded {n} real items",
+          cloudEmpty: "No cloud data yet. You can run a Live Web Search now.",
+          liveSearching: "Searching open sources live...",
+          liveDone: "Found {n} new live results",
+          liveEmpty: "No live results found for this query",
+          enterQueryFirst: "Enter a software name first for live search",
+          noResults: "No matching results. Try Live Web Search.",
+          aboutTitle: "About Keysfinder",
+          aboutBody: "Hybrid tool built for A2G Control Center v4.0.0. Reads verified cloud data from GitHub and supports live open-source search with multilingual fuzzy matching and 100% real data.",
+          sourceLabel: "Source:",
+          checkedLabel: "Checked:"
+        },
+        de: {
+          dir: "ltr",
+          subTitle: "Smarte Suche nach echten Aktivierungscodes & Quellen",
+          searchPlaceholder: "Programmname in beliebiger Sprache eingeben (z. B. Photoshop, win11, offce)...",
+          liveSearch: "Live-Websuche",
+          refresh: "Cloud laden",
+          about: "Info",
+          catAll: "Alle",
+          catKey: "Schlüssel",
+          catScript: "Skripte",
+          catGuide: "Anleitungen",
+          didYouMean: "Meintest du:",
+          copy: "Kopieren",
+          copied: "Code in die Zwischenablage kopiert",
+          copyFail: "Kopieren fehlgeschlagen",
+          openSource: "Quelle öffnen ↗",
+          itemsCount: "Treffer: {n}",
+          lastSync: "Aktualisiert: {t}",
+          loadingCloud: "Cloud-Datenbank wird geladen...",
+          cloudLoaded: "{n} echte Einträge geladen",
+          cloudEmpty: "Noch keine Cloud-Daten vorhanden. Nutze die Live-Websuche.",
+          liveSearching: "Offene Quellen werden live durchsucht...",
+          liveDone: "{n} neue Live-Treffer gefunden",
+          liveEmpty: "Keine Live-Treffer für diese Anfrage gefunden",
+          enterQueryFirst: "Bitte zuerst einen Programmnamen eingeben",
+          noResults: "Keine passenden Treffer. Probiere die Live-Websuche.",
+          aboutTitle: "Über Keysfinder",
+          aboutBody: "Hybrides Werkzeug für A2G Control Center v4.0.0. Liest geprüfte Cloud-Daten von GitHub und bietet eine Live-Suche mit mehrsprachiger Tippfehlerkorrektur.",
+          sourceLabel: "Quelle:",
+          checkedLabel: "Geprüft:"
+        }
+      };
+
+      // قاموس المرادفات والتصحيح الإملائي متعدد اللغات
+      const SYNONYMS = [
+        { name: "Windows 11", aliases: ["ويندوز 11", "ويندوز", "win11", "window 11", "windows"] },
+        { name: "Windows 10", aliases: ["ويندوز 10", "win10", "win 10", "windows 10"] },
+        { name: "Microsoft Office", aliases: ["اوفيس", "أوفيس", "مايكروسوفت اوفيس", "office", "offce", "office 365", "office 2021", "office 2024"] },
+        { name: "Adobe Photoshop", aliases: ["فوتوشوب", "ادوبي فوتوشوب", "photoshop", "fotoshop", "ps"] },
+        { name: "IDM", aliases: ["داونلود مانجر", "انترنت داونلود مانجر", "internet download manager", "idm"] },
+        { name: "WinRAR", aliases: ["وينرار", "ونرار", "winrar", "rar"] },
+        { name: "JetBrains", aliases: ["جيت برينز", "jetbrains", "intellij", "pycharm", "webstorm"] },
+        { name: "VMware Workstation", aliases: ["في ام وير", "vmware", "vm ware"] },
+        { name: "Visual Studio", aliases: ["فيجوال ستوديو", "visual studio", "vs"] },
+        { name: "ESET NOD32", aliases: ["ايست", "نود32", "eset", "nod32"] },
+        { name: "CCleaner", aliases: ["سي كلينر", "ccleaner", "cleaner"] },
+        { name: "Malwarebytes", aliases: ["مالوير بايتس", "malwarebytes", "mbam"] }
+      ];
+
+      const KEY_REGEXES = [
+        /\b[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}\b/g,
+        /\b[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}\b/g,
+        /\birm\s+https?:\/\/[^\s|]+(?:\s*\|\s*iex)?\b/gi,
+        /\bslmgr(?:\.vbs)?\s+\/(?:ipk|skms|ato)\s+[^\n\r;]+/gi
+      ];
+
+      const state = {
+        lang: readCleanString("lang", "ar"),
+        items: [],
+        filtered: [],
+        activeCat: "all",
+        query: "",
+        updatedAt: "",
+        renderLimit: 24
+      };
+      if (!I18N[state.lang]) state.lang = "ar";
+
+      /* @ANCHOR:JS_STATE */
+
+      function t(key, params) {
+        const dict = I18N[state.lang] || I18N.ar;
+        let str = dict[key] || I18N.en[key] || key;
+        if (params) {
+          Object.keys(params).forEach(k => {
+            str = str.replace("{" + k + "}", String(params[k]));
+          });
+        }
+        return str;
+      }
+
+      function toast(msg) {
+        const box = document.getElementById("toastBox");
+        if (!box) return;
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => { el.remove(); }, 2800);
+      }
+
+      function applyLanguage() {
+        const dict = I18N[state.lang] || I18N.ar;
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = dict.dir;
+        document.getElementById("langSelect").value = state.lang;
+        document.getElementById("subTitle").textContent = t("subTitle");
+        document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+        document.getElementById("aboutBody").textContent = t("aboutBody");
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          el.textContent = t(el.getAttribute("data-i18n"));
+        });
+        updateStats();
+        renderList(true);
+      }
+
+      function levenshtein(a, b) {
+        const m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          }
+        }
+        return dp[m][n];
+      }
+
+      function findSuggestions(q) {
+        const clean = q.trim().toLowerCase();
+        if (clean.length < 2) return [];
+        const scored = [];
+        for (const entry of SYNONYMS) {
+          let best = levenshtein(clean, entry.name.toLowerCase());
+          let exact = entry.name.toLowerCase().includes(clean);
+          for (const al of entry.aliases) {
+            const alLow = al.toLowerCase();
+            if (alLow.includes(clean) || clean.includes(alLow)) exact = true;
+            const d = levenshtein(clean, alLow);
+            if (d < best) best = d;
+          }
+          if (exact || best <= Math.max(2, Math.floor(clean.length * 0.4))) {
+            scored.push({ name: entry.name, score: exact ? 0 : best });
+          }
+        }
+        scored.sort((a, b) => a.score - b.score);
+        return scored.slice(0, 4).map(s => s.name);
+      }
+
+      function expandQueryTerms(q) {
+        const clean = q.trim().toLowerCase();
+        if (!clean) return [];
+        const terms = new Set([clean]);
+        for (const entry of SYNONYMS) {
+          const hit = entry.name.toLowerCase().includes(clean) ||
+            entry.aliases.some(a => a.toLowerCase().includes(clean) || clean.includes(a.toLowerCase()));
+          if (hit) {
+            terms.add(entry.name.toLowerCase());
+            entry.aliases.forEach(a => terms.add(a.toLowerCase()));
+          }
+        }
+        return Array.from(terms);
+      }
+
+      function filterItems() {
+        const q = state.query.trim();
+        const terms = expandQueryTerms(q);
+        const sugBar = document.getElementById("suggestionBar");
+
+        if (q.length >= 2) {
+          const sugs = findSuggestions(q);
+          if (sugs.length) {
+            sugBar.innerHTML = "";
+            const lbl = document.createElement("span");
+            lbl.textContent = t("didYouMean");
+            sugBar.appendChild(lbl);
+            sugs.forEach(name => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "suggestion-chip";
+              btn.textContent = name;
+              btn.onclick = () => {
+                document.getElementById("searchInput").value = name;
+                state.query = name;
+                filterItems();
+              };
+              sugBar.appendChild(btn);
+            });
+            sugBar.style.display = "flex";
+          } else {
+            sugBar.style.display = "none";
+          }
+        } else {
+          sugBar.style.display = "none";
+        }
+
+        state.filtered = state.items.filter(item => {
+          if (state.activeCat !== "all" && item.category !== state.activeCat) return false;
+          if (!terms.length) return true;
+          const hay = [
+            item.program || "",
+            item.title || "",
+            item.snippet || "",
+            (item.aliases || []).join(" "),
+            (item.extractedCodes || []).join(" ")
+          ].join(" ").toLowerCase();
+          return terms.some(term => hay.includes(term));
+        });
+
+        state.renderLimit = 24;
+        updateStats();
+        renderList(true);
+      }
+
+      function updateStats() {
+        document.getElementById("statCount").textContent = t("itemsCount", { n: state.filtered.length });
+        const upd = state.updatedAt ? state.updatedAt.replace("T", " ").replace("Z", " UTC") : "—";
+        document.getElementById("statUpdated").textContent = t("lastSync", { t: upd });
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast(t("copied"))).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          toast(t("copied"));
+        } catch (_) {
+          toast(t("copyFail"));
+        }
+      }
+
+      function buildCard(item) {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const head = document.createElement("div");
+        head.className = "card-head";
+
+        const h3 = document.createElement("h3");
+        h3.className = "card-title";
+        h3.textContent = item.title || item.program || "Item";
+
+        const pill = document.createElement("span");
+        const cat = item.category || "guide";
+        pill.className = "pill pill-" + cat;
+        pill.textContent = cat === "key" ? t("catKey") : (cat === "script" ? t("catScript") : t("catGuide"));
+
+        head.appendChild(h3);
+        head.appendChild(pill);
+        card.appendChild(head);
+
+        if (item.snippet) {
+          const p = document.createElement("p");
+          p.className = "snippet";
+          p.textContent = item.snippet;
+          card.appendChild(p);
+        }
+
+        const codes = Array.isArray(item.extractedCodes) ? item.extractedCodes : [];
+        if (codes.length) {
+          const box = document.createElement("div");
+          box.className = "codes-box";
+          codes.slice(0, 4).forEach(code => {
+            const row = document.createElement("div");
+            row.className = "code-row";
+            const span = document.createElement("span");
+            span.className = "code-val";
+            span.textContent = code;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "copy-btn";
+            btn.textContent = t("copy");
+            btn.onclick = () => copyText(code);
+            row.appendChild(span);
+            row.appendChild(btn);
+            box.appendChild(row);
+          });
+          card.appendChild(box);
+        }
+
+        const foot = document.createElement("div");
+        foot.className = "card-foot";
+        const metaSpan = document.createElement("span");
+        const dt = (item.checkedAt || "").slice(0, 10);
+        metaSpan.textContent = `${t("sourceLabel")} ${item.source || "Web"} • ${dt}`;
+
+        const link = document.createElement("a");
+        link.className = "source-link";
+        link.href = item.url || "#";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = t("openSource");
+
+        foot.appendChild(metaSpan);
+        foot.appendChild(link);
+        card.appendChild(foot);
+        return card;
+      }
+
+      function renderList(reset) {
+        const grid = document.getElementById("resultsGrid");
+        if (reset) grid.innerHTML = "";
+        if (!state.filtered.length) {
+          grid.innerHTML = "";
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = t("noResults");
+          grid.appendChild(empty);
+          return;
+        }
+        const currentCount = grid.children.length;
+        const slice = state.filtered.slice(currentCount, state.renderLimit);
+        const frag = document.createDocumentFragment();
+        slice.forEach(item => frag.appendChild(buildCard(item)));
+        grid.appendChild(frag);
+      }
+
+      async function loadCloudData() {
+        toast(t("loadingCloud"));
+        try {
+          const res = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          if (data && Array.isArray(data.items)) {
+            state.items = data.items;
+            state.updatedAt = data.updatedAt || "";
+            filterItems();
+            toast(t("cloudLoaded", { n: state.items.length }));
+            return;
+          }
+          toast(t("cloudEmpty"));
+        } catch (_) {
+          toast(t("cloudEmpty"));
+        }
+      }
+
+      function extractCodesJS(text) {
+        if (!text) return [];
+        const out = [];
+        const seen = new Set();
+        for (const rx of KEY_REGEXES) {
+          const matches = text.match(rx) || [];
+          for (const m of matches) {
+            const v = m.trim();
+            if (!seen.has(v.toLowerCase())) {
+              seen.add(v.toLowerCase());
+              out.push(v);
+            }
+          }
+        }
+        return out.slice(0, 6);
+      }
+
+      async function runLiveSearch() {
+        const raw = state.query.trim();
+        if (!raw) {
+          toast(t("enterQueryFirst"));
+          return;
+        }
+        const sugs = findSuggestions(raw);
+        const searchTerm = sugs.length ? sugs[0] : raw;
+        toast(t("liveSearching"));
+
+        const now = new Date().toISOString();
+        const liveItems = [];
+        const ghUrl = "https://api.github.com/search/repositories?q=" + encodeURIComponent(searchTerm + " activation key") + "&sort=stars&per_page=8";
+        try {
+          const r = await fetch(ghUrl, { headers: { Accept: "application/vnd.github+json" } });
+          if (r.ok) {
+            const d = await r.json();
+            (d.items || []).forEach(repo => {
+              const title = repo.full_name || repo.name || "";
+              const desc = repo.description || "";
+              const codes = extractCodesJS(title + "\n" + desc);
+              liveItems.push({
+                id: "live_gh_" + repo.id,
+                program: searchTerm,
+                aliases: [raw],
+                category: codes.length ? "key" : (/script|kms|mas|powershell/i.test(title + desc) ? "script" : "guide"),
+                title,
+                extractedCodes: codes,
+                snippet: desc || title,
+                source: "GitHub (Live)",
+                url: repo.html_url,
+                stars: repo.stargazers_count || 0,
+                checkedAt: now
+              });
+            });
+          }
+        } catch (_) {}
+
+        if (liveItems.length) {
+          const existingIds = new Set(state.items.map(i => i.url));
+          const uniqueNew = liveItems.filter(i => !existingIds.has(i.url));
+          state.items = uniqueNew.concat(state.items);
+          filterItems();
+          toast(t("liveDone", { n: uniqueNew.length || liveItems.length }));
+        } else {
+          toast(t("liveEmpty"));
+        }
+      }
+
+      // إدارة النوافذ المنبثقة (أعلى الشاشة + ESC + زر الرجوع)
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add("open");
+        el.scrollTop = 0;
+        window.scrollTo({ top: 0, behavior: "instant" });
+        try { history.pushState({ modal: id }, ""); } catch (_) {}
+      }
+      function closeModals() {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+      }
+
+      /* @ANCHOR:JS_FEATURES */
+
+      // ربط الأحداث
+      document.getElementById("langSelect").addEventListener("change", e => {
+        state.lang = e.target.value;
+        saveCleanString("lang", state.lang);
+        applyLanguage();
+      });
+      document.getElementById("searchInput").addEventListener("input", e => {
+        state.query = e.target.value;
+        filterItems();
+      });
+      document.getElementById("searchInput").addEventListener("keydown", e => {
+        if (e.key === "Enter") runLiveSearch();
+      });
+      document.getElementById("liveSearchBtn").addEventListener("click", runLiveSearch);
+      document.getElementById("refreshCloudBtn").addEventListener("click", loadCloudData);
+      document.getElementById("aboutBtn").addEventListener("click", () => openModal("aboutModal"));
+      document.getElementById("closeAboutBtn").addEventListener("click", closeModals);
+      document.getElementById("aboutModal").addEventListener("click", e => {
+        if (e.target.id === "aboutModal") closeModals();
+      });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") closeModals(); });
+      window.addEventListener("popstate", closeModals);
+
+      document.getElementById("catTabs").addEventListener("click", e => {
+        const btn = e.target.closest(".tab");
+        if (!btn) return;
+        document.querySelectorAll("#catTabs .tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.activeCat = btn.getAttribute("data-cat") || "all";
+        filterItems();
+      });
+
+      // تمرير لانهائي عبر IntersectionObserver
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver(entries => {
+          if (entries.some(e => e.isIntersecting) && state.renderLimit < state.filtered.length) {
+            state.renderLimit += 24;
+            renderList(false);
+          }
+        }, { rootMargin: "160px" });
+        obs.observe(document.getElementById("scrollSentinel"));
+      }
+
+      // الإقلاع
+      applyLanguage();
+      loadCloudData();
+
+      /* @ANCHOR:JS_AFTER_BOOT */
+    })();
+  </script>
+</body>
+</html>
