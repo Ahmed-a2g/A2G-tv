@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Keysfinder & GitHub Simplifier | A2G Store</title>
-  <!-- A2G-META: {"appId":"a2g-keysfinder","appName":"Keysfinder","currentVersion":"3.1.0","appliedPatches":[]} -->
+  <title>Keysfinder & Deep GitHub Guide | A2G Store</title>
+  <!-- A2G-META: {"appId":"a2g-keysfinder","appName":"Keysfinder","currentVersion":"4.0.0","appliedPatches":[]} -->
   <style>
     :root {
-      --bg-main: #09111e;
-      --bg-card: #121f36;
-      --bg-elev: #1a2c4a;
-      --border: #2a3f63;
+      --bg-main: #08101c;
+      --bg-card: #111e33;
+      --bg-elev: #192b47;
+      --border: #2a4066;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
@@ -27,10 +27,9 @@
       min-height: 100vh; overflow-x: hidden; word-break: normal; overflow-wrap: break-word;
     }
     [dir="rtl"] * { letter-spacing: 0 !important; text-transform: none !important; }
-    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 14px; min-width: 0; overflow: hidden; }
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 14px; min-width: 0; overflow: hidden; }
     .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       background: var(--bg-card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 12px 16px; margin-bottom: 12px;
     }
@@ -66,15 +65,14 @@
     .nav-tab {
       background: var(--bg-card); color: var(--text-muted);
       border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 12px 14px; cursor: pointer; font-size: 15px; font-weight: 700;
+      padding: 13px 14px; cursor: pointer; font-size: 15px; font-weight: 700;
       display: flex; align-items: center; justify-content: center; gap: 8px;
     }
     .nav-tab.active { background: linear-gradient(135deg, #1d4ed8, #0284c7); color: #fff; border-color: var(--accent); }
 
     .live-banner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap;
-      background: linear-gradient(90deg, rgba(29,78,216,0.22), rgba(14,165,233,0.12));
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: linear-gradient(90deg, rgba(29,78,216,0.24), rgba(14,165,233,0.12));
       border: 1px solid rgba(56,189,248,0.4);
       border-radius: var(--radius); padding: 10px 14px; margin-bottom: 12px; font-size: 13px;
     }
@@ -114,7 +112,7 @@
     .tab.active { background: #0ea5e9; color: #06121f; border-color: #38bdf8; }
     .meta-strip { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; min-width: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; min-width: 0; }
     .card {
       background: var(--bg-card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 14px;
@@ -135,15 +133,16 @@
     .pill-guide { color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
     .snippet {
       margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.5;
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .codes-header { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--accent); font-weight: 700; }
-    .codes-box { display: flex; flex-direction: column; gap: 6px; max-height: 250px; overflow-y: auto; padding-inline-end: 4px; }
-    .code-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #060b14; border: 1px solid var(--border); border-radius: 9px;
-      padding: 7px 10px; min-width: 0;
+    .codes-box { display: flex; flex-direction: column; gap: 7px; max-height: 280px; overflow-y: auto; padding-inline-end: 4px; }
+    .code-item {
+      background: #060b14; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
+      display: flex; flex-direction: column; gap: 5px; min-width: 0;
     }
+    .code-lbl { font-size: 11.5px; color: #cbd5e1; font-weight: 600; }
+    .code-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
     .code-val {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px; color: #38bdf8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -151,7 +150,7 @@
     }
     .copy-btn {
       background: #1d4ed8; color: #fff; border: none; border-radius: 7px;
-      padding: 5px 9px; font-size: 12px; cursor: pointer; flex-shrink: 0; font-weight: 600;
+      padding: 5px 10px; font-size: 12px; cursor: pointer; flex-shrink: 0; font-weight: 600;
     }
     .card-foot {
       margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border);
@@ -166,15 +165,22 @@
       color: var(--text-muted);
     }
 
-    /* قسم مبسّط مشاريع GitHub المطور */
+    /* ================= Deep GitHub Explorer Styles ================= */
     .step-card {
       background: var(--bg-card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
     }
+    .step-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .step-title { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
     .step-num {
       display: inline-flex; align-items: center; justify-content: center;
       width: 28px; height: 28px; border-radius: 50%; background: #1d4ed8; color: #fff;
-      font-weight: 800; font-size: 14px; margin-inline-end: 8px; flex-shrink: 0;
+      font-weight: 800; font-size: 14px; flex-shrink: 0;
+    }
+    .prereq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+    .prereq-box {
+      background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 6px;
     }
     .dl-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
     .dl-item {
@@ -187,15 +193,34 @@
       background: var(--bg-elev); color: var(--accent); border: 1px solid var(--border); margin-inline-end: 6px;
     }
     .os-tag.rec { background: #14532d; color: #4ade80; border-color: #22c55e; }
+    .where-box {
+      background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.35);
+      border-radius: 10px; padding: 11px 13px; font-size: 13.5px; margin-bottom: 12px; line-height: 1.65;
+    }
     .cmd-block {
       background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px;
       padding: 12px; margin-bottom: 10px;
     }
-    .cmd-explain { font-size: 13px; color: #cbd5e1; margin: 0 0 8px 0; line-height: 1.5; }
-    .where-box {
-      background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.35);
-      border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; line-height: 1.6;
+    .cmd-explain { font-size: 13px; color: #cbd5e1; margin: 0 0 8px 0; line-height: 1.55; }
+    .accordion {
+      background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px;
+      margin-bottom: 8px; overflow: hidden;
     }
+    .accordion summary {
+      padding: 12px 14px; cursor: pointer; font-weight: 700; font-size: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; list-style: none;
+    }
+    .accordion summary::-webkit-details-marker { display: none; }
+    .accordion-body {
+      padding: 0 14px 14px 14px; font-size: 13.5px; color: #cbd5e1; line-height: 1.75;
+      border-top: 1px solid rgba(42,64,102,0.5); padding-top: 10px;
+    }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-top: 10px; }
+    .skill-item {
+      background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px; min-width: 0;
+    }
+    .skill-path { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--accent); direction: ltr; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .history-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
     .hidden { display: none !important; }
     .footer { margin-top: 22px; padding: 14px; text-align: center; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); }
@@ -210,16 +235,21 @@
       box-shadow: 0 10px 25px rgba(0,0,0,.45); text-align: center;
     }
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.8);
       z-index: 9000; display: none; justify-content: center;
       align-items: flex-start !important; overflow-y: auto !important; padding: 20px 12px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
-      width: min(96vw, 560px); background: var(--bg-card);
+      width: min(96vw, 680px); background: var(--bg-card);
       border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-top: 8px;
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .file-preview {
+      background: #060b14; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-size: 13px; line-height: 1.7; max-height: 60vh; overflow-y: auto;
+      white-space: pre-wrap; color: #e2e8f0;
+    }
     /* @ANCHOR:CSS */
   </style>
 </head>
@@ -231,7 +261,7 @@
       <div class="brand">
         <div class="brand-icon">🔑</div>
         <div>
-          <h1>Keysfinder <span id="a2gTopVer" class="badge" dir="ltr">v3.1.0</span></h1>
+          <h1>Keysfinder <span id="a2gTopVer" class="badge" dir="ltr">v4.0.0</span></h1>
           <div id="subTitle" style="font-size:12px;color:var(--text-muted);"></div>
         </div>
       </div>
@@ -243,16 +273,16 @@
         </select>
         <button id="translatePageBtn" class="btn btn-translate" type="button">🌐 <span data-i18n="translateContent"></span></button>
         <button id="refreshCloudBtn" class="btn" type="button">🔄 <span data-i18n="refresh"></span></button>
-        <button id="aboutBtn" class="btn" type="button">ℹ️ <span data-i18n="about"></span></button>
+        <button id="settingsBtn" class="btn" type="button">⚙️ <span data-i18n="settings"></span></button>
       </div>
     </header>
 
     <div class="main-nav">
       <button id="navKeysBtn" class="nav-tab active" type="button">🔑 <span data-i18n="tabKeys"></span></button>
-      <button id="navGhBtn" class="nav-tab" type="button">🧭 <span data-i18n="tabGh"></span></button>
+      <button id="navGhBtn" class="nav-tab" type="button">🧠 <span data-i18n="tabGh"></span></button>
     </div>
 
-    <!-- ================= القسم 1: الباحث والزاحف عن الأكواد ================= -->
+    <!-- ================= القسم 1: مستودع الأكواد والزحف المستمر ================= -->
     <section id="sectionKeys">
       <div class="live-banner">
         <div><span class="pulse-dot"></span><strong id="liveStatusText"></strong></div>
@@ -284,14 +314,14 @@
       <div id="scrollSentinel" style="height:24px;"></div>
     </section>
 
-    <!-- ================= القسم 2: مبسّط مشاريع GitHub للمبتدئين ================= -->
+    <!-- ================= القسم 2: المحلّل العميق لمشاريع وملفات وسكيلز GitHub ================= -->
     <section id="sectionGh" class="hidden">
       <div class="search-panel">
         <h2 style="margin:0 0 6px 0;font-size:17px;" data-i18n="ghHeading"></h2>
         <p style="margin:0 0 12px 0;font-size:13px;color:var(--text-muted);" data-i18n="ghSub"></p>
         <div class="search-box">
           <input id="ghUrlInput" class="search-input" dir="ltr" type="url" autocomplete="off" />
-          <button id="ghAnalyzeBtn" class="btn btn-primary" type="button">✨ <span data-i18n="ghAnalyze"></span></button>
+          <button id="ghAnalyzeBtn" class="btn btn-primary" type="button">🧠 <span data-i18n="ghAnalyze"></span></button>
         </div>
         <div id="ghHistoryBox" class="history-chips"></div>
       </div>
@@ -302,20 +332,42 @@
     <!-- @ANCHOR:HTML_MAIN -->
 
     <footer class="footer">
-      👑 © Ahmed Salah Mezaal | A2G Store — <span id="a2gAppVer" dir="ltr">v3.1.0</span>
+      👑 © Ahmed Salah Mezaal | A2G Store — <span id="a2gAppVer" dir="ltr">v4.0.0</span>
     </footer>
   </div>
 
-  <div id="aboutModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <!-- نافذة الإعدادات (اختياري: مفتاح Gemini خاص بالمستخدم لشرح ذكي أعمق — محفوظ محلياً فقط) -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 style="margin:0;" data-i18n="aboutTitle"></h3>
-        <button id="closeAboutBtn" class="btn" type="button">✕</button>
+        <h3 style="margin:0;" data-i18n="settingsTitle"></h3>
+        <button id="closeSettingsBtn" class="btn" type="button">✕</button>
       </div>
-      <p id="aboutBody" style="font-size:14px;line-height:1.6;color:var(--text-muted);margin:0 0 12px 0;"></p>
-      <div style="font-size:12px;color:var(--text-muted);" dir="ltr">
-        Cloud JSON: https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/a2g-keysfinder/data/data.json
+      <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin:0 0 12px 0;" data-i18n="settingsDesc"></p>
+      <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;" data-i18n="geminiKeyLabel"></label>
+      <input id="geminiKeyInput" class="search-input" style="width:100%;margin-bottom:10px;" dir="ltr" type="password" placeholder="Optional personal Gemini API Key..." />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="saveSettingsBtn" class="btn btn-primary" type="button" data-i18n="saveBtn"></button>
+        <button id="clearKeyBtn" class="btn" type="button" data-i18n="clearBtn"></button>
       </div>
+      <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted);" dir="ltr">
+        Data Vault: https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/a2g-keysfinder/data/data.json
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة قراءة وشرح ملف/سكيل بالتفصيل -->
+  <div id="fileModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="fileModalTitle" style="margin:0;font-size:15px;" dir="ltr"></h3>
+        <div style="display:flex;gap:6px;">
+          <button id="fileModalTranslateBtn" class="btn btn-translate" type="button">🌐 <span data-i18n="translateContent"></span></button>
+          <button id="closeFileBtn" class="btn" type="button">✕</button>
+        </div>
+      </div>
+      <div id="fileModalExplain" class="where-box"></div>
+      <div id="fileModalContent" class="file-preview translatable"></div>
     </div>
   </div>
 
@@ -327,110 +379,128 @@
 
       const APP_ID = "a2g-keysfinder";
       const STORAGE_PREFIX = APP_ID + "_";
-      const DATA_URLS = [
-        "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/a2g-keysfinder/data/data.json",
-        "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/keysfinder/data/data.json"
-      ];
+      const PRIMARY_DATA_URL = "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/a2g-keysfinder/data/data.json";
+      const LEGACY_DATA_URL = "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/keysfinder/data/data.json";
 
       function parseA2GMeta() {
         const m = document.documentElement.innerHTML.match(/A2G-META:\s*(\{[\s\S]*?\})/);
         if (m) { try { return JSON.parse(m[1]); } catch (_) {} }
-        return { appId: APP_ID, appName: "Keysfinder", currentVersion: "3.1.0", appliedPatches: [] };
+        return { appId: APP_ID, appName: "Keysfinder", currentVersion: "4.0.0", appliedPatches: [] };
       }
       const A2G_META = parseA2GMeta();
-      const verLabel = "v" + (A2G_META.currentVersion || "3.1.0");
+      const verLabel = "v" + (A2G_META.currentVersion || "4.0.0");
       document.getElementById("a2gTopVer").textContent = verLabel;
       document.getElementById("a2gAppVer").textContent = verLabel;
 
-      function saveStr(k, v) { try { localStorage.setItem(STORAGE_PREFIX + k, String(v || "").trim()); } catch (_) {} }
-      function readStr(k, fb) { try { const v = localStorage.getItem(STORAGE_PREFIX + k); return v !== null ? v.trim() : (fb || ""); } catch (_) { return fb || ""; } }
+      function cleanStoredStr(v) { return typeof v === "string" ? v.trim() : ""; }
+      function saveCleanString(k, v) {
+        const fk = STORAGE_PREFIX + k;
+        const cl = cleanStoredStr(String(v || ""));
+        try { localStorage.setItem(fk, cl); } catch (_) {}
+      }
+      function readCleanString(k, fb) {
+        const fk = STORAGE_PREFIX + k;
+        try { const v = localStorage.getItem(fk); if (v !== null) return cleanStoredStr(v); } catch (_) {}
+        return fb || "";
+      }
 
       const I18N = {
         ar: {
           dir: "rtl",
-          subTitle: "زاحف الأكواد المستمر + مبسّط مشاريع GitHub بالترجمة الفورية",
-          tabKeys: "الباحث عن الأكواد",
-          tabGh: "مبسّط مشاريع GitHub",
-          translateContent: "ترجمة المحتوى",
-          translating: "⏳ جاري ترجمة الشرح والخطوات إلى العربية...",
-          translatedOk: "✅ تمت ترجمة المحتوى بنجاح",
-          searchPlaceholder: "اكتب اسم أي برنامج أو أداة وسنزحف ونجلب الأكواد تلقائياً...",
-          liveSearch: "زحف وبحث حي",
+          subTitle: "مستودع الأكواد المتجدد + المحلّل العميق لمشاريع وملفات وسكيلز GitHub",
+          tabKeys: "مستودع الأكواد والزحف",
+          tabGh: "المحلّل العميق لـ GitHub",
+          translateContent: "ترجمة الكل",
+          translating: "⏳ جاري ترجمة الشرح والأقسام...",
+          translatedOk: "✅ تمت ترجمة المحتوى بالكامل",
+          searchPlaceholder: "ابحث عن أي برنامج أو إصدار أو كود (وسنزحف تلقائياً لو لم يوجد)...",
+          liveSearch: "زحف عميق حي",
           refresh: "تحديث السحابة",
-          about: "حول",
+          settings: "الإعدادات",
           allPrograms: "الكل",
-          catAll: "كل الأنواع",
+          catAll: "الكل",
           catKey: "مفاتيح",
           catScript: "سكربتات",
-          catGuide: "طرق ومصادر",
+          catGuide: "مصادر",
           copy: "نسخ",
           copyAll: "نسخ الكل",
           copied: "تم النسخ بنجاح",
           openSource: "فتح المصدر ↗",
           itemsCount: "المعروض: {n}",
           codesCount: "إجمالي الأكواد: {c}",
-          lastSync: "آخر مزامنة: {t}",
-          statusScanning: "جاري الفحص والزحف التلقائي لجلب الأكواد...",
-          statusReady: "جاهز: {n} مصدر حقيقي و {c} كود مستخرج",
-          liveSearching: "جاري الزحف الحي عن: {q}...",
-          liveDone: "تم استخراج {n} نتيجة حية جديدة",
+          lastSync: "آخر تحديث: {t}",
+          statusScanning: "جاري جلب أحدث مستودع الأكواد من السحابة...",
+          statusReady: "المستودع جاهز: {n} مصدر حقيقي و {c} كود مسمّى",
+          liveSearching: "جاري الزحف العميق في مستودعات وملفات GitHub عن: {q}...",
+          liveDone: "تم استخراج {n} مصدر و {c} كود جديد",
           liveEmpty: "لم يتم العثور على نتائج جديدة لهذا الاستعلام",
           enterQuery: "اكتب اسم البرنامج أولاً",
           noResults: "لا توجد نتائج مطابقة حالياً. جاري الزحف الحي تلقائياً...",
-          aboutTitle: "حول Keysfinder v3.1.0",
-          aboutBody: "منصة مزدوجة مع ترجمة فورية: (1) زاحف مستمر دوّار يوسّع القاعدة كل 3 دقائق تلقائياً، و(2) مبسّط مشاريع GitHub يحدد الملف المناسب لجهازك ويشرح أين تلصق كل أمر خطوة بخطوة.",
           sourceLabel: "المصدر:",
-          ghHeading: "🧭 مبسّط مشاريع GitHub (للمستخدم العادي بدون أي خبرة برمجية)",
-          ghSub: "ضع أي رابط مشروع من GitHub هنا، وسنحدد لك الملف المناسب لجهازك ونشرح لك أين تلصق كل أمر بالعربي خطوة بخطوة.",
+          settingsTitle: "إعدادات المحلّل الذكي",
+          settingsDesc: "الأداة تعمل مجاناً بالكامل بدون أي مفتاح. وإذا أردت شرحاً معمقاً بالذكاء الاصطناعي لأي مشروع أو سكيل أو ملف على GitHub، يمكنك وضع مفتاح Gemini الشخصي الخاص بك هنا (يُحفظ على جهازك فقط ولا يُرسل لأي خادم خارجي).",
+          geminiKeyLabel: "مفتاح Gemini الشخصي (اختياري):",
+          saveBtn: "حفظ",
+          clearBtn: "مسح المفتاح",
+          savedOk: "تم حفظ الإعدادات محلياً",
+          ghHeading: "🧠 المحلّل العميق لمشاريع وملفات وسكيلز GitHub",
+          ghSub: "ضع أي رابط مشروع GitHub (سواء برنامج، أداة، مجموعة سكيلز، أو ملفات). سنفحص هيكل المشروع بالكامل، نستخرج كل السكيلز والملفات المهمة، نحدد متطلبات التشغيل والملف المناسب لجهازك، ونشرح لك كل قسم وكل خطوة بالتفصيل.",
           ghPlaceholder: "https://github.com/owner/repo",
-          ghAnalyze: "تحليل وتبسيط الآن",
+          ghAnalyze: "تحليل عميق وشامل",
           ghInvalid: "الرجاء إدخال رابط GitHub صحيح (مثل: https://github.com/owner/repo)",
-          ghLoading: "⏳ جاري قراءة المشروع وتصنيف الملفات حسب جهازك...",
-          ghFail: "تعذر قراءة المشروع. تأكد أن الرابط عام وصحيح.",
-          ghStep1Title: "ما هو هذا المشروع؟",
-          ghStep2Title: "الخطوة 1: أي ملف تحمّل لجهازك؟ (مناسب لنظامك)",
-          ghStep3Title: "الخطوة 2: كيف وأين تشغّل الأوامر؟ (شرح مبسط جداً)",
-          ghStep4Title: "الخطوة 3: خلاصة طريقة الاستخدام",
-          ghDirectZip: "تحميل الكود المصدري كامل (ملف ZIP عام لجميع الأنظمة)",
+          ghLoading: "⏳ جاري فحص هيكل المشروع الكامل + استخراج السكيلز والملفات + قراءة الأدلة...",
+          ghFail: "تعذر الوصول للمشروع. تأكد أن الرابط صحيح وعام (أو أنك لم تتجاوز حد طلبات GitHub مؤقتاً).",
+          ghOverviewTitle: "1. بطاقة الهوية الكاملة للمشروع",
+          ghPrereqTitle: "2. ماذا تحتاج على جهازك قبل البدء؟ (المتطلبات)",
+          ghPrereqNone: "✅ لا توجد متطلبات برمجية معقدة مكتشفة — يمكنك التحميل والتشغيل مباشرة.",
+          ghDownloadTitle: "3. التحميل المباشر (مرتّب حسب جهازك)",
+          ghStepsTitle: "4. دليل التشغيل خطوة بخطوة (أين تفتح؟ وماذا تلصق؟)",
+          ghSkillsTitle: "5. السكيلز والملفات والأدوات المكتشفة داخل المشروع ({n})",
+          ghSectionsTitle: "6. شرح أقسام المشروع واحدة تلو الأخرى ({n} قسم)",
+          ghAiBtn: "✨ توليد شرح مبسّط بالذكاء الاصطناعي (Gemini)",
+          ghAiLoading: "⏳ جاري تحليل المشروع بالكامل بالذكاء الاصطناعي وتبسيطه خطوة بخطوة...",
+          ghAiNoKey: "للاستفادة من شرح الذكاء الاصطناعي المعمّق، أضف مفتاح Gemini الخاص بك في (⚙️ الإعدادات) بالأعلى.",
+          ghDirectZip: "تحميل كامل المشروع (ملف ZIP عام)",
           ghDownloadBtn: "⬇️ تحميل مباشر",
-          ghNoRelease: "هذا المشروع لا يحتوي على ملف تثبيت جاهز، يمكنك تحميل الـ ZIP أو اتباع أوامر الخطوة 2 بالأسفل.",
-          ghNoCmd: "لا تحتاج لكتابة أي أوامر! فقط حمّل الملف المناسب لجهازك من الخطوة 1 واضغط عليه مرتين لتشغيله.",
-          ghWhereToPaste: "💡 أين تلصق هذه الأوامر؟ على ويندوز: اضغط زر (Start / ابدأ) ← اكتب (PowerShell) وافتحه ← الصق الأمر بزر الفأرة الأيمن واضغط Enter.",
-          ghOpenOrig: "فتح الصفحة الأصلية ↗",
-          ghStars: "النجوم:",
-          ghUpdated: "آخر تحديث:",
-          ghLang: "النوع:",
-          recBadge: "⭐ مناسب لجهازك",
+          ghInspectBtn: "📖 قراءة وشرح الملف",
+          ghWhereWin: "💡 أين تلصق الأوامر؟ على ويندوز: اضغط زر Start (ابدأ) ← اكتب PowerShell واضغط Enter ← الصق الأمر بزر الفأرة الأيمن ثم اضغط Enter.",
+          ghNoCmd: "لا تحتاج لكتابة أوامر! فقط حمّل الملف الموصى به في الخطوة 3 وافتحه مباشرة.",
+          ghOpenOrig: "فتح على GitHub ↗",
+          ghTypeDetected: "نوع المشروع المكتشف:",
+          recBadge: "⭐ الأنسب لجهازك",
           osWin: "🪟 لويندوز (Windows)",
-          osMacArm: "🍎 لماك الحديث (Mac M1/M2/M3)",
-          osMacIntel: "🍎 لماك القديم (Mac Intel)",
+          osMacArm: "🍎 لماك الحديث (M1/M2/M3)",
+          osMacIntel: "🍎 لماك القديم (Intel)",
           osLinux: "🐧 للينكس (Linux)",
           osAndroid: "📱 للأندرويد (Android)",
-          osGeneral: "📦 حزمة عامة / ملف مضغوط",
-          cmdNpx: "تشغيل فوري بدون تثبيت (يتطلب وجود Node.js على جهازك):",
-          cmdNpm: "تثبيت الأداة بشكل دائم على جهازك (يتطلب Node.js):",
-          cmdPip: "تثبيت عبر بايثون (يتطلب وجود Python على جهازك):",
-          cmdIrm: "أمر تشغيل مباشر في Windows PowerShell (انسخه والصقه في الشاشة الزرقاء):",
-          cmdWinget: "تثبيت رسمي سريع عبر متجر أوامر ويندوز (Winget):",
-          cmdGeneric: "أمر تشغيل سريع (انسخه والصقه في PowerShell أو الطرفية):"
+          osGeneral: "📦 ملف عام لجميع الأنظمة",
+          cmdNpx: "تشغيل فوري بدون تثبيت (تأكد من تثبيت Node.js من الخطوة 2 أولاً):",
+          cmdNpm: "تثبيت الأداة بشكل دائم على جهازك لتعمل بأي وقت:",
+          cmdPip: "تثبيت مكتبات بايثون المطلوبة لتشغيل المشروع:",
+          cmdPy: "تشغيل الأداة عبر بايثون:",
+          cmdIrm: "تشغيل فوري في Windows PowerShell (انسخه والصقه في الشاشة الزرقاء):",
+          cmdWinget: "تثبيت رسمي تلقائي في ويندوز عبر Winget:",
+          cmdGit: "نسخ ملفات المشروع إلى جهازك عبر Git:",
+          cmdGeneric: "أمر تشغيل (انسخه والصقه في PowerShell أو الطرفية):",
+          fileExplainDefault: "هذا ملف حقيقي من داخل المستودع. اضغط (ترجمة الكل) بالأعلى لترجمة محتواه للغتك."
         },
         en: {
           dir: "ltr",
-          subTitle: "Continuous Code Crawler + Beginner GitHub Simplifier with Live Translation",
-          tabKeys: "Keys Finder",
-          tabGh: "GitHub Simplifier",
-          translateContent: "Translate Content",
-          translating: "⏳ Translating descriptions & steps...",
-          translatedOk: "✅ Content translated successfully",
-          searchPlaceholder: "Type any software or tool name to crawl & extract codes...",
-          liveSearch: "Live Crawl",
+          subTitle: "Continuous Code Vault + Deep GitHub Project, Files & Skills Explainer",
+          tabKeys: "Code Vault & Crawler",
+          tabGh: "Deep GitHub Guide",
+          translateContent: "Translate All",
+          translating: "⏳ Translating sections & content...",
+          translatedOk: "✅ Content translated",
+          searchPlaceholder: "Search any software, edition, or key (auto-crawls if missing)...",
+          liveSearch: "Deep Live Crawl",
           refresh: "Sync Cloud",
-          about: "About",
+          settings: "Settings",
           allPrograms: "All",
-          catAll: "All Types",
+          catAll: "All",
           catKey: "Keys",
           catScript: "Scripts",
-          catGuide: "Guides",
+          catGuide: "Sources",
           copy: "Copy",
           copyAll: "Copy All",
           copied: "Copied to clipboard",
@@ -438,117 +508,139 @@
           itemsCount: "Showing: {n}",
           codesCount: "Total Codes: {c}",
           lastSync: "Updated: {t}",
-          statusScanning: "Auto-crawling latest codes...",
-          statusReady: "Ready: {n} real sources & {c} extracted codes",
-          liveSearching: "Live crawling for: {q}...",
-          liveDone: "Extracted {n} new live results",
-          liveEmpty: "No new live results found",
+          statusScanning: "Fetching latest Code Vault from cloud...",
+          statusReady: "Vault Ready: {n} real sources & {c} labeled codes",
+          liveSearching: "Deep crawling GitHub repos & files for: {q}...",
+          liveDone: "Extracted {n} sources & {c} new codes",
+          liveEmpty: "No new live results found for this query",
           enterQuery: "Enter a software name first",
           noResults: "No matching results yet. Triggering live crawl...",
-          aboutTitle: "About Keysfinder v3.1.0",
-          aboutBody: "Dual-purpose platform with instant translation: (1) Continuous rotating crawler every 3 minutes, and (2) GitHub Simplifier that recommends the exact file for your OS and explains where to paste commands.",
           sourceLabel: "Source:",
-          ghHeading: "🧭 GitHub Project Simplifier (Zero Coding Required)",
-          ghSub: "Paste any GitHub repository link below. We recommend the right download for your device and explain every command simply.",
+          settingsTitle: "Smart Analyzer Settings",
+          settingsDesc: "Works 100% free without any key. Optionally add your personal Gemini API key (saved locally on your device only) to unlock AI-written beginner tutorials for any repo or skill.",
+          geminiKeyLabel: "Personal Gemini API Key (Optional):",
+          saveBtn: "Save",
+          clearBtn: "Clear Key",
+          savedOk: "Settings saved locally",
+          ghHeading: "🧠 Deep GitHub Project, Files & Skills Analyzer",
+          ghSub: "Paste any GitHub URL. We scan the full file tree, discover all skills/tools/modules inside, detect prerequisites, match downloads to your device, and break down every section step by step.",
           ghPlaceholder: "https://github.com/owner/repo",
-          ghAnalyze: "Analyze & Simplify",
+          ghAnalyze: "Deep Analyze",
           ghInvalid: "Please enter a valid GitHub URL (e.g. https://github.com/owner/repo)",
-          ghLoading: "⏳ Reading repository & matching files to your device...",
-          ghFail: "Could not read repository. Make sure it is public.",
-          ghStep1Title: "What is this project?",
-          ghStep2Title: "Step 1: Which file should you download?",
-          ghStep3Title: "Step 2: Where & how to run commands",
-          ghStep4Title: "Step 3: Simple Usage Summary",
-          ghDirectZip: "Download Full Source Code (Universal ZIP)",
+          ghLoading: "⏳ Scanning full repository tree + skills + files + docs...",
+          ghFail: "Could not access repository. Check the URL or GitHub rate limits.",
+          ghOverviewTitle: "1. Project Identity & Architecture",
+          ghPrereqTitle: "2. What You Need Before Starting (Prerequisites)",
+          ghPrereqNone: "✅ No special developer runtimes detected — download and run directly.",
+          ghDownloadTitle: "3. Direct Downloads (Matched to Your Device)",
+          ghStepsTitle: "4. Step-by-Step Run Guide (Where & What to Paste)",
+          ghSkillsTitle: "5. Discovered Skills, Tools & Key Files ({n})",
+          ghSectionsTitle: "6. Full Section-by-Section Walkthrough ({n} Sections)",
+          ghAiBtn: "✨ Generate Beginner AI Walkthrough (Gemini)",
+          ghAiLoading: "⏳ Analyzing full project with Gemini AI...",
+          ghAiNoKey: "Add your personal Gemini API key in Settings (⚙️) to use AI walkthroughs.",
+          ghDirectZip: "Download Full Repository (Universal ZIP)",
           ghDownloadBtn: "⬇️ Direct Download",
-          ghNoRelease: "No pre-built installer found. Download the ZIP or follow the commands in Step 2.",
-          ghNoCmd: "No commands needed! Just download the file from Step 1 and double-click it.",
-          ghWhereToPaste: "💡 Where to paste? On Windows: Click Start → type PowerShell → open it → right-click to paste and press Enter.",
+          ghInspectBtn: "📖 Read & Explain File",
+          ghWhereWin: "💡 Where to paste? Windows: Open Start → type PowerShell → press Enter → right-click to paste and hit Enter.",
+          ghNoCmd: "No terminal commands needed — just download the recommended file in Step 3 and open it.",
           ghOpenOrig: "Open on GitHub ↗",
-          ghStars: "Stars:",
-          ghUpdated: "Updated:",
-          ghLang: "Type:",
+          ghTypeDetected: "Detected Project Type:",
           recBadge: "⭐ Best for your device",
           osWin: "🪟 For Windows",
           osMacArm: "🍎 For Modern Mac (M1/M2/M3)",
           osMacIntel: "🍎 For Older Mac (Intel)",
           osLinux: "🐧 For Linux",
           osAndroid: "📱 For Android",
-          osGeneral: "📦 Universal Bundle / Archive",
-          cmdNpx: "Run immediately without installing (requires Node.js):",
-          cmdNpm: "Install permanently on your computer (requires Node.js):",
-          cmdPip: "Install via Python (requires Python):",
-          cmdIrm: "Direct PowerShell script (paste into Windows PowerShell):",
-          cmdWinget: "Quick install via Windows Package Manager (Winget):",
-          cmdGeneric: "Quick run command (paste into PowerShell / Terminal):"
+          osGeneral: "📦 Universal Archive",
+          cmdNpx: "Run instantly without permanent install (needs Node.js from Step 2):",
+          cmdNpm: "Install globally on your computer:",
+          cmdPip: "Install required Python packages:",
+          cmdPy: "Run the Python application:",
+          cmdIrm: "One-click PowerShell command:",
+          cmdWinget: "Install via Windows Winget:",
+          cmdGit: "Clone repository with Git:",
+          cmdGeneric: "Run command (paste into PowerShell / Terminal):",
+          fileExplainDefault: "Live file content from inside this repository. Click Translate All above to read in your language."
         },
         de: {
           dir: "ltr",
-          subTitle: "Dauer-Crawler + Einfacher GitHub-Erklärer mit Übersetzung",
-          tabKeys: "Code-Finder",
-          tabGh: "GitHub-Erklärer",
-          translateContent: "Inhalt übersetzen",
-          translating: "⏳ Inhalte werden ins Deutsche übersetzt...",
-          translatedOk: "✅ Inhalte erfolgreich übersetzt",
-          searchPlaceholder: "Programmnamen eingeben für automatischen Crawl...",
-          liveSearch: "Live-Crawl",
+          subTitle: "Wachsender Code-Tresor + Tiefen-Analysator für GitHub-Projekte & Skills",
+          tabKeys: "Code-Tresor",
+          tabGh: "GitHub-Analysator",
+          translateContent: "Alles übersetzen",
+          translating: "⏳ Inhalte werden übersetzt...",
+          translatedOk: "✅ Erfolgreich übersetzt",
+          searchPlaceholder: "Programm, Edition oder Code suchen...",
+          liveSearch: "Tiefe Live-Suche",
           refresh: "Cloud laden",
-          about: "Info",
+          settings: "Einstellungen",
           allPrograms: "Alle",
-          catAll: "Alle Typen",
+          catAll: "Alle",
           catKey: "Schlüssel",
           catScript: "Skripte",
-          catGuide: "Anleitungen",
+          catGuide: "Quellen",
           copy: "Kopieren",
           copyAll: "Alle kopieren",
-          copied: "In Zwischenablage kopiert",
+          copied: "Kopiert",
           openSource: "Quelle öffnen ↗",
           itemsCount: "Angezeigt: {n}",
           codesCount: "Codes gesamt: {c}",
           lastSync: "Aktualisiert: {t}",
-          statusScanning: "Automatischer Crawl läuft...",
-          statusReady: "Bereit: {n} Quellen & {c} Codes",
-          liveSearching: "Live-Suche für: {q}...",
-          liveDone: "{n} neue Live-Treffer extrahiert",
+          statusScanning: "Lade aktuellen Code-Tresor...",
+          statusReady: "Bereit: {n} echte Quellen & {c} beschriftete Codes",
+          liveSearching: "Tiefe Suche auf GitHub nach: {q}...",
+          liveDone: "{n} Quellen & {c} neue Codes gefunden",
           liveEmpty: "Keine neuen Treffer gefunden",
           enterQuery: "Bitte zuerst einen Namen eingeben",
           noResults: "Keine Treffer. Live-Suche startet...",
-          aboutTitle: "Über Keysfinder v3.1.0",
-          aboutBody: "Doppel-Plattform mit Übersetzung: (1) Dauer-Crawler alle 3 Minuten und (2) GitHub-Erklärer mit Geräte-Empfehlung und Schritt-für-Schritt-Hilfe.",
           sourceLabel: "Quelle:",
-          ghHeading: "🧭 GitHub-Projekt-Erklärer (Ohne Programmierkenntnisse)",
-          ghSub: "Füge einen GitHub-Link ein — wir zeigen dir die richtige Datei für dein Gerät und erklären jeden Befehl einfach.",
+          settingsTitle: "Einstellungen",
+          settingsDesc: "Funktioniert komplett kostenlos ohne Schlüssel. Optional kannst du deinen eigenen Gemini API-Key lokal speichern für KI-Schritt-für-Schritt-Anleitungen.",
+          geminiKeyLabel: "Persönlicher Gemini API-Key (Optional):",
+          saveBtn: "Speichern",
+          clearBtn: "Löschen",
+          savedOk: "Lokal gespeichert",
+          ghHeading: "🧠 Tiefen-Analysator für GitHub-Projekte, Dateien & Skills",
+          ghSub: "Füge eine beliebige GitHub-URL ein. Wir scannen den gesamten Dateibaum, finden alle Skills/Tools, erkennen Voraussetzungen und erklären jeden Abschnitt verständlich.",
           ghPlaceholder: "https://github.com/owner/repo",
-          ghAnalyze: "Analysieren",
+          ghAnalyze: "Tief analysieren",
           ghInvalid: "Bitte gültige GitHub-URL eingeben (z. B. https://github.com/owner/repo)",
-          ghLoading: "⏳ Projekt wird analysiert...",
+          ghLoading: "⏳ Scanne Dateibaum, Skills, Dateien & Dokumentation...",
           ghFail: "Projekt konnte nicht geladen werden.",
-          ghStep1Title: "Worum geht es in diesem Projekt?",
-          ghStep2Title: "Schritt 1: Welche Datei passt zu deinem Gerät?",
-          ghStep3Title: "Schritt 2: Wo und wie Befehle ausführen?",
-          ghStep4Title: "Schritt 3: Einfache Kurzanleitung",
-          ghDirectZip: "Kompletten Quellcode laden (ZIP für alle Systeme)",
+          ghOverviewTitle: "1. Projekt-Steckbrief & Aufbau",
+          ghPrereqTitle: "2. Voraussetzungen vor dem Start",
+          ghPrereqNone: "✅ Keine besonderen Laufzeitumgebungen nötig — direkt laden und starten.",
+          ghDownloadTitle: "3. Direkte Downloads (Passend für dein Gerät)",
+          ghStepsTitle: "4. Schritt-für-Schritt-Startanleitung",
+          ghSkillsTitle: "5. Gefundene Skills, Tools & wichtige Dateien ({n})",
+          ghSectionsTitle: "6. Ausführliche Erklärung Abschnitt für Abschnitt ({n})",
+          ghAiBtn: "✨ KI-Anfänger-Erklärung erstellen (Gemini)",
+          ghAiLoading: "⏳ Gemini analysiert das Projekt...",
+          ghAiNoKey: "Füge deinen Gemini API-Key unter Einstellungen (⚙️) hinzu.",
+          ghDirectZip: "Komplettes Projekt als ZIP laden",
           ghDownloadBtn: "⬇️ Direkt laden",
-          ghNoRelease: "Keine fertige Installationsdatei gefunden. Nutze ZIP oder Schritt 2.",
-          ghNoCmd: "Keine Befehle nötig — einfach die Datei aus Schritt 1 starten.",
-          ghWhereToPaste: "💡 Wo einfügen? Unter Windows: Start drücken → PowerShell eintippen → öffnen → Rechtsklick zum Einfügen und Enter drücken.",
+          ghInspectBtn: "📖 Datei lesen & erklären",
+          ghWhereWin: "💡 Wo einfügen? Windows: Start → PowerShell eintippen → öffnen → Rechtsklick zum Einfügen & Enter.",
+          ghNoCmd: "Keine Terminal-Befehle nötig — einfach Datei aus Schritt 3 starten.",
           ghOpenOrig: "Auf GitHub öffnen ↗",
-          ghStars: "Sterne:",
-          ghUpdated: "Aktualisiert:",
-          ghLang: "Typ:",
+          ghTypeDetected: "Erkannter Projekttyp:",
           recBadge: "⭐ Passend für dein Gerät",
           osWin: "🪟 Für Windows",
           osMacArm: "🍎 Für neueren Mac (M1/M2/M3)",
           osMacIntel: "🍎 Für älteren Mac (Intel)",
           osLinux: "🐧 Für Linux",
           osAndroid: "📱 Für Android",
-          osGeneral: "📦 Allgemeines Paket / Archiv",
-          cmdNpx: "Sofort ausführen ohne Installation (benötigt Node.js):",
-          cmdNpm: "Dauerhaft installieren (benötigt Node.js):",
-          cmdPip: "Über Python installieren (benötigt Python):",
-          cmdIrm: "Direktes PowerShell-Skript (in Windows PowerShell einfügen):",
-          cmdWinget: "Schnellinstallation über Windows Winget:",
-          cmdGeneric: "Schnellbefehl (in PowerShell / Terminal einfügen):"
+          osGeneral: "📦 Allgemeines Archiv",
+          cmdNpx: "Sofort ausführen ohne Installation (benötigt Node.js aus Schritt 2):",
+          cmdNpm: "Dauerhaft auf dem PC installieren:",
+          cmdPip: "Python-Pakete installieren:",
+          cmdPy: "Python-Programm starten:",
+          cmdIrm: "Direktes PowerShell-Skript:",
+          cmdWinget: "Über Windows Winget installieren:",
+          cmdGit: "Projekt mit Git klonen:",
+          cmdGeneric: "Befehl (in PowerShell / Terminal einfügen):",
+          fileExplainDefault: "Echter Dateiinhalt aus dem Repository. Oben auf Übersetzen klicken."
         }
       };
 
@@ -557,11 +649,11 @@
         /\b[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}\b/g,
         /\birm\s+https?:\/\/[^\s|`'"]+(?:\s*\|\s*iex)?/gi,
         /\bslmgr(?:\.vbs)?\s+\/(?:ipk|skms|ato)\s+[^\n\r;`]+/gi,
-        /RAR registration data[\s\S]{15,300}/gi
+        /RAR registration data[\s\S]{15,320}/gi
       ];
 
       const state = {
-        lang: readStr("lang", "ar"),
+        lang: readCleanString("lang", "ar"),
         activeSection: "keys",
         items: [],
         filtered: [],
@@ -569,7 +661,8 @@
         activeCat: "all",
         query: "",
         updatedAt: "",
-        renderLimit: 30
+        renderLimit: 30,
+        lastAnalyzedContext: null
       };
       if (!I18N[state.lang]) state.lang = "ar";
 
@@ -587,37 +680,7 @@
         if (!box) return;
         const el = document.createElement("div"); el.className = "toast"; el.textContent = msg;
         box.appendChild(el);
-        setTimeout(() => el.remove(), 2800);
-      }
-
-      // محرك الترجمة الفورية المجاني (يترجم الشروحات والخطوات إلى اللغة المختارة)
-      async function translateText(text, targetLang) {
-        const clean = (text || "").trim();
-        if (!clean || clean.length < 3) return clean;
-        try {
-          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(clean)}`;
-          const r = await fetch(url);
-          if (!r.ok) return clean;
-          const data = await r.json();
-          if (Array.isArray(data) && Array.isArray(data[0])) {
-            return data[0].map(part => part[0] || "").join("");
-          }
-        } catch (_) {}
-        return clean;
-      }
-
-      async function translateVisibleContent() {
-        const nodes = Array.from(document.querySelectorAll(".translatable"));
-        if (!nodes.length) return;
-        toast(t("translating"));
-        const target = state.lang;
-        for (const el of nodes.slice(0, 25)) {
-          const orig = el.getAttribute("data-orig") || el.textContent;
-          el.setAttribute("data-orig", orig);
-          const translated = await translateText(orig, target);
-          if (translated) el.textContent = translated;
-        }
-        toast(t("translatedOk"));
+        setTimeout(() => el.remove(), 3000);
       }
 
       function copyText(text) {
@@ -634,32 +697,76 @@
         } catch (_) {}
       }
 
+      async function translateText(text, targetLang) {
+        const clean = (text || "").trim();
+        if (!clean || clean.length < 3) return clean;
+        try {
+          const chunks = clean.length > 1400 ? [clean.slice(0, 1400), clean.slice(1400, 2800)] : [clean];
+          const outParts = [];
+          for (const ch of chunks) {
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(ch)}`;
+            const r = await fetch(url);
+            if (!r.ok) { outParts.push(ch); continue; }
+            const data = await r.json();
+            if (Array.isArray(data) && Array.isArray(data[0])) {
+              outParts.push(data[0].map(p => p[0] || "").join(""));
+            } else { outParts.push(ch); }
+          }
+          return outParts.join("\n");
+        } catch (_) { return clean; }
+      }
+
+      async function translateVisibleContent(rootEl) {
+        const scope = rootEl || document;
+        const nodes = Array.from(scope.querySelectorAll(".translatable")).filter(el => el.offsetParent !== null || rootEl);
+        if (!nodes.length) return;
+        toast(t("translating"));
+        const target = state.lang;
+        for (const el of nodes.slice(0, 35)) {
+          const orig = el.getAttribute("data-orig") || el.textContent;
+          el.setAttribute("data-orig", orig);
+          const translated = await translateText(orig, target);
+          if (translated) el.textContent = translated;
+        }
+        toast(t("translatedOk"));
+      }
+
       function setLiveStatus(msg) { const el = document.getElementById("liveStatusText"); if (el) el.textContent = msg; }
 
       function saveLocalCache() {
-        try { localStorage.setItem(STORAGE_PREFIX + "cache_v31", JSON.stringify({ updatedAt: state.updatedAt, items: state.items.slice(0, 350) })); } catch (_) {}
+        try { localStorage.setItem(STORAGE_PREFIX + "cache_v4", JSON.stringify({ updatedAt: state.updatedAt, items: state.items.slice(0, 450) })); } catch (_) {}
       }
       function loadLocalCache() {
         try {
-          const raw = localStorage.getItem(STORAGE_PREFIX + "cache_v31");
+          const raw = localStorage.getItem(STORAGE_PREFIX + "cache_v4");
           if (!raw) return;
           const p = JSON.parse(raw);
           if (p && Array.isArray(p.items)) { state.items = p.items; state.updatedAt = p.updatedAt || ""; }
         } catch (_) {}
       }
 
+      function normalizeItem(it) {
+        const codes = Array.isArray(it.extractedCodes) ? it.extractedCodes : [];
+        let labeled = Array.isArray(it.labeledCodes) ? it.labeledCodes : [];
+        if (!labeled.length && codes.length) labeled = codes.map(c => ({ label: "", code: c }));
+        return Object.assign({}, it, { extractedCodes: codes.length ? codes : labeled.map(x => x.code), labeledCodes: labeled });
+      }
+
       function mergeItems(newList) {
         const byUrl = new Map();
-        state.items.forEach(i => { if (i && i.url) byUrl.set(i.url, i); });
+        state.items.forEach(i => { if (i && i.url) byUrl.set(i.url, normalizeItem(i)); });
         let added = 0;
-        (newList || []).forEach(i => {
-          if (!i || !i.url) return;
-          if (!byUrl.has(i.url)) added++;
-          byUrl.set(i.url, i);
+        (newList || []).forEach(rawItem => {
+          if (!rawItem || !rawItem.url) return;
+          // تجاهل صفحات ISO الفارغة القديمة
+          if (rawItem.source === "Archive.org" && !(rawItem.extractedCodes || []).length) return;
+          const norm = normalizeItem(rawItem);
+          if (!byUrl.has(norm.url)) added++;
+          byUrl.set(norm.url, norm);
         });
         state.items = Array.from(byUrl.values()).sort((a, b) => {
-          const ca = (a.extractedCodes || []).length;
-          const cb = (b.extractedCodes || []).length;
+          const ca = (a.labeledCodes || []).length;
+          const cb = (b.labeledCodes || []).length;
           if (cb !== ca) return cb - ca;
           return (b.stars || 0) - (a.stars || 0);
         });
@@ -696,7 +803,7 @@
       }
 
       function updateStats() {
-        const totalCodes = state.items.reduce((acc, it) => acc + ((it.extractedCodes || []).length), 0);
+        const totalCodes = state.items.reduce((acc, it) => acc + ((it.labeledCodes || []).length), 0);
         document.getElementById("statCount").textContent = t("itemsCount", { n: state.filtered.length });
         document.getElementById("statCodes").textContent = t("codesCount", { c: totalCodes });
         const upd = state.updatedAt ? state.updatedAt.replace("T", " ").replace("Z", " UTC") : "—";
@@ -710,7 +817,8 @@
           if (state.activeProgram !== "ALL" && (item.program || "General Tools") !== state.activeProgram) return false;
           if (state.activeCat !== "all" && item.category !== state.activeCat) return false;
           if (!q) return true;
-          const hay = [item.program || "", item.title || "", item.snippet || "", (item.aliases || []).join(" "), (item.extractedCodes || []).join(" ")].join(" ").toLowerCase();
+          const lbls = (item.labeledCodes || []).map(x => (x.label || "") + " " + (x.code || "")).join(" ");
+          const hay = [item.program || "", item.title || "", item.snippet || "", (item.aliases || []).join(" "), lbls].join(" ").toLowerCase();
           return hay.includes(q);
         });
         state.renderLimit = 30;
@@ -730,28 +838,38 @@
         if (item.snippet) {
           const p = document.createElement("p"); p.className = "snippet translatable"; p.textContent = item.snippet; card.appendChild(p);
         }
-        const codes = Array.isArray(item.extractedCodes) ? item.extractedCodes : [];
-        if (codes.length) {
+
+        const labeled = Array.isArray(item.labeledCodes) ? item.labeledCodes : [];
+        if (labeled.length) {
           const cHead = document.createElement("div"); cHead.className = "codes-header";
-          const cCnt = document.createElement("span"); cCnt.textContent = "🔑 " + codes.length;
+          const cCnt = document.createElement("span"); cCnt.textContent = "🔑 " + labeled.length;
           cHead.appendChild(cCnt);
-          if (codes.length > 1) {
+          if (labeled.length > 1) {
             const allBtn = document.createElement("button");
             allBtn.type = "button"; allBtn.className = "copy-btn"; allBtn.textContent = t("copyAll");
-            allBtn.onclick = () => copyText(codes.join("\n"));
+            allBtn.onclick = () => copyText(labeled.map(x => x.label ? `${x.label}: ${x.code}` : x.code).join("\n"));
             cHead.appendChild(allBtn);
           }
           card.appendChild(cHead);
+
           const box = document.createElement("div"); box.className = "codes-box";
-          codes.forEach(code => {
+          labeled.forEach(entry => {
+            const wrap = document.createElement("div"); wrap.className = "code-item";
+            if (entry.label) {
+              const lb = document.createElement("div"); lb.className = "code-lbl"; lb.textContent = entry.label;
+              wrap.appendChild(lb);
+            }
             const row = document.createElement("div"); row.className = "code-row";
-            const span = document.createElement("span"); span.className = "code-val"; span.textContent = code;
+            const span = document.createElement("span"); span.className = "code-val"; span.textContent = entry.code;
             const btn = document.createElement("button"); btn.type = "button"; btn.className = "copy-btn"; btn.textContent = t("copy");
-            btn.onclick = () => copyText(code);
-            row.appendChild(span); row.appendChild(btn); box.appendChild(row);
+            btn.onclick = () => copyText(entry.code);
+            row.appendChild(span); row.appendChild(btn);
+            wrap.appendChild(row);
+            box.appendChild(wrap);
           });
           card.appendChild(box);
         }
+
         const foot = document.createElement("div"); foot.className = "card-foot";
         const meta = document.createElement("span"); meta.textContent = `${t("sourceLabel")} ${item.source || "Web"} • ${(item.checkedAt || "").slice(0, 10)}`;
         const link = document.createElement("a"); link.className = "source-link"; link.href = item.url || "#"; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = t("openSource");
@@ -775,23 +893,32 @@
         grid.appendChild(frag);
       }
 
-      function extractCodesJS(text) {
+      function extractLabeledJS(text) {
         if (!text) return [];
         const out = []; const seen = new Set();
-        for (const rx of KEY_REGEXES) {
-          const matches = text.match(rx) || [];
-          for (const m of matches) {
-            const v = m.trim();
-            if (v.length >= 12 && !seen.has(v.toLowerCase())) { seen.add(v.toLowerCase()); out.push(v); }
+        const lines = text.split(/\r?\n/);
+        for (const line of lines) {
+          if (line.length > 400) continue;
+          for (const rx of KEY_REGEXES) {
+            const ms = line.match(rx) || [];
+            for (const m of ms) {
+              const v = m.trim();
+              if (v.length >= 12 && !seen.has(v.toLowerCase())) {
+                seen.add(v.toLowerCase());
+                let lbl = line.replace(m, " ").replace(/[|`*#]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 75);
+                out.push({ label: lbl, code: v });
+                if (out.length >= 80) return out;
+              }
+            }
           }
         }
-        return out.slice(0, 60);
+        return out;
       }
 
       async function loadCloudData() {
         setLiveStatus(t("statusScanning"));
-        let loaded = false;
-        for (const url of DATA_URLS) {
+        let loadedPrimary = false;
+        for (const url of [PRIMARY_DATA_URL, LEGACY_DATA_URL]) {
           try {
             const res = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
             if (res.ok) {
@@ -799,16 +926,16 @@
               if (data && Array.isArray(data.items) && data.items.length) {
                 state.updatedAt = data.updatedAt || new Date().toISOString();
                 mergeItems(data.items);
-                loaded = true;
-                break;
+                if (url === PRIMARY_DATA_URL) loadedPrimary = true;
+                if (loadedPrimary) break;
               }
             }
           } catch (_) {}
         }
         buildProgramBar();
         filterItems();
-        if (!loaded && state.items.length === 0) {
-          await runLiveSearch("Windows Office activation scripts", true);
+        if (state.items.length < 5) {
+          await runLiveSearch("Windows Office activation GVLK script", true);
         }
       }
 
@@ -820,7 +947,7 @@
 
         const now = new Date().toISOString();
         const liveItems = [];
-        const ghUrl = "https://api.github.com/search/repositories?q=" + encodeURIComponent(raw + " activation OR key OR license") + "&sort=stars&per_page=8";
+        const ghUrl = "https://api.github.com/search/repositories?q=" + encodeURIComponent(raw + " key OR activation OR license OR gvlk") + "&sort=stars&per_page=8";
         try {
           const r = await fetch(ghUrl, { headers: { Accept: "application/vnd.github+json" } });
           if (r.ok) {
@@ -830,22 +957,23 @@
               const title = repo.full_name || repo.name || "";
               const desc = repo.description || "";
               const br = repo.default_branch || "main";
-              let readme = "";
+              let combined = title + "\n" + desc;
               try {
                 const rr = await fetch(`https://raw.githubusercontent.com/${title}/${br}/README.md`);
-                if (rr.ok) readme = (await rr.text()).slice(0, 45000);
+                if (rr.ok) combined += "\n" + (await rr.text()).slice(0, 50000);
               } catch (_) {}
-              const codes = extractCodesJS(title + "\n" + desc + "\n" + readme);
-              const cat = codes.length ? "key" : (/script|kms|mas|powershell|cmd/i.test(title + desc) ? "script" : "guide");
+              const labeled = extractLabeledJS(combined);
+              const cat = labeled.length ? "key" : (/script|kms|mas|powershell|cmd/i.test(title + desc) ? "script" : "guide");
               liveItems.push({
                 id: "live_gh_" + repo.id,
                 program: raw.slice(0, 24),
                 aliases: [raw.toLowerCase()],
                 category: cat,
                 title,
-                extractedCodes: codes,
+                extractedCodes: labeled.map(x => x.code),
+                labeledCodes: labeled,
                 snippet: desc || title,
-                source: "GitHub (Live)",
+                source: "GitHub (Deep Live)",
                 url: repo.html_url,
                 stars: repo.stargazers_count || 0,
                 checkedAt: now
@@ -855,17 +983,18 @@
         } catch (_) {}
 
         if (liveItems.length) {
+          const newCodes = liveItems.reduce((a, b) => a + b.labeledCodes.length, 0);
           const added = mergeItems(liveItems);
           buildProgramBar();
           filterItems();
-          if (!silent) toast(t("liveDone", { n: added || liveItems.length }));
+          if (!silent) toast(t("liveDone", { n: added || liveItems.length, c: newCodes }));
         } else if (!silent) {
           toast(t("liveEmpty"));
           updateStats();
         }
       }
 
-      // ================= القسم 2: مبسّط مشاريع GitHub الذكي =================
+      // ================= القسم 2: المحلّل العميق لمشاريع وملفات وسكيلز GitHub =================
       function detectUserOS() {
         const ua = (navigator.userAgent || "").toLowerCase();
         if (ua.includes("android")) return "android";
@@ -877,19 +1006,13 @@
 
       function classifyAsset(filename, userOS) {
         const f = (filename || "").toLowerCase();
-        if (f.includes("win") || f.endsWith(".exe") || f.endsWith(".msi")) {
-          return { label: t("osWin"), rec: userOS === "windows" };
-        }
+        if (f.includes("win") || f.endsWith(".exe") || f.endsWith(".msi")) return { label: t("osWin"), rec: userOS === "windows" };
         if (f.includes("darwin") || f.includes("mac") || f.endsWith(".dmg")) {
           if (f.includes("arm64") || f.includes("aarch64")) return { label: t("osMacArm"), rec: userOS === "mac" };
           return { label: t("osMacIntel"), rec: userOS === "mac" };
         }
-        if (f.includes("linux") || f.endsWith(".deb") || f.endsWith(".appimage") || f.endsWith(".rpm")) {
-          return { label: t("osLinux"), rec: userOS === "linux" };
-        }
-        if (f.endsWith(".apk")) {
-          return { label: t("osAndroid"), rec: userOS === "android" };
-        }
+        if (f.includes("linux") || f.endsWith(".deb") || f.endsWith(".appimage") || f.endsWith(".rpm")) return { label: t("osLinux"), rec: userOS === "linux" };
+        if (f.endsWith(".apk")) return { label: t("osAndroid"), rec: userOS === "android" };
         return { label: t("osGeneral"), rec: false };
       }
 
@@ -898,8 +1021,10 @@
         if (low.startsWith("npx ")) return t("cmdNpx");
         if (low.startsWith("npm ")) return t("cmdNpm");
         if (low.startsWith("pip")) return t("cmdPip");
+        if (low.startsWith("python")) return t("cmdPy");
         if (low.startsWith("irm ") || low.startsWith("iwr ")) return t("cmdIrm");
         if (low.startsWith("winget ")) return t("cmdWinget");
+        if (low.startsWith("git clone")) return t("cmdGit");
         return t("cmdGeneric");
       }
 
@@ -918,27 +1043,168 @@
         return (b / (1024 * 1024)).toFixed(1) + " MB";
       }
 
+      function detectEcosystemAndPrereqs(treePaths, readme, repoLang) {
+        const lowerPaths = treePaths.map(p => p.toLowerCase());
+        const has = name => lowerPaths.some(p => p === name || p.endsWith("/" + name));
+        const prereqs = [];
+        const types = [];
+
+        if (lowerPaths.some(p => p.includes("skill.md") || p.startsWith("skills/") || p.includes("/skills/"))) {
+          types.push("🤖 AI Skills / Agents Collection");
+        }
+        if (has("manifest.json") && (has("popup.html") || lowerPaths.some(p => p.includes("background.js")))) {
+          types.push("🧩 Chrome / Browser Extension");
+        }
+        if (has("package.json") || /\b(npm|npx)\s+/i.test(readme)) {
+          types.push("🟢 Node.js / JavaScript App");
+          prereqs.push({ name: "Node.js (LTS)", desc: "مطلوب لتشغيل أوامر npm و npx", url: "https://nodejs.org/" });
+        }
+        if (has("requirements.txt") || has("pyproject.toml") || (repoLang || "").toLowerCase() === "python") {
+          types.push("🐍 Python Application");
+          prereqs.push({ name: "Python 3", desc: "مطلوب لتشغيل ملفات .py وأوامر pip", url: "https://www.python.org/downloads/" });
+        }
+        if (has("dockerfile") || has("docker-compose.yml")) {
+          types.push("🐳 Docker Project");
+          prereqs.push({ name: "Docker Desktop", desc: "لتشغيل المشروع داخل حاوية جاهزة", url: "https://www.docker.com/products/docker-desktop/" });
+        }
+        if (has("index.html") && !types.length) {
+          types.push("🌐 Web App (HTML5)");
+        }
+        if (/\bgit\s+clone\b/i.test(readme)) {
+          prereqs.push({ name: "Git", desc: "اختياري لنسخ المستودع عبر الطرفية (أو استخدم زر ZIP)", url: "https://git-scm.com/downloads" });
+        }
+        if (!types.length) types.push("📦 " + (repoLang || "Software / Tools Repository"));
+        return { types, prereqs };
+      }
+
+      function discoverSkillsAndImportantFiles(treeItems) {
+        const blobs = (treeItems || []).filter(x => x.type === "blob");
+        const found = [];
+        for (const b of blobs) {
+          const p = b.path || "";
+          const low = p.toLowerCase();
+          if (low.includes("node_modules/") || low.includes(".git/") || low.endsWith(".png") || low.endsWith(".jpg") || low.endsWith(".lock")) continue;
+          let kind = "";
+          if (low.endsWith("skill.md") || low.includes("/skills/") || low.startsWith("skills/")) kind = "🤖 Skill / Agent";
+          else if (low.endsWith(".md") && low !== "readme.md" && !low.includes("license") && !low.includes("changelog")) kind = "📘 Guide / Doc";
+          else if (low.endsWith(".py") || low.endsWith(".ps1") || low.endsWith(".bat") || low.endsWith(".cmd") || low.endsWith(".sh")) kind = "⚙️ Tool / Script";
+          else if (low.endsWith(".html") && p.split("/").length <= 2) kind = "🌐 Web Interface";
+          else if (low === "manifest.json" || low === "package.json" || low === "docker-compose.yml") kind = "🧩 Config / Manifest";
+          if (kind) {
+            found.push({ path: p, kind, size: b.size || 0 });
+          }
+        }
+        // أولوية للسكيلز والأدلة والسكربتات الرئيسية
+        const prio = k => k.startsWith("🤖") ? 0 : (k.startsWith("📘") ? 1 : (k.startsWith("⚙️") ? 2 : 3));
+        found.sort((a, b) => prio(a.kind) - prio(b.kind) || a.path.length - b.path.length);
+        return found.slice(0, 24);
+      }
+
+      function parseReadmeIntoSections(readme) {
+        if (!readme) return [];
+        const lines = readme.split(/\r?\n/);
+        const sections = [];
+        let curTitle = "Overview";
+        let curLines = [];
+        let inCode = false;
+
+        for (const raw of lines) {
+          const trimmed = raw.trim();
+          if (trimmed.startsWith("```")) { inCode = !inCode; continue; }
+          if (!inCode && /^#{1,3}\s+/.test(trimmed)) {
+            if (curLines.length) sections.push({ title: curTitle, body: curLines.join("\n").trim() });
+            curTitle = trimmed.replace(/^#{1,3}\s+/, "").replace(/\[([^\]]+)\]\([^\)]+\)/g, "$1").trim();
+            curLines = [];
+            continue;
+          }
+          if (!inCode) {
+            // إزالة شارات الصور وHTML الخام
+            if (!trimmed || trimmed.startsWith("![") || trimmed.startsWith("[![") || trimmed.startsWith("<") || trimmed.includes("shields.io") || trimmed.includes("/actions/workflows/")) continue;
+            const cleanLine = trimmed.replace(/\[([^\]]+)\]\([^\)]+\)/g, "$1").replace(/[*`>_]/g, "").trim();
+            if (cleanLine.length >= 12 && !/^https?:\/\//i.test(cleanLine)) {
+              curLines.push(cleanLine);
+            }
+          }
+        }
+        if (curLines.length) sections.push({ title: curTitle, body: curLines.join("\n").trim() });
+        return sections.filter(s => s.body.length >= 20).slice(0, 10);
+      }
+
       function extractQuickCommands(readme) {
         if (!readme) return [];
         const cmds = []; const seen = new Set();
-        const rx = /^(?:\$\s*)?(?:irm\s+https?:\/\/[^\n\r]+|iwr\s+[^\n\r]+|winget\s+install[^\n\r]+|choco\s+install[^\n\r]+|pip3?\s+install[^\n\r]+|npm\s+install[^\n\r]+|npx\s+[^\n\r]+|curl\s+[^\n\r]+|docker\s+run[^\n\r]+)/gim;
+        const rx = /^(?:\$\s*)?(?:irm\s+https?:\/\/[^\n\r]+|iwr\s+[^\n\r]+|winget\s+install[^\n\r]+|pip3?\s+install[^\n\r]+|python3?\s+[^\n\r]+|npm\s+install[^\n\r]+|npx\s+[^\n\r]+|git\s+clone\s+https?:\/\/[^\n\r]+|curl\s+[^\n\r]+|docker\s+(?:run|compose)[^\n\r]+)/gim;
         const ms = readme.match(rx) || [];
         for (const m of ms) {
           const v = m.replace(/^\$\s*/, "").trim();
-          if (v.length >= 10 && v.length <= 160 && !seen.has(v)) { seen.add(v); cmds.push(v); }
+          if (v.length >= 10 && v.length <= 165 && !seen.has(v)) { seen.add(v); cmds.push(v); }
         }
-        return cmds.slice(0, 5);
+        return cmds.slice(0, 6);
       }
 
-      function extractCleanSummaryLines(readme) {
-        if (!readme) return [];
-        const lines = readme.split(/\r?\n/)
-          .map(l => l.trim())
-          // حذف شارات GitHub وروابط الصور والأكواد الخام نهائياً
-          .filter(l => l && !l.startsWith("![") && !l.startsWith("[![") && !l.startsWith("<") && !l.includes("shields.io") && !l.includes("/actions/workflows/") && !l.startsWith("```") && !l.startsWith("|"))
-          .map(l => l.replace(/\[([^\]]+)\]\([^\)]+\)/g, "$1").replace(/[#*`>_]/g, "").replace(/\s+/g, " ").trim())
-          .filter(l => l.length >= 30 && l.length <= 220 && !/^https?:\/\//i.test(l));
-        return lines.slice(0, 5);
+      async function inspectRepoFile(slug, branch, path) {
+        document.getElementById("fileModalTitle").textContent = path;
+        document.getElementById("fileModalExplain").textContent = t("fileExplainDefault");
+        document.getElementById("fileModalContent").textContent = "⏳ Loading...";
+        document.getElementById("fileModalContent").removeAttribute("data-orig");
+        openModal("fileModal");
+        try {
+          const r = await fetch(`https://raw.githubusercontent.com/${slug}/${branch}/${path}`);
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const txt = (await r.text()).slice(0, 15000);
+          document.getElementById("fileModalContent").textContent = txt;
+          if (state.lang !== "en" && path.toLowerCase().endsWith(".md")) {
+            translateVisibleContent(document.getElementById("fileModal"));
+          }
+        } catch (_) {
+          document.getElementById("fileModalContent").textContent = "❌ Could not load file.";
+        }
+      }
+
+      // شرح ذكي اختياري عبر Gemini API (مع اكتشاف الموديلات تلقائياً من v1beta/models حسب دستور A2G)
+      async function runGeminiDeepExplain(targetEl) {
+        const apiKey = readCleanString("gemini_key", "");
+        if (!apiKey) { toast(t("ghAiNoKey")); openModal("settingsModal"); return; }
+        const ctx = state.lastAnalyzedContext;
+        if (!ctx) return;
+
+        targetEl.innerHTML = `<div class="where-box">${t("ghAiLoading")}</div>`;
+        try {
+          // اكتشاف الموديل المتاح تلقائياً (درس A2G #3)
+          let modelName = "gemini-2.0-flash";
+          try {
+            const mRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+            if (mRes.ok) {
+              const mData = await mRes.json();
+              const valid = (mData.models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent") && /flash/i.test(m.name));
+              if (valid.length) modelName = valid[0].name.replace(/^models\//, "");
+            }
+          } catch (_) {}
+
+          const langName = state.lang === "ar" ? "Arabic" : (state.lang === "de" ? "German" : "English");
+          const prompt = `Explain this GitHub project clearly in ${langName} for a complete beginner with zero coding background.
+Cover: 1) What it does in simple terms, 2) Every skill/tool/file inside, 3) Exact step-by-step installation & usage instructions (what to download, where to click, where to paste commands).
+Repo: ${ctx.slug}
+Description: ${ctx.description}
+Files/Skills: ${ctx.files.join(", ")}
+README excerpt:\n${ctx.readme.slice(0, 8000)}`;
+
+          const gRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          if (!gRes.ok) throw new Error("HTTP " + gRes.status);
+          const gData = await gRes.json();
+          const answer = ((((gData.candidates || [])[0] || {}).content || {}).parts || []).map(p => p.text || "").join("\n");
+          targetEl.innerHTML = "";
+          const pre = document.createElement("div");
+          pre.className = "file-preview";
+          pre.textContent = answer || "—";
+          targetEl.appendChild(pre);
+        } catch (err) {
+          targetEl.innerHTML = `<div class="where-box" style="border-color:#ef4444;">❌ Gemini Error: ${err.message}</div>`;
+        }
       }
 
       function saveGhHistory(slug) {
@@ -982,54 +1248,91 @@
           if (!repoRes.ok) throw new Error("Repo not found");
           const repo = await repoRes.json();
           const release = relRes.ok ? await relRes.json() : null;
+          const br = repo.default_branch || "main";
 
-          let readme = "";
-          try {
-            const br = repo.default_branch || "main";
-            const rr = await fetch(`https://raw.githubusercontent.com/${slug}/${br}/README.md`);
-            if (rr.ok) readme = (await rr.text()).slice(0, 50000);
-          } catch (_) {}
+          const [readmeRes, treeRes] = await Promise.all([
+            fetch(`https://raw.githubusercontent.com/${slug}/${br}/README.md`),
+            fetch(`https://api.github.com/repos/${slug}/git/trees/${br}?recursive=1`, { headers: { Accept: "application/vnd.github+json" } })
+          ]);
+          const readme = readmeRes.ok ? (await readmeRes.text()).slice(0, 65000) : "";
+          const treeJson = treeRes.ok ? await treeRes.json() : { tree: [] };
+          const treeItems = treeJson.tree || [];
+          const treePaths = treeItems.map(x => x.path || "");
 
           saveGhHistory(slug);
+
+          const { types, prereqs } = detectEcosystemAndPrereqs(treePaths, readme, repo.language);
+          const skillsAndFiles = discoverSkillsAndImportantFiles(treeItems);
+          const sections = parseReadmeIntoSections(readme);
           const cmds = extractQuickCommands(readme);
-          const highlights = extractCleanSummaryLines(readme);
           const assets = (release && Array.isArray(release.assets)) ? release.assets : [];
-          const zipUrl = `https://github.com/${slug}/archive/refs/heads/${repo.default_branch || "main"}.zip`;
+          const zipUrl = `https://github.com/${slug}/archive/refs/heads/${br}.zip`;
+
+          state.lastAnalyzedContext = {
+            slug,
+            description: repo.description || "",
+            files: skillsAndFiles.map(x => x.path),
+            readme
+          };
 
           area.innerHTML = "";
 
-          // بطاقة 1: ما هو هذا المشروع؟
+          // ===== 1. بطاقة الهوية + زر الذكاء الاصطناعي الاختياري =====
           const s1 = document.createElement("div"); s1.className = "step-card";
           s1.innerHTML = `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <h3 style="margin:0;display:flex;align-items:center;"><span class="step-num">i</span>${t("ghStep1Title")}</h3>
+            <div class="step-head">
+              <h3 class="step-title"><span class="step-num">1</span>${t("ghOverviewTitle")}</h3>
               <a class="source-link" href="${repo.html_url}" target="_blank" rel="noopener noreferrer">${t("ghOpenOrig")}</a>
             </div>
-            <h4 style="margin:10px 0 6px 0;color:var(--accent);" dir="ltr">${repo.full_name}</h4>
-            <p class="translatable" style="margin:0 0 10px 0;font-size:14px;line-height:1.6;">${repo.description || "—"}</p>
-            <div class="meta-strip">
-              <span>⭐ ${t("ghStars")} ${repo.stargazers_count || 0}</span>
-              <span>💻 ${t("ghLang")} ${repo.language || "General"}</span>
-              <span>📅 ${t("ghUpdated")} ${(repo.updated_at || "").slice(0, 10)}</span>
+            <h4 style="margin:6px 0;color:var(--accent);font-size:16px;" dir="ltr">${repo.full_name}</h4>
+            <p class="translatable" style="margin:0 0 10px 0;font-size:14px;line-height:1.65;">${repo.description || "—"}</p>
+            <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span style="font-size:12px;color:var(--text-muted);">${t("ghTypeDetected")}</span>
+              ${types.map(tp => `<span class="os-tag">${tp}</span>`).join("")}
+            </div>
+            <div class="meta-strip" style="margin-bottom:12px;">
+              <span>⭐ ${repo.stargazers_count || 0}</span>
+              <span>📁 ${treeItems.length} files</span>
+              <span>📅 ${(repo.updated_at || "").slice(0, 10)}</span>
             </div>
           `;
+          const aiBtn = document.createElement("button");
+          aiBtn.type = "button"; aiBtn.className = "btn btn-translate"; aiBtn.textContent = t("ghAiBtn");
+          const aiOut = document.createElement("div"); aiOut.style.marginTop = "10px";
+          aiBtn.onclick = () => runGeminiDeepExplain(aiOut);
+          s1.appendChild(aiBtn); s1.appendChild(aiOut);
           area.appendChild(s1);
 
-          // بطاقة 2: الخطوة 1 — التحميل الذكي المصنف حسب النظام
+          // ===== 2. المتطلبات قبل البدء =====
           const s2 = document.createElement("div"); s2.className = "step-card";
-          const s2Head = document.createElement("h3");
-          s2Head.style.cssText = "margin:0 0 8px 0;display:flex;align-items:center;";
-          s2Head.innerHTML = `<span class="step-num">1</span>${t("ghStep2Title")}`;
-          s2.appendChild(s2Head);
+          s2.innerHTML = `<div class="step-head"><h3 class="step-title"><span class="step-num">2</span>${t("ghPrereqTitle")}</h3></div>`;
+          if (prereqs.length) {
+            const pGrid = document.createElement("div"); pGrid.className = "prereq-grid";
+            prereqs.forEach(pr => {
+              const box = document.createElement("div"); box.className = "prereq-box";
+              box.innerHTML = `
+                <strong dir="ltr">${pr.name}</strong>
+                <span class="translatable" style="font-size:12.5px;color:var(--text-muted);">${pr.desc}</span>
+                <a class="btn btn-primary" style="justify-content:center;text-decoration:none;margin-top:auto;" href="${pr.url}" target="_blank" rel="noopener noreferrer">${t("ghDownloadBtn")}</a>
+              `;
+              pGrid.appendChild(box);
+            });
+            s2.appendChild(pGrid);
+          } else {
+            const p = document.createElement("p"); p.style.cssText = "margin:0;font-size:13.5px;color:#4ade80;";
+            p.textContent = t("ghPrereqNone"); s2.appendChild(p);
+          }
+          area.appendChild(s2);
 
+          // ===== 3. التحميل المباشر المصنّف حسب جهازك =====
+          const s3 = document.createElement("div"); s3.className = "step-card";
+          s3.innerHTML = `<div class="step-head"><h3 class="step-title"><span class="step-num">3</span>${t("ghDownloadTitle")}</h3></div>`;
           const dlList = document.createElement("div"); dlList.className = "dl-list";
           if (assets.length) {
-            const enriched = assets.slice(0, 8).map(a => ({ asset: a, info: classifyAsset(a.name, userOS) }))
+            const enriched = assets.slice(0, 10).map(a => ({ asset: a, info: classifyAsset(a.name, userOS) }))
               .sort((x, y) => Number(y.info.rec) - Number(x.info.rec));
-
             enriched.forEach(({ asset, info }) => {
-              const row = document.createElement("div");
-              row.className = "dl-item" + (info.rec ? " recommended" : "");
+              const row = document.createElement("div"); row.className = "dl-item" + (info.rec ? " recommended" : "");
               const left = document.createElement("div");
               left.innerHTML = `
                 <div style="margin-bottom:4px;">
@@ -1044,69 +1347,84 @@
               btn.target = "_blank"; btn.rel = "noopener noreferrer"; btn.textContent = t("ghDownloadBtn");
               row.appendChild(left); row.appendChild(btn); dlList.appendChild(row);
             });
-          } else {
-            const p = document.createElement("p"); p.style.cssText = "margin:0 0 8px 0;font-size:13px;color:var(--text-muted);";
-            p.textContent = t("ghNoRelease"); s2.appendChild(p);
           }
-
           const zipRow = document.createElement("div"); zipRow.className = "dl-item";
           zipRow.innerHTML = `<div><span class="os-tag">${t("osGeneral")}</span><div style="margin-top:4px;"><strong>📦 ${t("ghDirectZip")}</strong></div></div>`;
           const zipBtn = document.createElement("a");
-          zipBtn.className = "btn btn-primary"; zipBtn.href = zipUrl; zipBtn.target = "_blank"; zipBtn.rel = "noopener noreferrer";
-          zipBtn.textContent = t("ghDownloadBtn");
+          zipBtn.className = "btn btn-primary"; zipBtn.href = zipUrl; zipBtn.target = "_blank"; zipBtn.rel = "noopener noreferrer"; zipBtn.textContent = t("ghDownloadBtn");
           zipRow.appendChild(zipBtn); dlList.appendChild(zipRow);
-          s2.appendChild(dlList);
-          area.appendChild(s2);
+          s3.appendChild(dlList);
+          area.appendChild(s3);
 
-          // بطاقة 3: الخطوة 2 — أوامر التشغيل مع شرح أين تلصقها وماذا تفعل
-          const s3 = document.createElement("div"); s3.className = "step-card";
-          const s3Head = document.createElement("h3");
-          s3Head.style.cssText = "margin:0 0 10px 0;display:flex;align-items:center;";
-          s3Head.innerHTML = `<span class="step-num">2</span>${t("ghStep3Title")}`;
-          s3.appendChild(s3Head);
-
+          // ===== 4. دليل التشغيل خطوة بخطوة =====
+          const s4 = document.createElement("div"); s4.className = "step-card";
+          s4.innerHTML = `<div class="step-head"><h3 class="step-title"><span class="step-num">4</span>${t("ghStepsTitle")}</h3></div>`;
           if (cmds.length) {
-            const whereBox = document.createElement("div"); whereBox.className = "where-box";
-            whereBox.textContent = t("ghWhereToPaste");
-            s3.appendChild(whereBox);
-
-            cmds.forEach(c => {
+            const where = document.createElement("div"); where.className = "where-box"; where.textContent = t("ghWhereWin");
+            s4.appendChild(where);
+            cmds.forEach((c, idx) => {
               const blk = document.createElement("div"); blk.className = "cmd-block";
               const exp = document.createElement("p"); exp.className = "cmd-explain";
-              exp.textContent = explainCommand(c);
+              exp.textContent = `${idx + 1}) ${explainCommand(c)}`;
               const row = document.createElement("div"); row.className = "code-row";
               const sp = document.createElement("span"); sp.className = "code-val"; sp.textContent = c;
               const cb = document.createElement("button"); cb.type = "button"; cb.className = "copy-btn"; cb.textContent = t("copy");
               cb.onclick = () => copyText(c);
               row.appendChild(sp); row.appendChild(cb);
               blk.appendChild(exp); blk.appendChild(row);
-              s3.appendChild(blk);
+              s4.appendChild(blk);
             });
           } else {
-            const p = document.createElement("p"); p.style.cssText = "margin:0;font-size:13px;color:var(--text-muted);";
-            p.textContent = t("ghNoCmd"); s3.appendChild(p);
+            const p = document.createElement("p"); p.style.cssText = "margin:0;font-size:13.5px;color:#4ade80;";
+            p.textContent = t("ghNoCmd"); s4.appendChild(p);
           }
-          area.appendChild(s3);
+          area.appendChild(s4);
 
-          // بطاقة 4: الخطوة 3 — ملخص نظيف جداً بدون أي روابط مشوّهة
-          if (highlights.length) {
-            const s4 = document.createElement("div"); s4.className = "step-card";
-            const s4Head = document.createElement("h3");
-            s4Head.style.cssText = "margin:0 0 10px 0;display:flex;align-items:center;";
-            s4Head.innerHTML = `<span class="step-num">3</span>${t("ghStep4Title")}`;
-            s4.appendChild(s4Head);
-            const ul = document.createElement("ul"); ul.style.cssText = "margin:0;padding-inline-start:20px;font-size:13.5px;line-height:1.8;color:#cbd5e1;";
-            highlights.forEach(line => {
-              const li = document.createElement("li"); li.className = "translatable"; li.textContent = line;
-              ul.appendChild(li);
+          // ===== 5. السكيلز والملفات والأدوات المكتشفة داخل المستودع =====
+          if (skillsAndFiles.length) {
+            const s5 = document.createElement("div"); s5.className = "step-card";
+            s5.innerHTML = `<div class="step-head"><h3 class="step-title"><span class="step-num">5</span>${t("ghSkillsTitle", { n: skillsAndFiles.length })}</h3></div>`;
+            const sGrid = document.createElement("div"); sGrid.className = "skills-grid";
+            skillsAndFiles.forEach(item => {
+              const box = document.createElement("div"); box.className = "skill-item";
+              const top = document.createElement("div");
+              top.innerHTML = `<span class="os-tag">${item.kind}</span> <span style="font-size:11px;color:var(--text-muted);">${formatBytes(item.size)}</span>`;
+              const pth = document.createElement("div"); pth.className = "skill-path"; pth.textContent = item.path;
+              const acts = document.createElement("div"); acts.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;";
+              const readBtn = document.createElement("button");
+              readBtn.type = "button"; readBtn.className = "btn btn-primary"; readBtn.style.fontSize = "12px"; readBtn.textContent = t("ghInspectBtn");
+              readBtn.onclick = () => inspectRepoFile(slug, br, item.path);
+              const dlRaw = document.createElement("a");
+              dlRaw.className = "btn"; dlRaw.style.cssText = "font-size:12px;text-decoration:none;";
+              dlRaw.href = `https://raw.githubusercontent.com/${slug}/${br}/${item.path}`;
+              dlRaw.target = "_blank"; dlRaw.rel = "noopener noreferrer"; dlRaw.textContent = "⬇️ Raw";
+              acts.appendChild(readBtn); acts.appendChild(dlRaw);
+              box.appendChild(top); box.appendChild(pth); box.appendChild(acts);
+              sGrid.appendChild(box);
             });
-            s4.appendChild(ul);
-            area.appendChild(s4);
+            s5.appendChild(sGrid);
+            area.appendChild(s5);
           }
 
-          // إذا كانت اللغة عربية أو ألمانية، ترجمة تلقائية فورية للوصف والملخص
+          // ===== 6. شرح كل أقسام الدليل واحدة تلو الأخرى =====
+          if (sections.length) {
+            const s6 = document.createElement("div"); s6.className = "step-card";
+            s6.innerHTML = `<div class="step-head"><h3 class="step-title"><span class="step-num">6</span>${t("ghSectionsTitle", { n: sections.length })}</h3></div>`;
+            sections.forEach((sec, idx) => {
+              const det = document.createElement("details"); det.className = "accordion";
+              if (idx < 2) det.open = true;
+              const sum = document.createElement("summary");
+              sum.innerHTML = `<span class="translatable">${idx + 1}. ${sec.title}</span><span>▾</span>`;
+              const body = document.createElement("div"); body.className = "accordion-body translatable";
+              body.textContent = sec.body.slice(0, 1200);
+              det.appendChild(sum); det.appendChild(body);
+              s6.appendChild(det);
+            });
+            area.appendChild(s6);
+          }
+
           if (state.lang !== "en") {
-            translateVisibleContent();
+            translateVisibleContent(area);
           }
         } catch (_) {
           area.innerHTML = `<div class="step-card" style="color:#f87171;">❌ ${t("ghFail")}</div>`;
@@ -1129,7 +1447,6 @@
         document.getElementById("subTitle").textContent = t("subTitle");
         document.getElementById("searchInput").placeholder = t("searchPlaceholder");
         document.getElementById("ghUrlInput").placeholder = t("ghPlaceholder");
-        document.getElementById("aboutBody").textContent = t("aboutBody");
         document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.getAttribute("data-i18n")); });
         buildProgramBar();
         filterItems();
@@ -1149,11 +1466,33 @@
       document.getElementById("navGhBtn").addEventListener("click", () => switchSection("gh"));
       document.getElementById("ghAnalyzeBtn").addEventListener("click", analyzeGitHubProject);
       document.getElementById("ghUrlInput").addEventListener("keydown", e => { if (e.key === "Enter") analyzeGitHubProject(); });
-      document.getElementById("translatePageBtn").addEventListener("click", translateVisibleContent);
+      document.getElementById("translatePageBtn").addEventListener("click", () => translateVisibleContent(document));
+      document.getElementById("fileModalTranslateBtn").addEventListener("click", () => translateVisibleContent(document.getElementById("fileModal")));
 
       document.getElementById("langSelect").addEventListener("change", e => {
-        state.lang = e.target.value; saveStr("lang", state.lang); applyLanguage();
+        state.lang = e.target.value; saveCleanString("lang", state.lang); applyLanguage();
       });
+
+      document.getElementById("settingsBtn").addEventListener("click", () => {
+        document.getElementById("geminiKeyInput").value = readCleanString("gemini_key", "");
+        openModal("settingsModal");
+      });
+      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+        saveCleanString("gemini_key", document.getElementById("geminiKeyInput").value);
+        toast(t("savedOk")); closeModals();
+      });
+      document.getElementById("clearKeyBtn").addEventListener("click", () => {
+        saveCleanString("gemini_key", "");
+        document.getElementById("geminiKeyInput").value = "";
+        toast(t("savedOk"));
+      });
+      document.getElementById("closeSettingsBtn").addEventListener("click", closeModals);
+      document.getElementById("closeFileBtn").addEventListener("click", closeModals);
+      document.querySelectorAll(".modal-backdrop").forEach(m => {
+        m.addEventListener("click", e => { if (e.target === m) closeModals(); });
+      });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") closeModals(); });
+      window.addEventListener("popstate", closeModals);
 
       let autoSearchTimer = null;
       document.getElementById("searchInput").addEventListener("input", e => {
@@ -1166,11 +1505,6 @@
       document.getElementById("searchInput").addEventListener("keydown", e => { if (e.key === "Enter") runLiveSearch(); });
       document.getElementById("liveSearchBtn").addEventListener("click", () => runLiveSearch());
       document.getElementById("refreshCloudBtn").addEventListener("click", loadCloudData);
-      document.getElementById("aboutBtn").addEventListener("click", () => openModal("aboutModal"));
-      document.getElementById("closeAboutBtn").addEventListener("click", closeModals);
-      document.getElementById("aboutModal").addEventListener("click", e => { if (e.target.id === "aboutModal") closeModals(); });
-      document.addEventListener("keydown", e => { if (e.key === "Escape") closeModals(); });
-      window.addEventListener("popstate", closeModals);
 
       document.getElementById("catTabs").addEventListener("click", e => {
         const btn = e.target.closest(".tab");
