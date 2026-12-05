@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <!-- A2G-META: {"appId":"a2g-procv-studio","appName":"ProCV & Bewerbung Studio","currentVersion":"1.2.0","appliedPatches":["p001-templates","p002-hd-pdf"]} -->
+  <!-- A2G-META: {"appId":"a2g-procv-studio","appName":"ProCV & Bewerbung Studio","currentVersion":"1.3.0","appliedPatches":["p001-templates","p002-hd-pdf","p003-bewerbung"]} -->
   <meta charset="UTF-8">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -562,6 +562,133 @@
     /* P002_HDPDF_CSS */
     .btn-pdf { background: #16a34a; color: #ffffff; }
     .btn-pdf:hover { background: #15803d; }
+    /* P003_BEWERBUNG_CSS */
+    .doc-mode-bar {
+      display: inline-flex;
+      background: #1e293b;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      gap: 4px;
+    }
+    .doc-mode-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      padding: 6px 13px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .doc-mode-btn.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+    }
+    .a4-wrapper.tpl-bewerbung {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-top: 8px solid var(--primary-color);
+      border-bottom: 8px solid var(--primary-color);
+    }
+    .bew-sheet-inner {
+      padding: 38px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 1107px;
+      flex: 1;
+    }
+    .bew-top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 3px solid var(--primary-color);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .bew-top-header .cv-photo {
+      width: 90px;
+      height: 108px;
+      border-radius: 6px;
+      border: 2px solid var(--primary-color);
+    }
+    .bew-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      font-size: 0.86rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+    .bew-recipient-box {
+      background: var(--primary-light);
+      border-inline-start: 4px solid var(--primary-color);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #0f172a;
+      max-width: 350px;
+      white-space: pre-line;
+    }
+    .bew-date-box {
+      font-weight: 600;
+      color: #475569;
+      text-align: end;
+      white-space: nowrap;
+    }
+    .bew-subject {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .bew-salutation {
+      font-size: 0.93rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+    .bew-body-text {
+      font-size: 0.91rem;
+      line-height: 1.78;
+      color: #1e293b;
+      white-space: pre-line;
+      text-align: justify;
+    }
+    .bew-closing {
+      margin-top: 26px;
+      font-size: 0.91rem;
+      line-height: 1.6;
+    }
+    .bew-sign-name {
+      margin-top: 16px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .bew-footer-line {
+      border-top: 2px solid var(--primary-light);
+      padding-top: 10px;
+      margin-top: 20px;
+      font-size: 0.77rem;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
     /* @ANCHOR:CSS */
   </style>
 </head>
@@ -576,7 +703,7 @@
         <span>&#128196;</span>
         <span data-i18n="appTitle">ProCV Studio</span>
       </div>
-      <span class="ver-pill" id="a2gTopVer">v1.2.0</span>
+      <span class="ver-pill" id="a2gTopVer">v1.3.0</span>
       <button type="button" class="asm-badge" id="openCopyrightModalBtn">
         <span>&#128081;</span>
         <span>&copy; Ahmed Salah Mezaal</span>
@@ -732,7 +859,7 @@
   </main>
 
   <footer class="app-footer">
-    <span>&#128081; ProCV &amp; Bewerbung Studio &mdash; <strong>Ahmed Salah Mezaal</strong> &copy; 2026 &bull; <span id="a2gAppVer">v1.2.0</span></span>
+    <span>&#128081; ProCV &amp; Bewerbung Studio &mdash; <strong>Ahmed Salah Mezaal</strong> &copy; 2026 &bull; <span id="a2gAppVer">v1.3.0</span></span>
   </footer>
 
   <!-- HISTORY & ROLLBACK MODAL (IndexedDB) -->
@@ -1702,6 +1829,308 @@
         ensureHtml2PdfLib().catch(function () {});
         P.setLanguage(S.lang, true);
       }
+      /* P003_BEWERBUNG_DEF */
+      function initP003Bewerbung() {
+        var P = window.ProCV;
+        if (!P) return;
+        var S = P.state;
+        var H = P.helpers;
+
+        if (S.bewSpecialty === undefined) S.bewSpecialty = '';
+        if (S.bewSector === undefined) S.bewSector = 'clinic';
+        if (S.bewDate === undefined) S.bewDate = '';
+        if (S.bewRecipient === undefined) S.bewRecipient = '';
+        if (S.bewSubject === undefined) S.bewSubject = '';
+        if (S.bewSalutation === undefined) S.bewSalutation = '';
+        if (S.bewBody === undefined) S.bewBody = '';
+        if (S.bewClosing === undefined) S.bewClosing = '';
+        if (S.bewCustomEdited === undefined) S.bewCustomEdited = false;
+
+        Object.assign(P.I18N.en, {
+          modeCvTab: 'CV / Resume',
+          modeBewTab: 'Bewerbung',
+          secBewGenerator: 'Universal Bewerbung Generator (Valid for Any Clinic / Company)',
+          lblBewSpecialty: 'Target Specialty / Position (Write specialty & auto-generate!)',
+          phBewSpecialty: 'e.g. Dental Assistant (ZFA), Nurse, Software Engineer...',
+          lblBewSector: 'Target Sector (Universal)',
+          optSectorClinic: 'Medical / Dental Clinic (Praxis / MVZ / Klinik)',
+          optSectorCompany: 'General Company / Organization',
+          lblBewDate: 'Date',
+          btnAutoGenBew: 'Instant Generate',
+          lblBewRecipient: 'Universal Recipient Header',
+          lblBewSubject: 'Subject Line',
+          lblBewSalutation: 'Salutation',
+          lblBewBody: 'Cover Letter Body (Universal & Editable)',
+          lblBewClosing: 'Closing Phrase',
+          bewAttachNote: 'Attachments: CV & Certificates'
+        });
+        Object.assign(P.I18N.de, {
+          modeCvTab: 'Lebenslauf (CV)',
+          modeBewTab: 'Bewerbung',
+          secBewGenerator: 'Universal-Bewerbungsgenerator (G\u00fcltig f\u00fcr jede Praxis / Klinik / Firma)',
+          lblBewSpecialty: 'Ihr Fachbereich / Beruf (Nur Fachbereich eingeben \u2013 sofort fertig!)',
+          phBewSpecialty: 'z.B. Zahnmedizinischer Fachangestellter (ZFA), Pflegefachkraft...',
+          lblBewSector: 'Zielbereich (Allgemein)',
+          optSectorClinic: 'Arzt- / Zahnarztpraxis / MVZ / Klinik',
+          optSectorCompany: 'Allgemeines Unternehmen / Betrieb',
+          lblBewDate: 'Datum',
+          btnAutoGenBew: 'Sofort generieren',
+          lblBewRecipient: 'Allgemeines Empf\u00e4ngerfeld',
+          lblBewSubject: 'Betreffzeile',
+          lblBewSalutation: 'Anrede',
+          lblBewBody: 'Bewerbungstext (Allgemein g\u00fcltig & bearbeitbar)',
+          lblBewClosing: 'Gru\u00dfformel',
+          bewAttachNote: 'Anlagen: Lebenslauf & Zeugnisse'
+        });
+        Object.assign(P.I18N.ar, {
+          modeCvTab: '\u0627\u0644\u0633\u064a\u0631\u0629 (CV)',
+          modeBewTab: '\u062e\u0637\u0627\u0628 \u062a\u0642\u062f\u064a\u0645 (Bewerbung)',
+          secBewGenerator: '\u0645\u0646\u0634\u0626 Bewerbung \u0639\u0627\u0645 (\u0635\u0627\u0644\u062d \u0644\u0623\u064a \u0639\u064a\u0627\u062f\u0629 \u0623\u0648 \u0634\u0631\u0643\u0629)',
+          lblBewSpecialty: '\u0627\u0643\u062a\u0628 \u0627\u0644\u0627\u062e\u062a\u0635\u0627\u0635 \u0641\u0642\u0637 (\u064a\u062a\u0645 \u0627\u0644\u0625\u0646\u0634\u0627\u0621 \u062a\u0644\u0642\u0627\u0626\u064a\u0627\u064b!)',
+          phBewSpecialty: '\u0645\u062b\u0627\u0644: \u0645\u0633\u0627\u0639\u062f \u0637\u0628\u064a\u0628 \u0623\u0633\u0646\u0627\u0646 (ZFA)\u060c \u0645\u0645\u0631\u0636\u060c \u0645\u0647\u0646\u062f\u0633...',
+          lblBewSector: '\u0646\u0648\u0639 \u062c\u0647\u0629 \u0627\u0644\u062a\u0642\u062f\u064a\u0645 (\u0639\u0627\u0645)',
+          optSectorClinic: '\u0639\u064a\u0627\u062f\u0629 \u0637\u0628\u064a\u0629 / \u0623\u0633\u0646\u0627\u0646 / \u0645\u0631\u0643\u0632 \u0635\u062d\u064a (Praxis / MVZ)',
+          optSectorCompany: '\u0634\u0631\u0643\u0629 / \u0645\u0624\u0633\u0633\u0629 \u0639\u0627\u0645\u0629',
+          lblBewDate: '\u0627\u0644\u062a\u0627\u0631\u064a\u062e',
+          btnAutoGenBew: '\u062a\u0648\u0644\u064a\u062f \u062a\u0644\u0642\u0627\u0626\u064a \u0641\u0648\u0631\u064a',
+          lblBewRecipient: '\u0627\u0644\u062c\u0647\u0629 \u0627\u0644\u0645\u0631\u0633\u0644 \u0625\u0644\u064a\u0647\u0627 (\u0635\u064a\u063a\u0629 \u0639\u0627\u0645\u0629)',
+          lblBewSubject: '\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u062e\u0637\u0627\u0628 (Betreff)',
+          lblBewSalutation: '\u0627\u0644\u062a\u062d\u064a\u0629 \u0627\u0644\u0631\u0633\u0645\u064a\u0629',
+          lblBewBody: '\u0646\u0635 \u0627\u0644\u0640 Bewerbung (\u0642\u0627\u0628\u0644 \u0644\u0644\u062a\u0639\u062f\u064a\u0644)',
+          lblBewClosing: '\u0627\u0644\u062e\u0627\u062a\u0645\u0629',
+          bewAttachNote: '\u0627\u0644\u0645\u0631\u0641\u0642\u0627\u062a: \u0627\u0644\u0633\u064a\u0631\u0629 \u0627\u0644\u0630\u0627\u062a\u064a\u0629 \u0648\u0627\u0644\u0634\u0647\u0627\u062f\u0627\u062a'
+        });
+
+        function generateUniversalBewerbung(langCode, specialtyRaw, sector, skillsStr) {
+          var spec = (specialtyRaw || S.jobTitle || (langCode === 'de' ? 'Fachkraft' : (langCode === 'ar' ? '\u0623\u062e\u0635\u0627\u0626\u064a' : 'Specialist'))).trim();
+          var skills = (skillsStr || S.skillsTech || '').split(/[,\u060c]+/).slice(0, 4).map(function (x) { return x.trim(); }).filter(Boolean).join(', ');
+          var today = new Date().toLocaleDateString(langCode === 'de' ? 'de-DE' : (langCode === 'ar' ? 'ar-EG' : 'en-GB'));
+          var isClinic = (sector === 'clinic');
+
+          if (langCode === 'de') {
+            return {
+              date: today,
+              recipient: isClinic
+                ? 'An die Praxisleitung / Klinikleitung\nund das Personalmanagement'
+                : 'An die Gesch\u00e4ftsf\u00fchrung\nund die Personalabteilung',
+              subject: 'Bewerbung als ' + spec,
+              salutation: isClinic
+                ? 'Sehr geehrte Damen und Herren, sehr geehrtes Praxisteam,'
+                : 'Sehr geehrte Damen und Herren,',
+              body: isClinic
+                ? ('mit gro\u00dfem Interesse und hoher Motivation bewerbe ich mich bei Ihnen als ' + spec + '. Da ich Ihre Einrichtung f\u00fcr ihre hohe Behandlungsqualit\u00e4t, moderne Ausstattung und patientenorientierte Arbeitsweise sehr sch\u00e4tze, m\u00f6chte ich Ihr Team gerne tatkr\u00e4ftig und langfristig unterst\u00fctzen.\n\nDurch meine fundierte Qualifikation und praktische Berufserfahrung verf\u00fcge ich \u00fcber umfassende Kenntnisse im gesamten Praxisalltag' + (skills ? ' (insbesondere in den Bereichen ' + skills + ')' : '') + '. Ein strukturierter, hygienisch einwandfreier Arbeitsstil nach aktuellen Qualit\u00e4tsmanagement-Richtlinien sowie ein einf\u00fchlsamer und freundlicher Umgang mit Patientinnen und Patienten sind f\u00fcr mich selbstverst\u00e4ndlich.\n\nAuch in arbeitsintensiven Situationen bewahre ich stets Ruhe, arbeite absolut zuverl\u00e4ssig und bringe mich aktiv in das bestehende Team ein. Neue technische Abl\u00e4ufe und digitale Praxisprozesse eigne ich mir schnell und pr\u00e4zise an.\n\nGerne \u00fcberzeuge ich Sie in einem pers\u00f6nlichen Vorstellungsgespr\u00e4ch oder im Rahmen eines Probearbeitstages von meiner Einsatzbereitschaft und Fachkompetenz. \u00dcber Ihre Einladung freue ich mich sehr.')
+                : ('mit gro\u00dfem Interesse bewerbe ich mich bei Ihnen um eine Position als ' + spec + '. Ich m\u00f6chte meine fachlichen Qualifikationen, meine Praxiserfahrung und meine hohe Einsatzbereitschaft gewinnbringend in Ihr Unternehmen einbringen.\n\nIn meiner bisherigen Laufbahn konnte ich fundierte Kenntnisse und praktische Erfahrungen sammeln' + (skills ? ' \u2013 unter anderem in den Bereichen ' + skills : '') + '. Ich zeichne mich durch eine selbstst\u00e4ndige, pr\u00e4zise und l\u00f6sungsorientierte Arbeitsweise sowie ausgepr\u00e4gte Teamf\u00e4higkeit und Zuverl\u00e4ssigkeit aus.\n\nNeue Aufgabenstellungen gehe ich strukturiert und engagiert an. Ich bin davon \u00fcberzeugt, Ihr Team sowohl fachlich als auch menschlich optimal zu erg\u00e4nzen.\n\n\u00dcber die M\u00f6glichkeit, mich Ihnen in einem pers\u00f6nlichen Gespr\u00e4ch vorzustellen, freue ich mich sehr.'),
+              closing: 'Mit freundlichen Gr\u00fc\u00dfen'
+            };
+          }
+
+          if (langCode === 'ar') {
+            return {
+              date: today,
+              recipient: isClinic
+                ? '\u0625\u0644\u0649 \u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0639\u064a\u0627\u062f\u0629 / \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0637\u0628\u064a\n\u0648\u0642\u0633\u0645 \u0627\u0644\u0645\u0648\u0627\u0631\u062f \u0627\u0644\u0628\u0634\u0631\u064a\u0629'
+                : '\u0625\u0644\u0649 \u0627\u0644\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0639\u0627\u0645\u0629 \u0648\u0642\u0633\u0645 \u0627\u0644\u062a\u0648\u0638\u064a\u0641',
+              subject: '\u0637\u0644\u0628 \u062a\u0648\u0638\u064a\u0641 \u0628\u0645\u0633\u0645\u0649: ' + spec,
+              salutation: isClinic
+                ? '\u0627\u0644\u0633\u064a\u062f\u0627\u062a \u0648\u0627\u0644\u0633\u0627\u062f\u0629 \u0627\u0644\u0645\u062d\u062a\u0631\u0645\u0648\u0646\u060c \u0648\u0641\u0631\u064a\u0642 \u0627\u0644\u0639\u064a\u0627\u062f\u0629 \u0627\u0644\u0645\u0648\u0642\u0631\u060c'
+                : '\u0627\u0644\u0633\u064a\u062f\u0627\u062a \u0648\u0627\u0644\u0633\u0627\u062f\u0629 \u0627\u0644\u0645\u062d\u062a\u0631\u0645\u0648\u0646\u060c',
+              body: isClinic
+                ? ('\u064a\u0633\u0639\u062f\u0646\u064a \u0623\u0646 \u0623\u062a\u0642\u062f\u0645 \u0625\u0644\u064a\u0643\u0645 \u0628\u0637\u0644\u0628\u064a \u0644\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0625\u0644\u0649 \u0641\u0631\u064a\u0642\u0643\u0645 \u0627\u0644\u0637\u0628\u064a \u0627\u0644\u0645\u062a\u0645\u064a\u0632 \u0641\u064a \u0648\u0638\u064a\u0641\u0629 (' + spec + ')\u060c \u0648\u0630\u0644\u0643 \u0644\u0644\u0645\u0633\u0627\u0647\u0645\u0629 \u0628\u062e\u0628\u0631\u062a\u064a \u0627\u0644\u0639\u0645\u0644\u064a\u0629 \u0648\u0645\u0647\u0627\u0631\u0627\u062a\u064a \u0641\u064a \u062a\u0642\u062f\u064a\u0645 \u0623\u0639\u0644\u0649 \u0645\u0639\u0627\u064a\u064a\u0631 \u0627\u0644\u0631\u0639\u0627\u064a\u0629 \u0648\u0627\u0644\u062c\u0648\u062f\u0629.\n\n\u0623\u0645\u062a\u0644\u0643 \u062a\u0623\u0647\u064a\u0644\u0627\u064b \u0645\u0647\u0646\u064a\u0627\u064b \u0648\u062e\u0628\u0631\u0629 \u0645\u064a\u062f\u0627\u0646\u064a\u0629 \u0634\u0627\u0645\u0644\u0629 \u0641\u064a \u0625\u062f\u0627\u0631\u0629 \u0645\u0647\u0627\u0645 \u0627\u0644\u0639\u0645\u0644 \u0627\u0644\u064a\u0648\u0645\u064a\u0629 \u0628\u062f\u0642\u0629 \u0648\u0627\u062d\u062a\u0631\u0627\u0641\u064a\u0629' + (skills ? ' (\u0648\u0644\u0627 \u0633\u064a\u0645\u0627 \u0641\u064a: ' + skills + ')' : '') + '. \u0643\u0645\u0627 \u0623\u0644\u062a\u0632\u0645 \u062f\u0627\u0626\u0645\u0627\u064b \u0628\u0623\u0639\u0644\u0649 \u0628\u0631\u0648\u062a\u0648\u0643\u0648\u0644\u0627\u062a \u0627\u0644\u062a\u0639\u0642\u064a\u0645 \u0648\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u062c\u0648\u062f\u0629\u060c \u0645\u0639 \u0627\u0644\u062a\u0639\u0627\u0645\u0644 \u0627\u0644\u0644\u0628\u0642 \u0648\u0627\u0644\u0625\u0646\u0633\u0627\u0646\u064a \u0645\u0639 \u0627\u0644\u0645\u0631\u0636\u0649.\n\n\u0623\u062a\u0645\u064a\u0632 \u0628\u0627\u0644\u0642\u062f\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0639\u0645\u0644 \u062a\u062d\u062a \u0627\u0644\u0636\u063a\u0637\u060c \u0648\u0633\u0631\u0639\u0629 \u0627\u0633\u062a\u064a\u0639\u0627\u0628 \u0627\u0644\u062a\u0642\u0646\u064a\u0627\u062a \u0627\u0644\u0631\u0642\u0645\u064a\u0629 \u0627\u0644\u062d\u062f\u064a\u062b\u0629\u060c \u0648\u0631\u0648\u062d \u0627\u0644\u062a\u0639\u0627\u0648\u0646 \u0627\u0644\u0639\u0627\u0644\u064a\u0629 \u0645\u0639 \u0627\u0644\u0641\u0631\u064a\u0642.\n\n\u0623\u062a\u0637\u0644\u0639 \u0628\u0643\u0644 \u0633\u0631\u0648\u0631 \u0625\u0644\u0649 \u0641\u0631\u0635\u0629 \u0625\u062c\u0631\u0627\u0621 \u0645\u0642\u0627\u0628\u0644\u0629 \u0634\u062e\u0635\u064a\u0629 \u0623\u0648 \u064a\u0648\u0645 \u0639\u0645\u0644 \u062a\u062c\u0631\u064a\u0628\u064a \u0644\u0627\u0633\u062a\u0639\u0631\u0627\u0636 \u062e\u0628\u0631\u0627\u062a\u064a.')
+                : ('\u0623\u062a\u0642\u062f\u0645 \u0625\u0644\u064a\u0643\u0645 \u0628\u0637\u0644\u0628\u064a \u0644\u0634\u063a\u0644 \u0648\u0638\u064a\u0641\u0629 (' + spec + ') \u0644\u062f\u0649 \u0645\u0624\u0633\u0633\u062a\u0643\u0645 \u0627\u0644\u0645\u0648\u0642\u0631\u0629\u060c \u0643\u0644\u064a \u062b\u0642\u0629 \u0628\u0623\u0646 \u062e\u0628\u0631\u062a\u064a \u0627\u0644\u0639\u0645\u0644\u064a\u0629 \u0648\u0645\u0647\u0627\u0631\u0627\u062a\u064a \u0633\u062a\u0634\u0643\u0644 \u0625\u0636\u0627\u0641\u0629 \u0646\u0648\u0639\u064a\u0629 \u0644\u0641\u0631\u064a\u0642 \u0627\u0644\u0639\u0645\u0644.\n\n\u0627\u0643\u062a\u0633\u0628\u062a \u062e\u0644\u0627\u0644 \u0645\u0633\u064a\u0631\u062a\u064a \u0627\u0644\u0645\u0647\u0646\u064a\u0629 \u0645\u0647\u0627\u0631\u0627\u062a \u0645\u062a\u0642\u062f\u0645\u0629' + (skills ? ' \u0641\u064a \u0645\u062c\u0627\u0644\u0627\u062a ' + skills : '') + '. \u0623\u062a\u0645\u064a\u0632 \u0628\u0627\u0644\u062f\u0642\u0629 \u0648\u0627\u0644\u0627\u0644\u062a\u0632\u0627\u0645 \u0648\u0627\u0644\u0642\u062f\u0631\u0629 \u0639\u0644\u0649 \u062d\u0644 \u0627\u0644\u0645\u0634\u0643\u0644\u0627\u062a \u0648\u0627\u0644\u0639\u0645\u0644 \u0628\u0631\u0648\u062d \u0627\u0644\u0641\u0631\u064a\u0642.\n\n\u0623\u0633\u0639\u062f \u0628\u0641\u0631\u0635\u0629 \u0627\u0644\u0644\u0642\u0627\u0621 \u0628\u0643\u0645 \u0641\u064a \u0645\u0642\u0627\u0628\u0644\u0629 \u0634\u062e\u0635\u064a\u0629 \u0644\u0645\u0646\u0627\u0642\u0634\u0629 \u0643\u064a\u0641\u064a\u0629 \u0625\u0633\u0647\u0627\u0645\u064a \u0641\u064a \u0623\u0647\u062f\u0627\u0641\u0643\u0645.'),
+              closing: '\u0648\u062a\u0641\u0636\u0644\u0648\u0627 \u0628\u0642\u0628\u0648\u0644 \u0641\u0627\u0626\u0642 \u0627\u0644\u0627\u062d\u062a\u0631\u0627\u0645 \u0648\u0627\u0644\u062a\u0642\u062f\u064a\u0631\u060c'
+            };
+          }
+
+          return {
+            date: today,
+            recipient: isClinic
+              ? 'To the Practice / Clinic Management\nand Human Resources Department'
+              : 'To the Hiring Manager\nand Human Resources Department',
+            subject: 'Application for the Position of ' + spec,
+            salutation: isClinic
+              ? 'Dear Practice Management and Clinical Team,'
+              : 'Dear Hiring Team,',
+            body: isClinic
+              ? ('I am writing to express my strong interest in joining your clinical team as a ' + spec + '. With a solid background in patient-centered care, modern clinical workflows, and strict quality and hygiene standards, I am eager to contribute to the continued excellence of your practice.\n\nThroughout my career, I have developed comprehensive hands-on expertise in daily clinical operations' + (skills ? ', including ' + skills : '') + '. I take pride in maintaining seamless organization, adhering strictly to sterilization and quality management protocols, and ensuring every patient feels welcomed and well cared for.\n\nI adapt rapidly to digital workflows, remain calm and reliable in busy clinical environments, and collaborate effectively with colleagues across all departments.\n\nI would welcome the opportunity to discuss my qualifications in a personal interview or demonstrate my skills during a trial day. Thank you for your time and consideration.')
+              : ('I am writing to express my strong interest in the ' + spec + ' position within your organization. With proven hands-on experience and a commitment to high-quality execution, I am confident in my ability to make an immediate and lasting contribution to your team.\n\nMy background includes extensive practical experience' + (skills ? ' across ' + skills : '') + '. I am recognized for my structured, solution-oriented approach, reliability, and strong collaborative spirit.\n\nI would welcome the opportunity to discuss how my background and skills align with your needs in a personal interview. Thank you for your time and consideration.'),
+            closing: 'Sincerely,'
+          };
+        }
+
+        function syncBewInputs() {
+          var map = {
+            inpBewSpecialty: S.bewSpecialty || S.jobTitle || '',
+            selBewSector: S.bewSector || 'clinic',
+            inpBewDate: S.bewDate || '',
+            inpBewRecipient: S.bewRecipient || '',
+            inpBewSubject: S.bewSubject || '',
+            inpBewSalutation: S.bewSalutation || '',
+            inpBewBody: S.bewBody || '',
+            inpBewClosing: S.bewClosing || ''
+          };
+          Object.keys(map).forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.value = map[id];
+          });
+        }
+
+        function autoPopulateBewerbung(langCode, force) {
+          if (S.bewCustomEdited && !force) return;
+          var spec = S.bewSpecialty || S.jobTitle;
+          var tpl = generateUniversalBewerbung(langCode || S.lang, spec, S.bewSector, S.skillsTech);
+          S.bewSpecialty = spec;
+          S.bewDate = tpl.date;
+          S.bewRecipient = tpl.recipient;
+          S.bewSubject = tpl.subject;
+          S.bewSalutation = tpl.salutation;
+          S.bewBody = tpl.body;
+          S.bewClosing = tpl.closing;
+          syncBewInputs();
+        }
+
+        function setDocMode(mode) {
+          S.docMode = mode;
+          var cvBtn = document.getElementById('modeCvBtn');
+          var bewBtn = document.getElementById('modeBewBtn');
+          var cvGrp = document.getElementById('cvEditorGroup');
+          var bewGrp = document.getElementById('bewerbungEditorCard');
+          if (cvBtn) cvBtn.classList.toggle('active', mode === 'cv');
+          if (bewBtn) bewBtn.classList.toggle('active', mode === 'bewerbung');
+          if (cvGrp) cvGrp.style.display = (mode === 'cv') ? 'flex' : 'none';
+          if (bewGrp) bewGrp.style.display = (mode === 'bewerbung') ? 'block' : 'none';
+          if (mode === 'bewerbung' && !S.bewBody) autoPopulateBewerbung(S.lang, true);
+          P.render();
+        }
+
+        P.docRenderers.bewerbung = function (paper, dict) {
+          paper.className = 'a4-wrapper tpl-bewerbung';
+          var cityPart = S.location ? S.location.split(',')[0].trim() : '';
+          var dateLine = cityPart ? (cityPart + ', ' + S.bewDate) : S.bewDate;
+          paper.innerHTML =
+            '<div class="bew-sheet-inner">' +
+              '<div>' +
+                '<div class="bew-top-header">' +
+                  '<div><div class="cv-name">' + H.escapeHtml(S.fullName) + '</div><div class="cv-role">' + H.escapeHtml(S.bewSpecialty || S.jobTitle) + '</div>' + H.buildContactHtml() + '</div>' +
+                  H.buildPhotoHtml() +
+                '</div>' +
+                '<div class="bew-meta-row">' +
+                  '<div class="bew-recipient-box">' + H.escapeHtml(S.bewRecipient) + '</div>' +
+                  '<div class="bew-date-box">' + H.escapeHtml(dateLine) + '</div>' +
+                '</div>' +
+                '<div class="bew-subject">' + H.escapeHtml(S.bewSubject) + '</div>' +
+                '<div class="bew-salutation">' + H.escapeHtml(S.bewSalutation) + '</div>' +
+                '<div class="bew-body-text">' + H.escapeHtml(S.bewBody) + '</div>' +
+                '<div class="bew-closing">' +
+                  '<div>' + H.escapeHtml(S.bewClosing) + '</div>' +
+                  '<div class="bew-sign-name">' + H.escapeHtml(S.fullName) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="bew-footer-line">' +
+                '<span>' + H.escapeHtml(S.fullName) + ' &bull; ' + H.escapeHtml(S.bewSpecialty || S.jobTitle) + '</span>' +
+                '<span>' + H.escapeHtml(dict.bewAttachNote || '') + '</span>' +
+              '</div>' +
+            '</div>';
+        };
+
+        var modeSlot = document.getElementById('topbarModeSlot');
+        if (modeSlot && !document.getElementById('modeCvBtn')) {
+          modeSlot.innerHTML =
+            '<div class="doc-mode-bar" role="tablist">' +
+              '<button type="button" class="doc-mode-btn active" id="modeCvBtn"><span>&#128196;</span> <span data-i18n="modeCvTab">CV / Resume</span></button>' +
+              '<button type="button" class="doc-mode-btn" id="modeBewBtn"><span>&#9993;&#65039;</span> <span data-i18n="modeBewTab">Bewerbung</span></button>' +
+            '</div>';
+          document.getElementById('modeCvBtn').addEventListener('click', function () { setDocMode('cv'); });
+          document.getElementById('modeBewBtn').addEventListener('click', function () { setDocMode('bewerbung'); });
+        }
+
+        var altSlot = document.getElementById('altEditorSlot');
+        if (altSlot && !document.getElementById('bewerbungEditorCard')) {
+          altSlot.innerHTML =
+            '<div class="accordion-card open" id="bewerbungEditorCard" style="display:none; border:2px solid var(--primary-color);">' +
+              '<button type="button" class="accordion-header" style="background:var(--primary-light);">' +
+                '<span data-i18n="secBewGenerator">Universal Bewerbung Generator</span><span class="chevron">&#9660;</span>' +
+              '</button>' +
+              '<div class="accordion-body">' +
+                '<div class="form-grid">' +
+                  '<div class="form-group full"><label for="inpBewSpecialty" data-i18n="lblBewSpecialty">Specialty</label><input type="text" id="inpBewSpecialty" data-i18n-placeholder="phBewSpecialty"></div>' +
+                  '<div class="form-group"><label for="selBewSector" data-i18n="lblBewSector">Sector</label><select id="selBewSector"><option value="clinic" data-i18n="optSectorClinic">Clinic</option><option value="company" data-i18n="optSectorCompany">Company</option></select></div>' +
+                  '<div class="form-group"><label for="inpBewDate" data-i18n="lblBewDate">Date</label><input type="text" id="inpBewDate"></div>' +
+                  '<div class="form-group full" id="bewActionRow" style="display:flex;flex-direction:row;gap:8px;">' +
+                    '<button type="button" class="btn btn-print" id="btnAutoGenerateBew" style="flex:1;"><span>&#9889;</span> <span data-i18n="btnAutoGenBew">Instant Generate</span></button>' +
+                  '</div>' +
+                  '<div class="form-group full"><label for="inpBewRecipient" data-i18n="lblBewRecipient">Recipient</label><textarea id="inpBewRecipient" rows="2"></textarea></div>' +
+                  '<div class="form-group full"><label for="inpBewSubject" data-i18n="lblBewSubject">Subject</label><input type="text" id="inpBewSubject"></div>' +
+                  '<div class="form-group full"><label for="inpBewSalutation" data-i18n="lblBewSalutation">Salutation</label><input type="text" id="inpBewSalutation"></div>' +
+                  '<div class="form-group full"><label for="inpBewBody" data-i18n="lblBewBody">Body</label><textarea id="inpBewBody" rows="8"></textarea></div>' +
+                  '<div class="form-group full"><label for="inpBewClosing" data-i18n="lblBewClosing">Closing</label><input type="text" id="inpBewClosing"></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+
+          var cardHead = document.querySelector('#bewerbungEditorCard .accordion-header');
+          if (cardHead) cardHead.addEventListener('click', function () { cardHead.parentElement.classList.toggle('open'); });
+
+          document.getElementById('inpBewSpecialty').addEventListener('input', function (e) {
+            S.bewSpecialty = e.target.value;
+            S.jobTitle = e.target.value;
+            S.bewCustomEdited = false;
+            var jt = document.getElementById('inpJobTitle');
+            if (jt) jt.value = e.target.value;
+            autoPopulateBewerbung(S.lang, true);
+            P.render();
+          });
+
+          document.getElementById('selBewSector').addEventListener('change', function (e) {
+            S.bewSector = e.target.value;
+            S.bewCustomEdited = false;
+            autoPopulateBewerbung(S.lang, true);
+            P.render();
+            P.saveSnapshot('Change Bewerbung Sector');
+          });
+
+          document.getElementById('btnAutoGenerateBew').addEventListener('click', function () {
+            S.bewCustomEdited = false;
+            autoPopulateBewerbung(S.lang, true);
+            P.render();
+            P.saveSnapshot('Auto-Generate Bewerbung');
+            P.showToast('Bewerbung generated!', 'success');
+          });
+
+          ['Date', 'Recipient', 'Subject', 'Salutation', 'Body', 'Closing'].forEach(function (k) {
+            var el = document.getElementById('inpBew' + k);
+            if (!el) return;
+            el.addEventListener('input', function (e) {
+              S['bew' + k] = e.target.value;
+              if (k === 'Body' || k === 'Subject') S.bewCustomEdited = true;
+              P.render();
+            });
+          });
+        }
+
+        // Sync Job Title edits in CV into Bewerbung specialty automatically
+        var jtInp = document.getElementById('inpJobTitle');
+        if (jtInp) {
+          jtInp.addEventListener('input', function (e) {
+            if (!S.bewCustomEdited) {
+              S.bewSpecialty = e.target.value;
+              autoPopulateBewerbung(S.lang, true);
+            }
+          });
+        }
+
+        P.setDocMode = setDocMode;
+        P.generateUniversalBewerbung = generateUniversalBewerbung;
+        P.autoPopulateBewerbung = autoPopulateBewerbung;
+        P.syncBewInputs = syncBewInputs;
+
+        P.onLanguage(function (langCode) {
+          autoPopulateBewerbung(langCode, S.isUsingDemoData || !S.bewCustomEdited);
+          if (S.docMode === 'bewerbung') P.render();
+        });
+
+        autoPopulateBewerbung(S.lang, true);
+        P.setLanguage(S.lang, true);
+      }
       /* @ANCHOR:JS_FEATURES */
 
       /* --- 8. CENTRALIZED IDEMPOTENT BOOTLOADER --- */
@@ -1827,6 +2256,16 @@
         }
         if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', runP002); }
         else { runP002(); }
+      })();
+      /* P003_BEWERBUNG_BOOT */
+      (function () {
+        function runP003() {
+          if (window.__p003BewerbungBooted) return;
+          window.__p003BewerbungBooted = true;
+          if (typeof initP003Bewerbung === 'function') initP003Bewerbung();
+        }
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', runP003); }
+        else { runP003(); }
       })();
       /* @ANCHOR:JS_AFTER_BOOT */
     })();
