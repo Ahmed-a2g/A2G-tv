@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.16.2","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token","p045-fix-scroll-freeze-drag-select-full-row","p046-fix-github-put-404-token-scope-verify","p047-fix-fullscreen-rotate-freeze","p048-country-vault-layout-sync-and-cat-order","p049-fix-tabs-zero-recursion-and-country-select","p050-turbo-cache-zero-crash-and-smooth-boot"]} -->
+  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.16.3","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token","p045-fix-scroll-freeze-drag-select-full-row","p046-fix-github-put-404-token-scope-verify","p047-fix-fullscreen-rotate-freeze","p048-country-vault-layout-sync-and-cat-order","p049-fix-tabs-zero-recursion-and-country-select","p050-turbo-cache-zero-crash-and-smooth-boot","p051-instant-tabs-fast-fail-player"]} -->
   <meta charset="UTF-8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2188,7 +2188,7 @@ video:-webkit-full-screen {
 
   <footer class="app-footer-contact">
     <div class="footer-brand-info">
-      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.16.2</span></strong>
+      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.16.3</span></strong>
       <span id="footerSubText">للدعم الفني وإضافة القنوات والاشتراكات</span>
     </div>
     <a class="wa-inline-btn" id="waContactLink" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer">
@@ -2935,6 +2935,7 @@ video:-webkit-full-screen {
     function playChannelSource(ch, idx = 0, card = null, fail = true) {
       const srcs = getEnabledSourcesForChannel(ch); if (!srcs.length) return;
       if (card) { document.querySelectorAll('.channel-card').forEach(c => c.classList.remove('active-channel')); card.classList.add('active-channel'); }
+      if (fail && idx === 0 && srcs.length > 1 && srcs[0].status === 'offline') { const firstGood = srcs.findIndex(s => s.status !== 'offline'); if (firstGood > 0) idx = firstGood; }
       activeChannelObj = ch; activeSourceIndex = Math.min(idx, srcs.length - 1);
       const sel = srcs[activeSourceIndex], dict = UI_LANG[currentLang]; renderMultiSourceBar(ch, activeSourceIndex);
       titleEl.textContent = `${ch.name}${sel.label ? ' — ' + sel.label : ` (${dict.serverLabel} ${activeSourceIndex+1}/${srcs.length})`}`;
@@ -2952,23 +2953,92 @@ video:-webkit-full-screen {
         return;
       }
 
-      statusEl.textContent = dict.loading; placeholderText.textContent = ch.name + '...'; videoPlaceholder.classList.remove('hidden');
-      const onErr = () => {
-        sel.status = 'offline'; renderMultiSourceBar(ch, activeSourceIndex);
-        if (fail && activeSourceIndex + 1 < srcs.length) { statusEl.textContent = dict.switching; setTimeout(() => playChannelSource(ch, activeSourceIndex + 1, null, true), 350); }
-        else { videoPlaceholder.classList.remove('hidden'); placeholderText.textContent = `${dict.offline}: ${ch.name}`; statusEl.textContent = dict.offline; var ac = document.querySelector('#channelsContainer .channel-card.active-channel .health-dot'); if (ac) ac.className = 'health-dot offline'; }
+      /* p051 (v2.16.3): Fast-Fail 6.5s Playback Watchdog + Real Frame Detection + Auto Source Jump */
+      window.__a2gPlaySeq = (window.__a2gPlaySeq || 0) + 1;
+      const myPlaySeq = window.__a2gPlaySeq;
+      if (window.__a2gPlayWatchdog) { clearTimeout(window.__a2gPlayWatchdog); window.__a2gPlayWatchdog = null; }
+      let settled = false;
+      let mediaRecoverCount = 0;
+
+      const clearWatchdog = () => {
+        if (window.__a2gPlayWatchdog) { clearTimeout(window.__a2gPlayWatchdog); window.__a2gPlayWatchdog = null; }
       };
-      const onOk = () => { sel.status = 'online'; videoPlaceholder.classList.add('hidden'); statusEl.textContent = dict.live; renderMultiSourceBar(ch, activeSourceIndex); video.play().catch(() => {}); };
+
+      statusEl.textContent = `${dict.loading} (${activeSourceIndex + 1}/${srcs.length})`;
+      placeholderText.textContent = `${ch.name} (${dict.serverLabel} ${activeSourceIndex + 1}/${srcs.length})...`;
+      videoPlaceholder.classList.remove('hidden');
+
+      const onErr = (isTimeout) => {
+        if (settled || myPlaySeq !== window.__a2gPlaySeq) return;
+        settled = true;
+        clearWatchdog();
+        try { if (hls) { hls.stopLoad(); hls.detachMedia(); hls.destroy(); hls = null; } } catch (e) {}
+        sel.status = 'offline';
+        renderMultiSourceBar(ch, activeSourceIndex);
+        if (fail && activeSourceIndex + 1 < srcs.length) {
+          statusEl.textContent = `${dict.switching} (${activeSourceIndex + 2}/${srcs.length})`;
+          setTimeout(() => {
+            if (myPlaySeq === window.__a2gPlaySeq) playChannelSource(ch, activeSourceIndex + 1, null, true);
+          }, 180);
+        } else {
+          videoPlaceholder.classList.remove('hidden');
+          placeholderText.textContent = `${dict.offline}: ${ch.name}`;
+          statusEl.textContent = dict.offline;
+          var ac = document.querySelector('#channelsContainer .channel-card.active-channel .health-dot');
+          if (ac) ac.className = 'health-dot offline';
+        }
+      };
+
+      const onRealPlaying = () => {
+        if (settled || myPlaySeq !== window.__a2gPlaySeq) return;
+        settled = true;
+        clearWatchdog();
+        sel.status = 'online';
+        videoPlaceholder.classList.add('hidden');
+        statusEl.textContent = dict.live;
+        renderMultiSourceBar(ch, activeSourceIndex);
+        var ac = document.querySelector('#channelsContainer .channel-card.active-channel .health-dot');
+        if (ac) ac.className = 'health-dot online';
+      };
+
+      const onManifestReady = () => {
+        if (settled || myPlaySeq !== window.__a2gPlaySeq) return;
+        statusEl.textContent = `⏳ جاري تشغيل الصورة... (${activeSourceIndex + 1}/${srcs.length})`;
+        video.play().catch(() => {});
+      };
+
+      video.onplaying = onRealPlaying;
+      video.ontimeupdate = () => {
+        if (!settled && myPlaySeq === window.__a2gPlaySeq && video.currentTime > 0.15) onRealPlaying();
+      };
+
+      /* Hard 6.5s watchdog: if video stays black/spinning with no frames, auto-jump to next source! */
+      window.__a2gPlayWatchdog = setTimeout(() => {
+        if (!settled && myPlaySeq === window.__a2gPlaySeq) {
+          if (video.readyState >= 3 && !video.paused && video.currentTime > 0.05) onRealPlaying();
+          else onErr(true);
+        }
+      }, 6500);
 
       if (/\.(mp4|webm)(\?|$)/i.test(sel.url)) {
-        video.src = sel.url; video.oncanplay = onOk; video.onerror = onErr;
+        video.src = sel.url; video.oncanplay = onManifestReady; video.onerror = () => onErr(false);
       } else if (window.Hls && Hls.isSupported()) {
-        hls = new Hls({ enableWorker: true, lowLatencyMode: true, manifestLoadingTimeOut: 9000 });
+        hls = new Hls({ enableWorker: true, lowLatencyMode: false, manifestLoadingTimeOut: 4500 });
         hls.loadSource(sel.url); hls.attachMedia(video);
-        hls.on(Hls.Events.MANIFEST_PARSED, onOk);
-        hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) d.type === Hls.ErrorTypes.MEDIA_ERROR ? hls.recoverMediaError() : onErr(); });
+        hls.on(Hls.Events.MANIFEST_PARSED, onManifestReady);
+        hls.on(Hls.Events.ERROR, (e, d) => {
+          if (myPlaySeq !== window.__a2gPlaySeq) return;
+          if (d && d.fatal) {
+            if (d.type === Hls.ErrorTypes.MEDIA_ERROR && mediaRecoverCount < 1) {
+              mediaRecoverCount++;
+              try { hls.recoverMediaError(); } catch (re) { onErr(false); }
+            } else {
+              onErr(false);
+            }
+          }
+        });
       } else {
-        video.src = sel.url; video.onloadedmetadata = onOk; video.oncanplay = onOk; video.onerror = onErr;
+        video.src = sel.url; video.onloadedmetadata = onManifestReady; video.oncanplay = onManifestReady; video.onerror = () => onErr(false);
       }
     }
 
@@ -3088,7 +3158,7 @@ video:-webkit-full-screen {
       mk('all', UI_LANG[currentLang].allTab, ds.length);
       counts.forEach((cnt, cat) => mk(cat, cat, cnt));
     }
-    function applyFilters() { const q = searchInput.value.trim(); renderChannels(getActiveDataset().filter(c => (activeCategory === 'all' || c.category === activeCategory) && channelMatchesSmartQuery(c, q))); }
+    function applyFilters() { const q = searchInput.value.trim(); if (!q && activeCategory !== '__A2G_FAVS__' && typeof window.__a2gFastGetCategoryList === 'function') { renderChannels(window.__a2gFastGetCategoryList(activeCategory)); return; } const base = (activeCategory !== 'all' && activeCategory !== '__A2G_FAVS__' && typeof window.__a2gFastGetCategoryList === 'function') ? window.__a2gFastGetCategoryList(activeCategory) : getActiveDataset(); renderChannels(q ? base.filter(c => channelMatchesSmartQuery(c, q)) : base); }
     searchInput.addEventListener('input', applyFilters);
     function renderChannels(list) {
       container.innerHTML = ''; const dict = UI_LANG[currentLang]; totalBadge.textContent = `${list.length} ${dict.channelsWord}`;
@@ -4224,10 +4294,12 @@ video:-webkit-full-screen {
                 maxBufferHole: 0.8,
                 liveSyncDurationCount: 3,
                 liveMaxLatencyDurationCount: 7,
-                fragLoadingTimeOut: 12000,
-                fragLoadingMaxRetry: 3,
-                manifestLoadingTimeOut: 10000,
-                levelLoadingTimeOut: 10000
+                fragLoadingTimeOut: 5500,
+                fragLoadingMaxRetry: 1,
+                manifestLoadingTimeOut: 4500,
+                manifestLoadingMaxRetry: 1,
+                levelLoadingTimeOut: 4500,
+                levelLoadingMaxRetry: 1
               });
               super(nextCfg);
             }
@@ -8415,10 +8487,8 @@ video:-webkit-full-screen {
         // Fail-safe reveal guarantee
         setTimeout(revealPageCleanly, 300);
 
-        // Cloud high-water sync passes
-        syncCuratedMaxPool(false, true);
-        setTimeout(function() { mountPoolBarV2(); syncCuratedMaxPool(false, false); }, 3500);
-        setTimeout(function() { syncCuratedMaxPool(false, false); }, 9000);
+        // Single lightweight cloud sync pass (redundant 3.5s/9s stalls removed in v2.16.3)
+        syncCuratedMaxPool(false, false);
       };
     })();
     /* A2G_CLEAN_SPORTS_V233_JS */
@@ -16364,26 +16434,56 @@ video:-webkit-full-screen {
 
   var inUnifiedProcess = false;
   var _uCacheResult = null;
+  var _uCatIndex = null;
+  var _uCatCounts = null;
   var _uCacheKey = '';
-  var _uCacheTs = 0;
   var _uCacheRev = 1;
 
   function invalidateUnifiedCache() {
     _uCacheRev++;
     _uCacheResult = null;
+    _uCatIndex = null;
+    _uCatCounts = null;
     _uCacheKey = '';
-    _uCacheTs = 0;
   }
   window.__a2gInvalidateDatasetCache = invalidateUnifiedCache;
 
   function buildFastDatasetKey() {
-    var cat = (typeof activeCategory !== 'undefined') ? String(activeCategory || 'all') : 'all';
+    /* Never include activeCategory here — switching tabs must be 0ms O(1) cache hit! */
     var wf = (typeof workingOnlyFilter !== 'undefined' && workingOnlyFilter) ? '1' : '0';
     var cl = (typeof currentChannels !== 'undefined' && Array.isArray(currentChannels)) ? currentChannels.length : 0;
     var sc = (typeof selectedCountries !== 'undefined' && Array.isArray(selectedCountries)) ? selectedCountries.join(',') : '';
     var lg = (typeof currentLang === 'string') ? currentLang : 'ar';
-    return _uCacheRev + '|' + cat + '|' + wf + '|' + cl + '|' + sc + '|' + lg;
+    return _uCacheRev + '|' + wf + '|' + cl + '|' + sc + '|' + lg;
   }
+
+  function rebuildCategoryIndex(list) {
+    var idxMap = new Map();
+    var cntMap = new Map();
+    for (var i = 0; i < list.length; i++) {
+      var ch = list[i];
+      var cn = (ch && ch.category) ? ch.category : 'قنوات منوعة';
+      var arr = idxMap.get(cn);
+      if (!arr) { arr = []; idxMap.set(cn, arr); }
+      arr.push(ch);
+      cntMap.set(cn, arr.length);
+    }
+    _uCatIndex = idxMap;
+    _uCatCounts = cntMap;
+  }
+
+  window.__a2gFastGetCategoryList = function(catName) {
+    if (typeof getActiveDataset !== 'function') return [];
+    var all = getActiveDataset() || [];
+    if (!catName || catName === 'all') return all;
+    if (_uCatIndex && _uCatIndex.has(catName)) return _uCatIndex.get(catName);
+    return all.filter(function(c) { return c && c.category === catName; });
+  };
+
+  window.__a2gFastGetCategoryCounts = function() {
+    if (typeof getActiveDataset === 'function') getActiveDataset();
+    return _uCatCounts || new Map();
+  };
 
   function installOutermostDatasetWrapper() {
     if (typeof getActiveDataset !== 'function') return;
@@ -16392,24 +16492,35 @@ video:-webkit-full-screen {
     prevDatasetFn = capturedPrev;
     invalidateUnifiedCache();
     var thisFn = function() {
-      /* Transparent pass-through if superseded by a newer outermost wrapper or re-entered recursively! */
       if (ourDatasetFn !== thisFn || inUnifiedProcess) {
         return capturedPrev.apply(this, arguments);
       }
-      var now = Date.now();
+      var isFav = (typeof activeCategory !== 'undefined' && activeCategory === '__A2G_FAVS__');
+      if (isFav) {
+        inUnifiedProcess = true;
+        try {
+          var favUp = capturedPrev.apply(this, arguments) || [];
+          return processUnifiedDataset(favUp, false);
+        } finally {
+          inUnifiedProcess = false;
+        }
+      }
       var k = buildFastDatasetKey();
-      if (_uCacheResult && _uCacheKey === k && (now - _uCacheTs) < 4000) {
+      if (_uCacheResult && _uCacheKey === k) {
         return _uCacheResult;
       }
       inUnifiedProcess = true;
+      var savedCat = typeof activeCategory !== 'undefined' ? activeCategory : 'all';
+      if (typeof activeCategory !== 'undefined') activeCategory = 'all';
       try {
         var upstream = capturedPrev.apply(this, arguments) || [];
         var res = processUnifiedDataset(upstream, false);
         _uCacheResult = res;
         _uCacheKey = k;
-        _uCacheTs = now;
+        rebuildCategoryIndex(res);
         return res;
       } finally {
+        if (typeof activeCategory !== 'undefined') activeCategory = savedCat;
         inUnifiedProcess = false;
       }
     };
@@ -16494,10 +16605,10 @@ video:-webkit-full-screen {
         try { ds = getActiveDataset() || []; } catch (e) {}
       }
 
-      var counts = new Map();
-      for (var i = 0; i < ds.length; i++) {
-        var cName = (ds[i] && ds[i].category) ? ds[i].category : 'قنوات منوعة';
-        counts.set(cName, (counts.get(cName) || 0) + 1);
+      var counts = _uCatCounts ? _uCatCounts : new Map();
+      if (!counts.size && ds.length) {
+        rebuildCategoryIndex(ds);
+        counts = _uCatCounts || new Map();
       }
 
       /* If activeCategory was removed/hidden/unselected-country, reset cleanly to 'all' */
@@ -16775,7 +16886,7 @@ video:-webkit-full-screen {
   function syncVersionBadge() {
     try {
       var verEl = document.getElementById('a2gAppVer');
-      if (verEl) verEl.textContent = 'v2.16.2';
+      if (verEl) verEl.textContent = 'v2.16.3';
     } catch (e) {}
   }
 
