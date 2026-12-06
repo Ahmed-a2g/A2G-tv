@@ -1,17 +1,17 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-06T00:43:42Z",
+  "updatedAt": "2026-12-06T03:48:58Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 16,
+  "frontierQueueSize": 0,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 30,
-  "totalCodes": 931,
+  "totalItems": 31,
+  "totalCodes": 932,
   "programs": [
     "Driver Booster",
     "IDM",
@@ -3147,7 +3147,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-06T00:43:06Z"
+      "checkedAt": "2026-12-06T03:48:37Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -4225,7 +4225,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-06T00:43:06Z"
+      "checkedAt": "2026-12-06T03:48:37Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -5169,6 +5169,39 @@
       "url": "https://toxic-trr.github.io/IDM-Activator/",
       "stars": 201,
       "checkedAt": "2026-12-06T00:43:31Z"
+    },
+    {
+      "id": "kf_e3364e2b7055",
+      "program": "System Utilities",
+      "aliases": [
+        "ccleaner",
+        "iobit",
+        "driver booster",
+        "aida64",
+        "easeus",
+        "minitool",
+        "poweriso",
+        "ultraiso",
+        "beyond compare",
+        "sublime",
+        "navicat"
+      ],
+      "category": "key",
+      "title": "power iso Serial Keys · GitHub",
+      "extractedCodes": [
+        "TZXZT-USMCB-ZRKYP-MTVG3-JM8UL"
+      ],
+      "labeledCodes": [
+        {
+          "label": "",
+          "code": "TZXZT-USMCB-ZRKYP-MTVG3-JM8UL"
+        }
+      ],
+      "snippet": "Crawled 1 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://gist.github.com/sergeibystrov/b15d63ea7da8661bf921cb15b9ee1ede",
+      "stars": 201,
+      "checkedAt": "2026-12-06T03:48:45Z"
     },
     {
       "id": "kf_e63de00981d5",
