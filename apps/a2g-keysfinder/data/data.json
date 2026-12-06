@@ -1,9 +1,9 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-06T18:36:47Z",
+  "updatedAt": "2026-12-06T21:38:09Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 8,
+  "frontierQueueSize": 3,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
@@ -5493,7 +5493,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-06T18:36:17Z"
+      "checkedAt": "2026-12-06T21:37:37Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -6571,7 +6571,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-06T18:36:17Z"
+      "checkedAt": "2026-12-06T21:37:37Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -7321,7 +7321,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/MasterCode112/VMware-Workstation-Pro-16-AND-17-full-license-keys",
       "stars": 1,
-      "checkedAt": "2026-12-06T09:44:05Z"
+      "checkedAt": "2026-12-06T21:37:40Z"
     },
     {
       "id": "kf_4dece4ec7083",
@@ -7510,7 +7510,7 @@
       "source": "GitHub (Deep +1)",
       "url": "https://github.com/frengkysorituamanurung/Free-VMware-Workstation-Pro-17-full-license-keys",
       "stars": 4,
-      "checkedAt": "2026-12-06T09:44:03Z"
+      "checkedAt": "2026-12-06T21:37:39Z"
     },
     {
       "id": "kf_dadbdbfadff7",
@@ -7654,7 +7654,7 @@
       "source": "Web Crawl",
       "url": "https://gist.github.com/rafi021/bc18325a098a2a1eb4a92f601b70580e",
       "stars": 210,
-      "checkedAt": "2026-12-06T09:44:15Z"
+      "checkedAt": "2026-12-06T21:37:42Z"
     },
     {
       "id": "kf_36a6566d2202",
@@ -7730,7 +7730,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/0xf4r/License-Keys-Collection",
       "stars": 3,
-      "checkedAt": "2026-12-06T09:44:04Z"
+      "checkedAt": "2026-12-06T21:37:40Z"
     },
     {
       "id": "kf_47a4d9e60643",
@@ -8183,7 +8183,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/desandro/classie",
       "stars": 853,
-      "checkedAt": "2026-12-06T09:44:59Z"
+      "checkedAt": "2026-12-06T21:38:09Z"
     },
     {
       "id": "kf_512ae215b0a5",
