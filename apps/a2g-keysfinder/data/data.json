@@ -1,18 +1,19 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-06T06:53:25Z",
+  "updatedAt": "2026-12-06T09:44:59Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 12,
+  "frontierQueueSize": 3,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 32,
-  "totalCodes": 948,
+  "totalItems": 36,
+  "totalCodes": 988,
   "programs": [
+    "Desandro Classie",
     "Driver Booster",
     "IDM",
     "Kkkgo Kms Vl All",
@@ -3148,7 +3149,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-06T06:52:59Z"
+      "checkedAt": "2026-12-06T09:44:00Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -4226,7 +4227,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-06T06:52:59Z"
+      "checkedAt": "2026-12-06T09:44:00Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -4747,6 +4748,117 @@
       "checkedAt": "2026-12-05T21:37:52Z"
     },
     {
+      "id": "kf_6f5b72e7542c",
+      "program": "VMware",
+      "aliases": [
+        "vmware",
+        "workstation",
+        "vsphere",
+        "esxi"
+      ],
+      "category": "script",
+      "title": "MasterCode112/VMware-Workstation-Pro-16-AND-17-full-license-keys",
+      "extractedCodes": [
+        "ZF3R0-FHED2-M80TY-8QYGC-NPKYF",
+        "ZF3R0-FHED2-M80TY-8QYGC",
+        "YF390-0HF8P-M81RQ-2DXQE-M2UT6",
+        "YF390-0HF8P-M81RQ-2DXQE",
+        "ZF71R-DMX85-08DQY-8YMNC-PPHV8",
+        "ZF71R-DMX85-08DQY-8YMNC",
+        "MC60H-DWHD5-H80U9-6V85M-8280D",
+        "MC60H-DWHD5-H80U9-6V85M",
+        "4A4RR-813DK-M81A9-4U35H-06KND",
+        "4A4RR-813DK-M81A9-4U35H",
+        "NZ4RR-FTK5H-H81C1-Q30QH-1V2LA",
+        "NZ4RR-FTK5H-H81C1-Q30QH",
+        "JU090-6039P-08409-8J0QH-2YR7F",
+        "JU090-6039P-08409-8J0QH",
+        "4Y09U-AJK97-089Z0-A3054-83KLA",
+        "4Y09U-AJK97-089Z0-A3054",
+        "4C21U-2KK9Q-M8130-4V2QH-CF810",
+        "4C21U-2KK9Q-M8130-4V2QH"
+      ],
+      "labeledCodes": [
+        {
+          "label": ">> This key is 100% worked for me up to VM 16.1.1 build-17801498 <br />",
+          "code": "ZF3R0-FHED2-M80TY-8QYGC-NPKYF"
+        },
+        {
+          "label": "NPKYF --->> This key is 100% worked for me up to VM 16.1.1 build-17801498 <br />",
+          "code": "ZF3R0-FHED2-M80TY-8QYGC"
+        },
+        {
+          "label": "<br />",
+          "code": "YF390-0HF8P-M81RQ-2DXQE-M2UT6"
+        },
+        {
+          "label": "M2UT6 <br />",
+          "code": "YF390-0HF8P-M81RQ-2DXQE"
+        },
+        {
+          "label": "",
+          "code": "ZF71R-DMX85-08DQY-8YMNC-PPHV8"
+        },
+        {
+          "label": "PPHV8",
+          "code": "ZF71R-DMX85-08DQY-8YMNC"
+        },
+        {
+          "label": "< worked for me! <br />",
+          "code": "MC60H-DWHD5-H80U9-6V85M-8280D"
+        },
+        {
+          "label": "8280D < worked for me! <br />",
+          "code": "MC60H-DWHD5-H80U9-6V85M"
+        },
+        {
+          "label": "<br />",
+          "code": "4A4RR-813DK-M81A9-4U35H-06KND"
+        },
+        {
+          "label": "06KND<br />",
+          "code": "4A4RR-813DK-M81A9-4U35H"
+        },
+        {
+          "label": "<br />",
+          "code": "NZ4RR-FTK5H-H81C1-Q30QH-1V2LA"
+        },
+        {
+          "label": "1V2LA <br />",
+          "code": "NZ4RR-FTK5H-H81C1-Q30QH"
+        },
+        {
+          "label": "<br />",
+          "code": "JU090-6039P-08409-8J0QH-2YR7F"
+        },
+        {
+          "label": "2YR7F <br />",
+          "code": "JU090-6039P-08409-8J0QH"
+        },
+        {
+          "label": "<br />",
+          "code": "4Y09U-AJK97-089Z0-A3054-83KLA"
+        },
+        {
+          "label": "83KLA <br />",
+          "code": "4Y09U-AJK97-089Z0-A3054"
+        },
+        {
+          "label": "<br />",
+          "code": "4C21U-2KK9Q-M8130-4V2QH-CF810"
+        },
+        {
+          "label": "CF810 <br />",
+          "code": "4C21U-2KK9Q-M8130-4V2QH"
+        }
+      ],
+      "snippet": "Free VMware Workstation Pro 16 to 16.1.1 full license keys with tested (updated with latest verion)",
+      "source": "GitHub (README)",
+      "url": "https://github.com/MasterCode112/VMware-Workstation-Pro-16-AND-17-full-license-keys",
+      "stars": 1,
+      "checkedAt": "2026-12-06T09:44:05Z"
+    },
+    {
       "id": "kf_4dece4ec7083",
       "program": "System Utilities",
       "aliases": [
@@ -4853,6 +4965,87 @@
       "url": "https://github.com/poranantu/Sublime-Text-4-Build-Crack",
       "stars": 0,
       "checkedAt": "2026-12-06T06:53:01Z"
+    },
+    {
+      "id": "kf_1fdd2829c080",
+      "program": "VMware",
+      "aliases": [
+        "vmware",
+        "workstation",
+        "vsphere",
+        "esxi"
+      ],
+      "category": "key",
+      "title": "frengkysorituamanurung/Free-VMware-Workstation-Pro-17-full-license-keys",
+      "extractedCodes": [
+        "MC60H-DWHD5-H80U9-6V85M-8280D",
+        "MC60H-DWHD5-H80U9-6V85M",
+        "4A4RR-813DK-M81A9-4U35H-06KND",
+        "4A4RR-813DK-M81A9-4U35H",
+        "NZ4RR-FTK5H-H81C1-Q30QH-1V2LA",
+        "NZ4RR-FTK5H-H81C1-Q30QH",
+        "JU090-6039P-08409-8J0QH-2YR7F",
+        "JU090-6039P-08409-8J0QH",
+        "4Y09U-AJK97-089Z0-A3054-83KLA",
+        "4Y09U-AJK97-089Z0-A3054",
+        "4C21U-2KK9Q-M8130-4V2QH-CF810",
+        "4C21U-2KK9Q-M8130-4V2QH"
+      ],
+      "labeledCodes": [
+        {
+          "label": "< worked for me!",
+          "code": "MC60H-DWHD5-H80U9-6V85M-8280D"
+        },
+        {
+          "label": "8280D < worked for me!",
+          "code": "MC60H-DWHD5-H80U9-6V85M"
+        },
+        {
+          "label": "",
+          "code": "4A4RR-813DK-M81A9-4U35H-06KND"
+        },
+        {
+          "label": "06KND",
+          "code": "4A4RR-813DK-M81A9-4U35H"
+        },
+        {
+          "label": "",
+          "code": "NZ4RR-FTK5H-H81C1-Q30QH-1V2LA"
+        },
+        {
+          "label": "1V2LA",
+          "code": "NZ4RR-FTK5H-H81C1-Q30QH"
+        },
+        {
+          "label": "",
+          "code": "JU090-6039P-08409-8J0QH-2YR7F"
+        },
+        {
+          "label": "2YR7F",
+          "code": "JU090-6039P-08409-8J0QH"
+        },
+        {
+          "label": "",
+          "code": "4Y09U-AJK97-089Z0-A3054-83KLA"
+        },
+        {
+          "label": "83KLA",
+          "code": "4Y09U-AJK97-089Z0-A3054"
+        },
+        {
+          "label": "",
+          "code": "4C21U-2KK9Q-M8130-4V2QH-CF810"
+        },
+        {
+          "label": "CF810",
+          "code": "4C21U-2KK9Q-M8130-4V2QH"
+        }
+      ],
+      "snippet": "Deep-scanned 2 files inside frengkysorituamanurung/Free-VMware-Workstation-Pro-17-full-license-keys.",
+      "source": "GitHub (Deep +1)",
+      "url": "https://github.com/frengkysorituamanurung/Free-VMware-Workstation-Pro-17-full-license-keys",
+      "stars": 4,
+      "checkedAt": "2026-12-06T09:44:03Z"
     },
     {
       "id": "kf_dadbdbfadff7",
@@ -4996,7 +5189,83 @@
       "source": "Web Crawl",
       "url": "https://gist.github.com/rafi021/bc18325a098a2a1eb4a92f601b70580e",
       "stars": 210,
-      "checkedAt": "2026-12-05T21:37:56Z"
+      "checkedAt": "2026-12-06T09:44:15Z"
+    },
+    {
+      "id": "kf_36a6566d2202",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "key",
+      "title": "0xf4r/License-Keys-Collection",
+      "extractedCodes": [
+        "VK7JG-NPHTM-C97JM-9MPGT-3V66T",
+        "VK7JG-NPHTM-C97JM-9MPGT",
+        "W269N-WFGWX-YVC9B-4J6C9-T83GX",
+        "W269N-WFGWX-YVC9B-4J6C9",
+        "RHGJR-N7FVY-Q3B8F-KBQ6V-46YP4",
+        "RHGJR-N7FVY-Q3B8F-KBQ6V",
+        "MC60H-DWHD5-H80U9-6V85M-8280D",
+        "MC60H-DWHD5-H80U9-6V85M",
+        "slmgr /ipk W269N-WFGWX-YVC9B-4J6C9-T83GX # Activation Key",
+        "slmgr /skms kms8.msguides.com"
+      ],
+      "labeledCodes": [
+        {
+          "label": "",
+          "code": "VK7JG-NPHTM-C97JM-9MPGT-3V66T"
+        },
+        {
+          "label": "3V66T",
+          "code": "VK7JG-NPHTM-C97JM-9MPGT"
+        },
+        {
+          "label": "slmgr /ipk # Activation Key",
+          "code": "W269N-WFGWX-YVC9B-4J6C9-T83GX"
+        },
+        {
+          "label": "slmgr /ipk -T83GX # Activation Key",
+          "code": "W269N-WFGWX-YVC9B-4J6C9"
+        },
+        {
+          "label": "",
+          "code": "RHGJR-N7FVY-Q3B8F-KBQ6V-46YP4"
+        },
+        {
+          "label": "46YP4",
+          "code": "RHGJR-N7FVY-Q3B8F-KBQ6V"
+        },
+        {
+          "label": "",
+          "code": "MC60H-DWHD5-H80U9-6V85M-8280D"
+        },
+        {
+          "label": "8280D",
+          "code": "MC60H-DWHD5-H80U9-6V85M"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk W269N-WFGWX-YVC9B-4J6C9-T83GX # Activation Key"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /skms kms8.msguides.com"
+        }
+      ],
+      "snippet": "This repository contains a collection of license keys and activation guides for various software, such as VMware Workstation Pro 17 and Windows 11 Pro. The information provided here is collected from publicly available sources on the intern...",
+      "source": "GitHub (README)",
+      "url": "https://github.com/0xf4r/License-Keys-Collection",
+      "stars": 3,
+      "checkedAt": "2026-12-06T09:44:04Z"
     },
     {
       "id": "kf_47a4d9e60643",
@@ -5382,6 +5651,22 @@
       "url": "https://github.com/kkkgo/vlmcsd",
       "stars": 1167,
       "checkedAt": "2026-12-05T18:40:59Z"
+    },
+    {
+      "id": "kf_990138e4a178",
+      "program": "Desandro Classie",
+      "aliases": [
+        "desandro classie"
+      ],
+      "category": "guide",
+      "title": "desandro/classie",
+      "extractedCodes": [],
+      "labeledCodes": [],
+      "snippet": ":tophat: class helper functions",
+      "source": "GitHub (README)",
+      "url": "https://github.com/desandro/classie",
+      "stars": 853,
+      "checkedAt": "2026-12-06T09:44:59Z"
     },
     {
       "id": "kf_512ae215b0a5",
