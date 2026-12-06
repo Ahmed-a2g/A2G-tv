@@ -1,17 +1,17 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-06T09:44:59Z",
+  "updatedAt": "2026-12-06T12:46:24Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 3,
+  "frontierQueueSize": 13,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 36,
-  "totalCodes": 988,
+  "totalItems": 42,
+  "totalCodes": 1462,
   "programs": [
     "Desandro Classie",
     "Driver Booster",
@@ -23,9 +23,936 @@
     "Microsoft Scripts Mas Irm",
     "System Utilities",
     "VMware",
+    "WinRAR",
     "Windows"
   ],
   "items": [
+    {
+      "id": "kf_686fa80253ae",
+      "program": "Microsoft Office",
+      "aliases": [
+        "office",
+        "اوفيس",
+        "أوفيس",
+        "word",
+        "excel",
+        "visio",
+        "project",
+        "ospp",
+        "gvlk"
+      ],
+      "category": "script",
+      "title": "alvolalex/ms_office_gvlk / README.md",
+      "extractedCodes": [
+        "VYBBJ-TRJPB-QFQRF-QFT4D-H3GVB",
+        "VYBBJ-TRJPB-QFQRF-QFT4D",
+        "V7QKV-4XVVR-XYV4D-F7DFM-8R6BM",
+        "V7QKV-4XVVR-XYV4D-F7DFM",
+        "D6QFG-VBYP2-XQHM7-J97RH-VVRCK",
+        "D6QFG-VBYP2-XQHM7-J97RH",
+        "YGX6F-PGV49-PGW3J-9BTGG-VHKC6",
+        "YGX6F-PGV49-PGW3J-9BTGG",
+        "4HP3K-88W3F-W2K3D-6677X-F9PGB",
+        "4HP3K-88W3F-W2K3D-6677X",
+        "D9DWC-HPYVV-JGF4P-BTWQB-WX8BJ",
+        "D9DWC-HPYVV-JGF4P-BTWQB",
+        "7MCW8-VRQVK-G677T-PDJCM-Q8TCP",
+        "7MCW8-VRQVK-G677T-PDJCM",
+        "767HD-QGMWX-8QTDB-9G3R2-KHFGJ",
+        "767HD-QGMWX-8QTDB-9G3R2",
+        "V7Y44-9T38C-R2VJK-666HK-T7DDX",
+        "V7Y44-9T38C-R2VJK-666HK",
+        "H62QG-HXVKF-PP4HP-66KMR-CW9BM",
+        "H62QG-HXVKF-PP4HP-66KMR",
+        "K96W8-67RPQ-62T9Y-J8FQJ-BT37T",
+        "K96W8-67RPQ-62T9Y-J8FQJ",
+        "Q4Y4M-RHWJM-PY37F-MTKWH-D3XHX",
+        "Q4Y4M-RHWJM-PY37F-MTKWH",
+        "7YDC2-CWM8M-RRTJC-8MDVC-X3DWQ",
+        "7YDC2-CWM8M-RRTJC-8MDVC",
+        "RC8FX-88JRY-3PF7C-X8P67-P4VTT",
+        "RC8FX-88JRY-3PF7C-X8P67",
+        "BFK7F-9MYHM-V68C7-DRQ66-83YTP",
+        "BFK7F-9MYHM-V68C7-DRQ66",
+        "QYYW6-QP4CB-MBV6G-HYMCJ-4T3J4",
+        "QYYW6-QP4CB-MBV6G-HYMCJ",
+        "YBJTT-JG6MD-V9Q7P-DBKXJ-38W9R",
+        "YBJTT-JG6MD-V9Q7P-DBKXJ",
+        "7TC2V-WXF6P-TD7RT-BQRXR-B8K32",
+        "7TC2V-WXF6P-TD7RT-BQRXR",
+        "HVHB3-C6FV7-KQX9W-YQG79-CRY7T",
+        "HVHB3-C6FV7-KQX9W-YQG79",
+        "YC7DK-G2NP3-2QQC3-J6H88-GVGXT",
+        "YC7DK-G2NP3-2QQC3-J6H88",
+        "KBKQT-2NMXY-JJWGP-M62JB-92CD4",
+        "KBKQT-2NMXY-JJWGP-M62JB",
+        "FN8TT-7WMH6-2D4X9-M337T-2342K",
+        "FN8TT-7WMH6-2D4X9-M337T",
+        "6NTH3-CW976-3G3Y2-JK3TX-8QHTT",
+        "6NTH3-CW976-3G3Y2-JK3TX",
+        "C2FG9-N6J68-H8BTJ-BW3QX-RM3B3",
+        "C2FG9-N6J68-H8BTJ-BW3QX",
+        "J484Y-4NKBF-W2HMG-DBMJC-PGWR7",
+        "J484Y-4NKBF-W2HMG-DBMJC",
+        "NG2JY-H4JBT-HQXYP-78QH9-4JM2D",
+        "NG2JY-H4JBT-HQXYP-78QH9",
+        "VGPNG-Y7HQW-9RHP7-TKPV3-BG7GB",
+        "VGPNG-Y7HQW-9RHP7-TKPV3",
+        "DKT8B-N7VXH-D963P-Q4PHY-F8894",
+        "DKT8B-N7VXH-D963P-Q4PHY",
+        "2MG3G-3BNTT-3MFW9-KDQW3-TCK7R",
+        "2MG3G-3BNTT-3MFW9-KDQW3",
+        "42QTK-RN8M7-J3C4G-BBGYM-88CYV",
+        "42QTK-RN8M7-J3C4G-BBGYM",
+        "H7R7V-WPNXQ-WCYYC-76BGV-VT7GH",
+        "H7R7V-WPNXQ-WCYYC-76BGV",
+        "TGN6P-8MMBC-37P2F-XHXXK-P34VW",
+        "TGN6P-8MMBC-37P2F-XHXXK",
+        "QPN8Q-BJBTJ-334K3-93TGY-2PMBT",
+        "QPN8Q-BJBTJ-334K3-93TGY",
+        "4NT99-8RJFH-Q2VDH-KYG2C-4RD4F",
+        "4NT99-8RJFH-Q2VDH-KYG2C",
+        "PN2WF-29XG2-T9HJ7-JQPJR-FCXK4",
+        "PN2WF-29XG2-T9HJ7-JQPJR",
+        "6Q7VD-NX8JD-WJ2VH-88V73-4GBJ7",
+        "6Q7VD-NX8JD-WJ2VH-88V73",
+        "XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99",
+        "XQNVK-8JYDB-WJ9W3-YJ8YR",
+        "JNRGM-WHDWX-FJJG3-K47QV-DRTFM",
+        "JNRGM-WHDWX-FJJG3-K47QV",
+        "YG9NW-3K39V-2T3HJ-93F3Q-G83KT",
+        "YG9NW-3K39V-2T3HJ-93F3Q",
+        "WGT24-HCNMF-FQ7XH-6M8K7-DRTW9",
+        "WGT24-HCNMF-FQ7XH-6M8K7",
+        "GNFHQ-F6YQM-KQDGJ-327XX-KQBVC",
+        "GNFHQ-F6YQM-KQDGJ-327XX",
+        "D8NRQ-JTYM3-7J2DX-646CT-6836M",
+        "D8NRQ-JTYM3-7J2DX-646CT",
+        "PD3PC-RHNGV-FXJ29-8JK7D-RJRJK",
+        "PD3PC-RHNGV-FXJ29-8JK7D",
+        "69WXN-MBYV6-22PQG-3WGHK-RM6XC",
+        "69WXN-MBYV6-22PQG-3WGHK",
+        "7WHWN-4T7MP-G96JF-G33KR-W8GF4",
+        "7WHWN-4T7MP-G96JF-G33KR",
+        "NY48V-PPYYH-3F4PX-XJRKJ-W4423",
+        "NY48V-PPYYH-3F4PX-XJRKJ",
+        "GNH9Y-D2J4T-FJHGG-QRVH7-QPFDW",
+        "GNH9Y-D2J4T-FJHGG-QRVH7",
+        "9C2PK-NWTVB-JMPW8-BFT28-7FTBF",
+        "9C2PK-NWTVB-JMPW8-BFT28",
+        "HFTND-W9MK4-8B7MJ-B6C4G-XQBR2",
+        "HFTND-W9MK4-8B7MJ-B6C4G",
+        "DR92N-9HTF2-97XKM-XW2WJ-XW3J6",
+        "DR92N-9HTF2-97XKM-XW2WJ",
+        "R69KK-NTPKF-7M3Q4-QYBHW-6MT9B",
+        "R69KK-NTPKF-7M3Q4-QYBHW",
+        "J7MQP-HNJ4Y-WJ7YM-PFYGF-BY6C6",
+        "J7MQP-HNJ4Y-WJ7YM-PFYGF",
+        "F47MM-N3XJP-TQXJ9-BP99D-8K837",
+        "F47MM-N3XJP-TQXJ9-BP99D",
+        "869NQ-FJ69K-466HW-QYCP2-DDBV6",
+        "869NQ-FJ69K-466HW-QYCP2",
+        "WXY84-JN2Q9-RBCCQ-3Q3J3-3PFJ6",
+        "WXY84-JN2Q9-RBCCQ-3Q3J3",
+        "NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP",
+        "NMMKJ-6RK4F-KMJVX-8D9MJ",
+        "VQ9DP-NVHPH-T9HJC-J9PDT-KTQRG",
+        "VQ9DP-NVHPH-T9HJC-J9PDT",
+        "6NWWJ-YQWMR-QKGCB-6TMB3-9D9HK",
+        "6NWWJ-YQWMR-QKGCB-6TMB3",
+        "B4NPR-3FKK7-T2MBV-FRQ4W-PKD2B",
+        "B4NPR-3FKK7-T2MBV-FRQ4W",
+        "XM2V9-DN9HH-QB449-XDGKC-W2RMW",
+        "XM2V9-DN9HH-QB449-XDGKC",
+        "C4F7P-NCP8C-6CQPT-MQHV9-JXD2M",
+        "C4F7P-NCP8C-6CQPT-MQHV9",
+        "9BGNQ-K37YR-RQHF2-38RQ3-7VCBB",
+        "9BGNQ-K37YR-RQHF2-38RQ3",
+        "N2CG9-YD3YK-936X4-3WR82-Q3X4H",
+        "N2CG9-YD3YK-936X4-3WR82",
+        "7TQNQ-K3YQQ-3PFH7-CCPPM-X4VQ2",
+        "7TQNQ-K3YQQ-3PFH7-CCPPM",
+        "9N9PT-27V4Y-VJ2PD-YXFMF-YTFQT",
+        "9N9PT-27V4Y-VJ2PD-YXFMF",
+        "TMJWT-YYNMB-3BKTF-644FC-RVXBD",
+        "TMJWT-YYNMB-3BKTF-644FC",
+        "7HD7K-N4PVK-BHBCQ-YWQRW-XW4VK",
+        "7HD7K-N4PVK-BHBCQ-YWQRW",
+        "RRNCX-C64HY-W2MM7-MCH9G-TJHMQ",
+        "RRNCX-C64HY-W2MM7-MCH9G",
+        "G2KWX-3NW6P-PY93R-JXK2T-C9Y9V",
+        "G2KWX-3NW6P-PY93R-JXK2T",
+        "NCJ33-JHBBY-HTK98-MYCV8-HMKHJ",
+        "NCJ33-JHBBY-HTK98-MYCV8",
+        "PBX3G-NWMT6-Q7XBW-PYJGG-WXD33",
+        "PBX3G-NWMT6-Q7XBW-PYJGG",
+        "FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH",
+        "FXYTK-NJJ8C-GB6DW-3DYQT",
+        "KDX7X-BNVR8-TXXGX-4Q7Y8-78VT3",
+        "KDX7X-BNVR8-TXXGX-4Q7Y8",
+        "FTNWT-C6WBT-8HMGF-K9PRX-QV9H8",
+        "FTNWT-C6WBT-8HMGF-K9PRX",
+        "J2JDC-NJCYY-9RGQ4-YXWMH-T3D4T",
+        "J2JDC-NJCYY-9RGQ4-YXWMH",
+        "KNH8D-FGHT4-T8RK3-CTDYJ-K2HT4",
+        "KNH8D-FGHT4-T8RK3-CTDYJ",
+        "MJVNY-BYWPY-CWV6J-2RKRT-4M8QG",
+        "MJVNY-BYWPY-CWV6J-2RKRT",
+        "WM8YG-YNGDD-4JHDC-PG3F4-FC4T4",
+        "WM8YG-YNGDD-4JHDC-PG3F4",
+        "NWG3X-87C9K-TC7YY-BC2G7-G6RVC",
+        "NWG3X-87C9K-TC7YY-BC2G7",
+        "C9FM6-3N72F-HFJXB-TM3V9-T86R9",
+        "C9FM6-3N72F-HFJXB-TM3V9",
+        "TY7XF-NFRBR-KJ44C-G83KF-GX27K",
+        "TY7XF-NFRBR-KJ44C-G83KF",
+        "2MW9D-N4BXM-9VBPG-Q7W6M-KFBGQ",
+        "2MW9D-N4BXM-9VBPG-Q7W6M",
+        "HWCXN-K3WBT-WJBKY-R8BD9-XK29P",
+        "HWCXN-K3WBT-WJBKY-R8BD9",
+        "TN8H9-M34D3-Y64V9-TR72V-X79KV",
+        "TN8H9-M34D3-Y64V9-TR72V",
+        "XJ2XN-FW8RK-P4HMP-DKDBV-GCVGB",
+        "XJ2XN-FW8RK-P4HMP-DKDBV",
+        "V28N4-JG22K-W66P8-VTMGK-H6HGR",
+        "V28N4-JG22K-W66P8-VTMGK",
+        "FQQ23-N4YCY-73HQ3-FM9WC-76HF4",
+        "FQQ23-N4YCY-73HQ3-FM9WC",
+        "PD3TT-NTHQQ-VC7CY-MFXK3-G87F8",
+        "PD3TT-NTHQQ-VC7CY-MFXK3",
+        "B7TN8-FJ8V3-7QYCP-HQPMV-YY89G",
+        "B7TN8-FJ8V3-7QYCP-HQPMV",
+        "JMMVY-XFNQC-KK4HK-9H7R3-WQQTV",
+        "JMMVY-XFNQC-KK4HK-9H7R3"
+      ],
+      "labeledCodes": [
+        {
+          "label": "",
+          "code": "VYBBJ-TRJPB-QFQRF-QFT4D-H3GVB"
+        },
+        {
+          "label": "H3GVB",
+          "code": "VYBBJ-TRJPB-QFQRF-QFT4D"
+        },
+        {
+          "label": "",
+          "code": "V7QKV-4XVVR-XYV4D-F7DFM-8R6BM"
+        },
+        {
+          "label": "8R6BM",
+          "code": "V7QKV-4XVVR-XYV4D-F7DFM"
+        },
+        {
+          "label": "",
+          "code": "D6QFG-VBYP2-XQHM7-J97RH-VVRCK"
+        },
+        {
+          "label": "VVRCK",
+          "code": "D6QFG-VBYP2-XQHM7-J97RH"
+        },
+        {
+          "label": "",
+          "code": "YGX6F-PGV49-PGW3J-9BTGG-VHKC6"
+        },
+        {
+          "label": "VHKC6",
+          "code": "YGX6F-PGV49-PGW3J-9BTGG"
+        },
+        {
+          "label": "",
+          "code": "4HP3K-88W3F-W2K3D-6677X-F9PGB"
+        },
+        {
+          "label": "F9PGB",
+          "code": "4HP3K-88W3F-W2K3D-6677X"
+        },
+        {
+          "label": "",
+          "code": "D9DWC-HPYVV-JGF4P-BTWQB-WX8BJ"
+        },
+        {
+          "label": "WX8BJ",
+          "code": "D9DWC-HPYVV-JGF4P-BTWQB"
+        },
+        {
+          "label": "",
+          "code": "7MCW8-VRQVK-G677T-PDJCM-Q8TCP"
+        },
+        {
+          "label": "Q8TCP",
+          "code": "7MCW8-VRQVK-G677T-PDJCM"
+        },
+        {
+          "label": "",
+          "code": "767HD-QGMWX-8QTDB-9G3R2-KHFGJ"
+        },
+        {
+          "label": "KHFGJ",
+          "code": "767HD-QGMWX-8QTDB-9G3R2"
+        },
+        {
+          "label": "",
+          "code": "V7Y44-9T38C-R2VJK-666HK-T7DDX"
+        },
+        {
+          "label": "T7DDX",
+          "code": "V7Y44-9T38C-R2VJK-666HK"
+        },
+        {
+          "label": "",
+          "code": "H62QG-HXVKF-PP4HP-66KMR-CW9BM"
+        },
+        {
+          "label": "CW9BM",
+          "code": "H62QG-HXVKF-PP4HP-66KMR"
+        },
+        {
+          "label": "",
+          "code": "K96W8-67RPQ-62T9Y-J8FQJ-BT37T"
+        },
+        {
+          "label": "BT37T",
+          "code": "K96W8-67RPQ-62T9Y-J8FQJ"
+        },
+        {
+          "label": "",
+          "code": "Q4Y4M-RHWJM-PY37F-MTKWH-D3XHX"
+        },
+        {
+          "label": "D3XHX",
+          "code": "Q4Y4M-RHWJM-PY37F-MTKWH"
+        },
+        {
+          "label": "",
+          "code": "7YDC2-CWM8M-RRTJC-8MDVC-X3DWQ"
+        },
+        {
+          "label": "X3DWQ",
+          "code": "7YDC2-CWM8M-RRTJC-8MDVC"
+        },
+        {
+          "label": "",
+          "code": "RC8FX-88JRY-3PF7C-X8P67-P4VTT"
+        },
+        {
+          "label": "P4VTT",
+          "code": "RC8FX-88JRY-3PF7C-X8P67"
+        },
+        {
+          "label": "",
+          "code": "BFK7F-9MYHM-V68C7-DRQ66-83YTP"
+        },
+        {
+          "label": "83YTP",
+          "code": "BFK7F-9MYHM-V68C7-DRQ66"
+        },
+        {
+          "label": "",
+          "code": "QYYW6-QP4CB-MBV6G-HYMCJ-4T3J4"
+        },
+        {
+          "label": "4T3J4",
+          "code": "QYYW6-QP4CB-MBV6G-HYMCJ"
+        },
+        {
+          "label": "",
+          "code": "YBJTT-JG6MD-V9Q7P-DBKXJ-38W9R"
+        },
+        {
+          "label": "38W9R",
+          "code": "YBJTT-JG6MD-V9Q7P-DBKXJ"
+        },
+        {
+          "label": "",
+          "code": "7TC2V-WXF6P-TD7RT-BQRXR-B8K32"
+        },
+        {
+          "label": "B8K32",
+          "code": "7TC2V-WXF6P-TD7RT-BQRXR"
+        },
+        {
+          "label": "",
+          "code": "HVHB3-C6FV7-KQX9W-YQG79-CRY7T"
+        },
+        {
+          "label": "CRY7T",
+          "code": "HVHB3-C6FV7-KQX9W-YQG79"
+        },
+        {
+          "label": "",
+          "code": "YC7DK-G2NP3-2QQC3-J6H88-GVGXT"
+        },
+        {
+          "label": "GVGXT",
+          "code": "YC7DK-G2NP3-2QQC3-J6H88"
+        },
+        {
+          "label": "",
+          "code": "KBKQT-2NMXY-JJWGP-M62JB-92CD4"
+        },
+        {
+          "label": "92CD4",
+          "code": "KBKQT-2NMXY-JJWGP-M62JB"
+        },
+        {
+          "label": "",
+          "code": "FN8TT-7WMH6-2D4X9-M337T-2342K"
+        },
+        {
+          "label": "2342K",
+          "code": "FN8TT-7WMH6-2D4X9-M337T"
+        },
+        {
+          "label": "",
+          "code": "6NTH3-CW976-3G3Y2-JK3TX-8QHTT"
+        },
+        {
+          "label": "8QHTT",
+          "code": "6NTH3-CW976-3G3Y2-JK3TX"
+        },
+        {
+          "label": "",
+          "code": "C2FG9-N6J68-H8BTJ-BW3QX-RM3B3"
+        },
+        {
+          "label": "RM3B3",
+          "code": "C2FG9-N6J68-H8BTJ-BW3QX"
+        },
+        {
+          "label": "",
+          "code": "J484Y-4NKBF-W2HMG-DBMJC-PGWR7"
+        },
+        {
+          "label": "PGWR7",
+          "code": "J484Y-4NKBF-W2HMG-DBMJC"
+        },
+        {
+          "label": "",
+          "code": "NG2JY-H4JBT-HQXYP-78QH9-4JM2D"
+        },
+        {
+          "label": "4JM2D",
+          "code": "NG2JY-H4JBT-HQXYP-78QH9"
+        },
+        {
+          "label": "",
+          "code": "VGPNG-Y7HQW-9RHP7-TKPV3-BG7GB"
+        },
+        {
+          "label": "BG7GB",
+          "code": "VGPNG-Y7HQW-9RHP7-TKPV3"
+        },
+        {
+          "label": "",
+          "code": "DKT8B-N7VXH-D963P-Q4PHY-F8894"
+        },
+        {
+          "label": "F8894",
+          "code": "DKT8B-N7VXH-D963P-Q4PHY"
+        },
+        {
+          "label": "",
+          "code": "2MG3G-3BNTT-3MFW9-KDQW3-TCK7R"
+        },
+        {
+          "label": "TCK7R",
+          "code": "2MG3G-3BNTT-3MFW9-KDQW3"
+        },
+        {
+          "label": "",
+          "code": "42QTK-RN8M7-J3C4G-BBGYM-88CYV"
+        },
+        {
+          "label": "88CYV",
+          "code": "42QTK-RN8M7-J3C4G-BBGYM"
+        },
+        {
+          "label": "",
+          "code": "H7R7V-WPNXQ-WCYYC-76BGV-VT7GH"
+        },
+        {
+          "label": "VT7GH",
+          "code": "H7R7V-WPNXQ-WCYYC-76BGV"
+        },
+        {
+          "label": "",
+          "code": "TGN6P-8MMBC-37P2F-XHXXK-P34VW"
+        },
+        {
+          "label": "P34VW",
+          "code": "TGN6P-8MMBC-37P2F-XHXXK"
+        },
+        {
+          "label": "",
+          "code": "QPN8Q-BJBTJ-334K3-93TGY-2PMBT"
+        },
+        {
+          "label": "2PMBT",
+          "code": "QPN8Q-BJBTJ-334K3-93TGY"
+        },
+        {
+          "label": "",
+          "code": "4NT99-8RJFH-Q2VDH-KYG2C-4RD4F"
+        },
+        {
+          "label": "4RD4F",
+          "code": "4NT99-8RJFH-Q2VDH-KYG2C"
+        },
+        {
+          "label": "",
+          "code": "PN2WF-29XG2-T9HJ7-JQPJR-FCXK4"
+        },
+        {
+          "label": "FCXK4",
+          "code": "PN2WF-29XG2-T9HJ7-JQPJR"
+        },
+        {
+          "label": "",
+          "code": "6Q7VD-NX8JD-WJ2VH-88V73-4GBJ7"
+        },
+        {
+          "label": "4GBJ7",
+          "code": "6Q7VD-NX8JD-WJ2VH-88V73"
+        },
+        {
+          "label": "",
+          "code": "XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99"
+        },
+        {
+          "label": "WFG99",
+          "code": "XQNVK-8JYDB-WJ9W3-YJ8YR"
+        },
+        {
+          "label": "",
+          "code": "JNRGM-WHDWX-FJJG3-K47QV-DRTFM"
+        },
+        {
+          "label": "DRTFM",
+          "code": "JNRGM-WHDWX-FJJG3-K47QV"
+        },
+        {
+          "label": "",
+          "code": "YG9NW-3K39V-2T3HJ-93F3Q-G83KT"
+        },
+        {
+          "label": "G83KT",
+          "code": "YG9NW-3K39V-2T3HJ-93F3Q"
+        },
+        {
+          "label": "",
+          "code": "WGT24-HCNMF-FQ7XH-6M8K7-DRTW9"
+        },
+        {
+          "label": "DRTW9",
+          "code": "WGT24-HCNMF-FQ7XH-6M8K7"
+        },
+        {
+          "label": "",
+          "code": "GNFHQ-F6YQM-KQDGJ-327XX-KQBVC"
+        },
+        {
+          "label": "KQBVC",
+          "code": "GNFHQ-F6YQM-KQDGJ-327XX"
+        },
+        {
+          "label": "",
+          "code": "D8NRQ-JTYM3-7J2DX-646CT-6836M"
+        },
+        {
+          "label": "6836M",
+          "code": "D8NRQ-JTYM3-7J2DX-646CT"
+        },
+        {
+          "label": "",
+          "code": "PD3PC-RHNGV-FXJ29-8JK7D-RJRJK"
+        },
+        {
+          "label": "RJRJK",
+          "code": "PD3PC-RHNGV-FXJ29-8JK7D"
+        },
+        {
+          "label": "",
+          "code": "69WXN-MBYV6-22PQG-3WGHK-RM6XC"
+        },
+        {
+          "label": "RM6XC",
+          "code": "69WXN-MBYV6-22PQG-3WGHK"
+        },
+        {
+          "label": "",
+          "code": "7WHWN-4T7MP-G96JF-G33KR-W8GF4"
+        },
+        {
+          "label": "W8GF4",
+          "code": "7WHWN-4T7MP-G96JF-G33KR"
+        },
+        {
+          "label": "",
+          "code": "NY48V-PPYYH-3F4PX-XJRKJ-W4423"
+        },
+        {
+          "label": "W4423",
+          "code": "NY48V-PPYYH-3F4PX-XJRKJ"
+        },
+        {
+          "label": "",
+          "code": "GNH9Y-D2J4T-FJHGG-QRVH7-QPFDW"
+        },
+        {
+          "label": "QPFDW",
+          "code": "GNH9Y-D2J4T-FJHGG-QRVH7"
+        },
+        {
+          "label": "",
+          "code": "9C2PK-NWTVB-JMPW8-BFT28-7FTBF"
+        },
+        {
+          "label": "7FTBF",
+          "code": "9C2PK-NWTVB-JMPW8-BFT28"
+        },
+        {
+          "label": "",
+          "code": "HFTND-W9MK4-8B7MJ-B6C4G-XQBR2"
+        },
+        {
+          "label": "XQBR2",
+          "code": "HFTND-W9MK4-8B7MJ-B6C4G"
+        },
+        {
+          "label": "",
+          "code": "DR92N-9HTF2-97XKM-XW2WJ-XW3J6"
+        },
+        {
+          "label": "XW3J6",
+          "code": "DR92N-9HTF2-97XKM-XW2WJ"
+        },
+        {
+          "label": "",
+          "code": "R69KK-NTPKF-7M3Q4-QYBHW-6MT9B"
+        },
+        {
+          "label": "6MT9B",
+          "code": "R69KK-NTPKF-7M3Q4-QYBHW"
+        },
+        {
+          "label": "",
+          "code": "J7MQP-HNJ4Y-WJ7YM-PFYGF-BY6C6"
+        },
+        {
+          "label": "BY6C6",
+          "code": "J7MQP-HNJ4Y-WJ7YM-PFYGF"
+        },
+        {
+          "label": "",
+          "code": "F47MM-N3XJP-TQXJ9-BP99D-8K837"
+        },
+        {
+          "label": "8K837",
+          "code": "F47MM-N3XJP-TQXJ9-BP99D"
+        },
+        {
+          "label": "",
+          "code": "869NQ-FJ69K-466HW-QYCP2-DDBV6"
+        },
+        {
+          "label": "DDBV6",
+          "code": "869NQ-FJ69K-466HW-QYCP2"
+        },
+        {
+          "label": "",
+          "code": "WXY84-JN2Q9-RBCCQ-3Q3J3-3PFJ6"
+        },
+        {
+          "label": "3PFJ6",
+          "code": "WXY84-JN2Q9-RBCCQ-3Q3J3"
+        },
+        {
+          "label": "",
+          "code": "NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP"
+        },
+        {
+          "label": "6MWKP",
+          "code": "NMMKJ-6RK4F-KMJVX-8D9MJ"
+        },
+        {
+          "label": "",
+          "code": "VQ9DP-NVHPH-T9HJC-J9PDT-KTQRG"
+        },
+        {
+          "label": "KTQRG",
+          "code": "VQ9DP-NVHPH-T9HJC-J9PDT"
+        },
+        {
+          "label": "",
+          "code": "6NWWJ-YQWMR-QKGCB-6TMB3-9D9HK"
+        },
+        {
+          "label": "9D9HK",
+          "code": "6NWWJ-YQWMR-QKGCB-6TMB3"
+        },
+        {
+          "label": "",
+          "code": "B4NPR-3FKK7-T2MBV-FRQ4W-PKD2B"
+        },
+        {
+          "label": "PKD2B",
+          "code": "B4NPR-3FKK7-T2MBV-FRQ4W"
+        },
+        {
+          "label": "",
+          "code": "XM2V9-DN9HH-QB449-XDGKC-W2RMW"
+        },
+        {
+          "label": "W2RMW",
+          "code": "XM2V9-DN9HH-QB449-XDGKC"
+        },
+        {
+          "label": "",
+          "code": "C4F7P-NCP8C-6CQPT-MQHV9-JXD2M"
+        },
+        {
+          "label": "JXD2M",
+          "code": "C4F7P-NCP8C-6CQPT-MQHV9"
+        },
+        {
+          "label": "",
+          "code": "9BGNQ-K37YR-RQHF2-38RQ3-7VCBB"
+        },
+        {
+          "label": "7VCBB",
+          "code": "9BGNQ-K37YR-RQHF2-38RQ3"
+        },
+        {
+          "label": "",
+          "code": "N2CG9-YD3YK-936X4-3WR82-Q3X4H"
+        },
+        {
+          "label": "Q3X4H",
+          "code": "N2CG9-YD3YK-936X4-3WR82"
+        },
+        {
+          "label": "",
+          "code": "7TQNQ-K3YQQ-3PFH7-CCPPM-X4VQ2"
+        },
+        {
+          "label": "X4VQ2",
+          "code": "7TQNQ-K3YQQ-3PFH7-CCPPM"
+        },
+        {
+          "label": "",
+          "code": "9N9PT-27V4Y-VJ2PD-YXFMF-YTFQT"
+        },
+        {
+          "label": "YTFQT",
+          "code": "9N9PT-27V4Y-VJ2PD-YXFMF"
+        },
+        {
+          "label": "",
+          "code": "TMJWT-YYNMB-3BKTF-644FC-RVXBD"
+        },
+        {
+          "label": "RVXBD",
+          "code": "TMJWT-YYNMB-3BKTF-644FC"
+        },
+        {
+          "label": "",
+          "code": "7HD7K-N4PVK-BHBCQ-YWQRW-XW4VK"
+        },
+        {
+          "label": "XW4VK",
+          "code": "7HD7K-N4PVK-BHBCQ-YWQRW"
+        },
+        {
+          "label": "",
+          "code": "RRNCX-C64HY-W2MM7-MCH9G-TJHMQ"
+        },
+        {
+          "label": "TJHMQ",
+          "code": "RRNCX-C64HY-W2MM7-MCH9G"
+        },
+        {
+          "label": "",
+          "code": "G2KWX-3NW6P-PY93R-JXK2T-C9Y9V"
+        },
+        {
+          "label": "C9Y9V",
+          "code": "G2KWX-3NW6P-PY93R-JXK2T"
+        },
+        {
+          "label": "",
+          "code": "NCJ33-JHBBY-HTK98-MYCV8-HMKHJ"
+        },
+        {
+          "label": "HMKHJ",
+          "code": "NCJ33-JHBBY-HTK98-MYCV8"
+        },
+        {
+          "label": "",
+          "code": "PBX3G-NWMT6-Q7XBW-PYJGG-WXD33"
+        },
+        {
+          "label": "WXD33",
+          "code": "PBX3G-NWMT6-Q7XBW-PYJGG"
+        },
+        {
+          "label": "",
+          "code": "FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH"
+        },
+        {
+          "label": "6F7TH",
+          "code": "FXYTK-NJJ8C-GB6DW-3DYQT"
+        },
+        {
+          "label": "",
+          "code": "KDX7X-BNVR8-TXXGX-4Q7Y8-78VT3"
+        },
+        {
+          "label": "78VT3",
+          "code": "KDX7X-BNVR8-TXXGX-4Q7Y8"
+        },
+        {
+          "label": "",
+          "code": "FTNWT-C6WBT-8HMGF-K9PRX-QV9H8"
+        },
+        {
+          "label": "QV9H8",
+          "code": "FTNWT-C6WBT-8HMGF-K9PRX"
+        },
+        {
+          "label": "",
+          "code": "J2JDC-NJCYY-9RGQ4-YXWMH-T3D4T"
+        },
+        {
+          "label": "T3D4T",
+          "code": "J2JDC-NJCYY-9RGQ4-YXWMH"
+        },
+        {
+          "label": "",
+          "code": "KNH8D-FGHT4-T8RK3-CTDYJ-K2HT4"
+        },
+        {
+          "label": "K2HT4",
+          "code": "KNH8D-FGHT4-T8RK3-CTDYJ"
+        },
+        {
+          "label": "",
+          "code": "MJVNY-BYWPY-CWV6J-2RKRT-4M8QG"
+        },
+        {
+          "label": "4M8QG",
+          "code": "MJVNY-BYWPY-CWV6J-2RKRT"
+        },
+        {
+          "label": "",
+          "code": "WM8YG-YNGDD-4JHDC-PG3F4-FC4T4"
+        },
+        {
+          "label": "FC4T4",
+          "code": "WM8YG-YNGDD-4JHDC-PG3F4"
+        },
+        {
+          "label": "",
+          "code": "NWG3X-87C9K-TC7YY-BC2G7-G6RVC"
+        },
+        {
+          "label": "G6RVC",
+          "code": "NWG3X-87C9K-TC7YY-BC2G7"
+        },
+        {
+          "label": "",
+          "code": "C9FM6-3N72F-HFJXB-TM3V9-T86R9"
+        },
+        {
+          "label": "T86R9",
+          "code": "C9FM6-3N72F-HFJXB-TM3V9"
+        },
+        {
+          "label": "",
+          "code": "TY7XF-NFRBR-KJ44C-G83KF-GX27K"
+        },
+        {
+          "label": "GX27K",
+          "code": "TY7XF-NFRBR-KJ44C-G83KF"
+        },
+        {
+          "label": "",
+          "code": "2MW9D-N4BXM-9VBPG-Q7W6M-KFBGQ"
+        },
+        {
+          "label": "KFBGQ",
+          "code": "2MW9D-N4BXM-9VBPG-Q7W6M"
+        },
+        {
+          "label": "",
+          "code": "HWCXN-K3WBT-WJBKY-R8BD9-XK29P"
+        },
+        {
+          "label": "XK29P",
+          "code": "HWCXN-K3WBT-WJBKY-R8BD9"
+        },
+        {
+          "label": "",
+          "code": "TN8H9-M34D3-Y64V9-TR72V-X79KV"
+        },
+        {
+          "label": "X79KV",
+          "code": "TN8H9-M34D3-Y64V9-TR72V"
+        },
+        {
+          "label": "",
+          "code": "XJ2XN-FW8RK-P4HMP-DKDBV-GCVGB"
+        },
+        {
+          "label": "GCVGB",
+          "code": "XJ2XN-FW8RK-P4HMP-DKDBV"
+        },
+        {
+          "label": "",
+          "code": "V28N4-JG22K-W66P8-VTMGK-H6HGR"
+        },
+        {
+          "label": "H6HGR",
+          "code": "V28N4-JG22K-W66P8-VTMGK"
+        },
+        {
+          "label": "",
+          "code": "FQQ23-N4YCY-73HQ3-FM9WC-76HF4"
+        },
+        {
+          "label": "76HF4",
+          "code": "FQQ23-N4YCY-73HQ3-FM9WC"
+        },
+        {
+          "label": "",
+          "code": "PD3TT-NTHQQ-VC7CY-MFXK3-G87F8"
+        },
+        {
+          "label": "G87F8",
+          "code": "PD3TT-NTHQQ-VC7CY-MFXK3"
+        },
+        {
+          "label": "",
+          "code": "B7TN8-FJ8V3-7QYCP-HQPMV-YY89G"
+        },
+        {
+          "label": "YY89G",
+          "code": "B7TN8-FJ8V3-7QYCP-HQPMV"
+        },
+        {
+          "label": "",
+          "code": "JMMVY-XFNQC-KK4HK-9H7R3-WQQTV"
+        },
+        {
+          "label": "WQQTV",
+          "code": "JMMVY-XFNQC-KK4HK-9H7R3"
+        }
+      ],
+      "snippet": "Extracted 180 labeled keys/commands directly from README.md.",
+      "source": "GitHub (Code File)",
+      "url": "https://github.com/alvolalex/ms_office_gvlk/blob/f208ecfb3cfb5f7f8a98071e9698adb404e19b78/README.md",
+      "stars": 680,
+      "checkedAt": "2026-12-06T12:45:58Z"
+    },
     {
       "id": "kf_b819f71de97c",
       "program": "Windows",
@@ -953,6 +1880,857 @@
       "checkedAt": "2026-12-05T16:28:33Z"
     },
     {
+      "id": "kf_b0b43e3f965a",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "key",
+      "title": "fnoobt/fnoobt.github.io / _posts/2024-06-09-windows-kms-activation.md",
+      "extractedCodes": [
+        "W269N-WFGWX-YVC9B-4J6C9-T83GX",
+        "W269N-WFGWX-YVC9B-4J6C9",
+        "MH37W-N47XK-V7XM9-C7227-GCQG9",
+        "MH37W-N47XK-V7XM9-C7227",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF",
+        "9FNHH-K3HBT-3W4TD-6383H-6XYWF",
+        "9FNHH-K3HBT-3W4TD-6383H",
+        "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y",
+        "6TP4R-GNPTD-KYYHQ-7B7DP",
+        "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC",
+        "YVWGF-BXNMC-HTQYQ-CPQ99",
+        "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2",
+        "NW6C2-QMPVW-D7KKK-3GKT6",
+        "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ",
+        "2WH4N-8QGBV-H22JP-CT43Q",
+        "NPPR9-FWDCX-D2C8J-H872K-2YT43",
+        "NPPR9-FWDCX-D2C8J-H872K",
+        "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4",
+        "DPH2V-TTNVB-4X9Q3-TJR4H",
+        "YYVX9-NTFWV-6MDM3-9PT4T-4M68B",
+        "YYVX9-NTFWV-6MDM3-9PT4T",
+        "44RPN-FTY23-9VTTB-MP9BX-T84FV",
+        "44RPN-FTY23-9VTTB-MP9BX",
+        "M7XTQ-FN8P6-TTKYV-9D4CC-J462D",
+        "M7XTQ-FN8P6-TTKYV-9D4CC",
+        "92NFX-8DJQP-P6BBQ-THF9C-7CG2H",
+        "92NFX-8DJQP-P6BBQ-THF9C",
+        "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ",
+        "DCPHK-NFMTC-H88MJ-PFHPY",
+        "QFFDN-GRT3P-VKWWX-X7T3R-8B639",
+        "QFFDN-GRT3P-VKWWX-X7T3R",
+        "WNMTR-4C88C-JK8YV-HQ7T2-76DF9",
+        "WNMTR-4C88C-JK8YV-HQ7T2",
+        "2F77B-TNFGY-69QQF-B8YKP-D69TJ",
+        "2F77B-TNFGY-69QQF-B8YKP",
+        "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4",
+        "FJ82H-XT6CR-J8D7P-XQJJ2",
+        "MRPKT-YTG23-K7D7T-X2JMM-QY7MG",
+        "MRPKT-YTG23-K7D7T-X2JMM",
+        "W82YF-2Q76Y-63HXB-FGJG9-GF7QX",
+        "W82YF-2Q76Y-63HXB-FGJG9",
+        "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH",
+        "33PXH-7Y6KF-2VJC9-XBBR8",
+        "YDRBP-3D83W-TY26F-D46B2-XCKRJ",
+        "YDRBP-3D83W-TY26F-D46B2",
+        "C29WB-22CC8-VJ326-GHFJW-H9DH4",
+        "C29WB-22CC8-VJ326-GHFJW",
+        "FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH",
+        "FXYTK-NJJ8C-GB6DW-3DYQT",
+        "KDX7X-BNVR8-TXXGX-4Q7Y8-78VT3",
+        "KDX7X-BNVR8-TXXGX-4Q7Y8",
+        "FTNWT-C6WBT-8HMGF-K9PRX-QV9H8",
+        "FTNWT-C6WBT-8HMGF-K9PRX",
+        "J2JDC-NJCYY-9RGQ4-YXWMH-T3D4T",
+        "J2JDC-NJCYY-9RGQ4-YXWMH",
+        "KNH8D-FGHT4-T8RK3-CTDYJ-K2HT4",
+        "KNH8D-FGHT4-T8RK3-CTDYJ",
+        "MJVNY-BYWPY-CWV6J-2RKRT-4M8QG",
+        "MJVNY-BYWPY-CWV6J-2RKRT",
+        "WM8YG-YNGDD-4JHDC-PG3F4-FC4T4",
+        "WM8YG-YNGDD-4JHDC-PG3F4",
+        "NWG3X-87C9K-TC7YY-BC2G7-G6RVC",
+        "NWG3X-87C9K-TC7YY-BC2G7",
+        "C9FM6-3N72F-HFJXB-TM3V9-T86R9",
+        "C9FM6-3N72F-HFJXB-TM3V9",
+        "TY7XF-NFRBR-KJ44C-G83KF-GX27K",
+        "TY7XF-NFRBR-KJ44C-G83KF",
+        "2MW9D-N4BXM-9VBPG-Q7W6M-KFBGQ",
+        "2MW9D-N4BXM-9VBPG-Q7W6M",
+        "HWCXN-K3WBT-WJBKY-R8BD9-XK29P",
+        "HWCXN-K3WBT-WJBKY-R8BD9",
+        "TN8H9-M34D3-Y64V9-TR72V-X79KV",
+        "TN8H9-M34D3-Y64V9-TR72V",
+        "NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP",
+        "NMMKJ-6RK4F-KMJVX-8D9MJ",
+        "6NWWJ-YQWMR-QKGCB-6TMB3-9D9HK",
+        "6NWWJ-YQWMR-QKGCB-6TMB3",
+        "B4NPR-3FKK7-T2MBV-FRQ4W-PKD2B",
+        "B4NPR-3FKK7-T2MBV-FRQ4W",
+        "C4F7P-NCP8C-6CQPT-MQHV9-JXD2M",
+        "C4F7P-NCP8C-6CQPT-MQHV9",
+        "9BGNQ-K37YR-RQHF2-38RQ3-7VCBB",
+        "9BGNQ-K37YR-RQHF2-38RQ3",
+        "7TQNQ-K3YQQ-3PFH7-CCPPM-X4VQ2",
+        "7TQNQ-K3YQQ-3PFH7-CCPPM",
+        "9N9PT-27V4Y-VJ2PD-YXFMF-YTFQT",
+        "9N9PT-27V4Y-VJ2PD-YXFMF",
+        "TMJWT-YYNMB-3BKTF-644FC-RVXBD",
+        "TMJWT-YYNMB-3BKTF-644FC",
+        "7HD7K-N4PVK-BHBCQ-YWQRW-XW4VK",
+        "7HD7K-N4PVK-BHBCQ-YWQRW",
+        "RRNCX-C64HY-W2MM7-MCH9G-TJHMQ",
+        "RRNCX-C64HY-W2MM7-MCH9G",
+        "G2KWX-3NW6P-PY93R-JXK2T-C9Y9V",
+        "G2KWX-3NW6P-PY93R-JXK2T",
+        "NCJ33-JHBBY-HTK98-MYCV8-HMKHJ",
+        "NCJ33-JHBBY-HTK98-MYCV8",
+        "PBX3G-NWMT6-Q7XBW-PYJGG-WXD33",
+        "PBX3G-NWMT6-Q7XBW-PYJGG",
+        "XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99",
+        "XQNVK-8JYDB-WJ9W3-YJ8YR",
+        "JNRGM-WHDWX-FJJG3-K47QV-DRTFM",
+        "JNRGM-WHDWX-FJJG3-K47QV",
+        "YG9NW-3K39V-2T3HJ-93F3Q-G83KT",
+        "YG9NW-3K39V-2T3HJ-93F3Q",
+        "GNFHQ-F6YQM-KQDGJ-327XX-KQBVC",
+        "GNFHQ-F6YQM-KQDGJ-327XX",
+        "PD3PC-RHNGV-FXJ29-8JK7D-RJRJK",
+        "PD3PC-RHNGV-FXJ29-8JK7D",
+        "7WHWN-4T7MP-G96JF-G33KR-W8GF4",
+        "7WHWN-4T7MP-G96JF-G33KR",
+        "GNH9Y-D2J4T-FJHGG-QRVH7-QPFDW",
+        "GNH9Y-D2J4T-FJHGG-QRVH7",
+        "9C2PK-NWTVB-JMPW8-BFT28-7FTBF",
+        "9C2PK-NWTVB-JMPW8-BFT28",
+        "DR92N-9HTF2-97XKM-XW2WJ-XW3J6",
+        "DR92N-9HTF2-97XKM-XW2WJ",
+        "R69KK-NTPKF-7M3Q4-QYBHW-6MT9B",
+        "R69KK-NTPKF-7M3Q4-QYBHW",
+        "J7MQP-HNJ4Y-WJ7YM-PFYGF-BY6C6",
+        "J7MQP-HNJ4Y-WJ7YM-PFYGF",
+        "F47MM-N3XJP-TQXJ9-BP99D-8837K",
+        "F47MM-N3XJP-TQXJ9-BP99D",
+        "869NQ-FJ69K-466HW-QYCP2-DDBV6",
+        "869NQ-FJ69K-466HW-QYCP2",
+        "WXY84-JN2Q9-RBCCQ-3Q3J3-3PFJ6",
+        "WXY84-JN2Q9-RBCCQ-3Q3J3",
+        "YC7DK-G2NP3-2QQC3-J6H88-GVGXT",
+        "YC7DK-G2NP3-2QQC3-J6H88",
+        "KBKQT-2NMXY-JJWGP-M62JB-92CD4",
+        "KBKQT-2NMXY-JJWGP-M62JB",
+        "FN8TT-7WMH6-2D4X9-M337T-2342K",
+        "FN8TT-7WMH6-2D4X9-M337T",
+        "6NTH3-CW976-3G3Y2-JK3TX-8QHTT",
+        "6NTH3-CW976-3G3Y2-JK3TX",
+        "C2FG9-N6J68-H8BTJ-BW3QX-RM3B3",
+        "C2FG9-N6J68-H8BTJ-BW3QX",
+        "J484Y-4NKBF-W2HMG-DBMJC-PGWR7",
+        "J484Y-4NKBF-W2HMG-DBMJC",
+        "NG2JY-H4JBT-HQXYP-78QH9-4JM2D",
+        "NG2JY-H4JBT-HQXYP-78QH9",
+        "VGPNG-Y7HQW-9RHP7-TKPV3-BG7GB",
+        "VGPNG-Y7HQW-9RHP7-TKPV3",
+        "DKT8B-N7VXH-D963P-Q4PHY-F8894",
+        "DKT8B-N7VXH-D963P-Q4PHY",
+        "2MG3G-3BNTT-3MFW9-KDQW3-TCK7R",
+        "2MG3G-3BNTT-3MFW9-KDQW3",
+        "TGN6P-8MMBC-37P2F-XHXXK-P34VW",
+        "TGN6P-8MMBC-37P2F-XHXXK",
+        "QPN8Q-BJBTJ-334K3-93TGY-2PMBT",
+        "QPN8Q-BJBTJ-334K3-93TGY",
+        "4NT99-8RJFH-Q2VDH-KYG2C-4RD4F",
+        "4NT99-8RJFH-Q2VDH-KYG2C",
+        "PN2WF-29XG2-T9HJ7-JQPJR-FCXK4",
+        "PN2WF-29XG2-T9HJ7-JQPJR",
+        "6Q7VD-NX8JD-WJ2VH-88V73-4GBJ7",
+        "6Q7VD-NX8JD-WJ2VH-88V73",
+        "slmgr /ipk M7XTQ-FN8P6-TTKYV-9D4CC-J462D",
+        "slmgr /skms kms.example.com",
+        "cscript ospp.vbs /sethst:",
+        "cscript ospp.vbs /sethst:kms.example.com",
+        "cscript ospp.vbs /act",
+        "cscript ospp.vbs`后回车查看。",
+        "cscript ospp.vbs /dstatus"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Windows 11 专业版 <br> Windows 10 专业版 |",
+          "code": "W269N-WFGWX-YVC9B-4J6C9-T83GX"
+        },
+        {
+          "label": "Windows 11 专业版 <br> Windows 10 专业版 | -T83GX",
+          "code": "W269N-WFGWX-YVC9B-4J6C9"
+        },
+        {
+          "label": "Windows 11 专业版 N <br> Windows 10 专业版 N |",
+          "code": "MH37W-N47XK-V7XM9-C7227-GCQG9"
+        },
+        {
+          "label": "Windows 11 专业版 N <br> Windows 10 专业版 N | -GCQG9",
+          "code": "MH37W-N47XK-V7XM9-C7227"
+        },
+        {
+          "label": "Windows 11 专业工作站版 <br> Windows 10 专业工作站版 |",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J"
+        },
+        {
+          "label": "Windows 11 专业工作站版 <br> Windows 10 专业工作站版 | -6Q84J",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF"
+        },
+        {
+          "label": "Windows 11 专业工作站版 N <br> Windows 10 专业工作站版 N |",
+          "code": "9FNHH-K3HBT-3W4TD-6383H-6XYWF"
+        },
+        {
+          "label": "Windows 11 专业工作站版 N <br> Windows 10 专业工作站版 N | -6XYWF",
+          "code": "9FNHH-K3HBT-3W4TD-6383H"
+        },
+        {
+          "label": "Windows 11 专业教育版 <br> Windows 10 专业教育版 |",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y"
+        },
+        {
+          "label": "Windows 11 专业教育版 <br> Windows 10 专业教育版 | -J447Y",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP"
+        },
+        {
+          "label": "Windows 11 专业教育版 N <br> Windows 10 专业教育版 N |",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC"
+        },
+        {
+          "label": "Windows 11 专业教育版 N <br> Windows 10 专业教育版 N | -66QFC",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99"
+        },
+        {
+          "label": "Windows 11 教育版 <br> Windows 10 教育版 |",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2"
+        },
+        {
+          "label": "Windows 11 教育版 <br> Windows 10 教育版 | -VCFB2",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6"
+        },
+        {
+          "label": "Windows 11 教育版 N <br> Windows 10 教育版 N |",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ"
+        },
+        {
+          "label": "Windows 11 教育版 N <br> Windows 10 教育版 N | -MDWWJ",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q"
+        },
+        {
+          "label": "Windows 11 企业版 <br> Windows 10 企业版 |",
+          "code": "NPPR9-FWDCX-D2C8J-H872K-2YT43"
+        },
+        {
+          "label": "Windows 11 企业版 <br> Windows 10 企业版 | -2YT43",
+          "code": "NPPR9-FWDCX-D2C8J-H872K"
+        },
+        {
+          "label": "Windows 11 企业版 N <br> Windows 10 企业版 N |",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4"
+        },
+        {
+          "label": "Windows 11 企业版 N <br> Windows 10 企业版 N | -KHJW4",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H"
+        },
+        {
+          "label": "Windows 11 企业版 G <br> Windows 10 企业版 G |",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T-4M68B"
+        },
+        {
+          "label": "Windows 11 企业版 G <br> Windows 10 企业版 G | -4M68B",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T"
+        },
+        {
+          "label": "Windows 11 企业版 G N <br> Windows 10 企业版 G N |",
+          "code": "44RPN-FTY23-9VTTB-MP9BX-T84FV"
+        },
+        {
+          "label": "Windows 11 企业版 G N <br> Windows 10 企业版 G N | -T84FV",
+          "code": "44RPN-FTY23-9VTTB-MP9BX"
+        },
+        {
+          "label": "Windows 10 企业版 LTSC 2021 <br> Windows 10 企业版 LTSC 2019 |",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC-J462D"
+        },
+        {
+          "label": "Windows 10 企业版 LTSC 2021 <br> Windows 10 企业版 LTSC 2019 | -J462D",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC"
+        },
+        {
+          "label": "Windows 10 企业版 N LTSC 2021 <br> Windows 10 企业版 N LTSC 2019 |",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C-7CG2H"
+        },
+        {
+          "label": "Windows 10 企业版 N LTSC 2021 <br> Windows 10 企业版 N LTSC 2019 | -7CG2H",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C"
+        },
+        {
+          "label": "Windows 10 企业版 LTSB 2016 |",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ"
+        },
+        {
+          "label": "Windows 10 企业版 LTSB 2016 | -QJ4BJ",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY"
+        },
+        {
+          "label": "Windows 10 企业版 N LTSB 2016 |",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R-8B639"
+        },
+        {
+          "label": "Windows 10 企业版 N LTSB 2016 | -8B639",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R"
+        },
+        {
+          "label": "Windows 10 企业版 2015 LTSB |",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2-76DF9"
+        },
+        {
+          "label": "Windows 10 企业版 2015 LTSB | -76DF9",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2"
+        },
+        {
+          "label": "Windows 10 企业版 2015 LTSB N |",
+          "code": "2F77B-TNFGY-69QQF-B8YKP-D69TJ"
+        },
+        {
+          "label": "Windows 10 企业版 2015 LTSB N | -D69TJ",
+          "code": "2F77B-TNFGY-69QQF-B8YKP"
+        },
+        {
+          "label": "Windows 7 专业版 |",
+          "code": "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4"
+        },
+        {
+          "label": "Windows 7 专业版 | -GPDD4",
+          "code": "FJ82H-XT6CR-J8D7P-XQJJ2"
+        },
+        {
+          "label": "Windows 7 专业版 N |",
+          "code": "MRPKT-YTG23-K7D7T-X2JMM-QY7MG"
+        },
+        {
+          "label": "Windows 7 专业版 N | -QY7MG",
+          "code": "MRPKT-YTG23-K7D7T-X2JMM"
+        },
+        {
+          "label": "Windows 7 专业版 E |",
+          "code": "W82YF-2Q76Y-63HXB-FGJG9-GF7QX"
+        },
+        {
+          "label": "Windows 7 专业版 E | -GF7QX",
+          "code": "W82YF-2Q76Y-63HXB-FGJG9"
+        },
+        {
+          "label": "Windows 7 企业版 |",
+          "code": "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH"
+        },
+        {
+          "label": "Windows 7 企业版 | -HVTHH",
+          "code": "33PXH-7Y6KF-2VJC9-XBBR8"
+        },
+        {
+          "label": "Windows 7 企业版 N |",
+          "code": "YDRBP-3D83W-TY26F-D46B2-XCKRJ"
+        },
+        {
+          "label": "Windows 7 企业版 N | -XCKRJ",
+          "code": "YDRBP-3D83W-TY26F-D46B2"
+        },
+        {
+          "label": "Windows 7 企业版 E |",
+          "code": "C29WB-22CC8-VJ326-GHFJW-H9DH4"
+        },
+        {
+          "label": "Windows 7 企业版 E | -H9DH4",
+          "code": "C29WB-22CC8-VJ326-GHFJW"
+        },
+        {
+          "label": "Office LTSC Professional Plus 2021 |",
+          "code": "FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH"
+        },
+        {
+          "label": "Office LTSC Professional Plus 2021 | -6F7TH",
+          "code": "FXYTK-NJJ8C-GB6DW-3DYQT"
+        },
+        {
+          "label": "Office LTSC Standard 2021 |",
+          "code": "KDX7X-BNVR8-TXXGX-4Q7Y8-78VT3"
+        },
+        {
+          "label": "Office LTSC Standard 2021 | -78VT3",
+          "code": "KDX7X-BNVR8-TXXGX-4Q7Y8"
+        },
+        {
+          "label": "Project Professional 2021 |",
+          "code": "FTNWT-C6WBT-8HMGF-K9PRX-QV9H8"
+        },
+        {
+          "label": "Project Professional 2021 | -QV9H8",
+          "code": "FTNWT-C6WBT-8HMGF-K9PRX"
+        },
+        {
+          "label": "Project Standard 2021 |",
+          "code": "J2JDC-NJCYY-9RGQ4-YXWMH-T3D4T"
+        },
+        {
+          "label": "Project Standard 2021 | -T3D4T",
+          "code": "J2JDC-NJCYY-9RGQ4-YXWMH"
+        },
+        {
+          "label": "Visio LTSC Professional 2021 |",
+          "code": "KNH8D-FGHT4-T8RK3-CTDYJ-K2HT4"
+        },
+        {
+          "label": "Visio LTSC Professional 2021 | -K2HT4",
+          "code": "KNH8D-FGHT4-T8RK3-CTDYJ"
+        },
+        {
+          "label": "Visio LTSC Standard 2021 |",
+          "code": "MJVNY-BYWPY-CWV6J-2RKRT-4M8QG"
+        },
+        {
+          "label": "Visio LTSC Standard 2021 | -4M8QG",
+          "code": "MJVNY-BYWPY-CWV6J-2RKRT"
+        },
+        {
+          "label": "Access LTSC 2021 |",
+          "code": "WM8YG-YNGDD-4JHDC-PG3F4-FC4T4"
+        },
+        {
+          "label": "Access LTSC 2021 | -FC4T4",
+          "code": "WM8YG-YNGDD-4JHDC-PG3F4"
+        },
+        {
+          "label": "Excel LTSC 2021 |",
+          "code": "NWG3X-87C9K-TC7YY-BC2G7-G6RVC"
+        },
+        {
+          "label": "Excel LTSC 2021 | -G6RVC",
+          "code": "NWG3X-87C9K-TC7YY-BC2G7"
+        },
+        {
+          "label": "Outlook LTSC 2021 |",
+          "code": "C9FM6-3N72F-HFJXB-TM3V9-T86R9"
+        },
+        {
+          "label": "Outlook LTSC 2021 | -T86R9",
+          "code": "C9FM6-3N72F-HFJXB-TM3V9"
+        },
+        {
+          "label": "PowerPoint LTSC 2021 |",
+          "code": "TY7XF-NFRBR-KJ44C-G83KF-GX27K"
+        },
+        {
+          "label": "PowerPoint LTSC 2021 | -GX27K",
+          "code": "TY7XF-NFRBR-KJ44C-G83KF"
+        },
+        {
+          "label": "Publisher LTSC 2021 |",
+          "code": "2MW9D-N4BXM-9VBPG-Q7W6M-KFBGQ"
+        },
+        {
+          "label": "Publisher LTSC 2021 | -KFBGQ",
+          "code": "2MW9D-N4BXM-9VBPG-Q7W6M"
+        },
+        {
+          "label": "Skype for Business LTSC 2021 |",
+          "code": "HWCXN-K3WBT-WJBKY-R8BD9-XK29P"
+        },
+        {
+          "label": "Skype for Business LTSC 2021 | -XK29P",
+          "code": "HWCXN-K3WBT-WJBKY-R8BD9"
+        },
+        {
+          "label": "Word LTSC 2021 |",
+          "code": "TN8H9-M34D3-Y64V9-TR72V-X79KV"
+        },
+        {
+          "label": "Word LTSC 2021 | -X79KV",
+          "code": "TN8H9-M34D3-Y64V9-TR72V"
+        },
+        {
+          "label": "Office Professional Plus 2019 |",
+          "code": "NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP"
+        },
+        {
+          "label": "Office Professional Plus 2019 | -6MWKP",
+          "code": "NMMKJ-6RK4F-KMJVX-8D9MJ"
+        },
+        {
+          "label": "Office Standard 2019 |",
+          "code": "6NWWJ-YQWMR-QKGCB-6TMB3-9D9HK"
+        },
+        {
+          "label": "Office Standard 2019 | -9D9HK",
+          "code": "6NWWJ-YQWMR-QKGCB-6TMB3"
+        },
+        {
+          "label": "Project Professional 2019 |",
+          "code": "B4NPR-3FKK7-T2MBV-FRQ4W-PKD2B"
+        },
+        {
+          "label": "Project Professional 2019 | -PKD2B",
+          "code": "B4NPR-3FKK7-T2MBV-FRQ4W"
+        },
+        {
+          "label": "Project Standard 2019 |",
+          "code": "C4F7P-NCP8C-6CQPT-MQHV9-JXD2M"
+        },
+        {
+          "label": "Project Standard 2019 | -JXD2M",
+          "code": "C4F7P-NCP8C-6CQPT-MQHV9"
+        },
+        {
+          "label": "Visio Professional 2019 |",
+          "code": "9BGNQ-K37YR-RQHF2-38RQ3-7VCBB"
+        },
+        {
+          "label": "Visio Professional 2019 | -7VCBB",
+          "code": "9BGNQ-K37YR-RQHF2-38RQ3"
+        },
+        {
+          "label": "Visio Standard 2019 |",
+          "code": "7TQNQ-K3YQQ-3PFH7-CCPPM-X4VQ2"
+        },
+        {
+          "label": "Visio Standard 2019 | -X4VQ2",
+          "code": "7TQNQ-K3YQQ-3PFH7-CCPPM"
+        },
+        {
+          "label": "Access 2019 |",
+          "code": "9N9PT-27V4Y-VJ2PD-YXFMF-YTFQT"
+        },
+        {
+          "label": "Access 2019 | -YTFQT",
+          "code": "9N9PT-27V4Y-VJ2PD-YXFMF"
+        },
+        {
+          "label": "Excel 2019 |",
+          "code": "TMJWT-YYNMB-3BKTF-644FC-RVXBD"
+        },
+        {
+          "label": "Excel 2019 | -RVXBD",
+          "code": "TMJWT-YYNMB-3BKTF-644FC"
+        },
+        {
+          "label": "Outlook 2019 |",
+          "code": "7HD7K-N4PVK-BHBCQ-YWQRW-XW4VK"
+        },
+        {
+          "label": "Outlook 2019 | -XW4VK",
+          "code": "7HD7K-N4PVK-BHBCQ-YWQRW"
+        },
+        {
+          "label": "PowerPoint 2019 |",
+          "code": "RRNCX-C64HY-W2MM7-MCH9G-TJHMQ"
+        },
+        {
+          "label": "PowerPoint 2019 | -TJHMQ",
+          "code": "RRNCX-C64HY-W2MM7-MCH9G"
+        },
+        {
+          "label": "Publisher 2019 |",
+          "code": "G2KWX-3NW6P-PY93R-JXK2T-C9Y9V"
+        },
+        {
+          "label": "Publisher 2019 | -C9Y9V",
+          "code": "G2KWX-3NW6P-PY93R-JXK2T"
+        },
+        {
+          "label": "Skype for Business 2019 |",
+          "code": "NCJ33-JHBBY-HTK98-MYCV8-HMKHJ"
+        },
+        {
+          "label": "Skype for Business 2019 | -HMKHJ",
+          "code": "NCJ33-JHBBY-HTK98-MYCV8"
+        },
+        {
+          "label": "Word 2019 |",
+          "code": "PBX3G-NWMT6-Q7XBW-PYJGG-WXD33"
+        },
+        {
+          "label": "Word 2019 | -WXD33",
+          "code": "PBX3G-NWMT6-Q7XBW-PYJGG"
+        },
+        {
+          "label": "Office Professional Plus 2016 |",
+          "code": "XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99"
+        },
+        {
+          "label": "Office Professional Plus 2016 | -WFG99",
+          "code": "XQNVK-8JYDB-WJ9W3-YJ8YR"
+        },
+        {
+          "label": "Office Standard 2016 |",
+          "code": "JNRGM-WHDWX-FJJG3-K47QV-DRTFM"
+        },
+        {
+          "label": "Office Standard 2016 | -DRTFM",
+          "code": "JNRGM-WHDWX-FJJG3-K47QV"
+        },
+        {
+          "label": "Project Professional 2016 |",
+          "code": "YG9NW-3K39V-2T3HJ-93F3Q-G83KT"
+        },
+        {
+          "label": "Project Professional 2016 | -G83KT",
+          "code": "YG9NW-3K39V-2T3HJ-93F3Q"
+        },
+        {
+          "label": "Project Standard 2016 |",
+          "code": "GNFHQ-F6YQM-KQDGJ-327XX-KQBVC"
+        },
+        {
+          "label": "Project Standard 2016 | -KQBVC",
+          "code": "GNFHQ-F6YQM-KQDGJ-327XX"
+        },
+        {
+          "label": "Visio Professional 2016 |",
+          "code": "PD3PC-RHNGV-FXJ29-8JK7D-RJRJK"
+        },
+        {
+          "label": "Visio Professional 2016 | -RJRJK",
+          "code": "PD3PC-RHNGV-FXJ29-8JK7D"
+        },
+        {
+          "label": "Visio Standard 2016 |",
+          "code": "7WHWN-4T7MP-G96JF-G33KR-W8GF4"
+        },
+        {
+          "label": "Visio Standard 2016 | -W8GF4",
+          "code": "7WHWN-4T7MP-G96JF-G33KR"
+        },
+        {
+          "label": "Access 2016 |",
+          "code": "GNH9Y-D2J4T-FJHGG-QRVH7-QPFDW"
+        },
+        {
+          "label": "Access 2016 | -QPFDW",
+          "code": "GNH9Y-D2J4T-FJHGG-QRVH7"
+        },
+        {
+          "label": "Excel 2016 |",
+          "code": "9C2PK-NWTVB-JMPW8-BFT28-7FTBF"
+        },
+        {
+          "label": "Excel 2016 | -7FTBF",
+          "code": "9C2PK-NWTVB-JMPW8-BFT28"
+        },
+        {
+          "label": "OneNote 2016 |",
+          "code": "DR92N-9HTF2-97XKM-XW2WJ-XW3J6"
+        },
+        {
+          "label": "OneNote 2016 | -XW3J6",
+          "code": "DR92N-9HTF2-97XKM-XW2WJ"
+        },
+        {
+          "label": "Outlook 2016 |",
+          "code": "R69KK-NTPKF-7M3Q4-QYBHW-6MT9B"
+        },
+        {
+          "label": "Outlook 2016 | -6MT9B",
+          "code": "R69KK-NTPKF-7M3Q4-QYBHW"
+        },
+        {
+          "label": "PowerPoint 2016 |",
+          "code": "J7MQP-HNJ4Y-WJ7YM-PFYGF-BY6C6"
+        },
+        {
+          "label": "PowerPoint 2016 | -BY6C6",
+          "code": "J7MQP-HNJ4Y-WJ7YM-PFYGF"
+        },
+        {
+          "label": "Publisher 2016 |",
+          "code": "F47MM-N3XJP-TQXJ9-BP99D-8837K"
+        },
+        {
+          "label": "Publisher 2016 | -8837K",
+          "code": "F47MM-N3XJP-TQXJ9-BP99D"
+        },
+        {
+          "label": "Skype for Business 2016 |",
+          "code": "869NQ-FJ69K-466HW-QYCP2-DDBV6"
+        },
+        {
+          "label": "Skype for Business 2016 | -DDBV6",
+          "code": "869NQ-FJ69K-466HW-QYCP2"
+        },
+        {
+          "label": "Word 2016 |",
+          "code": "WXY84-JN2Q9-RBCCQ-3Q3J3-3PFJ6"
+        },
+        {
+          "label": "Word 2016 | -3PFJ6",
+          "code": "WXY84-JN2Q9-RBCCQ-3Q3J3"
+        },
+        {
+          "label": "Office 2013 Professional Plus |",
+          "code": "YC7DK-G2NP3-2QQC3-J6H88-GVGXT"
+        },
+        {
+          "label": "Office 2013 Professional Plus | -GVGXT",
+          "code": "YC7DK-G2NP3-2QQC3-J6H88"
+        },
+        {
+          "label": "Office 2013 Standard |",
+          "code": "KBKQT-2NMXY-JJWGP-M62JB-92CD4"
+        },
+        {
+          "label": "Office 2013 Standard | -92CD4",
+          "code": "KBKQT-2NMXY-JJWGP-M62JB"
+        },
+        {
+          "label": "Project 2013 Professional |",
+          "code": "FN8TT-7WMH6-2D4X9-M337T-2342K"
+        },
+        {
+          "label": "Project 2013 Professional | -2342K",
+          "code": "FN8TT-7WMH6-2D4X9-M337T"
+        },
+        {
+          "label": "Project 2013 Standard |",
+          "code": "6NTH3-CW976-3G3Y2-JK3TX-8QHTT"
+        },
+        {
+          "label": "Project 2013 Standard | -8QHTT",
+          "code": "6NTH3-CW976-3G3Y2-JK3TX"
+        },
+        {
+          "label": "Visio 2013 Professional |",
+          "code": "C2FG9-N6J68-H8BTJ-BW3QX-RM3B3"
+        },
+        {
+          "label": "Visio 2013 Professional | -RM3B3",
+          "code": "C2FG9-N6J68-H8BTJ-BW3QX"
+        },
+        {
+          "label": "Visio 2013 Standard |",
+          "code": "J484Y-4NKBF-W2HMG-DBMJC-PGWR7"
+        },
+        {
+          "label": "Visio 2013 Standard | -PGWR7",
+          "code": "J484Y-4NKBF-W2HMG-DBMJC"
+        },
+        {
+          "label": "Access 2013 |",
+          "code": "NG2JY-H4JBT-HQXYP-78QH9-4JM2D"
+        },
+        {
+          "label": "Access 2013 | -4JM2D",
+          "code": "NG2JY-H4JBT-HQXYP-78QH9"
+        },
+        {
+          "label": "Excel 2013 |",
+          "code": "VGPNG-Y7HQW-9RHP7-TKPV3-BG7GB"
+        },
+        {
+          "label": "Excel 2013 | -BG7GB",
+          "code": "VGPNG-Y7HQW-9RHP7-TKPV3"
+        },
+        {
+          "label": "InfoPath 2013 |",
+          "code": "DKT8B-N7VXH-D963P-Q4PHY-F8894"
+        },
+        {
+          "label": "InfoPath 2013 | -F8894",
+          "code": "DKT8B-N7VXH-D963P-Q4PHY"
+        },
+        {
+          "label": "Lync 2013 |",
+          "code": "2MG3G-3BNTT-3MFW9-KDQW3-TCK7R"
+        },
+        {
+          "label": "Lync 2013 | -TCK7R",
+          "code": "2MG3G-3BNTT-3MFW9-KDQW3"
+        },
+        {
+          "label": "OneNote 2013 |",
+          "code": "TGN6P-8MMBC-37P2F-XHXXK-P34VW"
+        },
+        {
+          "label": "OneNote 2013 | -P34VW",
+          "code": "TGN6P-8MMBC-37P2F-XHXXK"
+        },
+        {
+          "label": "Outlook 2013 |",
+          "code": "QPN8Q-BJBTJ-334K3-93TGY-2PMBT"
+        },
+        {
+          "label": "Outlook 2013 | -2PMBT",
+          "code": "QPN8Q-BJBTJ-334K3-93TGY"
+        },
+        {
+          "label": "PowerPoint 2013 |",
+          "code": "4NT99-8RJFH-Q2VDH-KYG2C-4RD4F"
+        },
+        {
+          "label": "PowerPoint 2013 | -4RD4F",
+          "code": "4NT99-8RJFH-Q2VDH-KYG2C"
+        },
+        {
+          "label": "Publisher 2013 |",
+          "code": "PN2WF-29XG2-T9HJ7-JQPJR-FCXK4"
+        },
+        {
+          "label": "Publisher 2013 | -FCXK4",
+          "code": "PN2WF-29XG2-T9HJ7-JQPJR"
+        },
+        {
+          "label": "Word 2013 |",
+          "code": "6Q7VD-NX8JD-WJ2VH-88V73-4GBJ7"
+        },
+        {
+          "label": "Word 2013 | -4GBJ7",
+          "code": "6Q7VD-NX8JD-WJ2VH-88V73"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk M7XTQ-FN8P6-TTKYV-9D4CC-J462D"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /skms kms.example.com"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /sethst:"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /sethst:kms.example.com"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /act"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs`后回车查看。"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /dstatus"
+        }
+      ],
+      "snippet": "Extracted 165 labeled keys/commands directly from _posts/2024-06-09-windows-kms-activation.md.",
+      "source": "GitHub (Code File)",
+      "url": "https://github.com/fnoobt/fnoobt.github.io/blob/530a1353b84da1a74bb6ed71ec7e0da0338616bf/_posts/2024-06-09-windows-kms-activation.md",
+      "stars": 665,
+      "checkedAt": "2026-12-06T12:45:58Z"
+    },
+    {
       "id": "kf_88e355558f1a",
       "program": "Microsoft Office",
       "aliases": [
@@ -1697,6 +3475,572 @@
       "url": "https://github.com/kkkgo/office-C2R-to-VOL",
       "stars": 475,
       "checkedAt": "2026-12-05T18:41:00Z"
+    },
+    {
+      "id": "kf_c9fa3c381f77",
+      "program": "Microsoft Office",
+      "aliases": [
+        "office",
+        "اوفيس",
+        "أوفيس",
+        "word",
+        "excel",
+        "visio",
+        "project",
+        "ospp",
+        "gvlk"
+      ],
+      "category": "script",
+      "title": "Giftpilz0/giftpilz0.github.io / src/content/docs/docs/licensemanagement/office.md",
+      "extractedCodes": [
+        "XJ2XN-FW8RK-P4HMP-DKDBV-GCVGB",
+        "XJ2XN-FW8RK-P4HMP-DKDBV",
+        "V28N4-JG22K-W66P8-VTMGK-H6HGR",
+        "V28N4-JG22K-W66P8-VTMGK",
+        "FQQ23-N4YCY-73HQ3-FM9WC-76HF4",
+        "FQQ23-N4YCY-73HQ3-FM9WC",
+        "PD3TT-NTHQQ-VC7CY-MFXK3-G87F8",
+        "PD3TT-NTHQQ-VC7CY-MFXK3",
+        "B7TN8-FJ8V3-7QYCP-HQPMV-YY89G",
+        "B7TN8-FJ8V3-7QYCP-HQPMV",
+        "JMMVY-XFNQC-KK4HK-9H7R3-WQQTV",
+        "JMMVY-XFNQC-KK4HK-9H7R3",
+        "82FTR-NCHR7-W3944-MGRHM-JMCWD",
+        "82FTR-NCHR7-W3944-MGRHM",
+        "F4DYN-89BP2-WQTWJ-GR8YC-CKGJG",
+        "F4DYN-89BP2-WQTWJ-GR8YC",
+        "D2F8D-N3Q3B-J28PV-X27HD-RJWB9",
+        "D2F8D-N3Q3B-J28PV-X27HD",
+        "CW94N-K6GJH-9CTXY-MG2VC-FYCWP",
+        "CW94N-K6GJH-9CTXY-MG2VC",
+        "4NKHF-9HBQF-Q3B6C-7YV34-F64P3",
+        "4NKHF-9HBQF-Q3B6C-7YV34",
+        "MQ84N-7VYDM-FXV7C-6K7CC-VFW9J",
+        "MQ84N-7VYDM-FXV7C-6K7CC",
+        "FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH",
+        "FXYTK-NJJ8C-GB6DW-3DYQT",
+        "KDX7X-BNVR8-TXXGX-4Q7Y8-78VT3",
+        "KDX7X-BNVR8-TXXGX-4Q7Y8",
+        "FTNWT-C6WBT-8HMGF-K9PRX-QV9H8",
+        "FTNWT-C6WBT-8HMGF-K9PRX",
+        "J2JDC-NJCYY-9RGQ4-YXWMH-T3D4T",
+        "J2JDC-NJCYY-9RGQ4-YXWMH",
+        "KNH8D-FGHT4-T8RK3-CTDYJ-K2HT4",
+        "KNH8D-FGHT4-T8RK3-CTDYJ",
+        "MJVNY-BYWPY-CWV6J-2RKRT-4M8QG",
+        "MJVNY-BYWPY-CWV6J-2RKRT",
+        "WM8YG-YNGDD-4JHDC-PG3F4-FC4T4",
+        "WM8YG-YNGDD-4JHDC-PG3F4",
+        "NWG3X-87C9K-TC7YY-BC2G7-G6RVC",
+        "NWG3X-87C9K-TC7YY-BC2G7",
+        "C9FM6-3N72F-HFJXB-TM3V9-T86R9",
+        "C9FM6-3N72F-HFJXB-TM3V9",
+        "TY7XF-NFRBR-KJ44C-G83KF-GX27K",
+        "TY7XF-NFRBR-KJ44C-G83KF",
+        "2MW9D-N4BXM-9VBPG-Q7W6M-KFBGQ",
+        "2MW9D-N4BXM-9VBPG-Q7W6M",
+        "HWCXN-K3WBT-WJBKY-R8BD9-XK29P",
+        "HWCXN-K3WBT-WJBKY-R8BD9",
+        "TN8H9-M34D3-Y64V9-TR72V-X79KV",
+        "TN8H9-M34D3-Y64V9-TR72V",
+        "NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP",
+        "NMMKJ-6RK4F-KMJVX-8D9MJ",
+        "6NWWJ-YQWMR-QKGCB-6TMB3-9D9HK",
+        "6NWWJ-YQWMR-QKGCB-6TMB3",
+        "B4NPR-3FKK7-T2MBV-FRQ4W-PKD2B",
+        "B4NPR-3FKK7-T2MBV-FRQ4W",
+        "C4F7P-NCP8C-6CQPT-MQHV9-JXD2M",
+        "C4F7P-NCP8C-6CQPT-MQHV9",
+        "9BGNQ-K37YR-RQHF2-38RQ3-7VCBB",
+        "9BGNQ-K37YR-RQHF2-38RQ3",
+        "7TQNQ-K3YQQ-3PFH7-CCPPM-X4VQ2",
+        "7TQNQ-K3YQQ-3PFH7-CCPPM",
+        "9N9PT-27V4Y-VJ2PD-YXFMF-YTFQT",
+        "9N9PT-27V4Y-VJ2PD-YXFMF",
+        "TMJWT-YYNMB-3BKTF-644FC-RVXBD",
+        "TMJWT-YYNMB-3BKTF-644FC",
+        "7HD7K-N4PVK-BHBCQ-YWQRW-XW4VK",
+        "7HD7K-N4PVK-BHBCQ-YWQRW",
+        "RRNCX-C64HY-W2MM7-MCH9G-TJHMQ",
+        "RRNCX-C64HY-W2MM7-MCH9G",
+        "G2KWX-3NW6P-PY93R-JXK2T-C9Y9V",
+        "G2KWX-3NW6P-PY93R-JXK2T",
+        "NCJ33-JHBBY-HTK98-MYCV8-HMKHJ",
+        "NCJ33-JHBBY-HTK98-MYCV8",
+        "PBX3G-NWMT6-Q7XBW-PYJGG-WXD33",
+        "PBX3G-NWMT6-Q7XBW-PYJGG",
+        "XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99",
+        "XQNVK-8JYDB-WJ9W3-YJ8YR",
+        "JNRGM-WHDWX-FJJG3-K47QV-DRTFM",
+        "JNRGM-WHDWX-FJJG3-K47QV",
+        "YG9NW-3K39V-2T3HJ-93F3Q-G83KT",
+        "YG9NW-3K39V-2T3HJ-93F3Q",
+        "GNFHQ-F6YQM-KQDGJ-327XX-KQBVC",
+        "GNFHQ-F6YQM-KQDGJ-327XX",
+        "PD3PC-RHNGV-FXJ29-8JK7D-RJRJK",
+        "PD3PC-RHNGV-FXJ29-8JK7D",
+        "7WHWN-4T7MP-G96JF-G33KR-W8GF4",
+        "7WHWN-4T7MP-G96JF-G33KR",
+        "GNH9Y-D2J4T-FJHGG-QRVH7-QPFDW",
+        "GNH9Y-D2J4T-FJHGG-QRVH7",
+        "9C2PK-NWTVB-JMPW8-BFT28-7FTBF",
+        "9C2PK-NWTVB-JMPW8-BFT28",
+        "DR92N-9HTF2-97XKM-XW2WJ-XW3J6",
+        "DR92N-9HTF2-97XKM-XW2WJ",
+        "R69KK-NTPKF-7M3Q4-QYBHW-6MT9B",
+        "R69KK-NTPKF-7M3Q4-QYBHW",
+        "J7MQP-HNJ4Y-WJ7YM-PFYGF-BY6C6",
+        "J7MQP-HNJ4Y-WJ7YM-PFYGF",
+        "F47MM-N3XJP-TQXJ9-BP99D-8K837",
+        "F47MM-N3XJP-TQXJ9-BP99D",
+        "869NQ-FJ69K-466HW-QYCP2-DDBV6",
+        "869NQ-FJ69K-466HW-QYCP2",
+        "WXY84-JN2Q9-RBCCQ-3Q3J3-3PFJ6",
+        "WXY84-JN2Q9-RBCCQ-3Q3J3",
+        "cscript ospp.vbs /inpkey:",
+        "cscript ospp.vbs /sethst:kms.example.com` | Sets the KMS host instead of using DNS. |",
+        "cscript ospp.vbs /act` | Activates now. |",
+        "cscript ospp.vbs /dstatus` | Shows license and activation status. |"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Office LTSC Professional Plus 2024 |",
+          "code": "XJ2XN-FW8RK-P4HMP-DKDBV-GCVGB"
+        },
+        {
+          "label": "Office LTSC Professional Plus 2024 | -GCVGB",
+          "code": "XJ2XN-FW8RK-P4HMP-DKDBV"
+        },
+        {
+          "label": "Office LTSC Standard 2024 |",
+          "code": "V28N4-JG22K-W66P8-VTMGK-H6HGR"
+        },
+        {
+          "label": "Office LTSC Standard 2024 | -H6HGR",
+          "code": "V28N4-JG22K-W66P8-VTMGK"
+        },
+        {
+          "label": "Project Professional 2024 |",
+          "code": "FQQ23-N4YCY-73HQ3-FM9WC-76HF4"
+        },
+        {
+          "label": "Project Professional 2024 | -76HF4",
+          "code": "FQQ23-N4YCY-73HQ3-FM9WC"
+        },
+        {
+          "label": "Project Standard 2024 |",
+          "code": "PD3TT-NTHQQ-VC7CY-MFXK3-G87F8"
+        },
+        {
+          "label": "Project Standard 2024 | -G87F8",
+          "code": "PD3TT-NTHQQ-VC7CY-MFXK3"
+        },
+        {
+          "label": "Visio LTSC Professional 2024 |",
+          "code": "B7TN8-FJ8V3-7QYCP-HQPMV-YY89G"
+        },
+        {
+          "label": "Visio LTSC Professional 2024 | -YY89G",
+          "code": "B7TN8-FJ8V3-7QYCP-HQPMV"
+        },
+        {
+          "label": "Visio LTSC Standard 2024 |",
+          "code": "JMMVY-XFNQC-KK4HK-9H7R3-WQQTV"
+        },
+        {
+          "label": "Visio LTSC Standard 2024 | -WQQTV",
+          "code": "JMMVY-XFNQC-KK4HK-9H7R3"
+        },
+        {
+          "label": "Access LTSC 2024 |",
+          "code": "82FTR-NCHR7-W3944-MGRHM-JMCWD"
+        },
+        {
+          "label": "Access LTSC 2024 | -JMCWD",
+          "code": "82FTR-NCHR7-W3944-MGRHM"
+        },
+        {
+          "label": "Excel LTSC 2024 |",
+          "code": "F4DYN-89BP2-WQTWJ-GR8YC-CKGJG"
+        },
+        {
+          "label": "Excel LTSC 2024 | -CKGJG",
+          "code": "F4DYN-89BP2-WQTWJ-GR8YC"
+        },
+        {
+          "label": "Outlook LTSC 2024 |",
+          "code": "D2F8D-N3Q3B-J28PV-X27HD-RJWB9"
+        },
+        {
+          "label": "Outlook LTSC 2024 | -RJWB9",
+          "code": "D2F8D-N3Q3B-J28PV-X27HD"
+        },
+        {
+          "label": "PowerPoint LTSC 2024 |",
+          "code": "CW94N-K6GJH-9CTXY-MG2VC-FYCWP"
+        },
+        {
+          "label": "PowerPoint LTSC 2024 | -FYCWP",
+          "code": "CW94N-K6GJH-9CTXY-MG2VC"
+        },
+        {
+          "label": "Skype for Business LTSC 2024 |",
+          "code": "4NKHF-9HBQF-Q3B6C-7YV34-F64P3"
+        },
+        {
+          "label": "Skype for Business LTSC 2024 | -F64P3",
+          "code": "4NKHF-9HBQF-Q3B6C-7YV34"
+        },
+        {
+          "label": "Word LTSC 2024 |",
+          "code": "MQ84N-7VYDM-FXV7C-6K7CC-VFW9J"
+        },
+        {
+          "label": "Word LTSC 2024 | -VFW9J",
+          "code": "MQ84N-7VYDM-FXV7C-6K7CC"
+        },
+        {
+          "label": "Office LTSC Professional Plus 2021 |",
+          "code": "FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH"
+        },
+        {
+          "label": "Office LTSC Professional Plus 2021 | -6F7TH",
+          "code": "FXYTK-NJJ8C-GB6DW-3DYQT"
+        },
+        {
+          "label": "Office LTSC Standard 2021 |",
+          "code": "KDX7X-BNVR8-TXXGX-4Q7Y8-78VT3"
+        },
+        {
+          "label": "Office LTSC Standard 2021 | -78VT3",
+          "code": "KDX7X-BNVR8-TXXGX-4Q7Y8"
+        },
+        {
+          "label": "Project Professional 2021 |",
+          "code": "FTNWT-C6WBT-8HMGF-K9PRX-QV9H8"
+        },
+        {
+          "label": "Project Professional 2021 | -QV9H8",
+          "code": "FTNWT-C6WBT-8HMGF-K9PRX"
+        },
+        {
+          "label": "Project Standard 2021 |",
+          "code": "J2JDC-NJCYY-9RGQ4-YXWMH-T3D4T"
+        },
+        {
+          "label": "Project Standard 2021 | -T3D4T",
+          "code": "J2JDC-NJCYY-9RGQ4-YXWMH"
+        },
+        {
+          "label": "Visio LTSC Professional 2021 |",
+          "code": "KNH8D-FGHT4-T8RK3-CTDYJ-K2HT4"
+        },
+        {
+          "label": "Visio LTSC Professional 2021 | -K2HT4",
+          "code": "KNH8D-FGHT4-T8RK3-CTDYJ"
+        },
+        {
+          "label": "Visio LTSC Standard 2021 |",
+          "code": "MJVNY-BYWPY-CWV6J-2RKRT-4M8QG"
+        },
+        {
+          "label": "Visio LTSC Standard 2021 | -4M8QG",
+          "code": "MJVNY-BYWPY-CWV6J-2RKRT"
+        },
+        {
+          "label": "Access LTSC 2021 |",
+          "code": "WM8YG-YNGDD-4JHDC-PG3F4-FC4T4"
+        },
+        {
+          "label": "Access LTSC 2021 | -FC4T4",
+          "code": "WM8YG-YNGDD-4JHDC-PG3F4"
+        },
+        {
+          "label": "Excel LTSC 2021 |",
+          "code": "NWG3X-87C9K-TC7YY-BC2G7-G6RVC"
+        },
+        {
+          "label": "Excel LTSC 2021 | -G6RVC",
+          "code": "NWG3X-87C9K-TC7YY-BC2G7"
+        },
+        {
+          "label": "Outlook LTSC 2021 |",
+          "code": "C9FM6-3N72F-HFJXB-TM3V9-T86R9"
+        },
+        {
+          "label": "Outlook LTSC 2021 | -T86R9",
+          "code": "C9FM6-3N72F-HFJXB-TM3V9"
+        },
+        {
+          "label": "PowerPoint LTSC 2021 |",
+          "code": "TY7XF-NFRBR-KJ44C-G83KF-GX27K"
+        },
+        {
+          "label": "PowerPoint LTSC 2021 | -GX27K",
+          "code": "TY7XF-NFRBR-KJ44C-G83KF"
+        },
+        {
+          "label": "Publisher LTSC 2021 |",
+          "code": "2MW9D-N4BXM-9VBPG-Q7W6M-KFBGQ"
+        },
+        {
+          "label": "Publisher LTSC 2021 | -KFBGQ",
+          "code": "2MW9D-N4BXM-9VBPG-Q7W6M"
+        },
+        {
+          "label": "Skype for Business LTSC 2021 |",
+          "code": "HWCXN-K3WBT-WJBKY-R8BD9-XK29P"
+        },
+        {
+          "label": "Skype for Business LTSC 2021 | -XK29P",
+          "code": "HWCXN-K3WBT-WJBKY-R8BD9"
+        },
+        {
+          "label": "Word LTSC 2021 |",
+          "code": "TN8H9-M34D3-Y64V9-TR72V-X79KV"
+        },
+        {
+          "label": "Word LTSC 2021 | -X79KV",
+          "code": "TN8H9-M34D3-Y64V9-TR72V"
+        },
+        {
+          "label": "Office Professional Plus 2019 |",
+          "code": "NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP"
+        },
+        {
+          "label": "Office Professional Plus 2019 | -6MWKP",
+          "code": "NMMKJ-6RK4F-KMJVX-8D9MJ"
+        },
+        {
+          "label": "Office Standard 2019 |",
+          "code": "6NWWJ-YQWMR-QKGCB-6TMB3-9D9HK"
+        },
+        {
+          "label": "Office Standard 2019 | -9D9HK",
+          "code": "6NWWJ-YQWMR-QKGCB-6TMB3"
+        },
+        {
+          "label": "Project Professional 2019 |",
+          "code": "B4NPR-3FKK7-T2MBV-FRQ4W-PKD2B"
+        },
+        {
+          "label": "Project Professional 2019 | -PKD2B",
+          "code": "B4NPR-3FKK7-T2MBV-FRQ4W"
+        },
+        {
+          "label": "Project Standard 2019 |",
+          "code": "C4F7P-NCP8C-6CQPT-MQHV9-JXD2M"
+        },
+        {
+          "label": "Project Standard 2019 | -JXD2M",
+          "code": "C4F7P-NCP8C-6CQPT-MQHV9"
+        },
+        {
+          "label": "Visio Professional 2019 |",
+          "code": "9BGNQ-K37YR-RQHF2-38RQ3-7VCBB"
+        },
+        {
+          "label": "Visio Professional 2019 | -7VCBB",
+          "code": "9BGNQ-K37YR-RQHF2-38RQ3"
+        },
+        {
+          "label": "Visio Standard 2019 |",
+          "code": "7TQNQ-K3YQQ-3PFH7-CCPPM-X4VQ2"
+        },
+        {
+          "label": "Visio Standard 2019 | -X4VQ2",
+          "code": "7TQNQ-K3YQQ-3PFH7-CCPPM"
+        },
+        {
+          "label": "Access 2019 |",
+          "code": "9N9PT-27V4Y-VJ2PD-YXFMF-YTFQT"
+        },
+        {
+          "label": "Access 2019 | -YTFQT",
+          "code": "9N9PT-27V4Y-VJ2PD-YXFMF"
+        },
+        {
+          "label": "Excel 2019 |",
+          "code": "TMJWT-YYNMB-3BKTF-644FC-RVXBD"
+        },
+        {
+          "label": "Excel 2019 | -RVXBD",
+          "code": "TMJWT-YYNMB-3BKTF-644FC"
+        },
+        {
+          "label": "Outlook 2019 |",
+          "code": "7HD7K-N4PVK-BHBCQ-YWQRW-XW4VK"
+        },
+        {
+          "label": "Outlook 2019 | -XW4VK",
+          "code": "7HD7K-N4PVK-BHBCQ-YWQRW"
+        },
+        {
+          "label": "PowerPoint 2019 |",
+          "code": "RRNCX-C64HY-W2MM7-MCH9G-TJHMQ"
+        },
+        {
+          "label": "PowerPoint 2019 | -TJHMQ",
+          "code": "RRNCX-C64HY-W2MM7-MCH9G"
+        },
+        {
+          "label": "Publisher 2019 |",
+          "code": "G2KWX-3NW6P-PY93R-JXK2T-C9Y9V"
+        },
+        {
+          "label": "Publisher 2019 | -C9Y9V",
+          "code": "G2KWX-3NW6P-PY93R-JXK2T"
+        },
+        {
+          "label": "Skype for Business 2019 |",
+          "code": "NCJ33-JHBBY-HTK98-MYCV8-HMKHJ"
+        },
+        {
+          "label": "Skype for Business 2019 | -HMKHJ",
+          "code": "NCJ33-JHBBY-HTK98-MYCV8"
+        },
+        {
+          "label": "Word 2019 |",
+          "code": "PBX3G-NWMT6-Q7XBW-PYJGG-WXD33"
+        },
+        {
+          "label": "Word 2019 | -WXD33",
+          "code": "PBX3G-NWMT6-Q7XBW-PYJGG"
+        },
+        {
+          "label": "Office Professional Plus 2016 |",
+          "code": "XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99"
+        },
+        {
+          "label": "Office Professional Plus 2016 | -WFG99",
+          "code": "XQNVK-8JYDB-WJ9W3-YJ8YR"
+        },
+        {
+          "label": "Office Standard 2016 |",
+          "code": "JNRGM-WHDWX-FJJG3-K47QV-DRTFM"
+        },
+        {
+          "label": "Office Standard 2016 | -DRTFM",
+          "code": "JNRGM-WHDWX-FJJG3-K47QV"
+        },
+        {
+          "label": "Project Professional 2016 |",
+          "code": "YG9NW-3K39V-2T3HJ-93F3Q-G83KT"
+        },
+        {
+          "label": "Project Professional 2016 | -G83KT",
+          "code": "YG9NW-3K39V-2T3HJ-93F3Q"
+        },
+        {
+          "label": "Project Standard 2016 |",
+          "code": "GNFHQ-F6YQM-KQDGJ-327XX-KQBVC"
+        },
+        {
+          "label": "Project Standard 2016 | -KQBVC",
+          "code": "GNFHQ-F6YQM-KQDGJ-327XX"
+        },
+        {
+          "label": "Visio Professional 2016 |",
+          "code": "PD3PC-RHNGV-FXJ29-8JK7D-RJRJK"
+        },
+        {
+          "label": "Visio Professional 2016 | -RJRJK",
+          "code": "PD3PC-RHNGV-FXJ29-8JK7D"
+        },
+        {
+          "label": "Visio Standard 2016 |",
+          "code": "7WHWN-4T7MP-G96JF-G33KR-W8GF4"
+        },
+        {
+          "label": "Visio Standard 2016 | -W8GF4",
+          "code": "7WHWN-4T7MP-G96JF-G33KR"
+        },
+        {
+          "label": "Access 2016 |",
+          "code": "GNH9Y-D2J4T-FJHGG-QRVH7-QPFDW"
+        },
+        {
+          "label": "Access 2016 | -QPFDW",
+          "code": "GNH9Y-D2J4T-FJHGG-QRVH7"
+        },
+        {
+          "label": "Excel 2016 |",
+          "code": "9C2PK-NWTVB-JMPW8-BFT28-7FTBF"
+        },
+        {
+          "label": "Excel 2016 | -7FTBF",
+          "code": "9C2PK-NWTVB-JMPW8-BFT28"
+        },
+        {
+          "label": "OneNote 2016 |",
+          "code": "DR92N-9HTF2-97XKM-XW2WJ-XW3J6"
+        },
+        {
+          "label": "OneNote 2016 | -XW3J6",
+          "code": "DR92N-9HTF2-97XKM-XW2WJ"
+        },
+        {
+          "label": "Outlook 2016 |",
+          "code": "R69KK-NTPKF-7M3Q4-QYBHW-6MT9B"
+        },
+        {
+          "label": "Outlook 2016 | -6MT9B",
+          "code": "R69KK-NTPKF-7M3Q4-QYBHW"
+        },
+        {
+          "label": "PowerPoint 2016 |",
+          "code": "J7MQP-HNJ4Y-WJ7YM-PFYGF-BY6C6"
+        },
+        {
+          "label": "PowerPoint 2016 | -BY6C6",
+          "code": "J7MQP-HNJ4Y-WJ7YM-PFYGF"
+        },
+        {
+          "label": "Publisher 2016 |",
+          "code": "F47MM-N3XJP-TQXJ9-BP99D-8K837"
+        },
+        {
+          "label": "Publisher 2016 | -8K837",
+          "code": "F47MM-N3XJP-TQXJ9-BP99D"
+        },
+        {
+          "label": "Skype for Business 2016 |",
+          "code": "869NQ-FJ69K-466HW-QYCP2-DDBV6"
+        },
+        {
+          "label": "Skype for Business 2016 | -DDBV6",
+          "code": "869NQ-FJ69K-466HW-QYCP2"
+        },
+        {
+          "label": "Word 2016 |",
+          "code": "WXY84-JN2Q9-RBCCQ-3Q3J3-3PFJ6"
+        },
+        {
+          "label": "Word 2016 | -3PFJ6",
+          "code": "WXY84-JN2Q9-RBCCQ-3Q3J3"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /inpkey:"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /sethst:kms.example.com` | Sets the KMS host instead of using DNS. |"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /act` | Activates now. |"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /dstatus` | Shows license and activation status. |"
+        }
+      ],
+      "snippet": "Extracted 108 labeled keys/commands directly from src/content/docs/docs/licensemanagement/office.md.",
+      "source": "GitHub (Code File)",
+      "url": "https://github.com/Giftpilz0/giftpilz0.github.io/blob/9e384f550d185a4d69921eddc3667c9f7247abcb/src/content/docs/docs/licensemanagement/office.md",
+      "stars": 608,
+      "checkedAt": "2026-12-06T12:45:58Z"
     },
     {
       "id": "kf_3ec35c42c404",
@@ -3149,7 +5493,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-06T09:44:00Z"
+      "checkedAt": "2026-12-06T12:45:48Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -3595,7 +5939,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 284,
-      "checkedAt": "2026-12-06T06:53:19Z"
+      "checkedAt": "2026-12-06T12:45:52Z"
     },
     {
       "id": "kf_e9b978a9a96f",
@@ -4227,7 +6571,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-06T09:44:00Z"
+      "checkedAt": "2026-12-06T12:45:48Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -4746,6 +7090,127 @@
       "url": "https://github.com/hegdepavankumar/VMware-Workstation-Pro-17-Licence-Keys",
       "stars": 1322,
       "checkedAt": "2026-12-05T21:37:52Z"
+    },
+    {
+      "id": "kf_c925374c58c2",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "paulovenoy/venoyBox / Ativacao-Windows-Office.md",
+      "extractedCodes": [
+        "CGK42-GYN6Y-VD22B-BX98W-J8JXD",
+        "CGK42-GYN6Y-VD22B-BX98W",
+        "KBN8V-HFGQ4-MGXVD-347P6-PDQGT",
+        "KBN8V-HFGQ4-MGXVD-347P6",
+        "M7XTQ-FN8P6-TTKYV-9D4CC-J462D",
+        "M7XTQ-FN8P6-TTKYV-9D4CC",
+        "VK7JG-NPHTM-C97JM-9MPGT-3V66T",
+        "VK7JG-NPHTM-C97JM-9MPGT",
+        "DXG7C-N36C4-C4HTG-X4T3X-2YV77",
+        "DXG7C-N36C4-C4HTG-X4T3X",
+        "XGVPP-NMH47-7TTHJ-W3FW7-8HV2C",
+        "XGVPP-NMH47-7TTHJ-W3FW7",
+        "8PTT6-RNW4C-6V7J2-C2D3X-MHBPB",
+        "8PTT6-RNW4C-6V7J2-C2D3X",
+        "YTMG3-N6DKC-DKB77-7M9GH-8HVX7",
+        "YTMG3-N6DKC-DKB77-7M9GH",
+        "BT79Q-G7N6G-PGBYW-4YWX6-6F4BT",
+        "BT79Q-G7N6G-PGBYW-4YWX6",
+        "irm https://massgrave.dev/get | iex"
+      ],
+      "labeledCodes": [
+        {
+          "label": "changepk.exe /ProductKey",
+          "code": "CGK42-GYN6Y-VD22B-BX98W-J8JXD"
+        },
+        {
+          "label": "changepk.exe /ProductKey -J8JXD",
+          "code": "CGK42-GYN6Y-VD22B-BX98W"
+        },
+        {
+          "label": "IoT Enterprise LTSC Subscription**: `",
+          "code": "KBN8V-HFGQ4-MGXVD-347P6-PDQGT"
+        },
+        {
+          "label": "IoT Enterprise LTSC Subscription**: ` -PDQGT",
+          "code": "KBN8V-HFGQ4-MGXVD-347P6"
+        },
+        {
+          "label": "Enterprise LTSC Standard**: `",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC-J462D"
+        },
+        {
+          "label": "Enterprise LTSC Standard**: ` -J462D",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC"
+        },
+        {
+          "label": "changepk.exe /ProductKey",
+          "code": "VK7JG-NPHTM-C97JM-9MPGT-3V66T"
+        },
+        {
+          "label": "changepk.exe /ProductKey -3V66T",
+          "code": "VK7JG-NPHTM-C97JM-9MPGT"
+        },
+        {
+          "label": "Windows 10/11 Pro for Workstations** | ` `",
+          "code": "DXG7C-N36C4-C4HTG-X4T3X-2YV77"
+        },
+        {
+          "label": "Windows 10/11 Pro for Workstations** | ` -2YV77`",
+          "code": "DXG7C-N36C4-C4HTG-X4T3X"
+        },
+        {
+          "label": "Windows 10/11 Enterprise** | ` `",
+          "code": "XGVPP-NMH47-7TTHJ-W3FW7-8HV2C"
+        },
+        {
+          "label": "Windows 10/11 Enterprise** | ` -8HV2C`",
+          "code": "XGVPP-NMH47-7TTHJ-W3FW7"
+        },
+        {
+          "label": "Windows 10/11 Pro Education** | ` `",
+          "code": "8PTT6-RNW4C-6V7J2-C2D3X-MHBPB"
+        },
+        {
+          "label": "Windows 10/11 Pro Education** | ` -MHBPB`",
+          "code": "8PTT6-RNW4C-6V7J2-C2D3X"
+        },
+        {
+          "label": "Windows 10/11 Home** | ` `",
+          "code": "YTMG3-N6DKC-DKB77-7M9GH-8HVX7"
+        },
+        {
+          "label": "Windows 10/11 Home** | ` -8HVX7`",
+          "code": "YTMG3-N6DKC-DKB77-7M9GH"
+        },
+        {
+          "label": "Windows 10/11 Home Single Language** | ` `",
+          "code": "BT79Q-G7N6G-PGBYW-4YWX6-6F4BT"
+        },
+        {
+          "label": "Windows 10/11 Home Single Language** | ` -6F4BT`",
+          "code": "BT79Q-G7N6G-PGBYW-4YWX6"
+        },
+        {
+          "label": "One-Click PowerShell Activator",
+          "code": "irm https://massgrave.dev/get | iex"
+        }
+      ],
+      "snippet": "Extracted 19 labeled keys/commands directly from Ativacao-Windows-Office.md.",
+      "source": "GitHub (Code File)",
+      "url": "https://github.com/paulovenoy/venoyBox/blob/c38247424d45386f8092fbf0f7fc47c1cf037f61/Ativacao-Windows-Office.md",
+      "stars": 519,
+      "checkedAt": "2026-12-06T12:45:58Z"
     },
     {
       "id": "kf_6f5b72e7542c",
@@ -5400,7 +7865,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/office/volume-license-activation/activate-office-by-using-kms",
       "stars": 202,
-      "checkedAt": "2026-12-06T00:43:13Z"
+      "checkedAt": "2026-12-06T12:45:59Z"
     },
     {
       "id": "kf_8653fcdf5f60",
@@ -5498,7 +7963,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/answers/questions/5682809/windows-10-enterprise-ltsc-activation-key",
       "stars": 201,
-      "checkedAt": "2026-12-06T00:43:11Z"
+      "checkedAt": "2026-12-06T12:45:52Z"
     },
     {
       "id": "kf_62879427b8ea",
@@ -5521,7 +7986,7 @@
       "source": "Web Crawl",
       "url": "https://massgrave.dev/",
       "stars": 201,
-      "checkedAt": "2026-12-06T00:43:23Z"
+      "checkedAt": "2026-12-06T12:46:11Z"
     },
     {
       "id": "kf_436afe6f5e01",
@@ -5546,7 +8011,7 @@
       "source": "Web Crawl",
       "url": "https://toxic-trr.github.io/IDM-Activator/",
       "stars": 201,
-      "checkedAt": "2026-12-06T00:43:31Z"
+      "checkedAt": "2026-12-06T12:46:18Z"
     },
     {
       "id": "kf_e3364e2b7055",
@@ -5580,6 +8045,58 @@
       "url": "https://gist.github.com/sergeibystrov/b15d63ea7da8661bf921cb15b9ee1ede",
       "stars": 201,
       "checkedAt": "2026-12-06T03:48:45Z"
+    },
+    {
+      "id": "kf_61cd0d9ba57b",
+      "program": "WinRAR",
+      "aliases": [
+        "winrar",
+        "rarreg",
+        "وينرار",
+        "ونرار"
+      ],
+      "category": "key",
+      "title": "Step 1: Create a file called rarreg.key Step 2: Paste into the file the ...",
+      "extractedCodes": [
+        "RAR registration data</td>\n        </tr>\n        <tr>\n          <td id=\"file-rarreg-key-L2\" class=\"blob-num js-line-number js-blob-rnum\" data-line-number=\"2\"></td>\n          <td id=\"file-rarreg-key-LC2\" class=\"blob-code blob-code-inner js-file-line\">WinRAR</td>\n        </tr>\n        <tr>\n          <td id=\"file-rarreg-key-L3\" class=\"blob-num js-line-number js-"
+      ],
+      "labeledCodes": [
+        {
+          "label": "WinRAR License (rarreg.key)",
+          "code": "RAR registration data</td>\n        </tr>\n        <tr>\n          <td id=\"file-rarreg-key-L2\" class=\"blob-num js-line-number js-blob-rnum\" data-line-number=\"2\"></td>\n          <td id=\"file-rarreg-key-LC2\" class=\"blob-code blob-code-inner js-file-line\">WinRAR</td>\n        </tr>\n        <tr>\n          <td id=\"file-rarreg-key-L3\" class=\"blob-num js-line-number js-"
+        }
+      ],
+      "snippet": "Crawled 1 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://gist.github.com/MuhammadSaim/de84d1ca59952cf1efaa8c061aab81a1?permalink_comment_id=4192634",
+      "stars": 201,
+      "checkedAt": "2026-12-06T12:46:14Z"
+    },
+    {
+      "id": "kf_628afe561be4",
+      "program": "WinRAR",
+      "aliases": [
+        "winrar",
+        "rarreg",
+        "وينرار",
+        "ونرار"
+      ],
+      "category": "key",
+      "title": "Step 1: Create a file called rarreg.key Step 2: Paste into the file the ...",
+      "extractedCodes": [
+        "RAR registration data</td>\n        </tr>\n        <tr>\n          <td id=\"file-rarreg-key-L2\" class=\"blob-num js-line-number js-blob-rnum\" data-line-number=\"2\"></td>\n          <td id=\"file-rarreg-key-LC2\" class=\"blob-code blob-code-inner js-file-line\">WinRAR</td>\n        </tr>\n        <tr>\n          <td id=\"file-rarreg-key-L3\" class=\"blob-num js-line-number js-"
+      ],
+      "labeledCodes": [
+        {
+          "label": "WinRAR License (rarreg.key)",
+          "code": "RAR registration data</td>\n        </tr>\n        <tr>\n          <td id=\"file-rarreg-key-L2\" class=\"blob-num js-line-number js-blob-rnum\" data-line-number=\"2\"></td>\n          <td id=\"file-rarreg-key-LC2\" class=\"blob-code blob-code-inner js-file-line\">WinRAR</td>\n        </tr>\n        <tr>\n          <td id=\"file-rarreg-key-L3\" class=\"blob-num js-line-number js-"
+        }
+      ],
+      "snippet": "Crawled 1 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://gist.github.com/cd2y0753/c2126403cd23e484827c56dba60b7064",
+      "stars": 201,
+      "checkedAt": "2026-12-06T12:46:14Z"
     },
     {
       "id": "kf_e63de00981d5",
@@ -5634,7 +8151,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/MicrosoftDocs/windowsserverdocs",
       "stars": 1645,
-      "checkedAt": "2026-12-06T00:43:42Z"
+      "checkedAt": "2026-12-06T12:46:23Z"
     },
     {
       "id": "kf_16201e98ebeb",
