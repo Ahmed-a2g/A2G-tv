@@ -1,16 +1,16 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-05T21:38:17Z",
+  "updatedAt": "2026-12-06T00:43:42Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 1,
+  "frontierQueueSize": 16,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 29,
+  "totalItems": 30,
   "totalCodes": 931,
   "programs": [
     "Driver Booster",
@@ -3147,7 +3147,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-05T21:37:50Z"
+      "checkedAt": "2026-12-06T00:43:06Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -3593,7 +3593,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 284,
-      "checkedAt": "2026-12-05T18:40:38Z"
+      "checkedAt": "2026-12-06T00:43:11Z"
     },
     {
       "id": "kf_e9b978a9a96f",
@@ -4225,7 +4225,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-05T21:37:50Z"
+      "checkedAt": "2026-12-06T00:43:06Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -4986,7 +4986,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/answers/questions/2238195/windows-11-pro-activation-via-kms-client-side-requ",
       "stars": 204,
-      "checkedAt": "2026-12-05T16:28:30Z"
+      "checkedAt": "2026-12-06T00:43:08Z"
     },
     {
       "id": "kf_6e21195d71a4",
@@ -5022,7 +5022,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/office/volume-license-activation/activate-office-by-using-kms",
       "stars": 202,
-      "checkedAt": "2026-12-05T16:28:35Z"
+      "checkedAt": "2026-12-06T00:43:13Z"
     },
     {
       "id": "kf_8653fcdf5f60",
@@ -5120,7 +5120,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/answers/questions/5682809/windows-10-enterprise-ltsc-activation-key",
       "stars": 201,
-      "checkedAt": "2026-12-05T16:28:32Z"
+      "checkedAt": "2026-12-06T00:43:11Z"
     },
     {
       "id": "kf_62879427b8ea",
@@ -5143,7 +5143,7 @@
       "source": "Web Crawl",
       "url": "https://massgrave.dev/",
       "stars": 201,
-      "checkedAt": "2026-12-05T16:28:46Z"
+      "checkedAt": "2026-12-06T00:43:23Z"
     },
     {
       "id": "kf_436afe6f5e01",
@@ -5168,7 +5168,7 @@
       "source": "Web Crawl",
       "url": "https://toxic-trr.github.io/IDM-Activator/",
       "stars": 201,
-      "checkedAt": "2026-12-05T16:28:52Z"
+      "checkedAt": "2026-12-06T00:43:31Z"
     },
     {
       "id": "kf_e63de00981d5",
@@ -5200,6 +5200,30 @@
       "url": "https://github.com/Sam-ebanezar/idm-activation-tool",
       "stars": 4,
       "checkedAt": "2026-12-05T16:28:51Z"
+    },
+    {
+      "id": "kf_abe27431b811",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "MicrosoftDocs/windowsserverdocs",
+      "extractedCodes": [],
+      "labeledCodes": [],
+      "snippet": "Public content repository for Windows Server content.",
+      "source": "GitHub (README)",
+      "url": "https://github.com/MicrosoftDocs/windowsserverdocs",
+      "stars": 1645,
+      "checkedAt": "2026-12-06T00:43:42Z"
     },
     {
       "id": "kf_16201e98ebeb",
