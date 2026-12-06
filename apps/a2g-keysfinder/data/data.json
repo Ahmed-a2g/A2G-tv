@@ -1,20 +1,21 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-06T03:48:58Z",
+  "updatedAt": "2026-12-06T06:53:25Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 0,
+  "frontierQueueSize": 12,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 31,
-  "totalCodes": 932,
+  "totalItems": 32,
+  "totalCodes": 948,
   "programs": [
     "Driver Booster",
     "IDM",
+    "Kkkgo Kms Vl All",
     "Kms Vl All",
     "Lixuy Vlmcsd",
     "Microsoft Office",
@@ -3147,7 +3148,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-06T03:48:37Z"
+      "checkedAt": "2026-12-06T06:52:59Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -3593,7 +3594,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 284,
-      "checkedAt": "2026-12-06T00:43:11Z"
+      "checkedAt": "2026-12-06T06:53:19Z"
     },
     {
       "id": "kf_e9b978a9a96f",
@@ -4225,7 +4226,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-06T03:48:37Z"
+      "checkedAt": "2026-12-06T06:52:59Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -4746,10 +4747,118 @@
       "checkedAt": "2026-12-05T21:37:52Z"
     },
     {
-      "id": "kf_dadbdbfadff7",
-      "program": "Kms Vl All",
+      "id": "kf_4dece4ec7083",
+      "program": "System Utilities",
       "aliases": [
-        "kms vl all"
+        "ccleaner",
+        "iobit",
+        "driver booster",
+        "aida64",
+        "easeus",
+        "minitool",
+        "poweriso",
+        "ultraiso",
+        "beyond compare",
+        "sublime",
+        "navicat"
+      ],
+      "category": "key",
+      "title": "poranantu/Sublime-Text-4-Build-Crack",
+      "extractedCodes": [
+        "FUEPW-FA1DN-CM87A-LNAM8-KN1OL",
+        "FUEPW-FA1DN-CM87A-LNAM8",
+        "FB3E7-130EN-O4LQZ-40S61-DU0C7",
+        "FB3E7-130EN-O4LQZ-40S61",
+        "FHAVK-VK0HN-1WRY3-WAJ8B-OJ9XL",
+        "FHAVK-VK0HN-1WRY3-WAJ8B",
+        "GE845-5INJX-1QTRG-ZMSOS-41RDY",
+        "GE845-5INJX-1QTRG-ZMSOS",
+        "I0FPX-YIVQA-JH3JK-B0NVE-5Z7MN",
+        "I0FPX-YIVQA-JH3JK-B0NVE",
+        "U9GJP-T23CR-XPRSJ-PQZ65-HO76K",
+        "U9GJP-T23CR-XPRSJ-PQZ65",
+        "W43HZ-GCK9K-L2I25-MYJFR-29ACI",
+        "W43HZ-GCK9K-L2I25-MYJFR",
+        "093FS-W318T-CEPDO-DP8EE-6F292",
+        "093FS-W318T-CEPDO-DP8EE"
+      ],
+      "labeledCodes": [
+        {
+          "label": "",
+          "code": "FUEPW-FA1DN-CM87A-LNAM8-KN1OL"
+        },
+        {
+          "label": "KN1OL",
+          "code": "FUEPW-FA1DN-CM87A-LNAM8"
+        },
+        {
+          "label": "",
+          "code": "FB3E7-130EN-O4LQZ-40S61-DU0C7"
+        },
+        {
+          "label": "DU0C7",
+          "code": "FB3E7-130EN-O4LQZ-40S61"
+        },
+        {
+          "label": "",
+          "code": "FHAVK-VK0HN-1WRY3-WAJ8B-OJ9XL"
+        },
+        {
+          "label": "OJ9XL",
+          "code": "FHAVK-VK0HN-1WRY3-WAJ8B"
+        },
+        {
+          "label": "",
+          "code": "GE845-5INJX-1QTRG-ZMSOS-41RDY"
+        },
+        {
+          "label": "41RDY",
+          "code": "GE845-5INJX-1QTRG-ZMSOS"
+        },
+        {
+          "label": "",
+          "code": "I0FPX-YIVQA-JH3JK-B0NVE-5Z7MN"
+        },
+        {
+          "label": "5Z7MN",
+          "code": "I0FPX-YIVQA-JH3JK-B0NVE"
+        },
+        {
+          "label": "",
+          "code": "U9GJP-T23CR-XPRSJ-PQZ65-HO76K"
+        },
+        {
+          "label": "HO76K",
+          "code": "U9GJP-T23CR-XPRSJ-PQZ65"
+        },
+        {
+          "label": "",
+          "code": "W43HZ-GCK9K-L2I25-MYJFR-29ACI"
+        },
+        {
+          "label": "29ACI",
+          "code": "W43HZ-GCK9K-L2I25-MYJFR"
+        },
+        {
+          "label": "",
+          "code": "093FS-W318T-CEPDO-DP8EE-6F292"
+        },
+        {
+          "label": "6F292",
+          "code": "093FS-W318T-CEPDO-DP8EE"
+        }
+      ],
+      "snippet": "Sublime Text 4 Build 4175 Crack With License Key [Latest 2025]",
+      "source": "GitHub (README)",
+      "url": "https://github.com/poranantu/Sublime-Text-4-Build-Crack",
+      "stars": 0,
+      "checkedAt": "2026-12-06T06:53:01Z"
+    },
+    {
+      "id": "kf_dadbdbfadff7",
+      "program": "Kkkgo Kms Vl All",
+      "aliases": [
+        "kkkgo kms vl all"
       ],
       "category": "script",
       "title": "kkkgo/KMS_VL_ALL",
@@ -4816,7 +4925,7 @@
       "source": "GitHub (Deep +4)",
       "url": "https://github.com/kkkgo/KMS_VL_ALL",
       "stars": 3040,
-      "checkedAt": "2026-12-05T18:40:30Z"
+      "checkedAt": "2026-12-06T06:53:24Z"
     },
     {
       "id": "kf_8145a1fd3d32",
