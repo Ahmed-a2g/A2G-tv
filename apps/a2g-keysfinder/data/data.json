@@ -1,9 +1,9 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-06T15:36:54Z",
+  "updatedAt": "2026-12-06T18:36:47Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 0,
+  "frontierQueueSize": 8,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
@@ -5493,7 +5493,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-06T15:36:39Z"
+      "checkedAt": "2026-12-06T18:36:17Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -6571,7 +6571,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-06T15:36:39Z"
+      "checkedAt": "2026-12-06T18:36:17Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -7429,7 +7429,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/poranantu/Sublime-Text-4-Build-Crack",
       "stars": 0,
-      "checkedAt": "2026-12-06T06:53:01Z"
+      "checkedAt": "2026-12-06T18:36:19Z"
     },
     {
       "id": "kf_1fdd2829c080",
@@ -7583,7 +7583,7 @@
       "source": "GitHub (Deep +4)",
       "url": "https://github.com/kkkgo/KMS_VL_ALL",
       "stars": 3040,
-      "checkedAt": "2026-12-06T06:53:24Z"
+      "checkedAt": "2026-12-06T18:36:46Z"
     },
     {
       "id": "kf_8145a1fd3d32",
