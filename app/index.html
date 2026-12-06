@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.16.1","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token","p045-fix-scroll-freeze-drag-select-full-row","p046-fix-github-put-404-token-scope-verify","p047-fix-fullscreen-rotate-freeze","p048-country-vault-layout-sync-and-cat-order","p049-fix-tabs-zero-recursion-and-country-select"]} -->
+  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.16.2","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token","p045-fix-scroll-freeze-drag-select-full-row","p046-fix-github-put-404-token-scope-verify","p047-fix-fullscreen-rotate-freeze","p048-country-vault-layout-sync-and-cat-order","p049-fix-tabs-zero-recursion-and-country-select","p050-turbo-cache-zero-crash-and-smooth-boot"]} -->
   <meta charset="UTF-8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2188,7 +2188,7 @@ video:-webkit-full-screen {
 
   <footer class="app-footer-contact">
     <div class="footer-brand-info">
-      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.16.1</span></strong>
+      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.16.2</span></strong>
       <span id="footerSubText">للدعم الفني وإضافة القنوات والاشتراكات</span>
     </div>
     <a class="wa-inline-btn" id="waContactLink" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer">
@@ -2956,7 +2956,7 @@ video:-webkit-full-screen {
       const onErr = () => {
         sel.status = 'offline'; renderMultiSourceBar(ch, activeSourceIndex);
         if (fail && activeSourceIndex + 1 < srcs.length) { statusEl.textContent = dict.switching; setTimeout(() => playChannelSource(ch, activeSourceIndex + 1, null, true), 350); }
-        else { videoPlaceholder.classList.remove('hidden'); placeholderText.textContent = `${dict.offline}: ${ch.name}`; statusEl.textContent = dict.offline; applyFilters(); }
+        else { videoPlaceholder.classList.remove('hidden'); placeholderText.textContent = `${dict.offline}: ${ch.name}`; statusEl.textContent = dict.offline; var ac = document.querySelector('#channelsContainer .channel-card.active-channel .health-dot'); if (ac) ac.className = 'health-dot offline'; }
       };
       const onOk = () => { sel.status = 'online'; videoPlaceholder.classList.add('hidden'); statusEl.textContent = dict.live; renderMultiSourceBar(ch, activeSourceIndex); video.play().catch(() => {}); };
 
@@ -3158,7 +3158,7 @@ video:-webkit-full-screen {
     // A2G_UNLIMITED_RENDER_V1
     (function() {
       let fullList = [], renderedCount = 0, observer = null;
-      const BATCH_SIZE = 180;
+      const BATCH_SIZE = (window.innerWidth && window.innerWidth < 900) ? 60 : 120;
       function createCard(ch, dict) {
         const card = document.createElement('div');
         card.className = 'channel-card' + (activeChannelObj && activeChannelObj.id === ch.id ? ' active-channel' : '');
@@ -4213,19 +4213,21 @@ video:-webkit-full-screen {
         try {
           class SmoothHls extends OrigHls {
             constructor(cfg) {
+              var ua = (navigator.userAgent || '').toLowerCase();
+              var isMobileWv = /android|iphone|ipad|ipod|wv|mobile|appcreator/i.test(ua) || (window.innerWidth > 0 && window.innerWidth < 920);
               var nextCfg = Object.assign({}, cfg || {}, {
-                enableWorker: true,
+                enableWorker: !isMobileWv,
                 lowLatencyMode: false,
-                maxBufferLength: 30,
-                maxMaxBufferLength: 60,
-                backBufferLength: 12,
-                maxBufferHole: 0.6,
-                liveSyncDurationCount: 4,
-                liveMaxLatencyDurationCount: 10,
-                fragLoadingTimeOut: 15000,
-                fragLoadingMaxRetry: 4,
-                manifestLoadingTimeOut: 12000,
-                levelLoadingTimeOut: 12000
+                maxBufferLength: isMobileWv ? 12 : 24,
+                maxMaxBufferLength: isMobileWv ? 22 : 40,
+                backBufferLength: 4,
+                maxBufferHole: 0.8,
+                liveSyncDurationCount: 3,
+                liveMaxLatencyDurationCount: 7,
+                fragLoadingTimeOut: 12000,
+                fragLoadingMaxRetry: 3,
+                manifestLoadingTimeOut: 10000,
+                levelLoadingTimeOut: 10000
               });
               super(nextCfg);
             }
@@ -6515,7 +6517,11 @@ video:-webkit-full-screen {
             }
             arr1.sort(function(a, b) { return Number(b.addedAt || 0) - Number(a.addedAt || 0); });
             pulledChannels = arr1;
-            try { localStorage.setItem(CACHE_CH_KEY, JSON.stringify(arr1)); } catch (e) {}
+            if (typeof window.__a2gInvalidateDatasetCache === 'function') window.__a2gInvalidateDatasetCache();
+            try {
+              if (arr1.length <= 1200) localStorage.setItem(CACHE_CH_KEY, JSON.stringify(arr1));
+              else localStorage.removeItem(CACHE_CH_KEY);
+            } catch (e) {}
           }
         } catch (e) {}
 
@@ -7838,16 +7844,10 @@ video:-webkit-full-screen {
 
       window.initA2GUnifiedMaxPoolV231 = function() {
         hideLegacyBarsImmediately();
-        wrapDatasetWithMaxPool();
+        /* Disabled obsolete v1 pool double-sync in v2.16.2 to prevent startup reloads & RAM bloat */
         if (typeof window.initA2GMasterFullV230 === 'function') {
           try { window.initA2GMasterFullV230(); } catch (e) {}
         }
-        mountAdminPoolControl();
-        if (poolItems.length) refreshAppUiSafely(false);
-
-        syncWithCloudMaxPool(false, false);
-        setTimeout(function() { mountAdminPoolControl(); syncWithCloudMaxPool(false, false); }, 3500);
-        setTimeout(function() { syncWithCloudMaxPool(false, false); }, 8500);
       };
     })();
     /* A2G_ZERO_FLASH_SMART_POOL_V232_JS */
@@ -16005,13 +16005,11 @@ video:-webkit-full-screen {
   function canonicalizeUrl(raw) {
     var u = String(raw || '').trim();
     if (!u) return '';
-    try {
-      var p = new URL(u);
-      var host = p.host.toLowerCase().replace(/:80$/, '').replace(/:443$/, '');
-      return p.protocol.toLowerCase() + '//' + host + p.pathname + p.search;
-    } catch (e) {
-      return u;
-    }
+    var hIdx = u.indexOf('#');
+    if (hIdx !== -1) u = u.slice(0, hIdx);
+    return u.replace(/^(https?:\/\/[^\/]+?)(?::(?:80|443))(?=\/|$)/i, function(_, pre) {
+      return pre.toLowerCase();
+    });
   }
 
   /* Build fast lookup tables from WORLD_COUNTRIES */
@@ -16241,17 +16239,22 @@ video:-webkit-full-screen {
     return changed;
   }
 
+  var _refSafelyTimer = null;
   function refreshUiSafely(force) {
-    var v = document.getElementById('videoPlayer');
-    var isPlaying = v && !v.paused && !v.ended && v.readyState > 1;
-    if (typeof renderCategoryTabs === 'function') {
-      try { renderCategoryTabs(); } catch (e) {}
-    }
-    if (force || !isPlaying) {
-      if (typeof applyFilters === 'function') {
-        try { applyFilters(); } catch (e2) {}
+    invalidateUnifiedCache();
+    clearTimeout(_refSafelyTimer);
+    _refSafelyTimer = setTimeout(function() {
+      var v = document.getElementById('videoPlayer');
+      var isPlaying = v && !v.paused && !v.ended && v.readyState > 1;
+      if (typeof renderCategoryTabs === 'function') {
+        try { renderCategoryTabs(); } catch (e) {}
       }
-    }
+      if (force || !isPlaying) {
+        if (typeof applyFilters === 'function') {
+          try { applyFilters(); } catch (e2) {}
+        }
+      }
+    }, 120);
   }
 
   /* ==================== OUTERMOST GATEKEEPER ON getActiveDataset() ==================== */
@@ -16360,21 +16363,52 @@ video:-webkit-full-screen {
   }
 
   var inUnifiedProcess = false;
+  var _uCacheResult = null;
+  var _uCacheKey = '';
+  var _uCacheTs = 0;
+  var _uCacheRev = 1;
+
+  function invalidateUnifiedCache() {
+    _uCacheRev++;
+    _uCacheResult = null;
+    _uCacheKey = '';
+    _uCacheTs = 0;
+  }
+  window.__a2gInvalidateDatasetCache = invalidateUnifiedCache;
+
+  function buildFastDatasetKey() {
+    var cat = (typeof activeCategory !== 'undefined') ? String(activeCategory || 'all') : 'all';
+    var wf = (typeof workingOnlyFilter !== 'undefined' && workingOnlyFilter) ? '1' : '0';
+    var cl = (typeof currentChannels !== 'undefined' && Array.isArray(currentChannels)) ? currentChannels.length : 0;
+    var sc = (typeof selectedCountries !== 'undefined' && Array.isArray(selectedCountries)) ? selectedCountries.join(',') : '';
+    var lg = (typeof currentLang === 'string') ? currentLang : 'ar';
+    return _uCacheRev + '|' + cat + '|' + wf + '|' + cl + '|' + sc + '|' + lg;
+  }
 
   function installOutermostDatasetWrapper() {
     if (typeof getActiveDataset !== 'function') return;
     if (getActiveDataset === ourDatasetFn) return;
     var capturedPrev = getActiveDataset;
     prevDatasetFn = capturedPrev;
+    invalidateUnifiedCache();
     var thisFn = function() {
       /* Transparent pass-through if superseded by a newer outermost wrapper or re-entered recursively! */
       if (ourDatasetFn !== thisFn || inUnifiedProcess) {
         return capturedPrev.apply(this, arguments);
       }
+      var now = Date.now();
+      var k = buildFastDatasetKey();
+      if (_uCacheResult && _uCacheKey === k && (now - _uCacheTs) < 4000) {
+        return _uCacheResult;
+      }
       inUnifiedProcess = true;
       try {
         var upstream = capturedPrev.apply(this, arguments) || [];
-        return processUnifiedDataset(upstream, false);
+        var res = processUnifiedDataset(upstream, false);
+        _uCacheResult = res;
+        _uCacheKey = k;
+        _uCacheTs = now;
+        return res;
       } finally {
         inUnifiedProcess = false;
       }
@@ -16741,7 +16775,7 @@ video:-webkit-full-screen {
   function syncVersionBadge() {
     try {
       var verEl = document.getElementById('a2gAppVer');
-      if (verEl) verEl.textContent = 'v2.16.1';
+      if (verEl) verEl.textContent = 'v2.16.2';
     } catch (e) {}
   }
 
@@ -16769,6 +16803,84 @@ video:-webkit-full-screen {
     setInterval(function() {
       if (!document.hidden) syncLayoutAndCountryVaultFromGitHub(false);
     }, 300000);
+  };
+})();
+
+/* ===== p050 (v2.16.2): Turbo Boot Coalescer & Zero-Crash Channel Switch Guard ===== */
+(function initA2gTurboZeroCrashV2162() {
+  if (window.__A2G_TURBO_GUARD_V2162__) return;
+  window.__A2G_TURBO_GUARD_V2162__ = true;
+
+  var bootStartedAt = Date.now();
+  var coalescedFilterTimer = null;
+  var lastSwitchAt = 0;
+  var switchSeq = 0;
+
+  /* 1. Coalesce burst applyFilters() calls during the 2.5s startup cascade into smooth frames (stops "loading version after version" flicker!) */
+  function wrapCoalescedFilters() {
+    if (typeof applyFilters !== 'function' || applyFilters.__a2gTurboCoalesced) return;
+    var origAf = applyFilters;
+    var wrappedAf = function() {
+      var args = arguments;
+      var inBootWindow = (Date.now() - bootStartedAt) < 2800;
+      if (!inBootWindow) {
+        return origAf.apply(this, args);
+      }
+      clearTimeout(coalescedFilterTimer);
+      coalescedFilterTimer = setTimeout(function() {
+        if (typeof window.__a2gInvalidateDatasetCache === 'function') window.__a2gInvalidateDatasetCache();
+        try { origAf.apply(null, args); } catch (e) {}
+      }, 160);
+    };
+    wrappedAf.__a2gTurboCoalesced = true;
+    applyFilters = wrappedAf;
+  }
+
+  /* 2. Memory-safe channel switch guard: cleanly detaches/stops previous HLS stream & debounces rapid taps so WebView never OOM-crashes */
+  function wrapZeroCrashPlay() {
+    if (typeof playChannelSource !== 'function' || playChannelSource.__a2gTurboPlayGuard) return;
+    var origPlay = playChannelSource;
+    var wrappedPlay = function(ch, idx, card, fail) {
+      var now = Date.now();
+      if (now - lastSwitchAt < 140 && ch && activeChannelObj && ch.id !== activeChannelObj.id) {
+        return;
+      }
+      lastSwitchAt = now;
+      switchSeq++;
+      try {
+        if (typeof hls !== 'undefined' && hls) {
+          try { hls.stopLoad(); } catch (e1) {}
+          try { hls.detachMedia(); } catch (e2) {}
+          try { hls.destroy(); } catch (e3) {}
+          hls = null;
+        }
+        if (window.__a2gEmbedHls) {
+          try { window.__a2gEmbedHls.stopLoad(); } catch (e4) {}
+          try { window.__a2gEmbedHls.destroy(); } catch (e5) {}
+          window.__a2gEmbedHls = null;
+        }
+      } catch (e) {}
+      return origPlay.apply(this, arguments);
+    };
+    wrappedPlay.__a2gTurboPlayGuard = true;
+    playChannelSource = wrappedPlay;
+  }
+
+  /* 3. Trim legacy oversized localStorage cache keys (> 1.5MB) so startup JSON.parse never stalls RAM */
+  try {
+    ['a2g_pulled_channels_cache_v1', 'a2g_max_pool_cache_v1'].forEach(function(k) {
+      var v = localStorage.getItem(k);
+      if (v && v.length > 1500000) localStorage.removeItem(k);
+    });
+  } catch (e) {}
+
+  window.initA2GTurboZeroCrashV2162 = function() {
+    wrapCoalescedFilters();
+    wrapZeroCrashPlay();
+    setTimeout(function() {
+      wrapCoalescedFilters();
+      wrapZeroCrashPlay();
+    }, 1150);
   };
 })();
 /* @ANCHOR:JS_FEATURES */
@@ -16799,6 +16911,8 @@ video:-webkit-full-screen {
       await autoDetectAndRepairCountries();
     })();
     /* @ANCHOR:JS_AFTER_BOOT */
+    /* A2G_TURBO_GUARD_V2162_BOOT */
+    if (typeof window.initA2GTurboZeroCrashV2162 === 'function') window.initA2GTurboZeroCrashV2162();
     /* A2G_COUNTRY_VAULT_LAYOUT_V2160_BOOT */
     if (typeof window.initA2GCountryVaultLayoutSyncV2160 === 'function') window.initA2GCountryVaultLayoutSyncV2160();
     /* A2G_V215_RESCUE_DRAG_ROW_BOOT */
