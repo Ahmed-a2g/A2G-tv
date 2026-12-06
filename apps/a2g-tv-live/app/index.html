@@ -1,0 +1,3752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"3.0.0","currentVersion":"3.0.0","appliedPatches":[]} -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="A2G TV">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#080b12">
+  <title>A2G Store Live TV — البث المباشر والسينما والمباريات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Default Theme: Obsidian & Royal Gold (Cinematic Luxury) */
+      --bg: #070a10;
+      --bg-elev: #0d121d;
+      --surface: #121826;
+      --surface-hover: #1a2235;
+      --topbar: rgba(7, 10, 16, 0.94);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-border: rgba(245, 158, 11, 0.45);
+      --accent-text: #090b10;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --ok: #22c55e;
+      --danger: #ef4444;
+      --info: #38bdf8;
+      --grid-cols: 2;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [dir="rtl"] * {
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .ltr { direction: ltr !important; unicode-bidi: embed; }
+
+    /* ===== Toast Notification (Top-Priority, Zero Clutter) ===== */
+    #toastBox {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      z-index: 12000;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #toastBox.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    #toastBox.err { border-color: var(--danger); color: #fecaca; }
+    #toastBox.ok { border-color: var(--ok); color: #bbf7d0; }
+
+    /* ===== Top Navigation Bar ===== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      background: var(--topbar);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .top-bar::-webkit-scrollbar, .tabs::-webkit-scrollbar, .sources-bar::-webkit-scrollbar { display: none; }
+    .top-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(245, 158, 11, 0.05));
+      border: 1px solid var(--accent-border);
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-ver {
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .nav-btn svg { width: 14px; height: 14px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-btn:hover { border-color: var(--accent); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--accent), #d97706);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+    }
+    .nav-btn.admin-saved { border-color: var(--ok); color: #86efac; }
+    .lang-pill {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* ===== OTA Update Banner ===== */
+    #otaBanner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.18), rgba(56, 189, 248, 0.14));
+      border-bottom: 1px solid rgba(34, 197, 94, 0.45);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    #otaBanner.show { display: flex; }
+
+    /* ===== Cinematic Player Stage (Zero Scroll Freeze + Fullscreen Shield) ===== */
+    .player-wrapper {
+      position: relative;
+      z-index: 120;
+      background: #000;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 265px;
+      background: #000;
+      overflow: hidden;
+    }
+    .video-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.15);
+      z-index: 4;
+    }
+    #videoPlayer, #iframePlayer {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000;
+      border: 0;
+      object-fit: contain;
+    }
+    #iframePlayer { display: none; }
+
+    /* Placeholder inside video stage */
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.14), rgba(7, 10, 16, 0.96) 72%);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .video-placeholder.hidden { opacity: 0; visibility: hidden; }
+    .ph-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .ph-icon svg { width: 26px; height: 26px; fill: currentColor; }
+    .ph-title { font-size: 13px; font-weight: 800; color: var(--text); max-width: 90%; word-break: normal; overflow-wrap: break-word; }
+    .ph-sub { font-size: 11px; color: var(--muted); }
+
+    /* 3-Second Auto-Hide Floating Player HUD */
+    .player-hud {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(7, 10, 16, 0.82);
+      border: 1px solid var(--accent-border);
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .player-hud.hud-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+    .live-dot.online { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .live-dot.loading { background: var(--accent); }
+    .live-dot.offline { background: var(--danger); }
+    .hud-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .hud-status {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .hud-btn {
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .hud-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Compact Multi-Source Switcher (Max 3 Sources) */
+    .sources-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .sources-bar.visible { display: flex; }
+    .src-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .src-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .src-pill.dead {
+      opacity: 0.55;
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    /* VOD Controls Bar (Only shown during Movie/Series playback) */
+    #vodControlsBar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 7px 12px;
+      background: linear-gradient(90deg, var(--bg-elev), rgba(245, 158, 11, 0.08));
+      border-top: 1px solid var(--accent-border);
+      font-size: 11.5px;
+    }
+    #vodControlsBar.visible { display: flex; }
+    .vod-bar-tools { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .mini-sel {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      max-width: 150px;
+    }
+
+    /* Fullscreen & Orientation Anti-Freeze CSS Shield */
+    html.a2g-fs-lock, html.a2g-fs-lock body, html.a2g-rotating, html.a2g-rotating body {
+      scroll-behavior: auto !important;
+    }
+    html.a2g-rotating *, html.a2g-fs-lock .player-wrapper, html.a2g-fs-lock .player-wrapper * {
+      transition: none !important;
+      animation-play-state: paused !important;
+    }
+    html.a2g-fs-lock .player-wrapper,
+    .video-stage:fullscreen,
+    .video-stage:-webkit-full-screen {
+      position: static !important;
+      transform: none !important;
+      will-change: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    .video-stage:fullscreen #videoPlayer,
+    .video-stage:-webkit-full-screen #videoPlayer,
+    #videoPlayer:fullscreen,
+    #videoPlayer:-webkit-full-screen {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100vw !important;
+      max-height: 100dvh !important;
+      object-fit: contain !important;
+      background: #000 !important;
+      transform: none !important;
+    }
+    .video-stage.fit-contain #videoPlayer { object-fit: contain !important; }
+    .video-stage.fit-cover #videoPlayer { object-fit: cover !important; }
+    .video-stage.fit-fill #videoPlayer { object-fit: fill !important; }
+    .video-stage.rot-90 #videoPlayer { transform: rotate(90deg); }
+    .video-stage.rot-180 #videoPlayer { transform: rotate(180deg); }
+    .video-stage.rot-270 #videoPlayer { transform: rotate(270deg); }
+
+    /* ===== Shared Controls & Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #d97706); color: var(--accent-text); border-color: var(--accent); }
+    .btn-ok { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.5); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); }
+    .btn-info { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); }
+    .btn-sm { min-height: 30px; padding: 4px 9px; font-size: 11px; border-radius: 8px; }
+
+    .input {
+      width: 100%;
+      min-width: 0;
+      min-height: 38px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
+
+    /* ===== Main Sections ===== */
+    .view-section { display: none; padding: 10px 12px 18px; max-width: 100%; }
+    .view-section.active { display: block; }
+
+    /* Search & Filter Toolbar (Zero Overlap) */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 170px;
+    }
+    .search-wrap svg {
+      position: absolute;
+      top: 50%;
+      inset-inline-start: 11px;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-wrap .input { padding-inline-start: 34px; }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 10px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .toggle-pill.on {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+    }
+    .toggle-pill input { accent-color: var(--ok); width: 15px; height: 15px; }
+    .grid-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      min-height: 38px;
+      flex-shrink: 0;
+    }
+    .grid-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 0 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .grid-switch button.active { background: var(--accent); color: var(--accent-text); }
+
+    /* Category Tabs */
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 6px;
+      user-select: none;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--accent-border); color: var(--text); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), #d97706);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .tab-btn.reorder-btn {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+    .tab-count {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.24);
+    }
+
+    /* ===== Channel Cards Grid (Luxury Clean + Heart + Compact Sources Pill) ===== */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+      gap: 10px;
+    }
+    .ch-card {
+      position: relative;
+      background: linear-gradient(165deg, var(--surface), var(--bg-elev));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px 8px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      cursor: pointer;
+      min-width: 0;
+      overflow: hidden;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .ch-card:hover { border-color: var(--accent-border); background: var(--surface-hover); }
+    .ch-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 8px 22px rgba(245, 158, 11, 0.18);
+      background: linear-gradient(165deg, var(--surface-hover), rgba(245, 158, 11, 0.09));
+    }
+    .ch-top-row {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      right: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .ch-top-row > * { pointer-events: auto; }
+    .fav-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(7, 10, 16, 0.72);
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .fav-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .fav-btn.is-fav {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: rgba(244, 63, 94, 0.72);
+      color: #fb7185;
+    }
+    .fav-btn.is-fav svg { fill: #fb7185; }
+    .ch-badges-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .src-badge {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .h-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #475569;
+    }
+    .h-dot.online { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+    .h-dot.offline { background: var(--danger); }
+    .ch-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      padding: 4px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .ch-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 4px;
+      width: 100%;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    .ch-cat {
+      font-size: 9.5px;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.28);
+      padding: 2px 7px;
+      border-radius: 999px;
+      max-width: 96%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cols-4 .ch-card { padding: 30px 5px 8px; }
+    .cols-4 .ch-logo { width: 38px; height: 38px; margin-bottom: 5px; }
+    .cols-4 .ch-name { font-size: 10.5px; }
+
+    /* Skeleton Shimmer */
+    .skel-card {
+      height: 132px;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-hover) 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      animation: skelPulse 1.3s infinite linear;
+      border: 1px solid var(--border);
+    }
+    @keyframes skelPulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    .load-more-bar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ===== Cinema View (Strictly Outside .player-wrapper!) ===== */
+    .cinema-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+    @media (min-width: 680px) { .cinema-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; } }
+    .vod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .vod-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .vod-card.picked { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35); }
+    .vod-poster {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .vod-poster img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .vod-tag {
+      position: absolute;
+      top: 6px;
+      inset-inline-start: 6px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      background: rgba(7, 10, 16, 0.86);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      max-width: 85%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vod-ep-pill {
+      position: absolute;
+      bottom: 6px;
+      inset-inline-end: 6px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      background: rgba(22, 163, 74, 0.9);
+      color: #fff;
+    }
+    .vod-body { padding: 8px; display: flex; flex-direction: column; gap: 3px; }
+    .vod-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    .series-box {
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .ep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    /* ===== Matches Section (Dual DE / IQ Time + Broadcasters + Stay-In-Place Play) ===== */
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 11px;
+    }
+    .match-card {
+      background: linear-gradient(165deg, var(--surface), var(--bg-elev));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .match-card.live { border-color: rgba(34, 197, 94, 0.65); }
+    .match-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .match-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .match-pill.live { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .match-teams { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .team-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; min-width: 0; }
+    .team-col img { width: 38px; height: 38px; object-fit: contain; background: rgba(255, 255, 255, 0.06); border-radius: 50%; padding: 3px; }
+    .team-col span { font-size: 12px; font-weight: 800; word-break: normal; overflow-wrap: break-word; }
+    .match-score { font-size: 17px; font-weight: 900; color: var(--accent); min-width: 58px; text-align: center; }
+    .match-times { display: flex; gap: 6px; flex-wrap: wrap; }
+    .time-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .time-pill.de { border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+    .time-pill.iq { border-color: rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+    .match-ch-row { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+
+    /* ===== Modals & Drawers (Strict Top-Aligned Zero-Scroll Ergonomics) ===== */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-start !important;
+      justify-content: center;
+      overflow-y: auto !important;
+      padding: 18px 12px 36px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-elev);
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 16px;
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      max-width: min(680px, 100%);
+    }
+    .modal-card.sm { max-width: 400px; }
+    .modal-card.wide { max-width: 960px; }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { font-size: 15px; font-weight: 900; color: var(--accent); }
+
+    /* Countries Grid */
+    .countries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+    .country-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .country-btn.selected {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.65);
+      color: #86efac;
+    }
+
+    /* Visual Drag & Drop Studio List (Phone Touch + Mouse Compatible) */
+    .dnd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 56vh;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .dnd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      min-width: 0;
+      touch-action: pan-y;
+      transition: border-color 0.14s, background 0.14s, transform 0.14s;
+    }
+    .dnd-row.dragging {
+      opacity: 0.45;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .dnd-row.drag-over {
+      border-top: 3px solid var(--accent);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .dnd-handle {
+      cursor: grab;
+      padding: 4px 6px;
+      color: var(--muted);
+      font-size: 15px;
+      user-select: none;
+      touch-action: none;
+      flex-shrink: 0;
+    }
+    .dnd-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+    .dnd-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dnd-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .dnd-tag.gh { color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .dnd-tag.ctry { color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .dnd-acts { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    /* Admin OS Dashboard Tiles */
+    .admin-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 680px) { .admin-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .admin-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: start;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .admin-tile:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .admin-tile.danger { border-color: rgba(239, 68, 68, 0.45); background: linear-gradient(155deg, var(--surface), rgba(127, 29, 29, 0.2)); }
+    .admin-tile strong { font-size: 13px; color: var(--text); }
+    .admin-tile small { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .card-box h4 { font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .code-area {
+      width: 100%;
+      min-height: 130px;
+      background: #020617;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: Consolas, monospace;
+      font-size: 11.5px;
+      direction: ltr;
+      resize: vertical;
+    }
+    .log-box {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      max-height: 160px;
+      overflow-y: auto;
+      white-space: pre-line;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    /* ===== TV Pro Remote Mode (3-Column Smart TV UI) ===== */
+    body.tv-pro {
+      height: 100vh;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      grid-template-columns: 58% 42%;
+      grid-template-areas: "topbar topbar" "main player";
+    }
+    body.tv-pro .top-bar { grid-area: topbar; position: relative; }
+    body.tv-pro .app-footer { display: none; }
+    body.tv-pro .player-wrapper {
+      grid-area: player;
+      height: 100%;
+      overflow-y: auto;
+      padding: 10px;
+      background: var(--bg-elev);
+      border-inline-start: 1px solid var(--border);
+      border-bottom: 0;
+    }
+    body.tv-pro .video-stage { max-height: 46vh; border-radius: 12px; border: 1px solid var(--border); }
+    body.tv-pro #channelsSection.active {
+      grid-area: main;
+      display: grid !important;
+      grid-template-columns: 34% 66%;
+      gap: 8px;
+      height: 100%;
+      overflow: hidden;
+      padding: 8px;
+    }
+    body.tv-pro #channelsControlsWrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+    body.tv-pro #categoryTabs {
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+      flex: 1;
+    }
+    body.tv-pro #categoryTabs .tab-btn { width: 100%; justify-content: space-between; border-radius: 10px; }
+    body.tv-pro #channelsGrid {
+      display: flex !important;
+      flex-direction: column;
+      height: 100%;
+      overflow-y: auto;
+      gap: 6px;
+    }
+    body.tv-pro .ch-card {
+      flex-direction: row;
+      padding: 8px 10px;
+      text-align: start;
+      gap: 10px;
+      min-height: 54px;
+      flex-shrink: 0;
+    }
+    body.tv-pro .ch-top-row { position: static; width: auto; order: 4; }
+    body.tv-pro .ch-logo { width: 34px; height: 34px; margin-bottom: 0; flex-shrink: 0; }
+    body.tv-pro .ch-name { flex: 1; margin-bottom: 0; -webkit-line-clamp: 1; }
+    body.tv-pro .ch-cat { max-width: 90px; }
+    body.tv-pro #cinemaSection.active, body.tv-pro #matchesSection.active { grid-area: main; height: 100%; overflow-y: auto; }
+    body.tv-pro :focus { outline: 3px solid var(--accent) !important; outline-offset: 2px; }
+    .tv-tools-bar {
+      display: none;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    body.tv-pro .tv-tools-bar { display: flex; }
+
+    /* ===== Footer ===== */
+    .app-footer {
+      margin: 18px 12px 16px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .app-footer strong { color: var(--text); font-size: 12.5px; }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    @media (min-width: 900px) {
+      .top-bar { padding: 8px 22px; }
+      .video-stage { max-height: 365px; }
+      .view-section { padding: 12px 22px 24px; }
+      .channels-grid.cols-2 { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+      .channels-grid.cols-3 { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+      .channels-grid.cols-4 { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); }
+      .ch-logo { width: 60px; height: 60px; }
+      .app-footer { margin: 20px 22px 18px; }
+    }
+    /* @ANCHOR:CSS */
+  </style>
+</head>
+<body>
+  <div id="toastBox" role="status" aria-live="polite"></div>
+
+  <!-- Top Navigation -->
+  <header class="top-bar">
+    <div class="top-group">
+      <div class="brand-mark">
+        <span>A2G TV</span>
+        <span class="brand-ver ltr" id="a2gTopVer">v3.0.0</span>
+      </div>
+      <button type="button" class="nav-btn active" id="navChannelsBtn">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+        <span data-i18n="navChannels">القنوات</span>
+      </button>
+      <button type="button" class="nav-btn" id="navMoviesBtn">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+        <span data-i18n="navMovies">أفلام</span>
+        <span class="tab-count" id="moviesCountPill">0</span>
+      </button>
+      <button type="button" class="nav-btn" id="navSeriesBtn">
+        <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        <span data-i18n="navSeries">مسلسلات</span>
+        <span class="tab-count" id="seriesCountPill">0</span>
+      </button>
+      <button type="button" class="nav-btn" id="navMatchesBtn">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="12 7 16 10 14.5 15 9.5 15 8 10"/></svg>
+        <span data-i18n="navMatches">المباريات</span>
+      </button>
+      <button type="button" class="nav-btn" id="navCountriesBtn">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-i18n="navCountries">الدول</span>
+      </button>
+      <button type="button" class="nav-btn" id="navTvModeBtn">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+        <span data-i18n="navTvMode">وضع TV</span>
+      </button>
+      <button type="button" class="nav-btn" id="navSettingsBtn">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="navSettings">الإعدادات</span>
+      </button>
+    </div>
+    <div class="lang-pill">
+      <button type="button" class="lang-btn active" data-lang="ar">عربي</button>
+      <button type="button" class="lang-btn" data-lang="de">DE</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <div id="otaBanner">
+    <span id="otaBannerText"></span>
+    <div style="display:flex;gap:6px;">
+      <button type="button" class="btn btn-primary btn-sm" id="otaApplyNowBtn" data-i18n="otaUpdateNow">تحديث الآن</button>
+      <button type="button" class="btn btn-sm" id="otaDismissBtn">✕</button>
+    </div>
+  </div>
+
+  <!-- Player Stage -->
+  <section class="player-wrapper">
+    <div class="video-stage" id="videoStage">
+      <div class="video-placeholder" id="videoPlaceholder">
+        <div class="ph-icon"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+        <div class="ph-title" id="placeholderTitle" data-i18n="selectPrompt">اختر قناة أو فيلم أو مباراة لبدء المشاهدة</div>
+        <div class="ph-sub" id="placeholderSub">A2G Store Live TV • 3-Source Fast Player</div>
+      </div>
+      <video id="videoPlayer" controls playsinline webkit-playsinline tabindex="-1"></video>
+      <iframe id="iframePlayer" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="no-referrer"></iframe>
+      <div class="player-hud" id="playerHud">
+        <div class="hud-left">
+          <span class="live-dot" id="hudDot"></span>
+          <span class="hud-title" id="hudTitle" data-i18n="readyTitle">جاهز للتشغيل</span>
+          <span class="hud-status" id="hudStatus"></span>
+        </div>
+        <div class="hud-actions">
+          <button type="button" class="hud-btn" id="hudSyncBtn" title="Sync">🔄</button>
+          <button type="button" class="hud-btn" id="hudCastBtn" title="AirPlay / Cast">📡</button>
+          <button type="button" class="hud-btn" id="hudFsBtn" title="Fullscreen">⛶</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sources-bar" id="sourcesBar"></div>
+
+    <div id="vodControlsBar">
+      <strong id="vodNowTitle" style="color:var(--accent);font-size:12px;"></strong>
+      <div class="vod-bar-tools">
+        <select id="vodAudioSel" class="mini-sel" style="display:none;"></select>
+        <select id="vodSubSel" class="mini-sel"></select>
+        <button type="button" class="btn btn-sm" id="vodSubUploadBtn" data-i18n="uploadSub">ترجمة SRT/VTT</button>
+        <input type="file" id="vodSubFileIn" accept=".srt,.vtt" style="display:none;">
+        <button type="button" class="btn btn-sm ltr" id="vodSubMinusBtn">-0.5s</button>
+        <span id="vodSubOffsetVal" class="ltr" style="font-size:10.5px;color:var(--muted);">0s</span>
+        <button type="button" class="btn btn-sm ltr" id="vodSubPlusBtn">+0.5s</button>
+        <button type="button" class="btn btn-ok btn-sm" id="vodNextEpBtn" style="display:none;" data-i18n="nextEp">الحلقة التالية ⏭</button>
+      </div>
+    </div>
+
+    <div class="tv-tools-bar" id="tvToolsBar">
+      <button type="button" class="btn btn-primary btn-sm" id="tvFsBtn" data-i18n="tvFullscreen">⛶ شاشة كاملة</button>
+      <button type="button" class="btn btn-sm" id="tvAspectBtn">📐 16:9</button>
+      <button type="button" class="btn btn-sm" id="tvRotateBtn">🔁 0°</button>
+      <button type="button" class="btn btn-sm" id="tvPrevChBtn">⏮</button>
+      <button type="button" class="btn btn-sm" id="tvNextChBtn">⏭</button>
+    </div>
+  </section>
+
+  <!-- @ANCHOR:HTML_MAIN -->
+  <!-- 1. Channels Section -->
+  <main id="channelsSection" class="view-section active">
+    <div id="channelsControlsWrap">
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" class="input" data-i18n-ph="searchPh" placeholder="ابحث عن قناة بالعربي أو الإنجليزي...">
+        </div>
+        <label class="toggle-pill" id="workingPill">
+          <input type="checkbox" id="workingOnlyChk">
+          <span data-i18n="workingOnly">شغّال فقط</span>
+        </label>
+        <div class="grid-switch" id="gridSwitch">
+          <button type="button" data-cols="2" class="active">2x</button>
+          <button type="button" data-cols="3">3x</button>
+          <button type="button" data-cols="4">4x</button>
+        </div>
+      </div>
+      <div class="tabs" id="categoryTabs"></div>
+    </div>
+    <div class="channels-grid cols-2" id="channelsGrid"></div>
+  </main>
+
+  <!-- 2. Cinema Section (Movies & Series — Strictly Sibling Outside .player-wrapper) -->
+  <section id="cinemaSection" class="view-section">
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="vodSearchInput" class="input" data-i18n-ph="vodSearchPh" placeholder="ابحث عن فيلم أو مسلسل...">
+      </div>
+      <button type="button" class="btn btn-info btn-sm" id="vodRefreshBtn" data-i18n="refresh">🔄 تحديث</button>
+    </div>
+    <div class="tabs" id="vodTagTabs"></div>
+    <div id="seriesDetailBox" class="series-box" style="display:none;"></div>
+    <div class="cinema-grid" id="cinemaGrid"></div>
+  </section>
+
+  <!-- 3. Matches Section -->
+  <section id="matchesSection" class="view-section">
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="matchSearchInput" class="input" data-i18n-ph="matchSearchPh" placeholder="ابحث عن فريق أو دوري...">
+      </div>
+      <button type="button" class="btn btn-ok btn-sm" id="refreshMatchesBtn" data-i18n="refreshMatches">🔄 تحديث المباريات</button>
+    </div>
+    <div id="liveEmbedsBox" style="display:none;margin-bottom:12px;"></div>
+    <div id="matchesSubTitle" style="font-size:11.5px;color:var(--muted);margin-bottom:10px;"></div>
+    <div class="matches-grid" id="matchesGrid"></div>
+  </section>
+
+  <!-- @ANCHOR:HTML_MODALS -->
+  <!-- Countries Modal -->
+  <div id="countriesModal" class="modal-bg">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="countriesTitle">🌍 اختيار دول العالم (عند الطلب)</h3>
+        <button type="button" class="btn btn-danger btn-sm" data-close="countriesModal">✕</button>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;" data-i18n="countriesHint">تظهر دولة جهازك تلقائياً فقط، ويمكنك إضافة أو إلغاء أي دولة أخرى بضغطة واحدة بدون ازدحام.</p>
+      <input type="search" id="countrySearchInput" class="input" data-i18n-ph="countrySearchPh" placeholder="ابحث عن دولة (العراق، ألمانيا، السعودية)...">
+      <div class="countries-grid" id="countriesGrid"></div>
+    </div>
+  </div>
+
+  <!-- Visual Drag & Drop Reorder Studio Modal (Categories & Channels) -->
+  <div id="reorderModal" class="modal-bg">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="reorderTitle">🔀 ترتيب الأقسام والقنوات (سحب وإفلات)</h3>
+        <button type="button" class="btn btn-danger btn-sm" data-close="reorderModal">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+        <button type="button" class="btn btn-primary btn-sm" id="dndTabCats" data-i18n="dndCatsTab">📂 ترتيب الأقسام</button>
+        <button type="button" class="btn btn-sm" id="dndTabChs" data-i18n="dndChsTab">📺 ترتيب القنوات داخل قسم</button>
+        <select id="dndCatPicker" class="mini-sel" style="display:none;max-width:220px;"></select>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;" data-i18n="dndHint">اسحب من رمز ☰ وأفلت لتغيير الترتيب، أو استخدم أسهم ▲ ▼. الترتيب يُحفظ تلقائياً.</p>
+      <div class="dnd-list" id="dndList"></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+        <button type="button" class="btn btn-sm" id="dndResetBtn" data-i18n="resetDefault">♻️ افتراضي</button>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-info btn-sm" id="dndSyncCloudBtn" data-i18n="syncCloud">☁️ مزامنة GitHub</button>
+          <button type="button" class="btn btn-primary btn-sm" id="dndSaveCloseBtn" data-i18n="saveClose">✓ حفظ وإغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin PIN Modal -->
+  <div id="pinModal" class="modal-bg">
+    <div class="modal-card sm">
+      <div class="modal-head">
+        <h3 data-i18n="adminPinTitle">🔒 دخول الإعدادات (الأدمن)</h3>
+        <button type="button" class="btn btn-danger btn-sm" data-close="pinModal">✕</button>
+      </div>
+      <input type="password" id="pinInput" class="input ltr" style="text-align:center;font-size:18px;letter-spacing:6px;margin-bottom:10px;" placeholder="••••">
+      <label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:10px;">
+        <span data-i18n="rememberLabel">تذكر الدخول على هذا الجهاز:</span>
+        <select id="pinRememberSel" class="input" style="margin-top:4px;">
+          <option value="24">24h</option>
+          <option value="168" selected>7 Days</option>
+          <option value="720">30 Days</option>
+          <option value="0">Session Only</option>
+        </select>
+      </label>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="pinSubmitBtn" data-i18n="loginBtn">دخول</button>
+        <button type="button" class="btn" style="flex:1;" data-close="pinModal" data-i18n="cancelBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Clean Admin OS Modal -->
+  <div id="adminModal" class="modal-bg">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn btn-sm" id="adminBackBtn" style="display:none;">←</button>
+          <h3 id="adminHeaderTitle" data-i18n="adminHomeTitle">⚙️ لوحة إعدادات A2G TV</h3>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-danger btn-sm" id="adminLogoutBtn" data-i18n="logoutBtn">🚪 خروج</button>
+          <button type="button" class="btn btn-sm" data-close="adminModal">✕</button>
+        </div>
+      </div>
+      <div id="adminBody"></div>
+    </div>
+  </div>
+
+  <!-- Popup Notice Modal (Lightweight Firebase Announcement) -->
+  <div id="popupNoticeModal" class="modal-bg">
+    <div class="modal-card sm" style="text-align:center;">
+      <div id="popBadge" style="display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:800;margin-bottom:8px;">📢 A2G Store</div>
+      <h3 id="popTitle" style="font-size:16px;margin-bottom:8px;"></h3>
+      <p id="popBody" style="font-size:13px;color:var(--muted);white-space:pre-line;margin-bottom:14px;line-height:1.65;"></p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <a id="popLinkBtn" class="btn btn-ok" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">🔗 فتح الرابط</a>
+        <button type="button" class="btn btn-primary" id="popOkBtn" data-i18n="okBtn">حسناً</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brand Footer -->
+  <footer class="app-footer">
+    <div>
+      <strong>👑 © Ahmed Salah Mezaal | A2G Store <span class="brand-ver ltr" id="a2gAppVer">v3.0.0</span></strong>
+      <div data-i18n="footerSub">للدعم الفني وإضافة القنوات</div>
+    </div>
+    <a class="wa-btn ltr" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer">WhatsApp: 009647843490434</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+  <script>
+  (function() {
+    'use strict';
+
+    /* ==================== 1. CONSTANTS, STORAGE & I18N ==================== */
+    const APP_ID = 'a2g-tv-live';
+    const PFX = APP_ID + '_';
+    const MAX_SOURCES = 3;
+    const ADMIN_PIN = '1994';
+    const GH_OWNER = 'Ahmed-a2g';
+    const GH_REPO = 'A2G-tv';
+    const GH_RAW = 'https://raw.githubusercontent.com/' + GH_OWNER + '/' + GH_REPO + '/main';
+    const GH_CDN = 'https://cdn.jsdelivr.net/gh/' + GH_OWNER + '/' + GH_REPO + '@main';
+    const FB_URL = 'https://a2g-tv-default-rtdb.firebaseio.com';
+    const DEFAULT_LOGO = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#121826"/><polygon points="26,20 46,32 26,44" fill="#f59e0b"/></svg>');
+
+    const THEMES = [
+      { id: 'royal_gold', name: '👑 ملكي ذهبي (الافتراضي)', vars: { '--bg':'#070a10','--bg-elev':'#0d121d','--surface':'#121826','--surface-hover':'#1a2235','--topbar':'rgba(7,10,16,0.94)','--accent':'#f59e0b','--accent-soft':'rgba(245,158,11,0.16)','--accent-border':'rgba(245,158,11,0.45)','--accent-text':'#090b10','--text':'#f8fafc','--muted':'#94a3b8','--border':'rgba(148,163,184,0.18)' } },
+      { id: 'obsidian_cyan', name: '🌌 أزرق ليلي سينمائي', vars: { '--bg':'#070b14','--bg-elev':'#0f172a','--surface':'#162033','--surface-hover':'#1e2c45','--topbar':'rgba(7,11,20,0.94)','--accent':'#38bdf8','--accent-soft':'rgba(56,189,248,0.16)','--accent-border':'rgba(56,189,248,0.45)','--accent-text':'#06131f','--text':'#f8fafc','--muted':'#94a3b8','--border':'rgba(148,163,184,0.18)' } },
+      { id: 'emerald_pro', name: '🌿 زمردي فاخر', vars: { '--bg':'#041511','--bg-elev':'#07231c','--surface':'#0c3329','--surface-hover':'#124538','--topbar':'rgba(4,21,17,0.94)','--accent':'#34d399','--accent-soft':'rgba(52,211,153,0.16)','--accent-border':'rgba(52,211,153,0.45)','--accent-text':'#041511','--text':'#ecfdf5','--muted':'#86efac','--border':'rgba(110,231,183,0.18)' } },
+      { id: 'crimson_vip', name: '🔥 ياقوتي قرمزي', vars: { '--bg':'#12070b','--bg-elev':'#1b0b11','--surface':'#261019','--surface-hover':'#351724','--topbar':'rgba(18,7,11,0.94)','--accent':'#fb7185','--accent-soft':'rgba(251,113,133,0.16)','--accent-border':'rgba(251,113,133,0.45)','--accent-text':'#12070b','--text':'#fff1f2','--muted':'#fda4af','--border':'rgba(253,164,175,0.18)' } },
+      { id: 'pearl_light', name: '🧊 أبيض لؤلؤي', vars: { '--bg':'#f1f5f9','--bg-elev':'#ffffff','--surface':'#ffffff','--surface-hover':'#f8fafc','--topbar':'rgba(255,255,255,0.95)','--accent':'#d97706','--accent-soft':'rgba(217,119,6,0.12)','--accent-border':'rgba(217,119,6,0.4)','--accent-text':'#ffffff','--text':'#0f172a','--muted':'#475569','--border':'rgba(15,23,42,0.14)' } }
+    ];
+
+    const WORLD_COUNTRIES = (
+      'iq|🇮🇶|العراق|Iraq|Irak|iraq;' +
+      'de|🇩🇪|ألمانيا|Germany|Deutschland|germany;' +
+      'sa|🇸🇦|السعودية|Saudi Arabia|Saudi-Arabien|saudi_arabia;' +
+      'eg|🇪🇬|مصر|Egypt|Ägypten|egypt;' +
+      'ae|🇦🇪|الإمارات|UAE|VAE|uae;' +
+      'sy|🇸🇾|سوريا|Syria|Syrien|syria;' +
+      'lb|🇱🇧|لبنان|Lebanon|Libanon|lebanon;' +
+      'jo|🇯🇴|الأردن|Jordan|Jordanien|jordan;' +
+      'kw|🇰🇼|الكويت|Kuwait|Kuwait|kuwait;' +
+      'qa|🇶🇦|قطر|Qatar|Katar|qatar;' +
+      'ps|🇵🇸|فلسطين|Palestine|Palästina|palestine;' +
+      'ma|🇲🇦|المغرب|Morocco|Marokko|morocco;' +
+      'dz|🇩🇿|الجزائر|Algeria|Algerien|algeria;' +
+      'tn|🇹🇳|تونس|Tunisia|Tunesien|tunisia;' +
+      'ly|🇱🇾|ليبيا|Libya|Libyen|libya;' +
+      'bh|🇧🇭|البحرين|Bahrain|Bahrain|bahrain;' +
+      'om|🇴🇲|عمان|Oman|Oman|oman;' +
+      'sd|🇸🇩|السودان|Sudan|Sudan|sudan;' +
+      'ye|🇾🇪|اليمن|Yemen|Jemen|yemen;' +
+      'tr|🇹🇷|تركيا|Turkey|Türkei|turkey;' +
+      'al|🇦🇱|ألبانيا|Albania|Albanien|albania;' +
+      'gb|🇬🇧|بريطانيا|UK|Großbritannien|uk;' +
+      'us|🇺🇸|أمريكا|USA|USA|usa;' +
+      'fr|🇫🇷|فرنسا|France|Frankreich|france;' +
+      'es|🇪🇸|إسبانيا|Spain|Spanien|spain;' +
+      'it|🇮🇹|إيطاليا|Italy|Italien|italy;' +
+      'at|🇦🇹|النمسا|Austria|Österreich|austria;' +
+      'ch|🇨🇭|سويسرا|Switzerland|Schweiz|switzerland;' +
+      'nl|🇳🇱|هولندا|Netherlands|Niederlande|netherlands;' +
+      'be|🇧🇪|بلجيكا|Belgium|Belgien|belgium'
+    ).split(';').map(r => {
+      const [code, flag, ar, en, de, ftv] = r.split('|');
+      return { code, flag, ar, en, de, ftv };
+    });
+
+    const COUNTRY_BY_CODE = {};
+    const COUNTRY_PLAIN_MAP = {};
+    WORLD_COUNTRIES.forEach(c => {
+      COUNTRY_BY_CODE[c.code] = c;
+      [c.ar, c.en, c.de, c.code, c.flag + ' ' + c.ar, c.flag + ' ' + c.en, c.flag + ' ' + c.de].forEach(v => {
+        const k = normPlain(v);
+        if (k) COUNTRY_PLAIN_MAP[k] = c.code;
+      });
+    });
+
+    const SIMILAR_CAT_MAP = {
+      '🎨 أطفال Kids': 'أطفال Kids', 'أطفال': 'أطفال Kids', 'اطفال': 'أطفال Kids', 'kids': 'أطفال Kids',
+      '📰 أخبار': 'أخبار عربية', 'أخبار': 'أخبار عربية', 'اخبار': 'أخبار عربية', 'news': 'أخبار عربية',
+      '🌍 وثائقي': 'وثائقي Documentary', 'وثائقي': 'وثائقي Documentary', 'documentary': 'وثائقي Documentary',
+      '🎬 قنوات أفلام ودراما': 'أفلام ومسلسلات', 'أفلام ودراما': 'أفلام ومسلسلات', 'افلام ومسلسلات': 'أفلام ومسلسلات',
+      '📺 قنوات عربية': 'قنوات عربية',
+      '🌍 قنوات عامة': 'قنوات منوعة', 'قنوات عامة': 'قنوات منوعة', 'عام': 'قنوات منوعة',
+      'رياضة': '⚽ رياضة Sports', 'sports': '⚽ رياضة Sports'
+    };
+
+    const DEFAULT_CAT_ORDER = [
+      '⚽ رياضة Sports', 'أخبار عربية', 'أفلام ومسلسلات', 'أطفال Kids',
+      'وثائقي Documentary', '🕌 إسلامية وقرآن', 'قنوات عربية', 'قنوات منوعة'
+    ];
+
+    const BASE_SEED_CHANNELS = [
+      { id: 'aljazeera', name: 'الجزيرة الإخبارية | Al Jazeera', category: 'أخبار عربية', logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/f/f2/Aljazeera_eng.svg/200px-Aljazeera_eng.svg.png', sources: [{ name: 'مصدر 1', url: 'https://live-hls-web-aja.getaj.net/AJA/index.m3u8', status: 'online' }, { name: 'مصدر 2', url: 'https://live-hls-web-aje.getaj.net/AJE/index.m3u8', status: 'online' }] },
+      { id: 'alarabiya', name: 'العربية | Al Arabiya', category: 'أخبار عربية', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Al-Arabiya_new_logo.svg/200px-Al-Arabiya_new_logo.svg.png', sources: [{ name: 'مصدر 1', url: 'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8', status: 'online' }] },
+      { id: 'skynewsar', name: 'سكاي نيوز عربية | Sky News', category: 'أخبار عربية', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Sky_News_Arabia_Logo.svg/200px-Sky_News_Arabia_Logo.svg.png', sources: [{ name: 'مصدر 1', url: 'https://stream.skynewsarabia.com/hls/sna.m3u8', status: 'online' }] },
+      { id: 'dubaisports1', name: 'دبي الرياضية 1 | Dubai Sports', category: '⚽ رياضة Sports', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Dubai_Sports_logo.png/200px-Dubai_Sports_logo.png', sources: [{ name: 'مصدر 1', url: 'https://dmitnthvll.cdn.mangomolo.com/dubaisports/smil:dubaisports.stream.smil/playlist.m3u8', status: 'online' }] },
+      { id: 'france24ar', name: 'فرانس 24 عربي | France 24', category: 'أخبار عربية', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/France24.svg/200px-France24.svg.png', sources: [{ name: 'مصدر 1', url: 'https://static.france24.com/live/F24_AR_HI_HLS/live_web.m3u8', status: 'online' }] },
+      { id: 'dwarabic', name: 'DW عربية | Deutsche Welle', category: 'أخبار عربية', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Deutsche_Welle_symbol_2012.svg/200px-Deutsche_Welle_symbol_2012.svg.png', sources: [{ name: 'مصدر 1', url: 'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8', status: 'online' }] }
+    ];
+
+    const LEAGUES = [
+      ['uefa.champions', 'دوري أبطال أوروبا', 'beIN Sports', 'DAZN / Prime DE'],
+      ['uefa.europa', 'الدوري الأوروبي', 'beIN Sports', 'RTL / RTL+'],
+      ['eng.1', 'الدوري الإنجليزي الممتاز', 'beIN Sports', 'Sky Sport DE'],
+      ['esp.1', 'الدوري الإسباني', 'beIN Sports', 'DAZN DE'],
+      ['ger.1', 'الدوري الألماني', 'beIN Sports', 'Sky / DAZN DE'],
+      ['ita.1', 'الدوري الإيطالي', 'AD Sports / StarzPlay', 'DAZN DE'],
+      ['fra.1', 'الدوري الفرنسي', 'beIN Sports', 'DAZN DE'],
+      ['ksa.1', 'دوري روشن السعودي', 'SSC Sports', 'DAZN'],
+      ['fifa.friendly', 'مباريات دولية ودية', 'beIN / الكأس / SSC', 'ARD / ZDF / RTL']
+    ];
+
+    const TEAM_AR = {
+      'real madrid':'ريال مدريد','barcelona':'برشلونة','atletico madrid':'أتلتيكو مدريد','bayern':'بايرن ميونخ','dortmund':'دورتموند','leverkusen':'ليفركوزن',
+      'liverpool':'ليفربول','manchester city':'مانشستر سيتي','man city':'مانشستر سيتي','manchester united':'مانشستر يونايتد','man utd':'مانشستر يونايتد',
+      'arsenal':'أرسنال','chelsea':'تشيلسي','tottenham':'توتنهام','psg':'باريس سان جيرمان','paris':'باريس سان جيرمان',
+      'juventus':'يوفنتوس','inter':'إنتر ميلان','milan':'ميلان','napoli':'نابولي','roma':'روما',
+      'al hilal':'الهلال','al nassr':'النصر','al ittihad':'الاتحاد','al ahli':'الأهلي','iraq':'العراق','germany':'ألمانيا'
+    };
+
+    const BILINGUAL_MAP = [
+      ['الجزيرة','aljazeera','jazeera'],['العربية','alarabiya','arabiya'],['سكاي','sky'],
+      ['بي ان','بين سبورت','bein'],['ام بي سي','mbc'],['روتانا','rotana'],
+      ['العراق','العراقية','iraq','iraqiya'],['المانيا','ألمانيا','germany','deutsch','zdf','ard','rtl'],
+      ['رياضة','sport','sports'],['اطفال','أطفال','kids','cartoon'],['اخبار','أخبار','news']
+    ];
+
+    const I18N = {
+      ar: {
+        dir:'rtl', locale:'ar-IQ', navChannels:'القنوات', navMovies:'أفلام', navSeries:'مسلسلات', navMatches:'المباريات', navCountries:'الدول', navTvMode:'وضع TV', navPhoneMode:'وضع الهاتف', navSettings:'الإعدادات',
+        selectPrompt:'اختر قناة أو فيلم أو مباراة لبدء المشاهدة', readyTitle:'جاهز للتشغيل', loading:'⏳ جاري التشغيل...', live:'🟢 مباشر', webLive:'🌐 مشغل ويب', offline:'🔴 متوقف', switching:'🔄 مصدر بديل...',
+        searchPh:'ابحث عن قناة بالعربي أو الإنجليزي...', vodSearchPh:'ابحث عن فيلم أو مسلسل...', matchSearchPh:'ابحث عن فريق أو دوري...', countrySearchPh:'ابحث عن دولة (العراق، ألمانيا)...',
+        workingOnly:'شغّال فقط', allTab:'الكل', favTab:'❤️ المفضلة', reorderBtn:'🔀 ترتيب', channelsWord:'قناة', sourceLabel:'مصدر', noMatch:'لا توجد قنوات مطابقة حالياً.',
+        loadMore:'عرض 80 إضافية', showAll:'عرض الكل', refresh:'🔄 تحديث', refreshMatches:'🔄 تحديث المباريات', countriesTitle:'🌍 اختيار دول العالم (عند الطلب)',
+        countriesHint:'تظهر دولة جهازك تلقائياً فقط، ويمكنك إضافة أو إلغاء أي دولة أخرى بضغطة واحدة بدون ازدحام.',
+        reorderTitle:'🔀 ترتيب الأقسام والقنوات (سحب وإفلات)', dndCatsTab:'📂 ترتيب الأقسام', dndChsTab:'📺 ترتيب القنوات داخل قسم',
+        dndHint:'اسحب من رمز ☰ وأفلت لتغيير الترتيب، أو استخدم أسهم ▲ ▼. الترتيب يُحفظ تلقائياً.',
+        resetDefault:'♻️ افتراضي', syncCloud:'☁️ مزامنة GitHub', saveClose:'✓ حفظ وإغلاق',
+        adminPinTitle:'🔒 دخول الإعدادات (الأدمن)', rememberLabel:'تذكر الدخول على هذا الجهاز:', loginBtn:'دخول', cancelBtn:'إلغاء',
+        adminHomeTitle:'⚙️ لوحة إعدادات A2G TV', logoutBtn:'🚪 خروج', okBtn:'حسناً', footerSub:'للدعم الفني وإضافة القنوات',
+        otaUpdateNow:'تحديث الآن', uploadSub:'ترجمة SRT/VTT', nextEp:'الحلقة التالية ⏭', tvFullscreen:'⛶ شاشة كاملة',
+        subOff:'بدون ترجمة', syncedOk:'✅ تمت المزامنة بنجاح', savedOk:'✅ تم الحفظ بنجاح', deletedOk:'🗑️ تم الحذف النهائي بنجاح',
+        wrongPin:'❌ الرقم السري غير صحيح', noMatches:'لا توجد مباريات بتاريخ اليوم.', noVod:'لا توجد عناصر في هذا القسم حالياً.'
+      },
+      en: {
+        dir:'ltr', locale:'en-US', navChannels:'Live TV', navMovies:'Movies', navSeries:'Series', navMatches:'Matches', navCountries:'Countries', navTvMode:'TV Mode', navPhoneMode:'Phone Mode', navSettings:'Settings',
+        selectPrompt:'Select a channel, movie, or match to watch', readyTitle:'Ready', loading:'⏳ Loading...', live:'🟢 Live', webLive:'🌐 Web Player', offline:'🔴 Offline', switching:'🔄 Next Source...',
+        searchPh:'Search channels...', vodSearchPh:'Search movies or series...', matchSearchPh:'Search team or league...', countrySearchPh:'Search country...',
+        workingOnly:'Working Only', allTab:'All', favTab:'❤️ Favorites', reorderBtn:'🔀 Reorder', channelsWord:'Channels', sourceLabel:'Source', noMatch:'No matching channels.',
+        loadMore:'Load 80 more', showAll:'Show all', refresh:'🔄 Refresh', refreshMatches:'🔄 Refresh Matches', countriesTitle:'🌍 World Countries (On-Demand)',
+        countriesHint:'Only your country is enabled automatically. Toggle any country on or off cleanly.',
+        reorderTitle:'🔀 Reorder Categories & Channels (Drag & Drop)', dndCatsTab:'📂 Reorder Categories', dndChsTab:'📺 Reorder Channels',
+        dndHint:'Drag using the ☰ handle or tap ▲ ▼ buttons. Order saves automatically.',
+        resetDefault:'♻️ Reset', syncCloud:'☁️ Sync GitHub', saveClose:'✓ Save & Close',
+        adminPinTitle:'🔒 Admin Access', rememberLabel:'Remember login on this device:', loginBtn:'Unlock', cancelBtn:'Cancel',
+        adminHomeTitle:'⚙️ A2G TV Settings', logoutBtn:'🚪 Logout', okBtn:'OK', footerSub:'Technical support & channel requests',
+        otaUpdateNow:'Update Now', uploadSub:'Load SRT/VTT', nextEp:'Next Episode ⏭', tvFullscreen:'⛶ Fullscreen',
+        subOff:'Subtitles Off', syncedOk:'✅ Synced successfully', savedOk:'✅ Saved successfully', deletedOk:'🗑️ Permanently deleted',
+        wrongPin:'❌ Incorrect PIN', noMatches:'No matches scheduled today.', noVod:'No titles found in this section.'
+      },
+      de: {
+        dir:'ltr', locale:'de-DE', navChannels:'Live TV', navMovies:'Filme', navSeries:'Serien', navMatches:'Spiele', navCountries:'Länder', navTvMode:'TV-Modus', navPhoneMode:'Handy-Modus', navSettings:'Setup',
+        selectPrompt:'Kanal, Film oder Spiel zum Starten wählen', readyTitle:'Bereit', loading:'⏳ Lädt...', live:'🟢 Live', webLive:'🌐 Web-Player', offline:'🔴 Offline', switching:'🔄 Nächste Quelle...',
+        searchPh:'Kanäle suchen...', vodSearchPh:'Filme oder Serien suchen...', matchSearchPh:'Team oder Liga suchen...', countrySearchPh:'Land suchen...',
+        workingOnly:'Nur Online', allTab:'Alle', favTab:'❤️ Favoriten', reorderBtn:'🔀 Sortieren', channelsWord:'Kanäle', sourceLabel:'Quelle', noMatch:'Keine passenden Kanäle.',
+        loadMore:'80 mehr laden', showAll:'Alle zeigen', refresh:'🔄 Aktualisieren', refreshMatches:'🔄 Spiele laden', countriesTitle:'🌍 Länder wählen (Bei Bedarf)',
+        countriesHint:'Nur dein Land wird automatisch geladen. Weitere Länder jederzeit ein-/ausschalten.',
+        reorderTitle:'🔀 Kategorien & Kanäle sortieren (Drag & Drop)', dndCatsTab:'📂 Kategorien', dndChsTab:'📺 Kanäle',
+        dndHint:'Über ☰ ziehen oder ▲ ▼ nutzen. Reihenfolge wird automatisch gespeichert.',
+        resetDefault:'♻️ Standard', syncCloud:'☁️ GitHub Sync', saveClose:'✓ Speichern',
+        adminPinTitle:'🔒 Admin-Zugang', rememberLabel:'Anmeldung merken:', loginBtn:'Öffnen', cancelBtn:'Abbrechen',
+        adminHomeTitle:'⚙️ A2G TV Einstellungen', logoutBtn:'🚪 Abmelden', okBtn:'OK', footerSub:'Support & Kanalwünsche',
+        otaUpdateNow:'Jetzt aktualisieren', uploadSub:'SRT/VTT laden', nextEp:'Nächste Folge ⏭', tvFullscreen:'⛶ Vollbild',
+        subOff:'Untertitel Aus', syncedOk:'✅ Erfolgreich synchronisiert', savedOk:'✅ Gespeichert', deletedOk:'🗑️ Dauerhaft gelöscht',
+        wrongPin:'❌ Falscher PIN', noMatches:'Heute keine Spiele gefunden.', noVod:'Keine Einträge in diesem Bereich.'
+      }
+    };
+
+    /* ==================== 2. SAFE STORAGE (localStorage + IndexedDB) ==================== */
+    const IDB_NAME = PFX + 'db_v3';
+    const IDB_STORE = 'kv';
+    function openDB() {
+      return new Promise((res, rej) => {
+        if (!window.indexedDB) return rej();
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = e => { if (!e.target.result.objectStoreNames.contains(IDB_STORE)) e.target.result.createObjectStore(IDB_STORE); };
+        req.onsuccess = e => res(e.target.result);
+        req.onerror = () => rej();
+      });
+    }
+    async function idbPut(key, val) {
+      try { const db = await openDB(); db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put(val, key); } catch (e) {}
+    }
+    async function idbGet(key, fb) {
+      try {
+        const db = await openDB();
+        const v = await new Promise(r => { const q = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(key); q.onsuccess = () => r(q.result); q.onerror = () => r(undefined); });
+        return v !== undefined ? v : fb;
+      } catch (e) { return fb; }
+    }
+    function cleanStoredStr(v) { return String(v == null ? '' : v).replace(/[\u0000-\u001F]/g, '').trim(); }
+    function saveCleanString(k, v) { try { localStorage.setItem(PFX + k, cleanStoredStr(v)); } catch (e) {} }
+    function lsGet(k, fb) {
+      try { const r = localStorage.getItem(PFX + k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; }
+    }
+    function lsSet(k, v) {
+      try { localStorage.setItem(PFX + k, JSON.stringify(v)); } catch (e) {}
+    }
+
+    /* One-time seamless migration from v2 favorites/countries so user never loses them */
+    function migrateLegacyPrefs() {
+      try {
+        if (!localStorage.getItem(PFX + 'favs')) {
+          const oldFavs = JSON.parse(localStorage.getItem('a2g_device_favs_v1') || 'null');
+          if (oldFavs && typeof oldFavs === 'object') lsSet('favs', oldFavs);
+        }
+        if (!localStorage.getItem(PFX + 'admin_sess')) {
+          const oldAdm = JSON.parse(localStorage.getItem('a2g_admin_remember_v1') || 'null');
+          if (oldAdm && oldAdm.expiresAt > Date.now()) lsSet('admin_sess', oldAdm);
+        }
+      } catch (e) {}
+    }
+    migrateLegacyPrefs();
+
+    /* ==================== 3. HELPERS & NORMALIZATION ==================== */
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function normPlain(str) {
+      return String(str || '').trim()
+        .replace(/^[\uD83C-\uDBFF\uDC00-\uDFFF\u2600-\u27BF\uFE0F\s]+/g, '')
+        .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+        .replace(/[\u064B-\u065F\u0670]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+    }
+    const NOISE_RE = /(\[(?:geo-blocked|not\s*24\/7|vip|hd|fhd|uhd|4k|sd|backup|ar|de|en|tr|fr|es|us|uk|iq|eg|sa|sy)[^\]]*\]|\((?:2160p|1080p|720p|576p|480p|360p|240p|hd|fhd|4k|uhd|sd|hevc|h265|backup|alt)\)|^\s*(?:ar|de|en|tr|fr|es|ku|iq|eg|sa|sy|uk|us|vip)\s*[:|\-–•/]+\s*|\b(?:4k|uhd|2160p|fhd|1080p|hd|720p|sd|576p|480p|hevc|h\.?265|vip|backup|server\s*\d+|سيرفر\s*\d+)\b)/gi;
+    function fingerprint(title) {
+      return normPlain(String(title || '').replace(NOISE_RE, ' ')).replace(/[^a-z0-9\u0600-\u06ff]+/g, '').slice(0, 42);
+    }
+    function canonUrl(raw) {
+      let u = String(raw || '').trim();
+      if (!u) return '';
+      const hi = u.indexOf('#');
+      if (hi !== -1) u = u.slice(0, hi);
+      return u.replace(/^(https?:\/\/[^/]+?)(?::(?:80|443))(?=\/|$)/i, (_, p) => p.toLowerCase());
+    }
+    function sanitizeLogo(u) { return (u && typeof u === 'string' && /^https?:\/\//i.test(u) && !u.includes('via.placeholder')) ? u : DEFAULT_LOGO; }
+    function isDirectMedia(u) { return /\.(m3u8|m3u|mp4|webm|ts)(\?|$)/i.test(u || '') || /\/hls\/|m3u8/i.test(u || ''); }
+    function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key; }
+
+    let toastTm = null;
+    function showToast(msg, type) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.className = 'show' + (type === 'err' ? ' err' : (type === 'ok' ? ' ok' : ''));
+      clearTimeout(toastTm);
+      toastTm = setTimeout(() => { box.className = ''; }, 3400);
+    }
+
+    function readMetaFromDoc() {
+      try {
+        const m = document.head.innerHTML.match(/<!--\s*A2G-META:\s*(\{[\s\S]*?\})\s*-->/);
+        if (m) return JSON.parse(m[1]);
+      } catch (e) {}
+      return { appId: APP_ID, currentVersion: '3.0.0', appliedPatches: [] };
+    }
+
+    /* @ANCHOR:JS_STATE */
+    const state = {
+      lang: lsGet('lang', 'ar'),
+      themeId: lsGet('theme', 'royal_gold'),
+      gridCols: Number(lsGet('cols', 2)) || 2,
+      view: 'channels', // 'channels' | 'movies' | 'series' | 'matches'
+      activeCat: 'all',
+      workingOnly: false,
+      search: '',
+      selectedCountries: lsGet('countries', []),
+      countryAutoDone: !!lsGet('country_auto_done', false),
+      favs: lsGet('favs', {}),
+      userCatOrder: lsGet('cat_order', []),
+      userChOrder: lsGet('ch_order', {}),
+      localDeletedCats: lsGet('del_cats', []),
+      localDeletedKeys: lsGet('del_keys', {}),
+      customChannels: lsGet('custom_channels', []),
+      appLayout: lsGet('app_layout', { hidden_categories:[], deleted_categories:[], pinned_categories:[], renamed_categories:{}, category_bindings:{}, country_linked_categories:{}, category_order:[], channel_order:{} }),
+      cloudChannelsRaw: [],
+      countryVault: {},
+      vodCatalog: { movies: [], series: [] },
+      vodTag: 'all',
+      vodSearch: '',
+      openSeries: null,
+      openSeason: 1,
+      vodEpCtx: null,
+      vodSubOffset: 0,
+      vodResume: lsGet('vod_resume', {}),
+      matches: [],
+      liveEmbeds: [],
+      adultPin: lsGet('adult_pin', '2026'),
+      adultVault: { channels: [], movies: [], series: [] },
+      adultUnlocked: false,
+      ghToken: cleanStoredStr(localStorage.getItem(PFX + 'gh_token') || ''),
+      isAdmin: false,
+      // Indexed O(1) catalog
+      allChannels: [],
+      catMap: new Map(),
+      catOrderList: [],
+      // Active playback
+      activeCh: null,
+      activeSrcIdx: 0,
+      hls: null,
+      playSeq: 0,
+      playWatchdog: null,
+      wakeLock: null,
+      aspectIdx: 0,
+      rotIdx: 0,
+      crawling: false
+    };
+
+    /* ==================== 4. THEME & LANGUAGE ENGINE ==================== */
+    function applyTheme(id, save) {
+      const th = THEMES.find(x => x.id === id) || THEMES[0];
+      Object.entries(th.vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+      state.themeId = th.id;
+      if (save) lsSet('theme', th.id);
+    }
+
+    function applyLanguage(lang, save) {
+      state.lang = I18N[lang] ? lang : 'ar';
+      if (save) lsSet('lang', state.lang);
+      const d = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = d.dir;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (k === 'navTvMode') el.textContent = document.body.classList.contains('tv-pro') ? d.navPhoneMode : d.navTvMode;
+        else if (d[k]) el.textContent = d[k];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const k = el.getAttribute('data-i18n-ph');
+        if (d[k]) el.placeholder = d[k];
+      });
+      rebuildCatalogIndex();
+      renderTabs();
+      renderActiveView();
+    }
+
+    function setGridCols(n) {
+      state.gridCols = [2, 3, 4].includes(Number(n)) ? Number(n) : 2;
+      document.documentElement.style.setProperty('--grid-cols', state.gridCols);
+      const g = document.getElementById('channelsGrid');
+      if (g) g.className = 'channels-grid cols-' + state.gridCols;
+      document.querySelectorAll('#gridSwitch button').forEach(b => b.classList.toggle('active', Number(b.dataset.cols) === state.gridCols));
+      lsSet('cols', state.gridCols);
+    }
+
+    /* ==================== 5. COUNTRY DETECTION & CATALOG INDEX (O(1), MAX 3 SOURCES) ==================== */
+    function getCountryLabel(code) {
+      const c = COUNTRY_BY_CODE[String(code || '').toLowerCase()];
+      if (!c) return String(code || '').toUpperCase();
+      return c.flag + ' ' + (state.lang === 'de' ? c.de : (state.lang === 'en' ? c.en : c.ar));
+    }
+
+    function detectCountryCode(catName) {
+      const raw = String(catName || '').trim();
+      if (!raw) return '';
+      const linked = (state.appLayout && state.appLayout.country_linked_categories) || {};
+      if (linked[raw]) return String(linked[raw]).toLowerCase();
+      const p = normPlain(raw);
+      for (const k of Object.keys(linked)) {
+        if (normPlain(k) === p) return String(linked[k]).toLowerCase();
+      }
+      if (COUNTRY_PLAIN_MAP[p]) return COUNTRY_PLAIN_MAP[p];
+      for (const c of WORLD_COUNTRIES) {
+        if (c.flag && raw.indexOf(c.flag) === 0) return c.code;
+      }
+      return '';
+    }
+
+    function canonicalCategory(rawCat, explicitCode) {
+      if (explicitCode) return getCountryLabel(explicitCode);
+      let c = String(rawCat || '').trim();
+      if (!c) return 'قنوات منوعة';
+      const binds = (state.appLayout && state.appLayout.category_bindings) || {};
+      const rens = (state.appLayout && state.appLayout.renamed_categories) || {};
+      if (binds[c]) c = String(binds[c]).trim();
+      if (rens[c]) c = String(rens[c]).trim();
+      const cc = detectCountryCode(c);
+      if (cc) return getCountryLabel(cc);
+      if (SIMILAR_CAT_MAP[c]) return SIMILAR_CAT_MAP[c];
+      const p = normPlain(c);
+      if (SIMILAR_CAT_MAP[p]) return SIMILAR_CAT_MAP[p];
+      if (/(^|\s)(sport|sports|رياضة|رياضه|رياضية)(\s|$)/i.test(p) && !/أخبار|اخبار/.test(p)) return '⚽ رياضة Sports';
+      return c;
+    }
+
+    function buildDeletedPlainSet() {
+      const set = {};
+      const allDel = [].concat(
+        state.appLayout.deleted_categories || [],
+        state.appLayout.hidden_categories || [],
+        state.localDeletedCats || []
+      );
+      allDel.forEach(x => {
+        const s = String(x || '').trim();
+        if (s) { set[s] = true; const p = normPlain(s); if (p) set[p] = true; }
+      });
+      return set;
+    }
+
+    function normalizeSources(ch) {
+      const raw = Array.isArray(ch.sources) && ch.sources.length ? ch.sources : (ch.url ? [{ name: t('sourceLabel') + ' 1', url: ch.url, status: ch.status || 'unchecked', playerType: ch.playerType || '' }] : []);
+      const out = [], seen = {};
+      for (let i = 0; i < raw.length && out.length < MAX_SOURCES; i++) {
+        const s = raw[i];
+        if (!s || !s.url) continue;
+        const u = String(s.url).trim();
+        const cu = canonUrl(u);
+        if (!cu || seen[cu]) continue;
+        seen[cu] = true;
+        out.push({
+          url: u,
+          name: s.name || (t('sourceLabel') + ' ' + (out.length + 1)),
+          status: s.status || 'unchecked',
+          playerType: s.playerType || (isDirectMedia(u) ? 'hls' : 'iframe')
+        });
+      }
+      return out;
+    }
+
+    function rebuildCatalogIndex() {
+      const selCountries = {};
+      (state.selectedCountries || []).forEach(c => { if (c) selCountries[String(c).toLowerCase()] = true; });
+      const delCats = buildDeletedPlainSet();
+      const delKeys = state.localDeletedKeys || {};
+
+      // Combine: built-in seed + custom/crawled + GitHub pulled + ONLY selected countries from Country Vault
+      const rawPool = [];
+      BASE_SEED_CHANNELS.forEach(c => rawPool.push(c));
+      (state.customChannels || []).forEach(c => rawPool.push(c));
+      (state.cloudChannelsRaw || []).forEach(c => rawPool.push(c));
+
+      Object.keys(selCountries).forEach(code => {
+        const bkt = state.countryVault[code.toUpperCase()] || state.countryVault[code];
+        if (bkt && typeof bkt === 'object') {
+          Object.values(bkt).forEach(v => {
+            if (v && v.name) rawPool.push(Object.assign({}, v, { countryCode: code }));
+          });
+        }
+      });
+
+      const plainCatAnchor = {};
+      const dedupMap = new Map();
+      const merged = [];
+
+      for (let i = 0; i < rawPool.length; i++) {
+        const ch = rawPool[i];
+        if (!ch || !ch.name) continue;
+        const srcs = normalizeSources(ch);
+        if (!srcs.length) continue;
+
+        const fp = fingerprint(ch.name) || String(ch.id || srcs[0].url);
+        if (delKeys[ch.id] || delKeys[fp]) continue;
+
+        const rawCat = String(ch.category || '').trim();
+        const explicitCode = ch.countryCode ? String(ch.countryCode).toLowerCase() : '';
+        const detectedCode = explicitCode || detectCountryCode(rawCat);
+
+        // STRICT COUNTRY GATE: Never leak unselected countries into bottom bar!
+        if (detectedCode && !selCountries[detectedCode]) continue;
+
+        let cat = canonicalCategory(rawCat, detectedCode);
+        const catP = normPlain(cat);
+
+        // Respect real deletions (except countries explicitly selected by user)
+        if (!detectedCode && (delCats[rawCat] || delCats[cat] || (catP && delCats[catP]))) continue;
+
+        if (catP) {
+          if (!plainCatAnchor[catP]) plainCatAnchor[catP] = cat;
+          else cat = plainCatAnchor[catP];
+        }
+
+        const key = (detectedCode ? ('c_' + detectedCode + '_') : 'g_') + fp;
+        if (dedupMap.has(key)) {
+          const ex = merged[dedupMap.get(key)];
+          const seenU = {};
+          ex.sources.forEach(s => { seenU[canonUrl(s.url)] = true; });
+          for (let j = 0; j < srcs.length && ex.sources.length < MAX_SOURCES; j++) {
+            const cu = canonUrl(srcs[j].url);
+            if (cu && !seenU[cu]) {
+              seenU[cu] = true;
+              ex.sources.push(Object.assign({}, srcs[j], { name: t('sourceLabel') + ' ' + (ex.sources.length + 1) }));
+            }
+          }
+          if (ex.logo === DEFAULT_LOGO && sanitizeLogo(ch.logo) !== DEFAULT_LOGO) ex.logo = sanitizeLogo(ch.logo);
+        } else {
+          const obj = {
+            id: ch.id || key,
+            fp: fp,
+            name: String(ch.name).replace(/\[Geo-blocked\]|\[Not 24\/7\]/gi, '').trim(),
+            category: cat,
+            countryCode: detectedCode || '',
+            logo: sanitizeLogo(ch.logo),
+            sources: srcs,
+            isCloud: !!ch.isPulledChannel
+          };
+          dedupMap.set(key, merged.length);
+          merged.push(obj);
+        }
+      }
+
+      // Group into O(1) category map
+      const catMap = new Map();
+      for (let i = 0; i < merged.length; i++) {
+        const c = merged[i];
+        if (!catMap.has(c.category)) catMap.set(c.category, []);
+        catMap.get(c.category).push(c);
+      }
+
+      // Apply channel ordering (local user order -> cloud app_layout.channel_order)
+      const cloudChOrder = (state.appLayout && state.appLayout.channel_order) || {};
+      catMap.forEach((arr, catName) => {
+        const orderList = (state.userChOrder && state.userChOrder[catName]) || cloudChOrder[catName];
+        if (Array.isArray(orderList) && orderList.length) {
+          const rank = {};
+          orderList.forEach((k, idx) => { rank[k] = idx; rank[fingerprint(k)] = idx; });
+          arr.sort((a, b) => {
+            const ra = rank[a.id] ?? rank[a.fp] ?? 99999;
+            const rb = rank[b.id] ?? rank[b.fp] ?? 99999;
+            return ra - rb;
+          });
+        }
+      });
+
+      // Sort category tabs (user drag order -> cloud category_order/pinned -> default priority)
+      const uOrder = state.userCatOrder || [];
+      const cOrder = (state.appLayout && (state.appLayout.category_order || state.appLayout.pinned_categories)) || [];
+      const rankOf = (arr) => { const m = {}; arr.forEach((x, idx) => { const p = normPlain(x); if (p && m[p] == null) m[p] = idx; }); return m; };
+      const uR = rankOf(uOrder), cR = rankOf(cOrder), dR = rankOf(DEFAULT_CAT_ORDER);
+
+      const catNames = Array.from(catMap.keys()).sort((a, b) => {
+        const pa = normPlain(a), pb = normPlain(b);
+        const ua = uR[pa] ?? 99999, ub = uR[pb] ?? 99999;
+        if (ua !== ub) return ua - ub;
+        const ca = cR[pa] ?? 99999, cb = cR[pb] ?? 99999;
+        if (ca !== cb) return ca - cb;
+        const da = dR[pa] ?? (detectCountryCode(a) ? 200 : 500);
+        const db = dR[pb] ?? (detectCountryCode(b) ? 200 : 500);
+        if (da !== db) return da - db;
+        return a.localeCompare(b, 'ar');
+      });
+
+      state.allChannels = merged;
+      state.catMap = catMap;
+      state.catOrderList = catNames;
+      if (state.activeCat !== 'all' && state.activeCat !== '__FAVS__' && !catMap.has(state.activeCat)) {
+        state.activeCat = 'all';
+      }
+    }
+
+    function getChannelStatus(ch) {
+      if (!ch || !ch.sources.length) return 'unchecked';
+      if (ch.sources.some(s => s.status === 'online')) return 'online';
+      if (ch.sources.every(s => s.status === 'offline')) return 'offline';
+      return 'unchecked';
+    }
+
+    function isFav(ch) {
+      return !!(state.favs[ch.id] || state.favs[ch.fp]);
+    }
+    function toggleFav(ch) {
+      const k = ch.fp || ch.id;
+      if (state.favs[k] || state.favs[ch.id]) {
+        delete state.favs[k];
+        delete state.favs[ch.id];
+      } else {
+        state.favs[k] = Date.now();
+      }
+      lsSet('favs', state.favs);
+      renderTabs();
+      if (state.activeCat === '__FAVS__') renderChannelsList();
+    }
+
+    /* ==================== 6. CHANNELS UI RENDER (PAGINATED 60/100 FOR ZERO LAG) ==================== */
+    let chRendered = 0, chCurrentList = [], chObs = null;
+
+    function renderTabs() {
+      const box = document.getElementById('categoryTabs');
+      if (!box) return;
+      box.innerHTML = '';
+      const favCnt = state.allChannels.filter(isFav).length;
+
+      const addTab = (id, label, cnt, cls) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tab-btn' + (cls ? ' ' + cls : '') + (state.activeCat === id ? ' active' : '');
+        b.innerHTML = '<span>' + esc(label) + '</span>' + (cnt !== null ? '<span class="tab-count">' + cnt + '</span>' : '');
+        b.onclick = () => {
+          state.activeCat = id;
+          renderTabs();
+          renderChannelsList();
+        };
+        box.appendChild(b);
+      };
+
+      addTab('all', t('allTab'), state.allChannels.length);
+      addTab('__FAVS__', t('favTab'), favCnt);
+      state.catOrderList.forEach(cat => {
+        const list = state.catMap.get(cat) || [];
+        addTab(cat, cat, list.length);
+      });
+
+      const ordBtn = document.createElement('button');
+      ordBtn.type = 'button';
+      ordBtn.className = 'tab-btn reorder-btn';
+      ordBtn.textContent = t('reorderBtn');
+      ordBtn.onclick = () => openReorderModal('cats');
+      box.appendChild(ordBtn);
+    }
+
+    function matchesSearch(ch, q) {
+      if (!q) return true;
+      const nq = normPlain(q);
+      const hay = normPlain(ch.name + ' ' + ch.category);
+      if (hay.includes(nq)) return true;
+      for (const grp of BILINGUAL_MAP) {
+        const ng = grp.map(normPlain);
+        if (ng.some(w => w.includes(nq) || nq.includes(w)) && ng.some(w => hay.includes(w))) return true;
+      }
+      return false;
+    }
+
+    function createChannelCard(ch) {
+      const card = document.createElement('div');
+      card.className = 'ch-card' + (state.activeCh && state.activeCh.id === ch.id ? ' active' : '');
+      card.tabIndex = 0;
+      card.dataset.chid = ch.id;
+      const st = getChannelStatus(ch);
+      const fav = isFav(ch);
+      const sc = ch.sources.length;
+      card.innerHTML =
+        '<div class="ch-top-row">' +
+          '<button type="button" class="fav-btn' + (fav ? ' is-fav' : '') + '" aria-label="Fav"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>' +
+          '<div class="ch-badges-right">' +
+            (sc > 1 ? '<span class="src-badge ltr">' + sc + 'x</span>' : '') +
+            '<span class="h-dot ' + (st === 'online' ? 'online' : (st === 'offline' ? 'offline' : '')) + '"></span>' +
+          '</div>' +
+        '</div>' +
+        '<img class="ch-logo" loading="lazy" src="' + esc(ch.logo) + '" onerror="this.onerror=null;this.src=\'' + DEFAULT_LOGO + '\';">' +
+        '<div class="ch-name">' + esc(ch.name) + '</div>' +
+        '<div class="ch-cat">' + esc(ch.category) + '</div>';
+
+      card.querySelector('.fav-btn').onclick = ev => {
+        ev.stopPropagation();
+        toggleFav(ch);
+        const nowFav = isFav(ch);
+        ev.currentTarget.classList.toggle('is-fav', nowFav);
+      };
+      card.onclick = () => playChannel(ch, 0, card, true);
+      return card;
+    }
+
+    function appendChannelsBatch(count) {
+      const grid = document.getElementById('channelsGrid');
+      const oldBar = document.getElementById('chLoadMoreBar');
+      if (oldBar) oldBar.remove();
+      if (chObs) { chObs.disconnect(); chObs = null; }
+
+      const end = Math.min(chCurrentList.length, chRendered + count);
+      const frag = document.createDocumentFragment();
+      for (let i = chRendered; i < end; i++) frag.appendChild(createChannelCard(chCurrentList[i]));
+      grid.appendChild(frag);
+      chRendered = end;
+
+      if (chRendered < chCurrentList.length) {
+        const bar = document.createElement('div');
+        bar.id = 'chLoadMoreBar';
+        bar.className = 'load-more-bar';
+        bar.innerHTML = '<span>' + chRendered + ' / ' + chCurrentList.length + ' ' + esc(t('channelsWord')) + '</span>' +
+          '<button type="button" class="btn btn-primary btn-sm" id="btnMoreCh">' + esc(t('loadMore')) + '</button>' +
+          '<button type="button" class="btn btn-sm" id="btnAllCh">' + esc(t('showAll')) + '</button>';
+        bar.querySelector('#btnMoreCh').onclick = () => appendChannelsBatch(80);
+        bar.querySelector('#btnAllCh').onclick = () => appendChannelsBatch(chCurrentList.length - chRendered);
+        grid.appendChild(bar);
+        if ('IntersectionObserver' in window) {
+          chObs = new IntersectionObserver(ents => { if (ents[0] && ents[0].isIntersecting) appendChannelsBatch(80); }, { rootMargin: '220px' });
+          chObs.observe(bar);
+        }
+      }
+    }
+
+    function renderChannelsList() {
+      const grid = document.getElementById('channelsGrid');
+      if (!grid) return;
+      if (chObs) { chObs.disconnect(); chObs = null; }
+      grid.innerHTML = '';
+
+      let base = [];
+      if (state.activeCat === 'all') base = state.allChannels;
+      else if (state.activeCat === '__FAVS__') base = state.allChannels.filter(isFav).sort((a, b) => (state.favs[b.fp] || 0) - (state.favs[a.fp] || 0));
+      else base = state.catMap.get(state.activeCat) || [];
+
+      if (state.workingOnly) base = base.filter(c => getChannelStatus(c) === 'online');
+      if (state.search) base = base.filter(c => matchesSearch(c, state.search));
+
+      chCurrentList = base;
+      chRendered = 0;
+
+      if (!base.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:34px 12px;color:var(--muted);font-size:13px;">' + esc(t('noMatch')) + '</div>';
+        return;
+      }
+      appendChannelsBatch(window.innerWidth < 900 ? 60 : 100);
+    }
+
+    /* ==================== 7. CLEAN FAST-FAIL PLAYER (MAX 3 SOURCES, ZERO CRASH) ==================== */
+    const videoEl = document.getElementById('videoPlayer');
+    const iframeEl = document.getElementById('iframePlayer');
+    const phEl = document.getElementById('videoPlaceholder');
+    const phTitleEl = document.getElementById('placeholderTitle');
+    const hudEl = document.getElementById('playerHud');
+    const hudDot = document.getElementById('hudDot');
+    const hudTitle = document.getElementById('hudTitle');
+    const hudStatus = document.getElementById('hudStatus');
+    const sourcesBar = document.getElementById('sourcesBar');
+    let hudTimer = null, lastTapTs = 0;
+
+    function wakeHud() {
+      hudEl.classList.remove('hud-hidden');
+      clearTimeout(hudTimer);
+      hudTimer = setTimeout(() => {
+        if (videoEl && !videoEl.paused && !videoEl.ended) hudEl.classList.add('hud-hidden');
+      }, 3200);
+    }
+
+    function stopAllPlayback() {
+      if (state.playWatchdog) { clearTimeout(state.playWatchdog); state.playWatchdog = null; }
+      if (state.hls) {
+        try { state.hls.stopLoad(); state.hls.detachMedia(); state.hls.destroy(); } catch (e) {}
+        state.hls = null;
+      }
+      videoEl.onplaying = null;
+      videoEl.ontimeupdate = null;
+      videoEl.oncanplay = null;
+      videoEl.onerror = null;
+      try { videoEl.pause(); videoEl.removeAttribute('src'); videoEl.load(); } catch (e) {}
+      iframeEl.src = 'about:blank';
+      iframeEl.style.display = 'none';
+      videoEl.style.display = 'block';
+    }
+
+    function renderSourcesBar(ch, idx) {
+      if (!ch || !ch.sources || ch.sources.length <= 1) {
+        sourcesBar.classList.remove('visible');
+        sourcesBar.innerHTML = '';
+        return;
+      }
+      sourcesBar.innerHTML = '';
+      ch.sources.slice(0, MAX_SOURCES).forEach((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'src-pill' + (i === idx ? ' active' : '') + (s.status === 'offline' ? ' dead' : '');
+        const dot = s.status === 'online' ? '🟢 ' : (s.status === 'offline' ? '🔴 ' : '');
+        b.textContent = dot + t('sourceLabel') + ' ' + (i + 1);
+        b.onclick = () => playChannel(ch, i, null, false);
+        sourcesBar.appendChild(b);
+      });
+      sourcesBar.classList.add('visible');
+    }
+
+    function setCardDot(chId, cls) {
+      const card = document.querySelector('#channelsGrid .ch-card[data-chid="' + CSS.escape(chId) + '"]');
+      if (card) {
+        const dot = card.querySelector('.h-dot');
+        if (dot) dot.className = 'h-dot ' + cls;
+      }
+    }
+
+    function playChannel(ch, idx = 0, card = null, autoFailover = true) {
+      if (!ch || !ch.sources || !ch.sources.length) return;
+      const now = Date.now();
+      if (now - lastTapTs < 120 && state.activeCh && state.activeCh.id !== ch.id) return;
+      lastTapTs = now;
+
+      // Double-OK fullscreen in TV Pro mode
+      if (document.body.classList.contains('tv-pro') && card && state.activeCh && state.activeCh.id === ch.id && !isFsNow()) {
+        toggleFullscreen();
+        return;
+      }
+
+      document.getElementById('vodControlsBar').classList.remove('visible');
+      const srcs = ch.sources.slice(0, MAX_SOURCES);
+      if (autoFailover && idx === 0 && srcs.length > 1 && srcs[0].status === 'offline') {
+        const fg = srcs.findIndex(s => s.status !== 'offline');
+        if (fg > 0) idx = fg;
+      }
+      state.activeCh = ch;
+      state.activeSrcIdx = Math.min(idx, srcs.length - 1);
+      const sel = srcs[state.activeSrcIdx];
+
+      document.querySelectorAll('#channelsGrid .ch-card.active').forEach(el => el.classList.remove('active'));
+      if (card) card.classList.add('active');
+      else {
+        const found = document.querySelector('#channelsGrid .ch-card[data-chid="' + CSS.escape(ch.id) + '"]');
+        if (found) found.classList.add('active');
+      }
+
+      renderSourcesBar(ch, state.activeSrcIdx);
+      hudTitle.textContent = ch.name;
+      wakeHud();
+      stopAllPlayback();
+
+      state.playSeq++;
+      const mySeq = state.playSeq;
+
+      // Iframe / Web player mode
+      if (sel.playerType === 'iframe' || !isDirectMedia(sel.url)) {
+        videoEl.style.display = 'none';
+        iframeEl.style.display = 'block';
+        iframeEl.src = sel.url;
+        phEl.classList.add('hidden');
+        hudDot.className = 'live-dot online';
+        hudStatus.textContent = t('webLive');
+        sel.status = 'online';
+        return;
+      }
+
+      phTitleEl.textContent = ch.name + ' (' + t('sourceLabel') + ' ' + (state.activeSrcIdx + 1) + '/' + srcs.length + ')';
+      phEl.classList.remove('hidden');
+      hudDot.className = 'live-dot loading';
+      hudStatus.textContent = t('loading');
+
+      let settled = false, mediaRecover = 0;
+
+      const markLive = () => {
+        if (settled || mySeq !== state.playSeq) return;
+        settled = true;
+        if (state.playWatchdog) { clearTimeout(state.playWatchdog); state.playWatchdog = null; }
+        sel.status = 'online';
+        phEl.classList.add('hidden');
+        hudDot.className = 'live-dot online';
+        hudStatus.textContent = t('live');
+        renderSourcesBar(ch, state.activeSrcIdx);
+        setCardDot(ch.id, 'online');
+        wakeHud();
+      };
+
+      const markFail = () => {
+        if (settled || mySeq !== state.playSeq) return;
+        settled = true;
+        if (state.playWatchdog) { clearTimeout(state.playWatchdog); state.playWatchdog = null; }
+        if (state.hls) { try { state.hls.stopLoad(); state.hls.detachMedia(); state.hls.destroy(); } catch (e) {} state.hls = null; }
+        sel.status = 'offline';
+        renderSourcesBar(ch, state.activeSrcIdx);
+        if (autoFailover && state.activeSrcIdx + 1 < srcs.length) {
+          hudStatus.textContent = t('switching');
+          setTimeout(() => { if (mySeq === state.playSeq) playChannel(ch, state.activeSrcIdx + 1, null, true); }, 180);
+        } else {
+          phTitleEl.textContent = t('offline') + ': ' + ch.name;
+          phEl.classList.remove('hidden');
+          hudDot.className = 'live-dot offline';
+          hudStatus.textContent = t('offline');
+          setCardDot(ch.id, 'offline');
+        }
+      };
+
+      videoEl.onplaying = markLive;
+      videoEl.ontimeupdate = () => { if (!settled && mySeq === state.playSeq && videoEl.currentTime > 0.12) markLive(); };
+
+      // 5.5s Hard Playback Watchdog — never stays stuck on black screen!
+      state.playWatchdog = setTimeout(() => {
+        if (!settled && mySeq === state.playSeq) {
+          if (videoEl.readyState >= 3 && !videoEl.paused && videoEl.currentTime > 0.05) markLive();
+          else markFail();
+        }
+      }, 5500);
+
+      const isMobileWv = /android|iphone|ipad|ipod|wv|mobile|appcreator/i.test(navigator.userAgent || '') || window.innerWidth < 920;
+
+      if (/\.(mp4|webm)(\?|$)/i.test(sel.url)) {
+        videoEl.src = sel.url;
+        videoEl.oncanplay = () => { if (mySeq === state.playSeq) videoEl.play().catch(() => {}); };
+        videoEl.onerror = markFail;
+      } else if (window.Hls && Hls.isSupported()) {
+        state.hls = new Hls({
+          enableWorker: !isMobileWv,
+          lowLatencyMode: false,
+          maxBufferLength: isMobileWv ? 12 : 24,
+          maxMaxBufferLength: isMobileWv ? 22 : 40,
+          backBufferLength: 4,
+          maxBufferHole: 0.8,
+          manifestLoadingTimeOut: 4500,
+          manifestLoadingMaxRetry: 1,
+          levelLoadingTimeOut: 4500,
+          levelLoadingMaxRetry: 1,
+          fragLoadingTimeOut: 5500,
+          fragLoadingMaxRetry: 1
+        });
+        state.hls.loadSource(sel.url);
+        state.hls.attachMedia(videoEl);
+        state.hls.on(Hls.Events.MANIFEST_PARSED, () => { if (mySeq === state.playSeq) videoEl.play().catch(() => {}); });
+        state.hls.on(Hls.Events.ERROR, (_, d) => {
+          if (mySeq !== state.playSeq || !d || !d.fatal) return;
+          if (d.type === Hls.ErrorTypes.MEDIA_ERROR && mediaRecover < 1) {
+            mediaRecover++;
+            try { state.hls.recoverMediaError(); } catch (e) { markFail(); }
+          } else markFail();
+        });
+      } else {
+        videoEl.src = sel.url;
+        videoEl.onloadedmetadata = () => { if (mySeq === state.playSeq) videoEl.play().catch(() => {}); };
+        videoEl.onerror = markFail;
+      }
+    }
+
+    /* ==================== 8. FULLSCREEN, ORIENTATION SHIELD & WAKE LOCK ==================== */
+    function isFsNow() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement || (videoEl && videoEl.webkitDisplayingFullscreen));
+    }
+    function toggleFullscreen() {
+      const stg = document.getElementById('videoStage');
+      if (isFsNow()) {
+        try { (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(document); } catch (e) {}
+        return;
+      }
+      if (videoEl.style.display !== 'none' && typeof videoEl.webkitEnterFullscreen === 'function') {
+        try { videoEl.webkitEnterFullscreen(); return; } catch (e) {}
+      }
+      const fn = stg.requestFullscreen || stg.webkitRequestFullscreen;
+      if (fn) try { fn.call(stg).catch && fn.call(stg).catch(() => {}); } catch (e) {}
+    }
+
+    (function initOrientationFullscreenShield() {
+      let rotTm = null, wasPlaying = false;
+      function handleTransition(markRot) {
+        if (videoEl && !videoEl.paused && !videoEl.ended) wasPlaying = true;
+        if (markRot) document.documentElement.classList.add('a2g-rotating');
+        document.documentElement.classList.toggle('a2g-fs-lock', isFsNow());
+        clearTimeout(rotTm);
+        rotTm = setTimeout(() => {
+          document.documentElement.classList.remove('a2g-rotating');
+          if (!isFsNow()) {
+            document.documentElement.classList.remove('a2g-fs-lock');
+            try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+          }
+          if (wasPlaying && videoEl && videoEl.paused && videoEl.readyState >= 2) {
+            videoEl.play().catch(() => {});
+          }
+          wasPlaying = false;
+        }, 450);
+      }
+      ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => handleTransition(false), true));
+      window.addEventListener('orientationchange', () => handleTransition(true), { passive: true });
+      videoEl.addEventListener('webkitbeginfullscreen', () => handleTransition(false), { passive: true });
+      videoEl.addEventListener('webkitendfullscreen', () => handleTransition(false), { passive: true });
+      videoEl.addEventListener('play', async () => {
+        wakeHud();
+        if ('wakeLock' in navigator && !state.wakeLock) {
+          try { state.wakeLock = await navigator.wakeLock.request('screen'); state.wakeLock.addEventListener('release', () => { state.wakeLock = null; }); } catch (e) {}
+        }
+      });
+      videoEl.addEventListener('pause', () => {
+        hudEl.classList.remove('hud-hidden');
+        if (state.wakeLock) { try { state.wakeLock.release(); } catch (e) {} state.wakeLock = null; }
+      });
+    })();
+
+    /* ==================== 9. CINEMA (MOVIES & SERIES + SUBTITLES + RESUME) ==================== */
+    const VOD_JUNK_RE = /(\[Not 24\/7\]|\[Geo-blocked\]|\bpluto\s*tv\b|\bbein\b|\bssc\b|\bdazn\b|\bnews\b|\bradio\b|\bchannel\b)/i;
+
+    function normalizeVodCatalog(raw) {
+      const movies = [], series = [];
+      if (raw && raw.movies) {
+        const arr = Array.isArray(raw.movies) ? raw.movies : Object.values(raw.movies);
+        arr.forEach(m => {
+          if (!m || !m.title) return;
+          if (state.localDeletedKeys[m.id] || state.localDeletedKeys[fingerprint(m.title)]) return;
+          if (VOD_JUNK_RE.test(m.title)) return;
+          const srcs = normalizeSources(m);
+          if (srcs.length) movies.push({ id: m.id || ('mv_' + fingerprint(m.title)), title: m.title, langTag: m.langTag || 'أفلام', year: m.year || '', logo: sanitizeLogo(m.logo), sources: srcs, subtitles: m.subtitles || [] });
+        });
+      }
+      if (raw && raw.series) {
+        const arr = Array.isArray(raw.series) ? raw.series : Object.values(raw.series);
+        arr.forEach(s => {
+          if (!s || !s.title || !Array.isArray(s.seasons) || !s.seasons.length) return;
+          if (state.localDeletedKeys[s.id] || state.localDeletedKeys[fingerprint(s.title)]) return;
+          series.push({ id: s.id || ('sr_' + fingerprint(s.title)), title: s.title, langTag: s.langTag || 'مسلسلات', logo: sanitizeLogo(s.logo), seasons: s.seasons, totalEpisodes: s.totalEpisodes || s.seasons.reduce((a, x) => a + (x.episodes ? x.episodes.length : 0), 0) });
+        });
+      }
+      state.vodCatalog = { movies, series };
+      document.getElementById('moviesCountPill').textContent = movies.length;
+      document.getElementById('seriesCountPill').textContent = series.length;
+    }
+
+    function playVodMedia(title, sources, vodId, subtitles, epCtx) {
+      const srcs = (sources || []).slice(0, MAX_SOURCES);
+      if (!srcs.length) return;
+      state.vodEpCtx = epCtx || null;
+      const chLike = { id: vodId || title, name: title, category: 'VOD', logo: DEFAULT_LOGO, sources: srcs };
+      playChannel(chLike, 0, null, true);
+
+      const bar = document.getElementById('vodControlsBar');
+      bar.classList.add('visible');
+      document.getElementById('vodNowTitle').textContent = '🎬 ' + title;
+      const nextBtn = document.getElementById('vodNextEpBtn');
+      nextBtn.style.display = (epCtx && epCtx.nextEp) ? 'inline-flex' : 'none';
+      nextBtn.onclick = () => { if (epCtx && epCtx.nextEp) playSeriesEpisode(epCtx.series, epCtx.seasonNum, epCtx.nextEp); };
+
+      // Clear old text tracks and mount available subtitles
+      Array.from(videoEl.querySelectorAll('track')).forEach(tr => tr.remove());
+      const subSel = document.getElementById('vodSubSel');
+      subSel.innerHTML = '<option value="off">' + esc(t('subOff')) + '</option>';
+      (subtitles || []).forEach((sb, i) => {
+        if (!sb || !sb.url) return;
+        const tr = document.createElement('track');
+        tr.kind = 'subtitles';
+        tr.label = sb.label || ('Sub ' + (i + 1));
+        tr.srclang = sb.lang || 'ar';
+        tr.src = sb.url;
+        videoEl.appendChild(tr);
+        const o = document.createElement('option');
+        o.value = String(i);
+        o.textContent = '💬 ' + tr.label;
+        subSel.appendChild(o);
+      });
+      subSel.onchange = () => {
+        const val = subSel.value;
+        for (let i = 0; i < videoEl.textTracks.length; i++) {
+          videoEl.textTracks[i].mode = (val !== 'off' && String(i) === val) ? 'showing' : 'disabled';
+        }
+      };
+
+      // Resume playback memory
+      const savedT = Number(state.vodResume[vodId] || 0);
+      if (savedT > 15) {
+        const applyRes = () => { if (videoEl.duration > savedT + 20) videoEl.currentTime = savedT; videoEl.removeEventListener('loadedmetadata', applyRes); };
+        videoEl.addEventListener('loadedmetadata', applyRes);
+      }
+      const prevTU = videoEl.ontimeupdate;
+      let lastSave = 0;
+      videoEl.ontimeupdate = () => {
+        if (prevTU) prevTU();
+        if (videoEl.currentTime > 10 && Date.now() - lastSave > 8000) {
+          lastSave = Date.now();
+          state.vodResume[vodId] = Math.floor(videoEl.currentTime);
+          lsSet('vod_resume', state.vodResume);
+        }
+      };
+    }
+
+    function srtToVtt(srt) {
+      return 'WEBVTT\n\n' + String(srt || '').replace(/\r+/g, '').replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
+    }
+
+    function playSeriesEpisode(ser, seasonNum, epObj) {
+      const sObj = ser.seasons.find(x => Number(x.season) === Number(seasonNum)) || ser.seasons[0];
+      const eps = (sObj && sObj.episodes) || [];
+      const idx = eps.findIndex(e => e.ep === epObj.ep);
+      const nextEp = (idx >= 0 && idx + 1 < eps.length) ? eps[idx + 1] : null;
+      const srcs = normalizeSources(epObj);
+      playVodMedia(ser.title + ' — S' + seasonNum + ' E' + epObj.ep, srcs, ser.id + '_s' + seasonNum + '_e' + epObj.ep, epObj.subtitles || [], { series: ser, seasonNum, ep: epObj, nextEp });
+      renderSeriesDetail();
+    }
+
+    function renderSeriesDetail() {
+      const box = document.getElementById('seriesDetailBox');
+      if (!state.openSeries) { box.style.display = 'none'; box.innerHTML = ''; return; }
+      const ser = state.openSeries;
+      box.style.display = 'block';
+      const sObj = ser.seasons.find(x => Number(x.season) === Number(state.openSeason)) || ser.seasons[0];
+      state.openSeason = Number(sObj.season || 1);
+      box.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+          '<strong style="color:var(--accent);font-size:14px;">🎞️ ' + esc(ser.title) + '</strong>' +
+          '<button type="button" class="btn btn-danger btn-sm" id="closeSerBtn">✕</button>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;" id="serSeasonsRow"></div>' +
+        '<div class="ep-grid" id="serEpsGrid"></div>';
+      box.querySelector('#closeSerBtn').onclick = () => { state.openSeries = null; renderSeriesDetail(); };
+      const sRow = box.querySelector('#serSeasonsRow');
+      ser.seasons.forEach(s => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-sm' + (Number(s.season) === state.openSeason ? ' btn-primary' : '');
+        b.textContent = 'S' + s.season;
+        b.onclick = () => { state.openSeason = Number(s.season); renderSeriesDetail(); };
+        sRow.appendChild(b);
+      });
+      const eGrid = box.querySelector('#serEpsGrid');
+      (sObj.episodes || []).forEach(ep => {
+        const playing = state.vodEpCtx && state.vodEpCtx.series.id === ser.id && state.vodEpCtx.seasonNum === state.openSeason && state.vodEpCtx.ep.ep === ep.ep;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-sm' + (playing ? ' btn-ok' : '');
+        b.textContent = '▶ ' + (ep.title || ('E' + ep.ep));
+        b.onclick = () => playSeriesEpisode(ser, state.openSeason, ep);
+        eGrid.appendChild(b);
+      });
+    }
+
+    function renderCinema() {
+      const isMovies = state.view === 'movies';
+      const list = isMovies ? state.vodCatalog.movies : state.vodCatalog.series;
+      const tagsBox = document.getElementById('vodTagTabs');
+      const grid = document.getElementById('cinemaGrid');
+      if (isMovies) { state.openSeries = null; renderSeriesDetail(); }
+
+      const tagCounts = new Map();
+      list.forEach(x => { const tg = x.langTag || 'عام'; tagCounts.set(tg, (tagCounts.get(tg) || 0) + 1); });
+      tagsBox.innerHTML = '';
+      const addTg = (id, lbl, cnt) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tab-btn' + (state.vodTag === id ? ' active' : '');
+        b.innerHTML = '<span>' + esc(lbl) + '</span><span class="tab-count">' + cnt + '</span>';
+        b.onclick = () => { state.vodTag = id; renderCinema(); };
+        tagsBox.appendChild(b);
+      };
+      addTg('all', t('allTab'), list.length);
+      Array.from(tagCounts.keys()).sort().forEach(k => addTg(k, k, tagCounts.get(k)));
+
+      const q = normPlain(state.vodSearch);
+      const filtered = list.filter(x => (state.vodTag === 'all' || (x.langTag || 'عام') === state.vodTag) && (!q || normPlain(x.title + ' ' + (x.langTag || '')).includes(q)));
+
+      grid.innerHTML = '';
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);">' + esc(t('noVod')) + '</div>';
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      filtered.slice(0, 120).forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'vod-card';
+        card.innerHTML =
+          '<div class="vod-poster">' +
+            '<img loading="lazy" src="' + esc(item.logo) + '" onerror="this.onerror=null;this.src=\'' + DEFAULT_LOGO + '\';">' +
+            '<span class="vod-tag">' + esc(item.langTag || '') + '</span>' +
+            (!isMovies ? '<span class="vod-ep-pill">' + item.totalEpisodes + ' EP</span>' : '') +
+          '</div>' +
+          '<div class="vod-body"><div class="vod-title">' + esc(item.title) + '</div></div>';
+        card.onclick = () => {
+          document.querySelectorAll('#cinemaGrid .vod-card.picked').forEach(x => x.classList.remove('picked'));
+          card.classList.add('picked');
+          if (isMovies) playVodMedia(item.title, item.sources, item.id, item.subtitles, null);
+          else { state.openSeries = item; state.openSeason = item.seasons[0].season || 1; renderSeriesDetail(); }
+        };
+        frag.appendChild(card);
+      });
+      grid.appendChild(frag);
+    }
+
+    /* ==================== 10. TODAY'S MATCHES (DUAL DE/IQ TIME + STAY-IN-PLACE PLAY) ==================== */
+    function fmtTimeTz(dt, tz, fbOff) {
+      try { return new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(dt); }
+      catch (e) { const d = new Date(dt.getTime() + fbOff * 3600000); return String(d.getUTCHours()).padStart(2,'0') + ':' + String(d.getUTCMinutes()).padStart(2,'0'); }
+    }
+    function teamAr(n) {
+      const l = String(n || '').toLowerCase();
+      for (const [k, v] of Object.entries(TEAM_AR)) if (l.includes(k)) return v;
+      return n;
+    }
+
+    async function loadMatches(force) {
+      if (!force && state.matches.length) { renderMatches(); return; }
+      const grid = document.getElementById('matchesGrid');
+      grid.innerHTML = '<div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div>';
+      const now = new Date();
+      const apiDate = now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
+      const dayKey = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+      document.getElementById('matchesSubTitle').textContent = '📅 ' + now.toLocaleDateString(I18N[state.lang].locale, { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+      const [resArr, embRes] = await Promise.all([
+        Promise.allSettled(LEAGUES.map(async ([slug, arName, arabTv, euroTv]) => {
+          const r = await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/' + slug + '/scoreboard?dates=' + apiDate);
+          if (!r.ok) return [];
+          const j = await r.json();
+          return (j.events || []).filter(ev => {
+            const d = new Date(ev.date);
+            return !isNaN(d) && (d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0')) === dayKey;
+          }).map(ev => {
+            const c = (ev.competitions && ev.competitions[0]) || {};
+            const h = (c.competitors || []).find(x => x.homeAway === 'home') || (c.competitors || [])[0] || {};
+            const a = (c.competitors || []).find(x => x.homeAway === 'away') || (c.competitors || [])[1] || {};
+            const st = (ev.status && ev.status.type) || {};
+            return {
+              id: ev.id, league: arName, arabTv, euroTv,
+              home: (h.team && h.team.shortDisplayName) || 'Team 1', homeLogo: sanitizeLogo(h.team && h.team.logo), homeScore: h.score || '0',
+              away: (a.team && a.team.shortDisplayName) || 'Team 2', awayLogo: sanitizeLogo(a.team && a.team.logo), awayScore: a.score || '0',
+              dateObj: new Date(ev.date), isLive: st.state === 'in', isPost: st.state === 'post',
+              clock: (ev.status && ev.status.displayClock) || ''
+            };
+          });
+        })),
+        fetch(FB_URL + '/shared_sources/__live_match_embeds__.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)
+      ]);
+
+      const all = [];
+      resArr.forEach(r => { if (r.status === 'fulfilled') all.push(...r.value); });
+      all.sort((a, b) => (a.isLive !== b.isLive ? (a.isLive ? -1 : 1) : (a.isPost !== b.isPost ? (a.isPost ? 1 : -1) : a.dateObj - b.dateObj)));
+      state.matches = all;
+
+      const embs = [];
+      if (embRes && typeof embRes === 'object') {
+        const ts = Date.now();
+        Object.values(embRes).forEach(x => { if (x && x.matchTitle && (!x.expiresAt || x.expiresAt > ts)) embs.push(x); });
+      }
+      state.liveEmbeds = embs;
+      renderMatches();
+    }
+
+    function findSportChannelsForGuide(guideStr) {
+      const tokens = normPlain(guideStr).split(/[^a-z0-9\u0600-\u06ff]+/).filter(x => x.length >= 3);
+      const hits = [];
+      for (const ch of state.allChannels) {
+        const hn = normPlain(ch.name);
+        if (tokens.some(tk => hn.includes(tk)) && !hits.some(x => x.id === ch.id)) {
+          hits.push(ch);
+          if (hits.length >= 3) break;
+        }
+      }
+      return hits;
+    }
+
+    function renderMatches() {
+      const embBox = document.getElementById('liveEmbedsBox');
+      if (state.liveEmbeds.length) {
+        embBox.style.display = 'block';
+        embBox.innerHTML = '<div class="card-box"><h4>🔴 بث مباشر مستخرج الآن (' + state.liveEmbeds.length + ')</h4><div style="display:flex;gap:8px;flex-wrap:wrap;" id="embCards"></div></div>';
+        const ec = embBox.querySelector('#embCards');
+        state.liveEmbeds.forEach(em => {
+          const srcs = normalizeSources(em);
+          if (!srcs.length) return;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn btn-ok btn-sm';
+          b.textContent = '▶ ' + em.matchTitle;
+          b.onclick = () => playChannel({ id: 'emb_' + em.id, name: em.matchTitle, category: 'Live', logo: DEFAULT_LOGO, sources: srcs }, 0, null, true);
+          ec.appendChild(b);
+        });
+      } else embBox.style.display = 'none';
+
+      const grid = document.getElementById('matchesGrid');
+      const q = normPlain(document.getElementById('matchSearchInput').value || '');
+      const list = state.matches.filter(m => !q || normPlain(m.home + ' ' + m.away + ' ' + teamAr(m.home) + ' ' + teamAr(m.away) + ' ' + m.league).includes(q));
+
+      grid.innerHTML = '';
+      if (!list.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);">' + esc(t('noMatches')) + '</div>';
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      list.forEach(m => {
+        const deT = fmtTimeTz(m.dateObj, 'Europe/Berlin', 1);
+        const iqT = fmtTimeTz(m.dateObj, 'Asia/Baghdad', 3);
+        const appChs = findSportChannelsForGuide(m.arabTv + ' ' + m.euroTv);
+        const card = document.createElement('div');
+        card.className = 'match-card' + (m.isLive ? ' live' : '');
+        card.innerHTML =
+          '<div class="match-head"><span>🏆 ' + esc(m.league) + '</span><span class="match-pill' + (m.isLive ? ' live' : '') + '">' + (m.isLive ? ('🔴 ' + esc(m.clock || 'LIVE')) : (m.isPost ? 'FT' : '⏰ ' + iqT)) + '</span></div>' +
+          '<div class="match-teams">' +
+            '<div class="team-col"><img loading="lazy" src="' + esc(m.homeLogo) + '"><span>' + esc(state.lang === 'ar' ? teamAr(m.home) : m.home) + '</span></div>' +
+            '<div class="match-score">' + (m.isLive || m.isPost ? (esc(m.homeScore) + ' - ' + esc(m.awayScore)) : 'VS') + '</div>' +
+            '<div class="team-col"><img loading="lazy" src="' + esc(m.awayLogo) + '"><span>' + esc(state.lang === 'ar' ? teamAr(m.away) : m.away) + '</span></div>' +
+          '</div>' +
+          '<div class="match-times"><span class="time-pill de ltr">🇩🇪 DE: ' + deT + '</span><span class="time-pill iq ltr">🇮🇶 IQ: ' + iqT + '</span></div>' +
+          '<div style="font-size:11px;color:var(--muted);">📡 ' + esc(m.arabTv) + ' • ' + esc(m.euroTv) + '</div>' +
+          '<div class="match-ch-row"></div>';
+        const row = card.querySelector('.match-ch-row');
+        appChs.forEach(ch => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn btn-ok btn-sm';
+          b.textContent = '▶ ' + ch.name;
+          // Stay in place on Matches tab while playing in top player!
+          b.onclick = () => playChannel(ch, 0, null, true);
+          row.appendChild(b);
+        });
+        frag.appendChild(card);
+      });
+      grid.appendChild(frag);
+    }
+
+    /* ==================== 11. COUNTRIES ON-DEMAND & AUTO-DETECT USER COUNTRY ==================== */
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add('open');
+      m.scrollTop = 0;
+      try { history.pushState({ a2gModal: id }, ''); } catch (e) {}
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('open');
+    }
+
+    function renderCountriesModal() {
+      const grid = document.getElementById('countriesGrid');
+      const q = normPlain(document.getElementById('countrySearchInput').value || '');
+      grid.innerHTML = '';
+      WORLD_COUNTRIES.filter(c => !q || normPlain(c.ar + ' ' + c.en + ' ' + c.de + ' ' + c.code).includes(q)).forEach(c => {
+        const on = state.selectedCountries.includes(c.code);
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'country-btn' + (on ? ' selected' : '');
+        b.innerHTML = '<span>' + c.flag + ' ' + esc(state.lang === 'de' ? c.de : (state.lang === 'en' ? c.en : c.ar)) + '</span><span>' + (on ? '✓' : '+') + '</span>';
+        b.onclick = () => toggleCountry(c.code);
+        grid.appendChild(b);
+      });
+    }
+
+    async function fetchTextFast(url, ms = 5500) {
+      const ctrl = new AbortController();
+      const tm = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const r = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(tm);
+        if (r.ok) return await r.text();
+      } catch (e) { clearTimeout(tm); }
+      return '';
+    }
+
+    function parseM3U(text, cat, cc) {
+      const out = [];
+      let cur = null;
+      for (const rawLine of String(text || '').split('\n')) {
+        const line = rawLine.trim();
+        if (!line) continue;
+        if (line.startsWith('#EXTINF:')) {
+          const nm = line.split(',').pop().trim() || 'Channel';
+          if (/\[Geo-blocked\]/i.test(nm)) { cur = null; continue; }
+          const lm = line.match(/tvg-logo="([^"]+)"/i);
+          const gm = line.match(/group-title="([^"]+)"/i);
+          cur = { name: nm.replace(/\[Not 24\/7\]/gi, '').trim(), logo: lm ? lm[1] : '', category: cat || (gm ? gm[1].split(';')[0].trim() : 'قنوات منوعة'), countryCode: cc || '' };
+        } else if (cur && /^https?:\/\//i.test(line)) {
+          out.push({ name: cur.name, logo: cur.logo, category: cur.category, countryCode: cur.countryCode, sources: [{ name: t('sourceLabel') + ' 1', url: line, status: 'unchecked' }] });
+          cur = null;
+        }
+      }
+      return out;
+    }
+
+    async function ensureCountryLoaded(code) {
+      const lc = String(code).toLowerCase();
+      const uc = lc.toUpperCase();
+      if (state.countryVault[uc] || state.countryVault[lc]) return;
+      const co = COUNTRY_BY_CODE[lc];
+      if (!co) return;
+      const urls = ['https://iptv-org.github.io/iptv/countries/' + lc + '.m3u'];
+      if (co.ftv) urls.push('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_' + co.ftv + '.m3u8');
+      const res = await Promise.allSettled(urls.map(u => fetchTextFast(u, 5500)));
+      const bkt = {};
+      res.forEach(r => {
+        if (r.status === 'fulfilled' && r.value) {
+          parseM3U(r.value, getCountryLabel(lc), lc).forEach(ch => {
+            const k = 'fb_' + fingerprint(ch.name);
+            if (!bkt[k]) bkt[k] = { id: k, name: ch.name, category: ch.category, countryCode: lc, logo: ch.logo, url: ch.sources[0].url, sources: ch.sources };
+            else if (bkt[k].sources.length < MAX_SOURCES) bkt[k].sources.push(ch.sources[0]);
+          });
+        }
+      });
+      if (Object.keys(bkt).length) state.countryVault[uc] = bkt;
+    }
+
+    async function toggleCountry(code) {
+      const lc = String(code).toLowerCase();
+      const idx = state.selectedCountries.indexOf(lc);
+      if (idx >= 0) {
+        state.selectedCountries.splice(idx, 1);
+        lsSet('countries', state.selectedCountries);
+        rebuildCatalogIndex();
+        renderTabs();
+        renderChannelsList();
+        renderCountriesModal();
+        showToast('🗑️ ' + getCountryLabel(lc));
+      } else {
+        state.selectedCountries.push(lc);
+        lsSet('countries', state.selectedCountries);
+        renderCountriesModal();
+        showToast('⏳ ' + getCountryLabel(lc) + '...');
+        await ensureCountryLoaded(lc);
+        rebuildCatalogIndex();
+        state.activeCat = getCountryLabel(lc);
+        switchView('channels');
+        renderTabs();
+        renderChannelsList();
+        showToast('✅ ' + getCountryLabel(lc), 'ok');
+      }
+    }
+
+    async function autoDetectUserCountryOnce() {
+      if (state.countryAutoDone || state.selectedCountries.length > 0) return;
+      let code = '';
+      try {
+        const r = await fetch('https://api.country.is/');
+        if (r.ok) { const j = await r.json(); if (j && j.country) code = String(j.country).toLowerCase(); }
+      } catch (e) {}
+      if (!code || !COUNTRY_BY_CODE[code]) {
+        const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
+        const tzMap = { baghdad:'iq', berlin:'de', riyadh:'sa', dubai:'ae', cairo:'eg', istanbul:'tr', amman:'jo', damascus:'sy', beirut:'lb', qatar:'qa', kuwait:'kw' };
+        for (const [k, v] of Object.entries(tzMap)) if (tz.includes(k)) { code = v; break; }
+      }
+      if (!code || !COUNTRY_BY_CODE[code]) code = 'iq';
+      state.countryAutoDone = true;
+      lsSet('country_auto_done', true);
+      state.selectedCountries = [code];
+      lsSet('countries', state.selectedCountries);
+      await ensureCountryLoaded(code);
+      rebuildCatalogIndex();
+      renderTabs();
+      renderChannelsList();
+    }
+
+    /* ==================== 12. VISUAL DRAG & DROP REORDER STUDIO (PHONE + DESKTOP) ==================== */
+    let dndMode = 'cats', dndCatSelected = '';
+
+    function openReorderModal(mode) {
+      dndMode = mode || 'cats';
+      if (!dndCatSelected || !state.catMap.has(dndCatSelected)) dndCatSelected = state.catOrderList[0] || '';
+      renderReorderModal();
+      openModal('reorderModal');
+    }
+
+    function wireDragAndDrop(listEl, items, onReorder) {
+      let dragIdx = -1;
+      const rows = Array.from(listEl.querySelectorAll('.dnd-row'));
+      rows.forEach((row, idx) => {
+        row.draggable = true;
+        row.addEventListener('dragstart', e => {
+          dragIdx = idx;
+          row.classList.add('dragging');
+          if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+        });
+        row.addEventListener('dragend', () => {
+          row.classList.remove('dragging');
+          rows.forEach(r => r.classList.remove('drag-over'));
+        });
+        row.addEventListener('dragover', e => {
+          e.preventDefault();
+          rows.forEach(r => r.classList.remove('drag-over'));
+          if (idx !== dragIdx) row.classList.add('drag-over');
+        });
+        row.addEventListener('drop', e => {
+          e.preventDefault();
+          if (dragIdx >= 0 && dragIdx !== idx) {
+            const moved = items.splice(dragIdx, 1)[0];
+            items.splice(idx, 0, moved);
+            onReorder(items);
+          }
+        });
+
+        // Touch drag support on handle (smooth phone reordering!)
+        const handle = row.querySelector('.dnd-handle');
+        if (handle) {
+          let touchStartIdx = -1;
+          handle.addEventListener('touchstart', () => {
+            touchStartIdx = idx;
+            row.classList.add('dragging');
+          }, { passive: true });
+          handle.addEventListener('touchmove', e => {
+            if (touchStartIdx < 0) return;
+            e.preventDefault();
+            const touchY = e.touches[0].clientY;
+            rows.forEach(r => r.classList.remove('drag-over'));
+            const target = document.elementFromPoint(e.touches[0].clientX, touchY);
+            const tRow = target && target.closest ? target.closest('.dnd-row') : null;
+            if (tRow && tRow !== row) tRow.classList.add('drag-over');
+          }, { passive: false });
+          handle.addEventListener('touchend', e => {
+            row.classList.remove('dragging');
+            const over = listEl.querySelector('.dnd-row.drag-over');
+            rows.forEach(r => r.classList.remove('drag-over'));
+            if (over && touchStartIdx >= 0) {
+              const targetIdx = Number(over.dataset.idx);
+              if (!isNaN(targetIdx) && targetIdx !== touchStartIdx) {
+                const moved = items.splice(touchStartIdx, 1)[0];
+                items.splice(targetIdx, 0, moved);
+                onReorder(items);
+              }
+            }
+            touchStartIdx = -1;
+          });
+        }
+      });
+    }
+
+    function renderReorderModal() {
+      document.getElementById('dndTabCats').className = 'btn btn-sm' + (dndMode === 'cats' ? ' btn-primary' : '');
+      document.getElementById('dndTabChs').className = 'btn btn-sm' + (dndMode === 'chs' ? ' btn-primary' : '');
+      const picker = document.getElementById('dndCatPicker');
+      picker.style.display = dndMode === 'chs' ? 'inline-block' : 'none';
+      picker.innerHTML = state.catOrderList.map(c => '<option value="' + esc(c) + '"' + (c === dndCatSelected ? ' selected' : '') + '>' + esc(c) + ' (' + (state.catMap.get(c) || []).length + ')</option>').join('');
+      picker.onchange = () => { dndCatSelected = picker.value; renderReorderModal(); };
+
+      const listEl = document.getElementById('dndList');
+      listEl.innerHTML = '';
+
+      if (dndMode === 'cats') {
+        const cats = state.catOrderList.slice();
+        cats.forEach((cat, i) => {
+          const isCtry = !!detectCountryCode(cat);
+          const cnt = (state.catMap.get(cat) || []).length;
+          const row = document.createElement('div');
+          row.className = 'dnd-row';
+          row.dataset.idx = i;
+          row.innerHTML =
+            '<span class="dnd-handle" title="Drag">☰</span>' +
+            '<div class="dnd-info"><span class="dnd-title">' + esc(cat) + '</span><span class="dnd-tag ' + (isCtry ? 'ctry' : 'gh') + '">' + cnt + '</span></div>' +
+            '<div class="dnd-acts">' +
+              '<button type="button" class="btn btn-sm" data-m="up">▲</button>' +
+              '<button type="button" class="btn btn-sm" data-m="dn">▼</button>' +
+              '<button type="button" class="btn btn-sm" data-m="top">📌</button>' +
+              (state.isAdmin ? '<button type="button" class="btn btn-danger btn-sm" data-m="del">🗑️</button>' : '') +
+            '</div>';
+          row.querySelector('[data-m="up"]').onclick = () => { if (i > 0) { [cats[i-1], cats[i]] = [cats[i], cats[i-1]]; saveCatOrder(cats); } };
+          row.querySelector('[data-m="dn"]').onclick = () => { if (i < cats.length - 1) { [cats[i+1], cats[i]] = [cats[i], cats[i+1]]; saveCatOrder(cats); } };
+          row.querySelector('[data-m="top"]').onclick = () => { if (i > 0) { cats.unshift(cats.splice(i, 1)[0]); saveCatOrder(cats); } };
+          const dBtn = row.querySelector('[data-m="del"]');
+          if (dBtn) dBtn.onclick = () => { if (confirm('حذف قسم «' + cat + '» حذفاً حقيقياً؟')) realDeleteCategory(cat); };
+          listEl.appendChild(row);
+        });
+        wireDragAndDrop(listEl, cats, saveCatOrder);
+      } else {
+        const arr = (state.catMap.get(dndCatSelected) || []).slice(0, 120);
+        const ids = arr.map(c => c.id);
+        arr.forEach((ch, i) => {
+          const row = document.createElement('div');
+          row.className = 'dnd-row';
+          row.dataset.idx = i;
+          row.innerHTML =
+            '<span class="dnd-handle" title="Drag">☰</span>' +
+            '<div class="dnd-info"><span class="dnd-title">' + esc(ch.name) + '</span><span class="dnd-tag">' + ch.sources.length + 'x</span></div>' +
+            '<div class="dnd-acts">' +
+              '<button type="button" class="btn btn-sm" data-m="up">▲</button>' +
+              '<button type="button" class="btn btn-sm" data-m="dn">▼</button>' +
+              '<button type="button" class="btn btn-sm" data-m="top">📌</button>' +
+              (state.isAdmin ? '<button type="button" class="btn btn-danger btn-sm" data-m="del">🗑️</button>' : '') +
+            '</div>';
+          row.querySelector('[data-m="up"]').onclick = () => { if (i > 0) { [ids[i-1], ids[i]] = [ids[i], ids[i-1]]; saveChOrder(dndCatSelected, ids); } };
+          row.querySelector('[data-m="dn"]').onclick = () => { if (i < ids.length - 1) { [ids[i+1], ids[i]] = [ids[i], ids[i+1]]; saveChOrder(dndCatSelected, ids); } };
+          row.querySelector('[data-m="top"]').onclick = () => { if (i > 0) { ids.unshift(ids.splice(i, 1)[0]); saveChOrder(dndCatSelected, ids); } };
+          const dBtn = row.querySelector('[data-m="del"]');
+          if (dBtn) dBtn.onclick = () => { if (confirm('حذف قناة «' + ch.name + '» حذفاً حقيقياً؟')) realDeleteChannel(ch); };
+          listEl.appendChild(row);
+        });
+        wireDragAndDrop(listEl, ids, nextIds => saveChOrder(dndCatSelected, nextIds));
+      }
+    }
+
+    function saveCatOrder(cats) {
+      state.userCatOrder = cats.slice();
+      lsSet('cat_order', state.userCatOrder);
+      rebuildCatalogIndex();
+      renderTabs();
+      renderReorderModal();
+    }
+    function saveChOrder(cat, ids) {
+      state.userChOrder[cat] = ids.slice();
+      lsSet('ch_order', state.userChOrder);
+      rebuildCatalogIndex();
+      renderChannelsList();
+      renderReorderModal();
+    }
+
+    /* ==================== 13. REAL DELETION + OPTIONAL DIRECT GITHUB WRITE ==================== */
+    async function ghUpsertFile(pathInRepo, contentStr, commitMsg) {
+      if (!state.ghToken) return { ok: false, noToken: true };
+      const api = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + pathInRepo;
+      const hdr = { 'Authorization': 'Bearer ' + state.ghToken, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+      let sha = '';
+      try {
+        const g = await fetch(api, { headers: hdr });
+        if (g.ok) { const j = await g.json(); sha = j.sha || ''; }
+      } catch (e) {}
+      const b64 = btoa(unescape(encodeURIComponent(contentStr)));
+      const body = { message: commitMsg, content: b64 };
+      if (sha) body.sha = sha;
+      const r = await fetch(api, { method: 'PUT', headers: hdr, body: JSON.stringify(body) });
+      return { ok: r.ok, status: r.status };
+    }
+
+    async function realDeleteCategory(catName) {
+      if (!state.localDeletedCats.includes(catName)) state.localDeletedCats.push(catName);
+      lsSet('del_cats', state.localDeletedCats);
+      state.customChannels = state.customChannels.filter(c => canonicalCategory(c.category, c.countryCode) !== catName);
+      lsSet('custom_channels', state.customChannels);
+      state.cloudChannelsRaw = state.cloudChannelsRaw.filter(c => canonicalCategory(c.category, c.countryCode) !== catName);
+      rebuildCatalogIndex();
+      renderTabs();
+      renderChannelsList();
+      if (document.getElementById('reorderModal').classList.contains('open')) renderReorderModal();
+      showToast(t('deletedOk'), 'ok');
+
+      if (state.ghToken) {
+        try {
+          const layout = Object.assign({}, state.appLayout);
+          layout.deleted_categories = Array.from(new Set([...(layout.deleted_categories || []), catName]));
+          layout.updatedAt = Date.now();
+          await ghUpsertFile('data/app_layout.json', JSON.stringify(layout), 'A2G TV v3: permanent delete category ' + catName);
+          const rawObj = await fetchGhJson('/data/pulled_channels.json');
+          if (rawObj && typeof rawObj === 'object') {
+            const kept = {};
+            Object.entries(rawObj).forEach(([k, v]) => { if (v && canonicalCategory(v.category, v.countryCode) !== catName) kept[k] = v; });
+            await ghUpsertFile('data/pulled_channels.json', JSON.stringify(kept), 'A2G TV v3: purge category ' + catName);
+          }
+          showToast('☁️ ' + t('deletedOk'), 'ok');
+        } catch (e) {}
+      }
+    }
+
+    async function realDeleteChannel(ch) {
+      state.localDeletedKeys[ch.id] = 1;
+      state.localDeletedKeys[ch.fp] = 1;
+      lsSet('del_keys', state.localDeletedKeys);
+      state.customChannels = state.customChannels.filter(x => x.id !== ch.id && fingerprint(x.name) !== ch.fp);
+      lsSet('custom_channels', state.customChannels);
+      state.cloudChannelsRaw = state.cloudChannelsRaw.filter(x => x.id !== ch.id && fingerprint(x.name) !== ch.fp);
+      rebuildCatalogIndex();
+      renderTabs();
+      renderChannelsList();
+      if (document.getElementById('reorderModal').classList.contains('open')) renderReorderModal();
+      showToast(t('deletedOk'), 'ok');
+
+      if (state.ghToken) {
+        try {
+          const rawObj = await fetchGhJson('/data/pulled_channels.json');
+          if (rawObj && typeof rawObj === 'object') {
+            let changed = false;
+            Object.keys(rawObj).forEach(k => {
+              const v = rawObj[k];
+              if (k === ch.id || (v && fingerprint(v.name) === ch.fp)) { delete rawObj[k]; changed = true; }
+            });
+            if (changed) await ghUpsertFile('data/pulled_channels.json', JSON.stringify(rawObj), 'A2G TV v3: delete channel ' + ch.name);
+          }
+        } catch (e) {}
+      }
+    }
+
+    /* ==================== 14. GITHUB CLOUD SYNC & POPUP NOTICE ==================== */
+    async function fetchGhJson(relPath) {
+      const b = Math.floor(Date.now() / 180000);
+      for (const base of [GH_RAW, GH_CDN]) {
+        try {
+          const ctrl = new AbortController();
+          const tm = setTimeout(() => ctrl.abort(), 6500);
+          const r = await fetch(base + relPath + '?b=' + b, { signal: ctrl.signal });
+          clearTimeout(tm);
+          if (r.ok) return await r.json();
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    async function syncAllCloudData(manual) {
+      if (manual) showToast('⏳ ...');
+      const [layout, pulled, cVault, vod] = await Promise.all([
+        fetchGhJson('/data/app_layout.json'),
+        fetchGhJson('/data/pulled_channels.json'),
+        fetchGhJson('/data/country_channels.json'),
+        fetchGhJson('/data/vod_catalog.json')
+      ]);
+
+      if (layout && typeof layout === 'object') {
+        state.appLayout = Object.assign(state.appLayout, layout);
+        lsSet('app_layout', state.appLayout);
+      }
+      if (cVault && typeof cVault === 'object') {
+        state.countryVault = cVault;
+      }
+      if (pulled && typeof pulled === 'object') {
+        const arr = [];
+        Object.values(pulled).forEach(v => { if (v && v.name) arr.push(v); });
+        state.cloudChannelsRaw = arr;
+      }
+      if (vod && typeof vod === 'object') {
+        normalizeVodCatalog(vod);
+      }
+
+      rebuildCatalogIndex();
+      renderTabs();
+      renderActiveView();
+      if (manual) showToast(t('syncedOk'), 'ok');
+    }
+
+    async function checkPopupNotice() {
+      try {
+        const r = await fetch(FB_URL + '/shared_sources/__a2g_popup_notice__.json?t=' + Date.now());
+        if (!r.ok) return;
+        const d = await r.json();
+        if (!d || !d.enabled) return;
+        const nid = String(d.id || d.updatedAt || '');
+        if (nid && lsGet('seen_notice', '') === nid) return;
+        document.getElementById('popTitle').textContent = d.title || 'A2G Store';
+        document.getElementById('popBody').textContent = d.message || '';
+        const lBtn = document.getElementById('popLinkBtn');
+        if (d.linkUrl && /^https?:\/\//i.test(d.linkUrl)) {
+          lBtn.href = d.linkUrl;
+          lBtn.textContent = d.linkLabel || '🔗 فتح';
+          lBtn.style.display = 'inline-flex';
+        } else lBtn.style.display = 'none';
+        document.getElementById('popOkBtn').onclick = () => {
+          if (nid) lsSet('seen_notice', nid);
+          closeModal('popupNoticeModal');
+        };
+        openModal('popupNoticeModal');
+      } catch (e) {}
+    }
+
+    async function checkOtaUpdate() {
+      try {
+        const meta = await fetchGhJson('/app/meta.json');
+        const curVer = readMetaFromDoc().currentVersion || '3.0.0';
+        if (meta && meta.version && meta.version !== curVer) {
+          document.getElementById('otaBannerText').textContent = '🔔 يتوفر إصدار جديد: v' + meta.version + ' (الحالي v' + curVer + ')';
+          document.getElementById('otaBanner').classList.add('show');
+          document.getElementById('otaApplyNowBtn').onclick = async () => {
+            showToast('⏳ جاري تحميل التحديث...');
+            const txt = await fetchTextFast(GH_RAW + '/app/index.html?t=' + Date.now(), 10000);
+            if (txt && txt.length > 5000) {
+              await saveLocalVersionBackup('قبل التحديث السحابي v' + curVer);
+              await idbPut('live_html_override', txt);
+              location.reload();
+            } else showToast('❌ تعذّر تنزيل التحديث', 'err');
+          };
+        }
+      } catch (e) {}
+    }
+
+    /* ==================== 15. IN-APP PATCHER + VERSION BACKUPS & ROLLBACK ==================== */
+    async function saveLocalVersionBackup(label) {
+      const list = await idbGet('version_backups', []);
+      const curVer = readMetaFromDoc().currentVersion || '3.0.0';
+      const snapHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      list.unshift({ id: 'bk_' + Date.now(), version: curVer, label: label || ('v' + curVer), time: new Date().toLocaleString('ar-IQ'), html: snapHtml });
+      await idbPut('version_backups', list.slice(0, 6));
+    }
+
+    function applyJsonPatch(baseHtml, patchObj) {
+      let code = String(baseHtml || '');
+      const ops = Array.isArray(patchObj.ops) ? patchObj.ops : [];
+      if (!ops.length) throw new Error('الباتش لا يحتوي على عمليات (ops)');
+      const logs = [];
+      for (let i = 0; i < ops.length; i++) {
+        const op = ops[i];
+        const lbl = op.label || ('op#' + (i + 1));
+        if (op.skipIfPresent && code.indexOf(op.skipIfPresent) !== -1) { logs.push('⏭️ تخطي: ' + lbl); continue; }
+        const idx = code.indexOf(op.find);
+        if (idx === -1) throw new Error('لم يُعثر على find في ' + lbl);
+        if (op.type === 'replace') code = code.slice(0, idx) + op.value + code.slice(idx + op.find.length);
+        else if (op.type === 'insertBefore') code = code.slice(0, idx) + op.value + code.slice(idx);
+        else if (op.type === 'insertAfter') code = code.slice(0, idx + op.find.length) + op.value + code.slice(idx + op.find.length);
+        else throw new Error('نوع عملية غير مدعوم: ' + op.type);
+        logs.push('✅ ' + lbl);
+      }
+      if (patchObj.version) {
+        code = code.replace(/("currentVersion"\s*:\s*")[^"]+(")/, '$1' + patchObj.version + '$2');
+      }
+      return { code, logs };
+    }
+
+    function downloadTextFile(filename, text, mime) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([text], { type: mime || 'text/html;charset=utf-8' }));
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    }
+
+    /* ==================== 16. CLEAN ADMIN OS (THEMES, REAL DELETE, CRAWLER, PDF, NOTICE, PATCHER, +18) ==================== */
+    function isAdminSessionValid() {
+      const s = lsGet('admin_sess', null);
+      return !!(s && Number(s.expiresAt) > Date.now());
+    }
+
+    function openAdminFlow() {
+      if (state.isAdmin || isAdminSessionValid()) {
+        state.isAdmin = true;
+        renderAdminHome();
+        openModal('adminModal');
+      } else {
+        document.getElementById('pinInput').value = '';
+        openModal('pinModal');
+        setTimeout(() => document.getElementById('pinInput').focus(), 80);
+      }
+    }
+
+    function renderAdminHome() {
+      document.getElementById('adminBackBtn').style.display = 'none';
+      document.getElementById('adminHeaderTitle').textContent = t('adminHomeTitle');
+      const body = document.getElementById('adminBody');
+      body.innerHTML =
+        '<div class="admin-tiles">' +
+          '<button type="button" class="admin-tile" data-p="themes"><strong>🎨 ثيمات الألوان</strong><small>5 ثيمات فخمة (ملكي ذهبي، أزرق ليلي، زمردي، ياقوتي، لؤلؤي)</small></button>' +
+          '<button type="button" class="admin-tile" data-p="delete"><strong>🗑️ إدارة وحذف حقيقي + ترتيب</strong><small>حذف نهائي للقنوات والأقسام والأفلام + ربط GitHub Token اختياري من الهاتف</small></button>' +
+          '<button type="button" class="admin-tile" data-p="crawler"><strong>🕷️ زاحف المواقع وإضافة مصدر</strong><small>استخراج روابط بث من موقع أو رابط M3U أو ملف M3U (بسقف 3 مصادر)</small></button>' +
+          '<button type="button" class="admin-tile" data-p="pdf"><strong>📄 تصدير PDF</strong><small>طباعة وحفظ قائمة القنوات الحالية كملف PDF منسّق</small></button>' +
+          '<button type="button" class="admin-tile" data-p="notice"><strong>📢 الإعلان المنبثق (Firebase)</strong><small>إرسال أو إيقاف تنبيه خفيف لكل المستخدمين</small></button>' +
+          '<button type="button" class="admin-tile" data-p="updater"><strong>🚀 التحديثات والتراجع (Rollback)</strong><small>تطبيق باتش JSON من الهاتف + استعادة أي نسخة سابقة بضغطة زر</small></button>' +
+          '<button type="button" class="admin-tile danger" data-p="adult"><strong>🔒 خزنة +18 المخفية</strong><small>مخفية تماماً عن الواجهة العامة ولا تُفتح إلا من هنا برمز سري مستقل</small></button>' +
+        '</div>';
+      body.querySelectorAll('.admin-tile').forEach(btn => {
+        btn.onclick = () => openAdminPage(btn.dataset.p);
+      });
+    }
+
+    function openAdminPage(page) {
+      const back = document.getElementById('adminBackBtn');
+      const title = document.getElementById('adminHeaderTitle');
+      const body = document.getElementById('adminBody');
+      back.style.display = 'inline-flex';
+      back.onclick = renderAdminHome;
+
+      if (page === 'themes') {
+        title.textContent = '🎨 ثيمات الألوان';
+        body.innerHTML = '<div class="admin-tiles">' + THEMES.map(th =>
+          '<button type="button" class="admin-tile" style="border-color:' + (state.themeId === th.id ? th.vars['--accent'] : 'var(--border)') + ';" data-tid="' + th.id + '">' +
+            '<strong>' + esc(th.name) + '</strong>' +
+            '<div style="display:flex;gap:5px;"><span style="width:18px;height:18px;border-radius:50%;background:' + th.vars['--bg'] + ';border:1px solid #666;"></span><span style="width:18px;height:18px;border-radius:50%;background:' + th.vars['--accent'] + ';"></span><span style="width:18px;height:18px;border-radius:50%;background:' + th.vars['--surface'] + ';border:1px solid #666;"></span></div>' +
+          '</button>'
+        ).join('') + '</div>';
+        body.querySelectorAll('[data-tid]').forEach(b => {
+          b.onclick = () => { applyTheme(b.dataset.tid, true); showToast(t('savedOk'), 'ok'); openAdminPage('themes'); };
+        });
+        return;
+      }
+
+      if (page === 'delete') {
+        title.textContent = '🗑️ إدارة وحذف حقيقي + GitHub';
+        body.innerHTML =
+          '<div class="card-box"><h4>🔑 ربط GitHub Token اختياري (للحذف المباشر على السحابة من الهاتف — يُحفظ بجهازك فقط)</h4>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;"><input type="password" id="admGhTok" class="input ltr" style="flex:1;" value="' + esc(state.ghToken) + '" placeholder="ghp_... (اختياري)"><button type="button" class="btn btn-ok" id="admSaveTok">💾 حفظ</button><button type="button" class="btn btn-info" id="admOpenDnd">🔀 ترتيب السحب والإفلات</button></div></div>' +
+          '<div class="card-box"><h4>📂 حذف حقيقي للأقسام (' + state.catOrderList.length + ')</h4><div style="display:flex;gap:6px;flex-wrap:wrap;" id="admCatDelGrid"></div></div>' +
+          '<div class="card-box"><h4>📺 بحث وحذف حقيقي لقنوات (' + state.allChannels.length + ')</h4><input type="search" id="admChSrch" class="input" placeholder="ابحث عن قناة لحذفها نهائياً..." style="margin-bottom:8px;"><div class="dnd-list" id="admChList"></div></div>';
+
+        body.querySelector('#admSaveTok').onclick = () => {
+          state.ghToken = cleanStoredStr(body.querySelector('#admGhTok').value);
+          saveCleanString('gh_token', state.ghToken);
+          showToast(t('savedOk'), 'ok');
+        };
+        body.querySelector('#admOpenDnd').onclick = () => { closeModal('adminModal'); openReorderModal('cats'); };
+
+        const cg = body.querySelector('#admCatDelGrid');
+        state.catOrderList.forEach(cat => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn btn-danger btn-sm';
+          b.textContent = '🗑️ ' + cat + ' (' + (state.catMap.get(cat) || []).length + ')';
+          b.onclick = async () => { if (confirm('حذف قسم «' + cat + '» حذفاً حقيقياً؟')) { await realDeleteCategory(cat); openAdminPage('delete'); } };
+          cg.appendChild(b);
+        });
+
+        const drawChDel = () => {
+          const q = normPlain(body.querySelector('#admChSrch').value || '');
+          const arr = state.allChannels.filter(c => !q || normPlain(c.name + ' ' + c.category).includes(q)).slice(0, 60);
+          const list = body.querySelector('#admChList');
+          list.innerHTML = '';
+          arr.forEach(ch => {
+            const r = document.createElement('div');
+            r.className = 'dnd-row';
+            r.innerHTML = '<div class="dnd-info"><span class="dnd-title">' + esc(ch.name) + '</span><span class="dnd-tag">' + esc(ch.category) + '</span></div><button type="button" class="btn btn-danger btn-sm">🗑️ حذف</button>';
+            r.querySelector('button').onclick = async () => { if (confirm('حذف «' + ch.name + '» نهائياً؟')) { await realDeleteChannel(ch); drawChDel(); } };
+            list.appendChild(r);
+          });
+        };
+        body.querySelector('#admChSrch').oninput = drawChDel;
+        drawChDel();
+        return;
+      }
+
+      if (page === 'crawler') {
+        title.textContent = '🕷️ زاحف المواقع وإضافة مصدر';
+        body.innerHTML =
+          '<div class="card-box"><h4>➕ إضافة رابط مباشر / M3U / رفع ملف</h4>' +
+            '<div class="form-grid"><input type="url" id="crUrl" class="input ltr" placeholder="https://... (m3u / m3u8 / website)"><input type="text" id="crTitle" class="input" placeholder="اسم القناة أو المصدر (اختياري)"><input type="text" id="crCat" class="input" placeholder="اسم القسم (مثال: ⚽ رياضة Sports)"></div>' +
+            '<div style="display:flex;gap:7px;flex-wrap:wrap;"><button type="button" class="btn btn-primary" id="crRunBtn">🚀 استخراج / زحف</button><button type="button" class="btn btn-info" id="crFileBtn">📂 رفع ملف M3U</button><input type="file" id="crFileIn" accept=".m3u,.m3u8,.txt" style="display:none;"></div>' +
+            '<div id="crLog" class="log-box" style="display:none;"></div></div>';
+
+        const logEl = body.querySelector('#crLog');
+        const logCr = m => { logEl.style.display = 'block'; logEl.textContent = m + '\n' + logEl.textContent; };
+
+        body.querySelector('#crFileBtn').onclick = () => body.querySelector('#crFileIn').click();
+        body.querySelector('#crFileIn').onchange = ev => {
+          const f = ev.target.files[0]; if (!f) return;
+          const fr = new FileReader();
+          fr.onload = e => {
+            const cat = body.querySelector('#crCat').value.trim();
+            const parsed = parseM3U(e.target.result, cat, '');
+            if (!parsed.length) return showToast('❌ الملف فارغ', 'err');
+            state.customChannels = state.customChannels.concat(parsed);
+            lsSet('custom_channels', state.customChannels);
+            rebuildCatalogIndex(); renderTabs(); renderChannelsList();
+            logCr('✅ تم استيراد ' + parsed.length + ' قناة من ' + f.name);
+            showToast('✅ +' + parsed.length, 'ok');
+          };
+          fr.readAsText(f);
+        };
+
+        body.querySelector('#crRunBtn').onclick = async () => {
+          const url = body.querySelector('#crUrl').value.trim();
+          const nm = body.querySelector('#crTitle').value.trim();
+          const cat = body.querySelector('#crCat').value.trim() || 'قنوات منوعة';
+          if (!/^https?:\/\//i.test(url)) return showToast('❌ رابط غير صالح', 'err');
+          logCr('⏳ جاري فحص الرابط: ' + url);
+          let txt = await fetchTextFast(url, 6000);
+          if (!txt) txt = await fetchTextFast('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url), 6500);
+          if (txt && txt.includes('#EXTINF:')) {
+            const parsed = parseM3U(txt, cat, '');
+            if (parsed.length) {
+              state.customChannels = state.customChannels.concat(parsed);
+              lsSet('custom_channels', state.customChannels);
+              rebuildCatalogIndex(); renderTabs(); renderChannelsList();
+              logCr('✅ تم استخراج ' + parsed.length + ' قناة من قائمة M3U!');
+              showToast('✅ +' + parsed.length, 'ok');
+              return;
+            }
+          }
+          // Extract embedded streams from webpage HTML
+          const found = (txt || '').match(/https?:\/\/[^\s"'<>]+\.(?:m3u8|mp4)(?:\?[^\s"'<>]*)?/gi) || [];
+          const uniq = Array.from(new Set(found)).slice(0, MAX_SOURCES);
+          const item = {
+            id: 'cus_' + Date.now(), name: nm || url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 32),
+            category: cat, logo: DEFAULT_LOGO,
+            sources: uniq.length ? uniq.map((u, i) => ({ name: t('sourceLabel') + ' ' + (i+1), url: u, status: 'unchecked' })) : [{ name: t('sourceLabel') + ' 1', url, status: 'unchecked', playerType: isDirectMedia(url) ? 'hls' : 'iframe' }]
+          };
+          state.customChannels.unshift(item);
+          lsSet('custom_channels', state.customChannels);
+          rebuildCatalogIndex(); renderTabs(); renderChannelsList();
+          logCr('✅ تمت إضافة «' + item.name + '» (' + item.sources.length + ' مصدر)');
+          showToast(t('savedOk'), 'ok');
+        };
+        return;
+      }
+
+      if (page === 'pdf') {
+        title.textContent = '📄 تصدير قائمة القنوات (PDF)';
+        body.innerHTML =
+          '<div class="card-box"><h4>📄 تصدير القنوات النشطة (' + state.allChannels.length + ' قناة)</h4>' +
+          '<p style="font-size:12px;color:var(--muted);margin-bottom:10px;">يفتح صفحة طباعة منسّقة جاهزة للحفظ بصيغة PDF (تم حذف تصدير Excel وTXT لتخفيف التطبيق).</p>' +
+          '<button type="button" class="btn btn-primary" id="doPdfExportBtn">🖨️ فتح وحفظ PDF الآن</button></div>';
+        body.querySelector('#doPdfExportBtn').onclick = () => {
+          const rows = state.allChannels.map((c, i) => '<tr><td>' + (i+1) + '</td><td>' + esc(c.name) + '</td><td>' + esc(c.category) + '</td><td style="direction:ltr;text-align:left;font-size:9px;word-break:break-all;">' + c.sources.map(s => esc(s.url)).join('<br>') + '</td></tr>').join('');
+          const doc = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>A2G TV PDF</title><style>body{font-family:Tahoma;padding:12px}table{width:100%;border-collapse:collapse;font-size:10px}th,td{border:1px solid #999;padding:4px;text-align:center}th{background:#0f172a;color:#fff}@media print{.np{display:none}}</style></head><body><div class="np" style="text-align:center;margin-bottom:10px"><button onclick="window.print()" style="padding:8px 18px;background:#f59e0b;border:none;border-radius:8px;font-weight:700">🖨️ حفظ PDF (' + state.allChannels.length + ')</button></div><h3 style="text-align:center">A2G Store Live TV — Ahmed Salah Mezaal</h3><table><thead><tr><th>#</th><th>القناة</th><th>القسم</th><th>المصادر (حد أقصى 3)</th></tr></thead><tbody>' + rows + '</tbody></table></body></html>';
+          const w = window.open('', '_blank');
+          if (w) { w.document.open(); w.document.write(doc); w.document.close(); }
+          else downloadTextFile('A2G_TV_Channels_PDF.html', doc);
+        };
+        return;
+      }
+
+      if (page === 'notice') {
+        title.textContent = '📢 الإعلان المنبثق (Firebase الخفيف)';
+        body.innerHTML =
+          '<div class="card-box"><h4>📢 نشر إعلان منبثق لكل المستخدمين</h4>' +
+            '<div class="form-grid"><input type="text" id="ntTitle" class="input" placeholder="عنوان الإعلان"><input type="url" id="ntLink" class="input ltr" placeholder="رابط اختياري (https://...)"></div>' +
+            '<textarea id="ntBody" class="input" style="min-height:85px;margin-bottom:8px;" placeholder="نص الإعلان..."></textarea>' +
+            '<div style="display:flex;gap:7px;flex-wrap:wrap;"><button type="button" class="btn btn-primary" id="ntSend">🚀 نشر الآن</button><button type="button" class="btn btn-danger" id="ntClear">⛔ إيقاف الإعلان</button></div></div>';
+        body.querySelector('#ntSend').onclick = async () => {
+          const payload = { id: 'n_' + Date.now(), enabled: true, title: body.querySelector('#ntTitle').value.trim(), message: body.querySelector('#ntBody').value.trim(), linkUrl: body.querySelector('#ntLink').value.trim(), updatedAt: Date.now() };
+          if (!payload.title && !payload.message) return showToast('❌ اكتب نص الإعلان', 'err');
+          const r = await fetch(FB_URL + '/shared_sources/__a2g_popup_notice__.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          showToast(r.ok ? '✅ تم النشر!' : '❌ فشل النشر (تحقق من صلاحيات Firebase)', r.ok ? 'ok' : 'err');
+        };
+        body.querySelector('#ntClear').onclick = async () => {
+          const r = await fetch(FB_URL + '/shared_sources/__a2g_popup_notice__.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ enabled: false, updatedAt: Date.now() }) });
+          showToast(r.ok ? '✅ تم إيقاف الإعلان' : '❌ فشل', r.ok ? 'ok' : 'err');
+        };
+        return;
+      }
+
+      if (page === 'updater') {
+        title.textContent = '🚀 التحديثات والنسخ الاحتياطي (Rollback)';
+        const meta = readMetaFromDoc();
+        body.innerHTML =
+          '<div class="card-box"><h4>⚡ مُطبّق الباتشات الداخلي (من الهاتف أو الكمبيوتر) — الحالي: v' + esc(meta.currentVersion) + '</h4>' +
+            '<textarea id="patJsonIn" class="code-area" placeholder=\'{"appId":"a2g-tv-live","patchId":"p001","version":"3.1.0","ops":[...]}\'></textarea>' +
+            '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">' +
+              '<button type="button" class="btn btn-info btn-sm" id="patPickFile">📂 اختيار ملف JSON</button><input type="file" id="patFileIn" accept=".json" style="display:none;">' +
+              '<button type="button" class="btn btn-primary btn-sm" id="patApplyDl">💾 تطبيق وتنزيل النسخة المحدّثة</button>' +
+              '<button type="button" class="btn btn-ok btn-sm" id="patSaveSnap">📌 حفظ نسخة أمان الآن</button>' +
+            '</div>' +
+            '<div id="patLog" class="log-box" style="display:none;"></div></div>' +
+          '<div class="card-box"><h4>↩️ النسخ الاحتياطية المحلية والتراجع (أو استخدم ?rollback=1)</h4><div id="bkListBox" class="dnd-list">⏳ ...</div></div>';
+
+        const logEl = body.querySelector('#patLog');
+        body.querySelector('#patPickFile').onclick = () => body.querySelector('#patFileIn').click();
+        body.querySelector('#patFileIn').onchange = ev => {
+          const f = ev.target.files[0]; if (!f) return;
+          const fr = new FileReader();
+          fr.onload = e => { body.querySelector('#patJsonIn').value = e.target.result; };
+          fr.readAsText(f);
+        };
+        body.querySelector('#patSaveSnap').onclick = async () => {
+          await saveLocalVersionBackup('حفظ يدوي v' + meta.currentVersion);
+          showToast(t('savedOk'), 'ok');
+          openAdminPage('updater');
+        };
+        body.querySelector('#patApplyDl').onclick = async () => {
+          try {
+            const pobj = JSON.parse(body.querySelector('#patJsonIn').value.trim());
+            await saveLocalVersionBackup('قبل باتش ' + (pobj.patchId || ''));
+            const curHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const res = applyJsonPatch(curHtml, pobj);
+            logEl.style.display = 'block';
+            logEl.textContent = res.logs.join('\n');
+            const outName = 'A2G_TV_v' + (pobj.version || '3.0.1') + '.html';
+            downloadTextFile(outName, res.code);
+            showToast('✅ تم تطبيق الباتش وتنزيل ' + outName, 'ok');
+          } catch (e) {
+            logEl.style.display = 'block';
+            logEl.textContent = '❌ ' + e.message;
+            showToast('❌ ' + e.message, 'err');
+          }
+        };
+
+        idbGet('version_backups', []).then(bks => {
+          const box = body.querySelector('#bkListBox');
+          if (!bks.length) { box.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:8px;">لا توجد نسخ احتياطية محلية بعد.</div>'; return; }
+          box.innerHTML = '';
+          bks.forEach(bk => {
+            const r = document.createElement('div');
+            r.className = 'dnd-row';
+            r.innerHTML = '<div class="dnd-info"><span class="dnd-title">' + esc(bk.label) + '</span><span class="dnd-tag ltr">' + esc(bk.time) + '</span></div><div class="dnd-acts"><button type="button" class="btn btn-ok btn-sm">💾 تنزيل</button></div>';
+            r.querySelector('button').onclick = () => downloadTextFile('A2G_TV_Backup_v' + bk.version + '.html', bk.html);
+            box.appendChild(r);
+          });
+        });
+        return;
+      }
+
+      if (page === 'adult') {
+        title.textContent = '🔒 خزنة +18 المخفية';
+        if (!state.adultUnlocked) {
+          body.innerHTML =
+            '<div class="card-box" style="max-width:360px;margin:0 auto;text-align:center;"><h4>🔒 أدخل الرمز السري لخزنة +18</h4>' +
+            '<input type="password" id="avPinIn" class="input ltr" style="text-align:center;font-size:18px;letter-spacing:6px;margin-bottom:10px;" placeholder="••••">' +
+            '<button type="button" class="btn btn-danger" style="width:100%;" id="avUnlockBtn">🔓 فتح الخزنة</button></div>';
+          body.querySelector('#avUnlockBtn').onclick = async () => {
+            if (body.querySelector('#avPinIn').value.trim() !== String(state.adultPin)) return showToast(t('wrongPin'), 'err');
+            state.adultUnlocked = true;
+            const av = await fetchGhJson('/data/adult_vault.json');
+            if (av && typeof av === 'object') {
+              state.adultVault = {
+                channels: Object.values(av.channels || {}),
+                movies: Object.values(av.movies || {}),
+                series: Object.values(av.series || {})
+              };
+            }
+            openAdminPage('adult');
+          };
+        } else {
+          const allAv = [].concat(state.adultVault.channels, state.adultVault.movies);
+          body.innerHTML =
+            '<div class="card-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+              '<strong>🔞 المحتوى المحمي (' + allAv.length + ')</strong>' +
+              '<div style="display:flex;gap:6px;"><input type="text" id="avNewPin" class="input ltr" style="width:100px;" value="' + esc(state.adultPin) + '"><button type="button" class="btn btn-sm" id="avSavePin">💾 PIN</button><button type="button" class="btn btn-danger btn-sm" id="avLockNow">🔒 قفل</button></div>' +
+            '</div><div class="dnd-list" id="avList"></div></div>';
+          body.querySelector('#avSavePin').onclick = () => {
+            const p = body.querySelector('#avNewPin').value.trim();
+            if (p.length >= 4) { state.adultPin = p; lsSet('adult_pin', p); showToast(t('savedOk'), 'ok'); }
+          };
+          body.querySelector('#avLockNow').onclick = () => { state.adultUnlocked = false; renderAdminHome(); };
+          const list = body.querySelector('#avList');
+          if (!allAv.length) list.innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px;">لا توجد عناصر في الخزنة.</div>';
+          allAv.slice(0, 100).forEach(it => {
+            const r = document.createElement('div');
+            r.className = 'dnd-row';
+            r.innerHTML = '<div class="dnd-info"><span class="dnd-title">' + esc(it.name || it.title) + '</span></div><button type="button" class="btn btn-primary btn-sm">▶ تشغيل</button>';
+            r.querySelector('button').onclick = () => {
+              closeModal('adminModal');
+              playChannel({ id: it.id || it.url, name: it.name || it.title, category: '+18', logo: DEFAULT_LOGO, sources: normalizeSources(it) }, 0, null, true);
+            };
+            list.appendChild(r);
+          });
+        }
+      }
+    }
+
+    /* ==================== 17. VIEW NAVIGATION & TV REMOTE MODE ==================== */
+    function switchView(v) {
+      state.view = v;
+      const isCin = (v === 'movies' || v === 'series');
+      document.getElementById('channelsSection').classList.toggle('active', v === 'channels');
+      document.getElementById('cinemaSection').classList.toggle('active', isCin);
+      document.getElementById('matchesSection').classList.toggle('active', v === 'matches');
+
+      document.getElementById('navChannelsBtn').classList.toggle('active', v === 'channels');
+      document.getElementById('navMoviesBtn').classList.toggle('active', v === 'movies');
+      document.getElementById('navSeriesBtn').classList.toggle('active', v === 'series');
+      document.getElementById('navMatchesBtn').classList.toggle('active', v === 'matches');
+
+      if (isCin) { state.vodTag = 'all'; renderCinema(); }
+      else if (v === 'matches') loadMatches(false);
+    }
+
+    function renderActiveView() {
+      if (state.view === 'channels') renderChannelsList();
+      else if (state.view === 'movies' || state.view === 'series') renderCinema();
+      else if (state.view === 'matches') renderMatches();
+    }
+
+    function toggleTvMode(forceState) {
+      const on = typeof forceState === 'boolean' ? forceState : !document.body.classList.contains('tv-pro');
+      document.body.classList.toggle('tv-pro', on);
+      lsSet('tv_pro', on ? 'on' : 'off');
+      const sp = document.querySelector('#navTvModeBtn span');
+      if (sp) sp.textContent = on ? t('navPhoneMode') : t('navTvMode');
+    }
+
+    function stepChannel(delta) {
+      if (!chCurrentList.length) return;
+      let idx = state.activeCh ? chCurrentList.findIndex(c => c.id === state.activeCh.id) : -1;
+      idx = (idx + delta + chCurrentList.length) % chCurrentList.length;
+      playChannel(chCurrentList[idx], 0, null, true);
+    }
+
+    /* ==================== 18. WIRE EVENTS & BOOT ==================== */
+    function bindEvents() {
+      document.getElementById('navChannelsBtn').onclick = () => switchView('channels');
+      document.getElementById('navMoviesBtn').onclick = () => switchView('movies');
+      document.getElementById('navSeriesBtn').onclick = () => switchView('series');
+      document.getElementById('navMatchesBtn').onclick = () => switchView('matches');
+      document.getElementById('navCountriesBtn').onclick = () => { renderCountriesModal(); openModal('countriesModal'); };
+      document.getElementById('navTvModeBtn').onclick = () => toggleTvMode();
+      document.getElementById('navSettingsBtn').onclick = openAdminFlow;
+
+      document.querySelectorAll('.lang-btn').forEach(b => { b.onclick = () => applyLanguage(b.dataset.lang, true); });
+      document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => closeModal(b.dataset.close); });
+      document.querySelectorAll('.modal-bg').forEach(bg => { bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); }); });
+
+      document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value.trim(); renderChannelsList(); });
+      document.getElementById('workingOnlyChk').addEventListener('change', e => {
+        state.workingOnly = !!e.target.checked;
+        document.getElementById('workingPill').classList.toggle('on', state.workingOnly);
+        renderChannelsList();
+      });
+      document.querySelectorAll('#gridSwitch button').forEach(b => { b.onclick = () => setGridCols(Number(b.dataset.cols)); });
+
+      document.getElementById('vodSearchInput').addEventListener('input', e => { state.vodSearch = e.target.value.trim(); renderCinema(); });
+      document.getElementById('vodRefreshBtn').onclick = () => syncAllCloudData(true);
+      document.getElementById('matchSearchInput').addEventListener('input', renderMatches);
+      document.getElementById('refreshMatchesBtn').onclick = () => loadMatches(true);
+      document.getElementById('countrySearchInput').addEventListener('input', renderCountriesModal);
+
+      // Subtitle upload & offset
+      document.getElementById('vodSubUploadBtn').onclick = () => document.getElementById('vodSubFileIn').click();
+      document.getElementById('vodSubFileIn').onchange = ev => {
+        const f = ev.target.files[0]; if (!f) return;
+        const fr = new FileReader();
+        fr.onload = e => {
+          const vtt = f.name.toLowerCase().endsWith('.srt') ? srtToVtt(e.target.result) : e.target.result;
+          const tr = document.createElement('track');
+          tr.kind = 'subtitles'; tr.label = f.name; tr.srclang = 'ar';
+          tr.src = URL.createObjectURL(new Blob([vtt], { type: 'text/vtt;charset=utf-8' }));
+          tr.default = true;
+          videoEl.appendChild(tr);
+          setTimeout(() => { if (videoEl.textTracks.length) videoEl.textTracks[videoEl.textTracks.length - 1].mode = 'showing'; }, 100);
+          showToast('✅ ' + f.name, 'ok');
+        };
+        fr.readAsText(f);
+      };
+      const shiftSub = delta => {
+        state.vodSubOffset = Math.round((state.vodSubOffset + delta) * 10) / 10;
+        document.getElementById('vodSubOffsetVal').textContent = state.vodSubOffset + 's';
+        for (let i = 0; i < videoEl.textTracks.length; i++) {
+          const cues = videoEl.textTracks[i].cues;
+          if (!cues) continue;
+          for (let j = 0; j < cues.length; j++) { cues[j].startTime = Math.max(0, cues[j].startTime + delta); cues[j].endTime = Math.max(0.1, cues[j].endTime + delta); }
+        }
+      };
+      document.getElementById('vodSubMinusBtn').onclick = () => shiftSub(-0.5);
+      document.getElementById('vodSubPlusBtn').onclick = () => shiftSub(0.5);
+
+      // Reorder modal tabs & controls
+      document.getElementById('dndTabCats').onclick = () => { dndMode = 'cats'; renderReorderModal(); };
+      document.getElementById('dndTabChs').onclick = () => { dndMode = 'chs'; renderReorderModal(); };
+      document.getElementById('dndResetBtn').onclick = () => {
+        state.userCatOrder = []; state.userChOrder = {};
+        lsSet('cat_order', []); lsSet('ch_order', {});
+        rebuildCatalogIndex(); renderTabs(); renderChannelsList(); renderReorderModal();
+        showToast(t('savedOk'), 'ok');
+      };
+      document.getElementById('dndSyncCloudBtn').onclick = async () => { await syncAllCloudData(true); renderReorderModal(); };
+      document.getElementById('dndSaveCloseBtn').onclick = () => { closeModal('reorderModal'); showToast(t('savedOk'), 'ok'); };
+
+      // Player HUD & TV tools
+      document.getElementById('videoStage').addEventListener('click', wakeHud, { passive: true });
+      document.getElementById('hudSyncBtn').onclick = e => { e.stopPropagation(); syncAllCloudData(true); };
+      document.getElementById('hudFsBtn').onclick = e => { e.stopPropagation(); toggleFullscreen(); };
+      document.getElementById('hudCastBtn').onclick = e => {
+        e.stopPropagation();
+        if (typeof videoEl.webkitShowPlaybackTargetPicker === 'function') videoEl.webkitShowPlaybackTargetPicker();
+        else if (videoEl.remote && videoEl.remote.prompt) videoEl.remote.prompt().catch(() => showToast('📡 AirPlay / Smart View'));
+        else showToast('📡 AirPlay / Smart View');
+      };
+      document.getElementById('tvFsBtn').onclick = toggleFullscreen;
+      const fits = ['fit-contain', 'fit-cover', 'fit-fill'];
+      const rots = [0, 90, 180, 270];
+      document.getElementById('tvAspectBtn').onclick = () => {
+        const stg = document.getElementById('videoStage');
+        fits.forEach(c => stg.classList.remove(c));
+        state.aspectIdx = (state.aspectIdx + 1) % fits.length;
+        stg.classList.add(fits[state.aspectIdx]);
+        document.getElementById('tvAspectBtn').textContent = '📐 ' + ['16:9', 'Cover', 'Fill'][state.aspectIdx];
+      };
+      document.getElementById('tvRotateBtn').onclick = () => {
+        const stg = document.getElementById('videoStage');
+        rots.forEach(r => stg.classList.remove('rot-' + r));
+        state.rotIdx = (state.rotIdx + 1) % rots.length;
+        if (rots[state.rotIdx]) stg.classList.add('rot-' + rots[state.rotIdx]);
+        document.getElementById('tvRotateBtn').textContent = '🔁 ' + rots[state.rotIdx] + '°';
+      };
+      document.getElementById('tvPrevChBtn').onclick = () => stepChannel(-1);
+      document.getElementById('tvNextChBtn').onclick = () => stepChannel(1);
+
+      // Admin PIN login & logout
+      const submitPin = () => {
+        if (document.getElementById('pinInput').value.trim() !== ADMIN_PIN) return showToast(t('wrongPin'), 'err');
+        state.isAdmin = true;
+        const hrs = Number(document.getElementById('pinRememberSel').value || 0);
+        if (hrs > 0) lsSet('admin_sess', { expiresAt: Date.now() + hrs * 3600000 });
+        document.getElementById('navSettingsBtn').classList.add('admin-saved');
+        closeModal('pinModal');
+        renderAdminHome();
+        openModal('adminModal');
+      };
+      document.getElementById('pinSubmitBtn').onclick = submitPin;
+      document.getElementById('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') submitPin(); });
+      document.getElementById('adminLogoutBtn').onclick = () => {
+        state.isAdmin = false;
+        state.adultUnlocked = false;
+        lsSet('admin_sess', null);
+        document.getElementById('navSettingsBtn').classList.remove('admin-saved');
+        closeModal('adminModal');
+        showToast('🔒');
+      };
+      document.getElementById('otaDismissBtn').onclick = () => document.getElementById('otaBanner').classList.remove('show');
+
+      // Global ESC + Hardware Back + TV Remote CH+/CH-
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' || e.keyCode === 10009 || e.keyCode === 461) {
+          const openM = document.querySelector('.modal-bg.open');
+          if (openM) { openM.classList.remove('open'); e.preventDefault(); }
+        } else if (e.key === 'PageUp' || e.keyCode === 427) { e.preventDefault(); stepChannel(1); }
+        else if (e.key === 'PageDown' || e.keyCode === 428) { e.preventDefault(); stepChannel(-1); }
+      });
+      window.addEventListener('popstate', () => {
+        const openM = document.querySelector('.modal-bg.open');
+        if (openM) openM.classList.remove('open');
+      });
+    }
+
+    /* @ANCHOR:JS_FEATURES */
+
+    /* ==================== 19. FAST CLEAN BOOT ==================== */
+    (async function boot() {
+      // Support ?rollback=1 rescue mode
+      if (location.search.includes('rollback=1')) {
+        await idbPut('live_html_override', null);
+        showToast('↩️ Rollback mode active', 'ok');
+      }
+
+      const meta = readMetaFromDoc();
+      const vTxt = 'v' + (meta.currentVersion || '3.0.0');
+      document.getElementById('a2gTopVer').textContent = vTxt;
+      document.getElementById('a2gAppVer').textContent = vTxt;
+
+      if (isAdminSessionValid()) {
+        state.isAdmin = true;
+        document.getElementById('navSettingsBtn').classList.add('admin-saved');
+      }
+
+      applyTheme(state.themeId, false);
+      setGridCols(state.gridCols);
+      if (lsGet('tv_pro', '') === 'on') toggleTvMode(true);
+      bindEvents();
+      applyLanguage(state.lang, false);
+
+      // Instant skeleton while fetching GitHub JSON once
+      if (state.allChannels.length <= BASE_SEED_CHANNELS.length) {
+        const g = document.getElementById('channelsGrid');
+        if (g) g.insertAdjacentHTML('beforeend', '<div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div>');
+      }
+
+      await syncAllCloudData(false);
+      await autoDetectUserCountryOnce();
+      setTimeout(checkPopupNotice, 1400);
+      setTimeout(checkOtaUpdate, 3500);
+    })();
+    /* @ANCHOR:JS_AFTER_BOOT */
+  })();
+  </script>
+</body>
+</html>
