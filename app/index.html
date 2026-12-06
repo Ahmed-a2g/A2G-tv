@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.15.2","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token","p045-fix-scroll-freeze-drag-select-full-row","p046-fix-github-put-404-token-scope-verify","p047-fix-fullscreen-rotate-freeze"]} -->
+  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.16.0","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token","p045-fix-scroll-freeze-drag-select-full-row","p046-fix-github-put-404-token-scope-verify","p047-fix-fullscreen-rotate-freeze","p048-country-vault-layout-sync-and-cat-order"]} -->
   <meta charset="UTF-8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1744,6 +1744,172 @@ video:-webkit-full-screen {
   background: #000 !important;
   transform: none !important;
 }
+
+/* ===== p048 (v2.16.0): Country Vault + App Layout Sync + Anti-Duplicate Category Order Manager ===== */
+.a2g-cat-order-btn {
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent, #38bdf8);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  padding: 6px 10px;
+  border-radius: 18px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.a2g-cat-order-btn:hover {
+  background: var(--accent, #38bdf8);
+  color: var(--accent-text, #0f172a);
+}
+#a2gCatOrderModalBg {
+  position: fixed;
+  inset: 0;
+  z-index: 10160;
+  background: rgba(2, 6, 23, 0.86);
+  display: none;
+  align-items: flex-start !important;
+  justify-content: center;
+  overflow-y: auto !important;
+  padding: 18px 12px 36px 12px;
+  box-sizing: border-box;
+}
+#a2gCatOrderModalBg.open {
+  display: flex;
+}
+.a2g-co-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--panel-dark, #111827);
+  border: 1px solid var(--accent, #38bdf8);
+  border-radius: 16px;
+  padding: 15px;
+  color: var(--text-main, #f8fafc);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.8);
+  box-sizing: border-box;
+}
+.a2g-co-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border, #334155);
+}
+.a2g-co-head h3 {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--accent, #38bdf8);
+  margin: 0;
+}
+.a2g-co-sub {
+  font-size: 11.5px;
+  color: var(--text-muted, #94a3b8);
+  margin-bottom: 10px;
+  line-height: 1.55;
+}
+.a2g-co-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 2px;
+}
+.a2g-co-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--card-bg, #1e293b);
+  border: 1px solid var(--border, #334155);
+  border-radius: 10px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+.a2g-co-row.is-hidden-cat {
+  opacity: 0.58;
+  border-color: rgba(239, 68, 68, 0.45);
+}
+.a2g-co-row.is-country-cat {
+  border-color: rgba(34, 197, 94, 0.45);
+}
+.a2g-co-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+.a2g-co-idx {
+  min-width: 24px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent, #38bdf8);
+  background: var(--bg-color, #0f172a);
+  border-radius: 6px;
+  padding: 2px 5px;
+  flex-shrink: 0;
+}
+.a2g-co-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.a2g-co-cnt {
+  font-size: 10.5px;
+  color: var(--text-muted, #94a3b8);
+  background: var(--bg-color, #0f172a);
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.a2g-co-acts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.a2g-co-act {
+  background: var(--bg-color, #0f172a);
+  color: var(--text-main, #f8fafc);
+  border: 1px solid var(--border, #334155);
+  border-radius: 7px;
+  padding: 4px 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.a2g-co-act:hover {
+  border-color: var(--accent, #38bdf8);
+  color: var(--accent, #38bdf8);
+}
+.a2g-co-act.is-off {
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fca5a5;
+}
+.a2g-co-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border, #334155);
+}
+[dir="rtl"] .a2g-co-card * {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
 /* @ANCHOR:CSS */
   </style>
 </head>
@@ -2022,7 +2188,7 @@ video:-webkit-full-screen {
 
   <footer class="app-footer-contact">
     <div class="footer-brand-info">
-      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.15.2</span></strong>
+      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.16.0</span></strong>
       <span id="footerSubText">للدعم الفني وإضافة القنوات والاشتراكات</span>
     </div>
     <a class="wa-inline-btn" id="waContactLink" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer">
@@ -15684,6 +15850,909 @@ video:-webkit-full-screen {
   }
   setTimeout(bindVideoFsHooks, 1200);
 })();
+
+/* ===== p048 (v2.16.0): Country-On-Demand Vault + App Layout Sync + Zero-Duplicate Unified 8-Source Engine + Category Reorder ===== */
+(function() {
+  if (window.__A2G_COUNTRY_LAYOUT_SYNC_V2160__) return;
+  window.__A2G_COUNTRY_LAYOUT_SYNC_V2160__ = true;
+
+  var GH_OWNER = 'Ahmed-a2g';
+  var GH_REPO  = 'A2G-tv';
+  var GH_RAW   = 'https://raw.githubusercontent.com/' + GH_OWNER + '/' + GH_REPO + '/main';
+  var GH_CDN   = 'https://cdn.jsdelivr.net/gh/' + GH_OWNER + '/' + GH_REPO + '@main';
+
+  var LS_VAULT_KEY    = 'a2g_tv_country_vault_cache_v1';
+  var LS_LAYOUT_KEY   = 'a2g_tv_app_layout_cache_v1';
+  var LS_CAT_ORDER    = 'a2g_tv_user_cat_order_v1';
+  var LS_CAT_HIDDEN   = 'a2g_tv_user_cat_hidden_v1';
+
+  var MAX_SOURCES = 8;
+
+  var SIMILAR_CAT_ALIASES = {
+    '🎨 أطفال Kids': 'أطفال Kids',
+    'أطفال': 'أطفال Kids',
+    'اطفال': 'أطفال Kids',
+    'kids': 'أطفال Kids',
+    'كرتون': 'أطفال Kids',
+    '📰 أخبار': 'أخبار عربية',
+    'أخبار': 'أخبار عربية',
+    'اخبار': 'أخبار عربية',
+    'اخبار عربية': 'أخبار عربية',
+    'news': 'أخبار عربية',
+    '🌍 وثائقي': 'وثائقي Documentary',
+    'وثائقي': 'وثائقي Documentary',
+    'documentary': 'وثائقي Documentary',
+    '🎬 قنوات أفلام ودراما': 'أفلام ومسلسلات',
+    'قنوات أفلام ودراما': 'أفلام ومسلسلات',
+    'أفلام ودراما': 'أفلام ومسلسلات',
+    'افلام ومسلسلات': 'أفلام ومسلسلات',
+    '📺 قنوات عربية': 'قنوات عربية',
+    '🌍 قنوات عامة': 'قنوات منوعة',
+    'قنوات عامة': 'قنوات منوعة',
+    'عام': 'قنوات منوعة',
+    'عامة': 'قنوات منوعة',
+    'منوعة': 'قنوات منوعة',
+    'رياضة': '⚽ رياضة Sports',
+    'رياضة sports': '⚽ رياضة Sports',
+    'sports': '⚽ رياضة Sports'
+  };
+
+  var DEFAULT_CAT_PRIORITY = [
+    '⚽ رياضة Sports',
+    '⚽ مباريات اليوم',
+    'أخبار عربية',
+    'أفلام ومسلسلات',
+    'أطفال Kids',
+    'وثائقي Documentary',
+    '🕌 إسلامية وقرآن',
+    'قنوات عربية',
+    'قنوات منوعة',
+    '🌐 قنوات عالمية'
+  ];
+
+  var CO_I18N = {
+    ar: {
+      btn: '🔀 ترتيب',
+      title: '📂 ترتيب وإدارة الأقسام بالأسفل',
+      sub: 'رتّب الأقسام كما تحب أو أخفِ غير المرغوب فيه. قنوات الدول (مثل العراق أو ألمانيا) لا تظهر أبداً إلا إذا اخترتها من «🌍 الدول» بالأعلى.',
+      refresh: '🔄 مزامنة السحابة',
+      reset: '♻️ افتراضي',
+      done: '✓ حفظ وإغلاق',
+      hide: 'إخفاء',
+      show: 'إظهار',
+      pin: 'للبداية',
+      countryTag: '🌍 دولة مختارة',
+      empty: 'لا توجد أقسام متاحة حالياً.',
+      synced: '✅ تمت مزامنة الترتيب وخزنة الدول من GitHub!'
+    },
+    en: {
+      btn: '🔀 Order',
+      title: '📂 Reorder & Manage Categories',
+      sub: 'Arrange categories in your preferred order or hide unwanted ones. Country categories appear only when selected from Countries above.',
+      refresh: '🔄 Cloud Sync',
+      reset: '♻️ Reset',
+      done: '✓ Save & Close',
+      hide: 'Hide',
+      show: 'Show',
+      pin: 'Top',
+      countryTag: '🌍 Selected Country',
+      empty: 'No categories available right now.',
+      synced: '✅ Synced layout & country vault from GitHub!'
+    },
+    de: {
+      btn: '🔀 Sortieren',
+      title: '📂 Kategorien sortieren & verwalten',
+      sub: 'Ordne Kategorien nach Wunsch oder blende sie aus. Länder-Kategorien erscheinen nur, wenn sie oben unter Länder gewählt wurden.',
+      refresh: '🔄 Cloud-Sync',
+      reset: '♻️ Zurücksetzen',
+      done: '✓ Speichern',
+      hide: 'Ausblenden',
+      show: 'Anzeigen',
+      pin: 'Nach oben',
+      countryTag: '🌍 Gewähltes Land',
+      empty: 'Derzeit keine Kategorien verfügbar.',
+      synced: '✅ Layout & Länder-Vault von GitHub aktualisiert!'
+    }
+  };
+
+  function getUiT() {
+    var l = (typeof currentLang === 'string' && CO_I18N[currentLang]) ? currentLang : 'ar';
+    return CO_I18N[l];
+  }
+
+  function safeLsGet(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+
+  function safeLsSet(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    try { if (typeof idbSave === 'function') idbSave(key, val); } catch (e2) {}
+  }
+
+  var countryVault = safeLsGet(LS_VAULT_KEY, {}) || {};
+  var appLayout = safeLsGet(LS_LAYOUT_KEY, {
+    hidden_categories: [],
+    deleted_categories: [],
+    pinned_categories: [],
+    renamed_categories: {},
+    category_bindings: {},
+    country_linked_categories: {}
+  }) || {};
+  var userCatOrder = safeLsGet(LS_CAT_ORDER, []);
+  if (!Array.isArray(userCatOrder)) userCatOrder = [];
+  var userCatHidden = safeLsGet(LS_CAT_HIDDEN, []);
+  if (!Array.isArray(userCatHidden)) userCatHidden = [];
+
+  var NOISE_RE = /(\[(?:geo-blocked|not\s*24\/7|vip|hd|fhd|uhd|4k|sd|backup|ar|de|en|tr|fr|es|us|uk|iq|eg|sa|sy)[^\]]*\]|\((?:2160p|1080p|720p|576p|480p|360p|240p|hd|fhd|4k|uhd|sd|hevc|h265|backup|alt)\)|^\s*(?:ar|de|en|tr|fr|es|ku|iq|eg|sa|sy|uk|us|vip)\s*[:|\-\u2013\u2022/]+\s*|\b(?:4k|uhd|2160p|fhd|1080p|hd|720p|sd|576p|480p|hevc|h\.?265|vip|backup|server\s*\d+|سيرفر\s*\d+)\b)/gi;
+
+  function stripEmojiAndNorm(str) {
+    var s = String(str || '').trim();
+    s = s.replace(/^[\uD83C-\uDBFF\uDC00-\uDFFF\u2600-\u27BF\uFE0F\s]+/g, '');
+    s = s.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\u064B-\u065F\u0670]/g, '');
+    return s.toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function makeChannelFingerprint(title) {
+    var s = String(title || '').replace(NOISE_RE, ' ');
+    s = s.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\u064B-\u065F\u0670]/g, '');
+    s = s.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, '');
+    return s.slice(0, 42);
+  }
+
+  function canonicalizeUrl(raw) {
+    var u = String(raw || '').trim();
+    if (!u) return '';
+    try {
+      var p = new URL(u);
+      var host = p.host.toLowerCase().replace(/:80$/, '').replace(/:443$/, '');
+      return p.protocol.toLowerCase() + '//' + host + p.pathname + p.search;
+    } catch (e) {
+      return u;
+    }
+  }
+
+  /* Build fast lookup tables from WORLD_COUNTRIES */
+  var COUNTRY_BY_CODE = {};
+  var COUNTRY_PLAIN_TO_CODE = {};
+  (function buildCountryMaps() {
+    var list = (typeof WORLD_COUNTRIES !== 'undefined' && Array.isArray(WORLD_COUNTRIES)) ? WORLD_COUNTRIES : [];
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      if (!c || !c.code) continue;
+      var lc = String(c.code).toLowerCase();
+      COUNTRY_BY_CODE[lc] = c;
+      [c.ar, c.en, c.de, c.code, (c.flag || '') + ' ' + c.ar, (c.flag || '') + ' ' + c.en, (c.flag || '') + ' ' + c.de].forEach(function(v) {
+        var pn = stripEmojiAndNorm(v);
+        if (pn && pn.length >= 2) COUNTRY_PLAIN_TO_CODE[pn] = lc;
+      });
+    }
+    /* Extra Arabic/common country variants */
+    var extras = {
+      'الامارات': 'ae', 'الامارات العربيه': 'ae', 'الامارات العربيه المتحده': 'ae', 'دبي': 'ae',
+      'السعوديه': 'sa', 'المملكه العربيه السعوديه': 'sa', 'الاردن': 'jo', 'المانيا': 'de',
+      'البانيا': 'al', 'امريكا': 'us', 'الولايات المتحده': 'us', 'بريطانيا': 'gb', 'المملكه المتحده': 'gb',
+      'عمان': 'om', 'سلطنه عمان': 'om', 'ايران': 'ir', 'اوكرانيا': 'ua', 'ايطاليا': 'it', 'اسبانيا': 'es'
+    };
+    Object.keys(extras).forEach(function(k) { COUNTRY_PLAIN_TO_CODE[stripEmojiAndNorm(k)] = extras[k]; });
+  })();
+
+  function getSelectedCountrySet() {
+    var set = {};
+    var arr = (typeof selectedCountries !== 'undefined' && Array.isArray(selectedCountries)) ? selectedCountries : [];
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i]) set[String(arr[i]).toLowerCase()] = true;
+    }
+    return set;
+  }
+
+  function detectCountryCodeFromCategory(catName) {
+    var raw = String(catName || '').trim();
+    if (!raw) return '';
+    var linked = (appLayout && appLayout.country_linked_categories && typeof appLayout.country_linked_categories === 'object') ? appLayout.country_linked_categories : {};
+    if (linked[raw]) return String(linked[raw]).toLowerCase();
+    var plain = stripEmojiAndNorm(raw);
+    if (!plain) return '';
+    var lkKeys = Object.keys(linked);
+    for (var i = 0; i < lkKeys.length; i++) {
+      if (stripEmojiAndNorm(lkKeys[i]) === plain) return String(linked[lkKeys[i]]).toLowerCase();
+    }
+    /* Exact match against country flag + name or country name */
+    if (COUNTRY_PLAIN_TO_CODE[plain]) return COUNTRY_PLAIN_TO_CODE[plain];
+    var codes = Object.keys(COUNTRY_BY_CODE);
+    for (var j = 0; j < codes.length; j++) {
+      var co = COUNTRY_BY_CODE[codes[j]];
+      if (co.flag && raw.indexOf(co.flag) === 0) return codes[j];
+    }
+    return '';
+  }
+
+  function getCountryLabelByCode(code) {
+    var lc = String(code || '').toLowerCase();
+    var co = COUNTRY_BY_CODE[lc];
+    if (!co) return lc.toUpperCase();
+    if (typeof getCountryDisplayLabel === 'function') return getCountryDisplayLabel(co);
+    return (co.flag ? co.flag + ' ' : '') + (co.ar || co.en || lc.toUpperCase());
+  }
+
+  function buildPlainCategorySet(arr) {
+    var out = {};
+    if (!Array.isArray(arr)) return out;
+    for (var i = 0; i < arr.length; i++) {
+      var s = String(arr[i] || '').trim();
+      if (!s) continue;
+      out[s] = true;
+      var p = stripEmojiAndNorm(s);
+      if (p) out[p] = true;
+    }
+    return out;
+  }
+
+  function isCatInSet(catName, setObj) {
+    if (!catName || !setObj) return false;
+    if (setObj[catName]) return true;
+    var p = stripEmojiAndNorm(catName);
+    return !!(p && setObj[p]);
+  }
+
+  function resolveCanonicalCategory(rawCat, explicitCountryCode) {
+    var c = String(rawCat || '').trim();
+    if (explicitCountryCode) {
+      return getCountryLabelByCode(explicitCountryCode);
+    }
+    if (!c) return 'قنوات منوعة';
+
+    /* 1. Apply cloud app_layout.json bindings & renames */
+    var bindings = (appLayout && appLayout.category_bindings && typeof appLayout.category_bindings === 'object') ? appLayout.category_bindings : {};
+    var renames = (appLayout && appLayout.renamed_categories && typeof appLayout.renamed_categories === 'object') ? appLayout.renamed_categories : {};
+    if (bindings[c]) c = String(bindings[c]).trim();
+    if (renames[c]) c = String(renames[c]).trim();
+
+    /* 2. Country category -> unified display label for current language */
+    var cc = detectCountryCodeFromCategory(c);
+    if (cc) return getCountryLabelByCode(cc);
+
+    /* 3. Exact & plain alias unification (prevents duplicate tabs like "🎨 أطفال Kids" vs "أطفال Kids") */
+    if (SIMILAR_CAT_ALIASES[c]) return SIMILAR_CAT_ALIASES[c];
+    var plain = stripEmojiAndNorm(c);
+    if (SIMILAR_CAT_ALIASES[plain]) return SIMILAR_CAT_ALIASES[plain];
+
+    /* 4. Matches vs Sports strict separation */
+    if (/مباريات\s*اليوم|today.*match/i.test(c)) return '⚽ مباريات اليوم';
+    if (/(^|\s)(sport|sports|رياضة|رياضه|رياضية)(\s|$)/i.test(plain) && !/أخبار|اخبار/.test(plain)) return '⚽ رياضة Sports';
+
+    /* 5. Match against PRESET_CATEGORIES by stripped plain text so emoji differences never split tabs */
+    if (typeof PRESET_CATEGORIES !== 'undefined' && Array.isArray(PRESET_CATEGORIES)) {
+      for (var i = 0; i < PRESET_CATEGORIES.length; i++) {
+        var pc = PRESET_CATEGORIES[i];
+        if (pc && !detectCountryCodeFromCategory(pc) && stripEmojiAndNorm(pc) === plain) {
+          return pc;
+        }
+      }
+    }
+    return c;
+  }
+
+  function normalizeSourcesList(ch) {
+    var raw = [];
+    if (Array.isArray(ch.sources) && ch.sources.length) {
+      raw = ch.sources.slice();
+    } else if (ch.url) {
+      raw = [{ url: ch.url, name: 'مصدر 1', sourceId: ch.sourceId || 'cloud', status: ch.status || 'unchecked', playerType: ch.playerType || '' }];
+    }
+    var out = [];
+    var seen = {};
+    for (var i = 0; i < raw.length; i++) {
+      var s = raw[i];
+      if (!s || !s.url) continue;
+      var u = String(s.url).trim();
+      var cu = canonicalizeUrl(u);
+      if (!cu || seen[cu]) continue;
+      seen[cu] = true;
+      out.push({
+        url: u,
+        name: s.name || ('مصدر ' + (out.length + 1)),
+        label: s.label || '',
+        sourceId: s.sourceId || 'builtin',
+        status: s.status || 'unchecked',
+        playerType: s.playerType || ''
+      });
+      if (out.length >= MAX_SOURCES) break;
+    }
+    return out;
+  }
+
+  function expandVaultChannelsForCode(code) {
+    var lc = String(code || '').toLowerCase();
+    var uc = lc.toUpperCase();
+    var bkt = countryVault[uc] || countryVault[lc];
+    if (!bkt || typeof bkt !== 'object') return [];
+    var label = getCountryLabelByCode(lc);
+    var out = [];
+    Object.values(bkt).forEach(function(v) {
+      if (!v || typeof v !== 'object') return;
+      var srcs = normalizeSourcesList(v);
+      if (!srcs.length) return;
+      out.push({
+        id: v.id || ('cv_' + lc + '_' + (makeChannelFingerprint(v.name || '') || out.length)),
+        name: String(v.name || 'قناة').trim(),
+        category: label,
+        countryCode: lc,
+        logo: typeof sanitizeLogo === 'function' ? sanitizeLogo(v.logo) : (v.logo || ''),
+        url: srcs[0].url,
+        sources: srcs,
+        isCountryVault: true,
+        isPulledChannel: true
+      });
+    });
+    return out;
+  }
+
+  /* ==================== FETCH GITHUB data/app_layout.json & data/country_channels.json ==================== */
+  async function fetchGhJsonSmart(ghRelPath) {
+    var bucket = Math.floor(Date.now() / 180000);
+    var urls = [
+      GH_RAW + ghRelPath + '?b=' + bucket,
+      GH_CDN + ghRelPath + '?b=' + bucket
+    ];
+    for (var i = 0; i < urls.length; i++) {
+      try {
+        var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        var tm = ctrl ? setTimeout(function() { try { ctrl.abort(); } catch (e) {} }, 6000) : null;
+        var r = await fetch(urls[i], { cache: 'default', signal: ctrl ? ctrl.signal : undefined });
+        if (tm) clearTimeout(tm);
+        if (r && r.ok) {
+          var j = await r.json();
+          if (j && typeof j === 'object') return j;
+        }
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  async function syncLayoutAndCountryVaultFromGitHub(forceUiRefresh) {
+    var changed = false;
+    var res = await Promise.all([
+      fetchGhJsonSmart('/data/app_layout.json'),
+      fetchGhJsonSmart('/data/country_channels.json')
+    ]);
+    if (res[0] && typeof res[0] === 'object') {
+      appLayout = Object.assign({
+        hidden_categories: [],
+        deleted_categories: [],
+        pinned_categories: [],
+        renamed_categories: {},
+        category_bindings: {},
+        country_linked_categories: {}
+      }, res[0]);
+      safeLsSet(LS_LAYOUT_KEY, appLayout);
+      changed = true;
+    }
+    if (res[1] && typeof res[1] === 'object') {
+      countryVault = res[1];
+      safeLsSet(LS_VAULT_KEY, countryVault);
+      changed = true;
+    }
+    if (changed || forceUiRefresh) {
+      refreshUiSafely(!!forceUiRefresh);
+    }
+    return changed;
+  }
+
+  function refreshUiSafely(force) {
+    var v = document.getElementById('videoPlayer');
+    var isPlaying = v && !v.paused && !v.ended && v.readyState > 1;
+    if (typeof renderCategoryTabs === 'function') {
+      try { renderCategoryTabs(); } catch (e) {}
+    }
+    if (force || !isPlaying) {
+      if (typeof applyFilters === 'function') {
+        try { applyFilters(); } catch (e2) {}
+      }
+    }
+  }
+
+  /* ==================== OUTERMOST GATEKEEPER ON getActiveDataset() ==================== */
+  var prevDatasetFn = null;
+  var ourDatasetFn = null;
+
+  function processUnifiedDataset(rawArr, includeUserHidden) {
+    var isFavMode = (typeof activeCategory !== 'undefined' && activeCategory === '__A2G_FAVS__');
+    var selectedSet = getSelectedCountrySet();
+    var deletedSet = buildPlainCategorySet(appLayout.deleted_categories || []);
+    var cloudHiddenSet = buildPlainCategorySet(appLayout.hidden_categories || []);
+    var localHiddenSet = includeUserHidden ? {} : buildPlainCategorySet(userCatHidden);
+
+    /* Combine upstream items + Country Vault channels for ONLY selected countries */
+    var combined = Array.isArray(rawArr) ? rawArr.slice() : [];
+    if (!isFavMode) {
+      Object.keys(selectedSet).forEach(function(code) {
+        var vc = expandVaultChannelsForCode(code);
+        for (var i = 0; i < vc.length; i++) combined.push(vc[i]);
+      });
+    }
+
+    /* Dynamic plain-name -> preferred canonical label map so NO two categories with same plain text ever split */
+    var plainToCanonicalCat = {};
+    var out = [];
+    var byKey = {};
+
+    for (var i = 0; i < combined.length; i++) {
+      var ch = combined[i];
+      if (!ch || !ch.name) continue;
+      var srcs = normalizeSourcesList(ch);
+      if (!srcs.length) continue;
+
+      var rawCat = String(ch.category || '').trim();
+      var explicitCode = ch.countryCode ? String(ch.countryCode).toLowerCase() : '';
+      var detectedCode = explicitCode || detectCountryCodeFromCategory(rawCat);
+
+      /* 1. STRICT COUNTRY-ON-DEMAND GATE: never leak unselected countries into main tabs/list! */
+      if (detectedCode && !isFavMode && !selectedSet[detectedCode]) {
+        continue;
+      }
+
+      /* 2. Canonicalize category name */
+      var canonCat = resolveCanonicalCategory(rawCat, detectedCode);
+      var catPlain = stripEmojiAndNorm(canonCat);
+
+      /* 3. Drop permanently deleted or hidden categories (from app_layout.json or user hide) */
+      if (!isFavMode) {
+        if (isCatInSet(rawCat, deletedSet) || isCatInSet(canonCat, deletedSet)) continue;
+        if (isCatInSet(rawCat, cloudHiddenSet) || isCatInSet(canonCat, cloudHiddenSet)) continue;
+        if (isCatInSet(rawCat, localHiddenSet) || isCatInSet(canonCat, localHiddenSet)) continue;
+      }
+
+      /* 4. Unify any remaining emoji variants dynamically */
+      if (catPlain) {
+        if (!plainToCanonicalCat[catPlain]) {
+          plainToCanonicalCat[catPlain] = canonCat;
+        } else {
+          canonCat = plainToCanonicalCat[catPlain];
+        }
+      }
+
+      /* 5. Deduplicate channel by unified fingerprint & merge up to 8 unique sources! */
+      var fp = makeChannelFingerprint(ch.name) || (ch.id ? String(ch.id) : srcs[0].url);
+      var dedupKey = (detectedCode ? ('c_' + detectedCode + '_') : 'g_') + fp;
+
+      if (byKey[dedupKey] != null) {
+        var idx = byKey[dedupKey];
+        var ex = out[idx];
+        var exSrcs = ex.sources.slice();
+        var seenU = {};
+        for (var s0 = 0; s0 < exSrcs.length; s0++) seenU[canonicalizeUrl(exSrcs[s0].url)] = true;
+        for (var s1 = 0; s1 < srcs.length; s1++) {
+          var cu = canonicalizeUrl(srcs[s1].url);
+          if (cu && !seenU[cu] && exSrcs.length < MAX_SOURCES) {
+            seenU[cu] = true;
+            exSrcs.push(Object.assign({}, srcs[s1], { name: 'مصدر ' + (exSrcs.length + 1) }));
+          }
+        }
+        /* Upgrade generic category to specific category if available */
+        var exCat = ex.category;
+        var nextCat = (exCat === 'قنوات منوعة' && canonCat !== 'قنوات منوعة') ? canonCat : exCat;
+        var nextLogo = (ex.logo && ex.logo !== DEFAULT_TV_LOGO) ? ex.logo : (typeof sanitizeLogo === 'function' ? sanitizeLogo(ch.logo) : (ch.logo || ex.logo));
+        out[idx] = Object.assign({}, ex, {
+          category: nextCat,
+          logo: nextLogo,
+          url: exSrcs[0].url,
+          sources: exSrcs
+        });
+      } else {
+        var cloned = Object.assign({}, ch, {
+          category: canonCat,
+          countryCode: detectedCode || '',
+          url: srcs[0].url,
+          sources: srcs
+        });
+        byKey[dedupKey] = out.length;
+        out.push(cloned);
+      }
+    }
+
+    return out;
+  }
+
+  function installOutermostDatasetWrapper() {
+    if (typeof getActiveDataset !== 'function') return;
+    if (getActiveDataset === ourDatasetFn) return;
+    prevDatasetFn = getActiveDataset;
+    ourDatasetFn = function() {
+      var upstream = prevDatasetFn.apply(this, arguments) || [];
+      return processUnifiedDataset(upstream, false);
+    };
+    ourDatasetFn.__a2gV2160Outermost = true;
+    getActiveDataset = ourDatasetFn;
+  }
+
+  function getAllManageableCategoriesWithCounts() {
+    var savedCat = typeof activeCategory !== 'undefined' ? activeCategory : 'all';
+    var upstream = [];
+    if (typeof activeCategory !== 'undefined') activeCategory = 'all';
+    try {
+      upstream = prevDatasetFn ? (prevDatasetFn() || []) : (typeof getActiveDataset === 'function' ? (getActiveDataset() || []) : []);
+    } catch (e) {} finally {
+      if (typeof activeCategory !== 'undefined') activeCategory = savedCat;
+    }
+    var list = processUnifiedDataset(upstream, true);
+    var map = new Map();
+    for (var i = 0; i < list.length; i++) {
+      var cat = list[i].category || 'قنوات منوعة';
+      map.set(cat, (map.get(cat) || 0) + 1);
+    }
+    return map;
+  }
+
+  /* ==================== SORTED, ZERO-DUPLICATE CATEGORY TABS RENDERER ==================== */
+  function sortCategoryNames(catNames) {
+    var pinnedCloud = Array.isArray(appLayout.pinned_categories) ? appLayout.pinned_categories : [];
+    var orderIdx = {};
+    for (var i = 0; i < userCatOrder.length; i++) {
+      var p = stripEmojiAndNorm(userCatOrder[i]);
+      if (p && orderIdx[p] == null) orderIdx[p] = i;
+    }
+    var pinIdx = {};
+    for (var j = 0; j < pinnedCloud.length; j++) {
+      var pp = stripEmojiAndNorm(pinnedCloud[j]);
+      if (pp && pinIdx[pp] == null) pinIdx[pp] = j;
+    }
+    var defIdx = {};
+    for (var k = 0; k < DEFAULT_CAT_PRIORITY.length; k++) {
+      defIdx[stripEmojiAndNorm(DEFAULT_CAT_PRIORITY[k])] = k;
+    }
+
+    return catNames.slice().sort(function(a, b) {
+      var pa = stripEmojiAndNorm(a);
+      var pb = stripEmojiAndNorm(b);
+
+      var ua = orderIdx[pa] != null ? orderIdx[pa] : 99999;
+      var ub = orderIdx[pb] != null ? orderIdx[pb] : 99999;
+      if (ua !== ub) return ua - ub;
+
+      var ca = pinIdx[pa] != null ? pinIdx[pa] : 99999;
+      var cb = pinIdx[pb] != null ? pinIdx[pb] : 99999;
+      if (ca !== cb) return ca - cb;
+
+      var da = defIdx[pa] != null ? defIdx[pa] : (detectCountryCodeFromCategory(a) ? 500 : 800);
+      var db = defIdx[pb] != null ? defIdx[pb] : (detectCountryCodeFromCategory(b) ? 500 : 800);
+      if (da !== db) return da - db;
+
+      return a.localeCompare(b, 'ar');
+    });
+  }
+
+  var ourRenderTabsFn = null;
+
+  function installUnifiedRenderCategoryTabs() {
+    if (typeof renderCategoryTabs !== 'function' || renderCategoryTabs === ourRenderTabsFn) return;
+    ourRenderTabsFn = function() {
+      var box = document.getElementById('categoryTabs');
+      if (!box) return;
+      installOutermostDatasetWrapper();
+
+      var savedCat = typeof activeCategory !== 'undefined' ? activeCategory : 'all';
+      var ds = [];
+      if (typeof activeCategory !== 'undefined' && activeCategory === '__A2G_FAVS__') {
+        activeCategory = 'all';
+        try { ds = getActiveDataset() || []; } catch (e) {} finally { activeCategory = savedCat; }
+      } else {
+        try { ds = getActiveDataset() || []; } catch (e) {}
+      }
+
+      var counts = new Map();
+      for (var i = 0; i < ds.length; i++) {
+        var cName = (ds[i] && ds[i].category) ? ds[i].category : 'قنوات منوعة';
+        counts.set(cName, (counts.get(cName) || 0) + 1);
+      }
+
+      /* If activeCategory was removed/hidden/unselected-country, reset cleanly to 'all' */
+      if (typeof activeCategory !== 'undefined' && activeCategory !== 'all' && activeCategory !== '__A2G_FAVS__' && !counts.has(activeCategory)) {
+        var resolvedActive = resolveCanonicalCategory(activeCategory, '');
+        if (counts.has(resolvedActive)) {
+          activeCategory = resolvedActive;
+        } else {
+          activeCategory = 'all';
+        }
+      }
+
+      box.innerHTML = '';
+      var dict = (typeof UI_LANG !== 'undefined' && UI_LANG[currentLang]) ? UI_LANG[currentLang] : { allTab: 'الكل' };
+
+      var mk = function(id, txt, cnt) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tab-btn' + (activeCategory === id ? ' active' : '');
+        b.dataset.cat = id;
+        b.innerHTML = '<span>' + escapeHtmlSafe(txt) + '</span><span class="tab-count">' + cnt + '</span>';
+        b.onclick = function() {
+          activeCategory = id;
+          renderCategoryTabs();
+          if (typeof applyFilters === 'function') applyFilters();
+        };
+        box.appendChild(b);
+      };
+
+      mk('all', dict.allTab, ds.length);
+
+      var sortedCats = sortCategoryNames(Array.from(counts.keys()));
+      for (var j = 0; j < sortedCats.length; j++) {
+        var cat = sortedCats[j];
+        mk(cat, cat, counts.get(cat));
+      }
+
+      /* Append compact Reorder Categories button at the end of the bar */
+      var ordBtn = document.createElement('button');
+      ordBtn.type = 'button';
+      ordBtn.id = 'a2gCatOrderTriggerBtn';
+      ordBtn.className = 'a2g-cat-order-btn';
+      ordBtn.textContent = getUiT().btn;
+      ordBtn.onclick = function(ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        openCategoryOrderModal();
+      };
+      box.appendChild(ordBtn);
+    };
+    ourRenderTabsFn.__a2gV2160Tabs = true;
+    renderCategoryTabs = ourRenderTabsFn;
+  }
+
+  /* ==================== HOOK COUNTRY DRAWER ADD / REMOVE FOR INSTANT VAULT MERGE & CLEAN REMOVAL ==================== */
+  function hookCountryActions() {
+    if (typeof addCountryFromAllSources === 'function' && !addCountryFromAllSources.__a2gV2160Wrapped) {
+      var origAddC = addCountryFromAllSources;
+      var wrappedAddC = async function(c, b, sw) {
+        if (c && c.code && (!countryVault || !Object.keys(countryVault).length)) {
+          syncLayoutAndCountryVaultFromGitHub(false).catch(function() {});
+        }
+        var res = await origAddC.apply(this, arguments);
+        installOutermostDatasetWrapper();
+        installUnifiedRenderCategoryTabs();
+        if (c && c.code && sw) {
+          activeCategory = getCountryLabelByCode(c.code);
+        }
+        renderCategoryTabs();
+        if (typeof applyFilters === 'function') applyFilters();
+        return res;
+      };
+      wrappedAddC.__a2gV2160Wrapped = true;
+      addCountryFromAllSources = wrappedAddC;
+    }
+
+    if (typeof removeCountryAndItsChannels === 'function' && !removeCountryAndItsChannels.__a2gV2160Wrapped) {
+      var origRemC = removeCountryAndItsChannels;
+      var wrappedRemC = async function(c) {
+        var res = await origRemC.apply(this, arguments);
+        if (c && c.code) {
+          var lc = String(c.code).toLowerCase();
+          /* Also strip any pulled/cached channels matching this country category from currentChannels */
+          if (Array.isArray(currentChannels)) {
+            currentChannels = currentChannels.filter(function(ch) {
+              if (!ch) return false;
+              if (ch.countryCode && String(ch.countryCode).toLowerCase() === lc) return false;
+              var dc = detectCountryCodeFromCategory(ch.category || '');
+              return dc !== lc;
+            });
+          }
+          if (detectCountryCodeFromCategory(activeCategory) === lc) {
+            activeCategory = 'all';
+          }
+        }
+        installOutermostDatasetWrapper();
+        installUnifiedRenderCategoryTabs();
+        renderCategoryTabs();
+        if (typeof applyFilters === 'function') applyFilters();
+        return res;
+      };
+      wrappedRemC.__a2gV2160Wrapped = true;
+      removeCountryAndItsChannels = wrappedRemC;
+    }
+
+    if (typeof setLanguage === 'function' && !setLanguage.__a2gV2160Wrapped) {
+      var origSetLang = setLanguage;
+      var wrappedSetLang = function(lang) {
+        var r = origSetLang.apply(this, arguments);
+        setTimeout(function() {
+          installOutermostDatasetWrapper();
+          installUnifiedRenderCategoryTabs();
+          renderCategoryTabs();
+          if (typeof applyFilters === 'function') applyFilters();
+        }, 30);
+        return r;
+      };
+      wrappedSetLang.__a2gV2160Wrapped = true;
+      setLanguage = wrappedSetLang;
+    }
+  }
+
+  /* ==================== CATEGORY ORDER & VISIBILITY MODAL ==================== */
+  function ensureCategoryOrderModal() {
+    var bg = document.getElementById('a2gCatOrderModalBg');
+    if (bg) return bg;
+    bg = document.createElement('div');
+    bg.id = 'a2gCatOrderModalBg';
+    bg.addEventListener('click', function(ev) {
+      if (ev.target === bg) closeCategoryOrderModal();
+    });
+    document.body.appendChild(bg);
+    document.addEventListener('keydown', function(ev) {
+      if (ev.key === 'Escape' && bg.classList.contains('open')) closeCategoryOrderModal();
+    });
+    return bg;
+  }
+
+  function closeCategoryOrderModal() {
+    var bg = document.getElementById('a2gCatOrderModalBg');
+    if (bg) bg.classList.remove('open');
+  }
+
+  function openCategoryOrderModal() {
+    var bg = ensureCategoryOrderModal();
+    var t = getUiT();
+    var countsMap = getAllManageableCategoriesWithCounts();
+    var allCats = sortCategoryNames(Array.from(countsMap.keys()));
+
+    /* Working copy for instant up/down reordering */
+    var workOrder = allCats.slice();
+    var hiddenSet = buildPlainCategorySet(userCatHidden);
+
+    function renderModalBody() {
+      var rowsHtml = '';
+      if (!workOrder.length) {
+        rowsHtml = '<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px;">' + escapeHtmlSafe(t.empty) + '</div>';
+      } else {
+        for (var i = 0; i < workOrder.length; i++) {
+          var cat = workOrder[i];
+          var cnt = countsMap.get(cat) || 0;
+          var isHid = isCatInSet(cat, hiddenSet);
+          var isCtry = !!detectCountryCodeFromCategory(cat);
+          rowsHtml +=
+            '<div class="a2g-co-row' + (isHid ? ' is-hidden-cat' : '') + (isCtry ? ' is-country-cat' : '') + '" data-idx="' + i + '">' +
+              '<div class="a2g-co-info">' +
+                '<span class="a2g-co-idx">' + (i + 1) + '</span>' +
+                '<span class="a2g-co-name" title="' + escapeHtmlSafe(cat) + '">' + escapeHtmlSafe(cat) + '</span>' +
+                '<span class="a2g-co-cnt">' + cnt + '</span>' +
+              '</div>' +
+              '<div class="a2g-co-acts">' +
+                '<button type="button" class="a2g-co-act" data-act="up" title="▲">▲</button>' +
+                '<button type="button" class="a2g-co-act" data-act="down" title="▼">▼</button>' +
+                '<button type="button" class="a2g-co-act" data-act="top" title="' + escapeHtmlSafe(t.pin) + '">📌</button>' +
+                '<button type="button" class="a2g-co-act' + (isHid ? ' is-off' : '') + '" data-act="hide">' + (isHid ? ('👁️ ' + escapeHtmlSafe(t.show)) : ('🚫 ' + escapeHtmlSafe(t.hide))) + '</button>' +
+              '</div>' +
+            '</div>';
+        }
+      }
+
+      bg.innerHTML =
+        '<div class="a2g-co-card" dir="' + (document.documentElement.dir || 'rtl') + '">' +
+          '<div class="a2g-co-head">' +
+            '<h3>' + escapeHtmlSafe(t.title) + '</h3>' +
+            '<button type="button" class="btn btn-danger" style="padding:4px 10px;" id="a2gCoCloseX">✕</button>' +
+          '</div>' +
+          '<div class="a2g-co-sub">' + escapeHtmlSafe(t.sub) + '</div>' +
+          '<div class="a2g-co-list" id="a2gCoList">' + rowsHtml + '</div>' +
+          '<div id="a2gCoMsg" style="font-size:11.5px;color:#22c55e;margin-top:8px;min-height:16px;"></div>' +
+          '<div class="a2g-co-foot">' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-success" id="a2gCoCloudSync">' + escapeHtmlSafe(t.refresh) + '</button>' +
+              '<button type="button" class="btn btn-warning" id="a2gCoReset">' + escapeHtmlSafe(t.reset) + '</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary" id="a2gCoSave">' + escapeHtmlSafe(t.done) + '</button>' +
+          '</div>' +
+        '</div>';
+
+      bg.querySelector('#a2gCoCloseX').onclick = closeCategoryOrderModal;
+
+      bg.querySelectorAll('.a2g-co-row').forEach(function(rowEl) {
+        var idx = Number(rowEl.dataset.idx);
+        rowEl.querySelectorAll('[data-act]').forEach(function(btn) {
+          btn.onclick = function() {
+            var act = btn.dataset.act;
+            if (act === 'up' && idx > 0) {
+              var tmp = workOrder[idx - 1];
+              workOrder[idx - 1] = workOrder[idx];
+              workOrder[idx] = tmp;
+              renderModalBody();
+            } else if (act === 'down' && idx < workOrder.length - 1) {
+              var tmp2 = workOrder[idx + 1];
+              workOrder[idx + 1] = workOrder[idx];
+              workOrder[idx] = tmp2;
+              renderModalBody();
+            } else if (act === 'top' && idx > 0) {
+              var picked = workOrder.splice(idx, 1)[0];
+              workOrder.unshift(picked);
+              renderModalBody();
+            } else if (act === 'hide') {
+              var catName = workOrder[idx];
+              var pName = stripEmojiAndNorm(catName);
+              if (isCatInSet(catName, hiddenSet)) {
+                delete hiddenSet[catName];
+                if (pName) delete hiddenSet[pName];
+                userCatHidden = userCatHidden.filter(function(x) { return x !== catName && stripEmojiAndNorm(x) !== pName; });
+              } else {
+                hiddenSet[catName] = true;
+                if (pName) hiddenSet[pName] = true;
+                userCatHidden.push(catName);
+              }
+              renderModalBody();
+            }
+          };
+        });
+      });
+
+      bg.querySelector('#a2gCoCloudSync').onclick = async function() {
+        var msg = bg.querySelector('#a2gCoMsg');
+        if (msg) msg.textContent = '⏳ ...';
+        await syncLayoutAndCountryVaultFromGitHub(true);
+        countsMap = getAllManageableCategoriesWithCounts();
+        workOrder = sortCategoryNames(Array.from(countsMap.keys()));
+        renderModalBody();
+        var msg2 = bg.querySelector('#a2gCoMsg');
+        if (msg2) msg2.textContent = t.synced;
+      };
+
+      bg.querySelector('#a2gCoReset').onclick = function() {
+        userCatOrder = [];
+        userCatHidden = [];
+        hiddenSet = {};
+        safeLsSet(LS_CAT_ORDER, []);
+        safeLsSet(LS_CAT_HIDDEN, []);
+        workOrder = sortCategoryNames(Array.from(countsMap.keys()));
+        renderModalBody();
+        refreshUiSafely(true);
+      };
+
+      bg.querySelector('#a2gCoSave').onclick = function() {
+        userCatOrder = workOrder.slice();
+        safeLsSet(LS_CAT_ORDER, userCatOrder);
+        safeLsSet(LS_CAT_HIDDEN, userCatHidden);
+        closeCategoryOrderModal();
+        refreshUiSafely(true);
+      };
+    }
+
+    renderModalBody();
+    bg.classList.add('open');
+    bg.scrollTop = 0;
+  }
+
+  /* ==================== VERSION BADGE SYNC FROM A2G-META ==================== */
+  function syncVersionBadge() {
+    try {
+      var verEl = document.getElementById('a2gAppVer');
+      if (verEl) verEl.textContent = 'v2.16.0';
+    } catch (e) {}
+  }
+
+  window.initA2GCountryVaultLayoutSyncV2160 = function() {
+    syncVersionBadge();
+    hookCountryActions();
+    installOutermostDatasetWrapper();
+    installUnifiedRenderCategoryTabs();
+    refreshUiSafely(false);
+
+    /* Re-assert outermost gatekeeper AFTER delayed earlier patch boots (420ms..980ms) */
+    setTimeout(function() {
+      installOutermostDatasetWrapper();
+      installUnifiedRenderCategoryTabs();
+      refreshUiSafely(false);
+    }, 1050);
+
+    setTimeout(function() {
+      installOutermostDatasetWrapper();
+      installUnifiedRenderCategoryTabs();
+      syncLayoutAndCountryVaultFromGitHub(true);
+    }, 1500);
+
+    /* Periodic background refresh every 5 minutes when tab visible */
+    setInterval(function() {
+      if (!document.hidden) syncLayoutAndCountryVaultFromGitHub(false);
+    }, 300000);
+  };
+})();
 /* @ANCHOR:JS_FEATURES */
 
     // تشغيل فوري للواجهة
@@ -15712,6 +16781,8 @@ video:-webkit-full-screen {
       await autoDetectAndRepairCountries();
     })();
     /* @ANCHOR:JS_AFTER_BOOT */
+    /* A2G_COUNTRY_VAULT_LAYOUT_V2160_BOOT */
+    if (typeof window.initA2GCountryVaultLayoutSyncV2160 === 'function') window.initA2GCountryVaultLayoutSyncV2160();
     /* A2G_V215_RESCUE_DRAG_ROW_BOOT */
     if (typeof window.initA2GV215RescueAndDragSelect === 'function') window.initA2GV215RescueAndDragSelect();
     /* A2G_STAY_COUNTS_CLEAN_V212_BOOT */
