@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.16.0","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token","p045-fix-scroll-freeze-drag-select-full-row","p046-fix-github-put-404-token-scope-verify","p047-fix-fullscreen-rotate-freeze","p048-country-vault-layout-sync-and-cat-order"]} -->
+  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"1.0.0","currentVersion":"2.16.1","appliedPatches":["p000-bootstrap","p001-unlimited-channels","p002-history-rollback","p003-tv-pwa-airplay","p004-tv-pro-ui","p005-live-viewers","p006-activate-modules-fix","p007-tv-focus-and-smooth-stream","p008-subscriptions-mac-lock","p009-fix-mac-persistence","p010-account-vault-and-admin-remember","p011-top-menus-and-code","p020-matches-broadcast-and-dual-time","p021-live-match-embeds-receiver","p022-pro-clean-match-player","p023-pulled-channels-and-sports-subhub","p024-full-master-restore-v230","p025-unified-max-sources-and-zero-flash","p026-zero-flash-and-smart-sports-max-pool","p027-clean-sports-bar-priority-and-lang-filter","p028-cinema-movies-series-and-all-arabic","p029-cinema-video-reveal-and-strict-quality-filter","p030-webview-safe-cinema-no-white-crash","p031-auto-arabic-subtitles-and-audio-selector","p032-clean-subtitles-only-and-smart-scroll","p033-restore-movies-and-right-first-smart-subs","p034-admin-lock-delete-and-adult-pin-vault","p035-admin-cloud-delete-and-hide-manager","p037-firebase-admin-auth-and-secure-rules-sync","p038-radical-zero-freeze-settings-os-v280","p039-github-cdn-offload-zero-firebase-bloat","p040-popup-notice-and-full-github-separation","p041-github-app-layout-and-remove-aiza-key","p042-stay-in-place-cinema-counts-clean-movies","p043-admin-bulk-organize-float-player-inside-counts","p044-auto-mini-player-true-counts-persistent-token","p045-fix-scroll-freeze-drag-select-full-row","p046-fix-github-put-404-token-scope-verify","p047-fix-fullscreen-rotate-freeze","p048-country-vault-layout-sync-and-cat-order","p049-fix-tabs-zero-recursion-and-country-select"]} -->
   <meta charset="UTF-8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2188,7 +2188,7 @@ video:-webkit-full-screen {
 
   <footer class="app-footer-contact">
     <div class="footer-brand-info">
-      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.16.0</span></strong>
+      <strong>A2G Store — Ahmed Salah Mezaal <span id="a2gAppVer" style="font-size:10px;opacity:.75;margin-inline-start:6px;background:var(--subbar-bg);padding:1px 6px;border-radius:8px;border:1px solid var(--border);">v2.16.1</span></strong>
       <span id="footerSubText">للدعم الفني وإضافة القنوات والاشتراكات</span>
     </div>
     <a class="wa-inline-btn" id="waContactLink" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer">
@@ -16298,10 +16298,13 @@ video:-webkit-full-screen {
       var canonCat = resolveCanonicalCategory(rawCat, detectedCode);
       var catPlain = stripEmojiAndNorm(canonCat);
 
-      /* 3. Drop permanently deleted or hidden categories (from app_layout.json or user hide) */
-      if (!isFavMode) {
+      /* 3. Drop permanently deleted or hidden categories — EXCEPT countries explicitly turned ON in «الدول»! */
+      var isExplicitlySelectedCountry = !!(detectedCode && selectedSet[detectedCode]);
+      if (!isFavMode && !isExplicitlySelectedCountry) {
         if (isCatInSet(rawCat, deletedSet) || isCatInSet(canonCat, deletedSet)) continue;
         if (isCatInSet(rawCat, cloudHiddenSet) || isCatInSet(canonCat, cloudHiddenSet)) continue;
+        if (isCatInSet(rawCat, localHiddenSet) || isCatInSet(canonCat, localHiddenSet)) continue;
+      } else if (!isFavMode && isExplicitlySelectedCountry) {
         if (isCatInSet(rawCat, localHiddenSet) || isCatInSet(canonCat, localHiddenSet)) continue;
       }
 
@@ -16356,25 +16359,40 @@ video:-webkit-full-screen {
     return out;
   }
 
+  var inUnifiedProcess = false;
+
   function installOutermostDatasetWrapper() {
     if (typeof getActiveDataset !== 'function') return;
     if (getActiveDataset === ourDatasetFn) return;
-    prevDatasetFn = getActiveDataset;
-    ourDatasetFn = function() {
-      var upstream = prevDatasetFn.apply(this, arguments) || [];
-      return processUnifiedDataset(upstream, false);
+    var capturedPrev = getActiveDataset;
+    prevDatasetFn = capturedPrev;
+    var thisFn = function() {
+      /* Transparent pass-through if superseded by a newer outermost wrapper or re-entered recursively! */
+      if (ourDatasetFn !== thisFn || inUnifiedProcess) {
+        return capturedPrev.apply(this, arguments);
+      }
+      inUnifiedProcess = true;
+      try {
+        var upstream = capturedPrev.apply(this, arguments) || [];
+        return processUnifiedDataset(upstream, false);
+      } finally {
+        inUnifiedProcess = false;
+      }
     };
-    ourDatasetFn.__a2gV2160Outermost = true;
-    getActiveDataset = ourDatasetFn;
+    thisFn.__a2gV2160Outermost = true;
+    ourDatasetFn = thisFn;
+    getActiveDataset = thisFn;
   }
 
   function getAllManageableCategoriesWithCounts() {
     var savedCat = typeof activeCategory !== 'undefined' ? activeCategory : 'all';
     var upstream = [];
     if (typeof activeCategory !== 'undefined') activeCategory = 'all';
+    inUnifiedProcess = true;
     try {
       upstream = prevDatasetFn ? (prevDatasetFn() || []) : (typeof getActiveDataset === 'function' ? (getActiveDataset() || []) : []);
     } catch (e) {} finally {
+      inUnifiedProcess = false;
       if (typeof activeCategory !== 'undefined') activeCategory = savedCat;
     }
     var list = processUnifiedDataset(upstream, true);
@@ -16723,7 +16741,7 @@ video:-webkit-full-screen {
   function syncVersionBadge() {
     try {
       var verEl = document.getElementById('a2gAppVer');
-      if (verEl) verEl.textContent = 'v2.16.0';
+      if (verEl) verEl.textContent = 'v2.16.1';
     } catch (e) {}
   }
 
