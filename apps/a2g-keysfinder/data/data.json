@@ -1,17 +1,17 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-06T21:38:09Z",
+  "updatedAt": "2026-12-07T00:44:41Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 3,
+  "frontierQueueSize": 13,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 42,
-  "totalCodes": 1462,
+  "totalItems": 44,
+  "totalCodes": 1467,
   "programs": [
     "Desandro Classie",
     "Driver Booster",
@@ -5493,7 +5493,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-06T21:37:37Z"
+      "checkedAt": "2026-12-07T00:44:09Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -5939,7 +5939,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 284,
-      "checkedAt": "2026-12-06T12:45:52Z"
+      "checkedAt": "2026-12-07T00:44:14Z"
     },
     {
       "id": "kf_e9b978a9a96f",
@@ -6571,7 +6571,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-06T21:37:37Z"
+      "checkedAt": "2026-12-07T00:44:09Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -7832,6 +7832,52 @@
       "checkedAt": "2026-12-06T00:43:08Z"
     },
     {
+      "id": "kf_68205390b4d8",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "Windows 11 Pro Activation via KMS - Client-Side Requirements",
+      "extractedCodes": [
+        "slmgr /ipk Your-KMS-Host-Key).\\u003c/p\\u003e\\n\\u003cp\\u003e • Ensure that your KMS server has proper DNS configuration—typically, it registers an SRV record automatically so clients can discover it without manual configuration.\\u003c/p\\u003e\\n\\u003col start=\\\"3\\\"\\u003e\\n\\u003cli\\u003e Configure the KMS Host\\u003c/li\\u003e\\n\\u003c/ol\\u003e\\n\\u003cp\\u003e • Open the appropriate ports (by default, TCP port 1688) on your network and firewall so clients can communicate with the KMS server.\\u003c/p\\u003e\\n\\u003cp\\u003e • Confirm that the KMS host’s service is running and that it’s accepting activation requests.\\u003c/p\\u003e\\n\\u003cp\\u003e • Check that your KMS host has reached the activation threshold (usually 25 Windows clients for Windows 11 Pro) before it starts activating new client devices.\\u003c/p\\u003e\\n\\u003col start=\\\"4\\\"\\u003e\\n\\u003cli\\u003e Prepare Your Client Devices\\u003c/li\\u003e\\n\\u003c/ol\\u003e\\n\\u003cp\\u003e • Ensure that Windows 11 Pro is installed on client machines using volume-licensed media or that you switch the installed product key to the GVLK provided by Microsoft for Windows 11 Pro.\\u003c/p\\u003e\\n\\u003cp\\u003e – In most volume deploy images the GVLK is already applied",
+        "slmgr /ipk [Windows 11 Pro GVLK]\\u003c/p\\u003e\\n\\u003cp\\u003e • Verify that client devices are properly networked so that they can discover the KMS host. If they are not automatically detecting the KMS host via DNS, you can manually point clients to the host with:\\u003c/p\\u003e\\n\\u003cp\\u003e slmgr /skms \\u003ca href=\\\"KMS-host-name:port\\\" rel=\\\"ugc nofollow\\\"\\u003eKMS-host-name:port\\u003c/a\\u003e\\u003c/p\\u003e\\n\\u003col start=\\\"5\\\"\\u003e\\n\\u003cli\\u003e Activate the Clients\\u003c/li\\u003e\\n\\u003c/ol\\u003e\\n\\u003cp\\u003e • Once the GVLK and KMS host details are set on the client, initiate activation by running:\\u003c/p\\u003e\\n\\u003cp\\u003e slmgr /ato\\u003c/p\\u003e\\n\\u003cp\\u003e • After a short wait (KMS clients try to renew activation every 7 days by default), verify that activation has been successful. Use these commands as needed:\\u003c/p\\u003e\\n\\u003cp\\u003e slmgr /dlv or slmgr /dli\\u003c/p\\u003e\\n\\u003cp\\u003e • Ensure that clients come online and can reach the KMS server. Note that if the KMS host has not met the minimum threshold, activation requests may be queued until the threshold is met.\\u003c/p\\u003e\\n\\u003chr /\\u003e\\n\\u003cp\\u003eIf the Answer is helpful, please click \\u0026quot",
+        "slmgr /ipk Your-KMS-Host-Key).",
+        "slmgr /ipk [Windows 11 Pro GVLK]"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk Your-KMS-Host-Key).\\u003c/p\\u003e\\n\\u003cp\\u003e • Ensure that your KMS server has proper DNS configuration—typically, it registers an SRV record automatically so clients can discover it without manual configuration.\\u003c/p\\u003e\\n\\u003col start=\\\"3\\\"\\u003e\\n\\u003cli\\u003e Configure the KMS Host\\u003c/li\\u003e\\n\\u003c/ol\\u003e\\n\\u003cp\\u003e • Open the appropriate ports (by default, TCP port 1688) on your network and firewall so clients can communicate with the KMS server.\\u003c/p\\u003e\\n\\u003cp\\u003e • Confirm that the KMS host’s service is running and that it’s accepting activation requests.\\u003c/p\\u003e\\n\\u003cp\\u003e • Check that your KMS host has reached the activation threshold (usually 25 Windows clients for Windows 11 Pro) before it starts activating new client devices.\\u003c/p\\u003e\\n\\u003col start=\\\"4\\\"\\u003e\\n\\u003cli\\u003e Prepare Your Client Devices\\u003c/li\\u003e\\n\\u003c/ol\\u003e\\n\\u003cp\\u003e • Ensure that Windows 11 Pro is installed on client machines using volume-licensed media or that you switch the installed product key to the GVLK provided by Microsoft for Windows 11 Pro.\\u003c/p\\u003e\\n\\u003cp\\u003e – In most volume deploy images the GVLK is already applied"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk [Windows 11 Pro GVLK]\\u003c/p\\u003e\\n\\u003cp\\u003e • Verify that client devices are properly networked so that they can discover the KMS host. If they are not automatically detecting the KMS host via DNS, you can manually point clients to the host with:\\u003c/p\\u003e\\n\\u003cp\\u003e slmgr /skms \\u003ca href=\\\"KMS-host-name:port\\\" rel=\\\"ugc nofollow\\\"\\u003eKMS-host-name:port\\u003c/a\\u003e\\u003c/p\\u003e\\n\\u003col start=\\\"5\\\"\\u003e\\n\\u003cli\\u003e Activate the Clients\\u003c/li\\u003e\\n\\u003c/ol\\u003e\\n\\u003cp\\u003e • Once the GVLK and KMS host details are set on the client, initiate activation by running:\\u003c/p\\u003e\\n\\u003cp\\u003e slmgr /ato\\u003c/p\\u003e\\n\\u003cp\\u003e • After a short wait (KMS clients try to renew activation every 7 days by default), verify that activation has been successful. Use these commands as needed:\\u003c/p\\u003e\\n\\u003cp\\u003e slmgr /dlv or slmgr /dli\\u003c/p\\u003e\\n\\u003cp\\u003e • Ensure that clients come online and can reach the KMS server. Note that if the KMS host has not met the minimum threshold, activation requests may be queued until the threshold is met.\\u003c/p\\u003e\\n\\u003chr /\\u003e\\n\\u003cp\\u003eIf the Answer is helpful, please click \\u0026quot"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk Your-KMS-Host-Key)."
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk [Windows 11 Pro GVLK]"
+        }
+      ],
+      "snippet": "Crawled 4 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://learn.microsoft.com/en-in/answers/questions/2238195/windows-11-pro-activation-via-kms-client-side-requ",
+      "stars": 204,
+      "checkedAt": "2026-12-07T00:44:12Z"
+    },
+    {
       "id": "kf_6e21195d71a4",
       "program": "Windows",
       "aliases": [
@@ -7865,7 +7911,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/office/volume-license-activation/activate-office-by-using-kms",
       "stars": 202,
-      "checkedAt": "2026-12-06T12:45:59Z"
+      "checkedAt": "2026-12-07T00:44:16Z"
     },
     {
       "id": "kf_8653fcdf5f60",
@@ -7963,7 +8009,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/answers/questions/5682809/windows-10-enterprise-ltsc-activation-key",
       "stars": 201,
-      "checkedAt": "2026-12-06T12:45:52Z"
+      "checkedAt": "2026-12-07T00:44:14Z"
     },
     {
       "id": "kf_62879427b8ea",
@@ -7986,7 +8032,7 @@
       "source": "Web Crawl",
       "url": "https://massgrave.dev/",
       "stars": 201,
-      "checkedAt": "2026-12-06T12:46:11Z"
+      "checkedAt": "2026-12-07T00:44:29Z"
     },
     {
       "id": "kf_436afe6f5e01",
@@ -8011,7 +8057,7 @@
       "source": "Web Crawl",
       "url": "https://toxic-trr.github.io/IDM-Activator/",
       "stars": 201,
-      "checkedAt": "2026-12-06T12:46:18Z"
+      "checkedAt": "2026-12-07T00:44:35Z"
     },
     {
       "id": "kf_e3364e2b7055",
@@ -8070,7 +8116,7 @@
       "source": "Web Crawl",
       "url": "https://gist.github.com/MuhammadSaim/de84d1ca59952cf1efaa8c061aab81a1?permalink_comment_id=4192634",
       "stars": 201,
-      "checkedAt": "2026-12-06T12:46:14Z"
+      "checkedAt": "2026-12-07T00:44:32Z"
     },
     {
       "id": "kf_628afe561be4",
@@ -8097,6 +8143,32 @@
       "url": "https://gist.github.com/cd2y0753/c2126403cd23e484827c56dba60b7064",
       "stars": 201,
       "checkedAt": "2026-12-06T12:46:14Z"
+    },
+    {
+      "id": "kf_2126ff7728fb",
+      "program": "WinRAR",
+      "aliases": [
+        "winrar",
+        "rarreg",
+        "وينرار",
+        "ونرار"
+      ],
+      "category": "key",
+      "title": "Winrar license key · GitHub",
+      "extractedCodes": [
+        "RAR registration data\nWinRAR\nUnlimited Company License\nUID=4b914fb772c8376bf571\n6412212250f5711ad072cf351cfa39e2851192daf8a362681bbb1d\ncd48da1d14d995f0bbf960fce6cb5ffde62890079861be57638717\n7131ced835ed65cc743d9777f2ea71a8e32c7e593cf66794343565\nb41bcf56929486b8bcdac33d50ecf773996052598f1f556defffbd\n982fbe71e93df6b6346c37a3890f3c7edc65d7f5455470d13d1190\n6e6fb8"
+      ],
+      "labeledCodes": [
+        {
+          "label": "WinRAR License (rarreg.key)",
+          "code": "RAR registration data\nWinRAR\nUnlimited Company License\nUID=4b914fb772c8376bf571\n6412212250f5711ad072cf351cfa39e2851192daf8a362681bbb1d\ncd48da1d14d995f0bbf960fce6cb5ffde62890079861be57638717\n7131ced835ed65cc743d9777f2ea71a8e32c7e593cf66794343565\nb41bcf56929486b8bcdac33d50ecf773996052598f1f556defffbd\n982fbe71e93df6b6346c37a3890f3c7edc65d7f5455470d13d1190\n6e6fb8"
+        }
+      ],
+      "snippet": "Crawled 1 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://gist.github.com/adarsh-chakraborty/99e67dffc30003a477228e6144c5b0ff",
+      "stars": 201,
+      "checkedAt": "2026-12-07T00:44:32Z"
     },
     {
       "id": "kf_e63de00981d5",
@@ -8151,7 +8223,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/MicrosoftDocs/windowsserverdocs",
       "stars": 1645,
-      "checkedAt": "2026-12-06T12:46:23Z"
+      "checkedAt": "2026-12-07T00:44:41Z"
     },
     {
       "id": "kf_16201e98ebeb",
