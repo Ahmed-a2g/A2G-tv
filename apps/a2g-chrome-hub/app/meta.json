@@ -1,8 +1,8 @@
 {
   "appId": "a2g-chrome-hub",
-  "ver": "2.7.0",
-  "file": "a2g-chrome-hub_ext_v2.7.0_20261206_112649.zip",
+  "ver": "3.2.1",
+  "file": "a2g-chrome-hub_ext_v3.2.1_20261207_085708.zip",
   "download_url": "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/a2g-chrome-hub/data/releases/LATEST.zip",
-  "updatedAt": 1796585209659,
+  "updatedAt": 1796662628844,
   "notes": "A2G Unified Modular Chrome Extension Hub — Ad Shield, Stealth Video Booster, Video Downloader, Live Stream/API Sniffer & Gemini AI Quiz/Voic"
 }
