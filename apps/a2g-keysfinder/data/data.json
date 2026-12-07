@@ -1,9 +1,9 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-07T10:05:24Z",
+  "updatedAt": "2026-12-07T12:56:33Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 12,
+  "frontierQueueSize": 16,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
@@ -21,6 +21,7 @@
     "Kms Vl All",
     "Lixuy Vlmcsd",
     "Microsoft Office",
+    "Microsoft Scripts Mas Irm",
     "System Utilities",
     "VMware",
     "WinRAR",
@@ -8271,7 +8272,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-07T10:04:26Z"
+      "checkedAt": "2026-12-07T12:55:55Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -8717,7 +8718,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 284,
-      "checkedAt": "2026-12-07T10:04:53Z"
+      "checkedAt": "2026-12-07T12:56:00Z"
     },
     {
       "id": "kf_e9b978a9a96f",
@@ -9349,7 +9350,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-07T10:04:26Z"
+      "checkedAt": "2026-12-07T12:55:55Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -10653,7 +10654,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-in/answers/questions/2238195/windows-11-pro-activation-via-kms-client-side-requ",
       "stars": 204,
-      "checkedAt": "2026-12-07T00:44:12Z"
+      "checkedAt": "2026-12-07T12:55:57Z"
     },
     {
       "id": "kf_6e21195d71a4",
@@ -10689,7 +10690,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/office/volume-license-activation/activate-office-by-using-kms",
       "stars": 202,
-      "checkedAt": "2026-12-07T00:44:16Z"
+      "checkedAt": "2026-12-07T12:56:02Z"
     },
     {
       "id": "kf_8653fcdf5f60",
@@ -10810,21 +10811,13 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/answers/questions/5682809/windows-10-enterprise-ltsc-activation-key",
       "stars": 201,
-      "checkedAt": "2026-12-07T00:44:14Z"
+      "checkedAt": "2026-12-07T12:56:00Z"
     },
     {
       "id": "kf_62879427b8ea",
-      "program": "Microsoft Office",
+      "program": "Microsoft Scripts Mas Irm",
       "aliases": [
-        "office",
-        "اوفيس",
-        "أوفيس",
-        "word",
-        "excel",
-        "visio",
-        "project",
-        "ospp",
-        "gvlk"
+        "microsoft scripts mas irm"
       ],
       "category": "script",
       "title": "Microsoft Activation Scripts | MAS",
@@ -10841,7 +10834,7 @@
       "source": "Web Crawl",
       "url": "https://massgrave.dev/",
       "stars": 201,
-      "checkedAt": "2026-12-07T10:04:50Z"
+      "checkedAt": "2026-12-07T12:56:14Z"
     },
     {
       "id": "kf_436afe6f5e01",
@@ -10866,7 +10859,7 @@
       "source": "Web Crawl",
       "url": "https://toxic-trr.github.io/IDM-Activator/",
       "stars": 201,
-      "checkedAt": "2026-12-07T00:44:35Z"
+      "checkedAt": "2026-12-07T12:56:21Z"
     },
     {
       "id": "kf_e3364e2b7055",
@@ -11032,7 +11025,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/MicrosoftDocs/windowsserverdocs",
       "stars": 1645,
-      "checkedAt": "2026-12-07T00:44:41Z"
+      "checkedAt": "2026-12-07T12:56:32Z"
     },
     {
       "id": "kf_16201e98ebeb",
