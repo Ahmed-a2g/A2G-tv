@@ -1,17 +1,17 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-07T07:14:25Z",
+  "updatedAt": "2026-12-07T10:05:24Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 0,
+  "frontierQueueSize": 12,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 45,
-  "totalCodes": 1468,
+  "totalItems": 48,
+  "totalCodes": 2008,
   "programs": [
     "Aida64 Extreme Product",
     "Desandro Classie",
@@ -21,7 +21,6 @@
     "Kms Vl All",
     "Lixuy Vlmcsd",
     "Microsoft Office",
-    "Microsoft Scripts Mas Irm",
     "System Utilities",
     "VMware",
     "WinRAR",
@@ -953,6 +952,2784 @@
       "url": "https://github.com/alvolalex/ms_office_gvlk/blob/f208ecfb3cfb5f7f8a98071e9698adb404e19b78/README.md",
       "stars": 680,
       "checkedAt": "2026-12-06T12:45:58Z"
+    },
+    {
+      "id": "kf_db9c905968ea",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "MinhHuyNTU/windows-activation / MAS_1.2/Separate-Files-Version/Activators/Online_KMS_Activation/_ReadMe.txt",
+      "extractedCodes": [
+        "TX9XD-98N7V-6WMQ6-BX7FG-H8Q99",
+        "TX9XD-98N7V-6WMQ6-BX7FG",
+        "3KHY7-WNT83-DGQKR-F7HPR-844BM",
+        "3KHY7-WNT83-DGQKR-F7HPR",
+        "7HNRX-D7KGG-3K4RQ-4WPJ4-YTDFH",
+        "7HNRX-D7KGG-3K4RQ-4WPJ4",
+        "PVMJN-6DFY6-9CCP6-7BKTT-D3WVR",
+        "PVMJN-6DFY6-9CCP6-7BKTT",
+        "W269N-WFGWX-YVC9B-4J6C9-T83GX",
+        "W269N-WFGWX-YVC9B-4J6C9",
+        "MH37W-N47XK-V7XM9-C7227-GCQG9",
+        "MH37W-N47XK-V7XM9-C7227",
+        "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y",
+        "6TP4R-GNPTD-KYYHQ-7B7DP",
+        "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC",
+        "YVWGF-BXNMC-HTQYQ-CPQ99",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF",
+        "9FNHH-K3HBT-3W4TD-6383H-6XYWF",
+        "9FNHH-K3HBT-3W4TD-6383H",
+        "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2",
+        "NW6C2-QMPVW-D7KKK-3GKT6",
+        "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ",
+        "2WH4N-8QGBV-H22JP-CT43Q",
+        "NPPR9-FWDCX-D2C8J-H872K-2YT43",
+        "NPPR9-FWDCX-D2C8J-H872K",
+        "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4",
+        "DPH2V-TTNVB-4X9Q3-TJR4H",
+        "YYVX9-NTFWV-6MDM3-9PT4T-4M68B",
+        "YYVX9-NTFWV-6MDM3-9PT4T",
+        "44RPN-FTY23-9VTTB-MP9BX-T84FV",
+        "44RPN-FTY23-9VTTB-MP9BX",
+        "WNMTR-4C88C-JK8YV-HQ7T2-76DF9",
+        "WNMTR-4C88C-JK8YV-HQ7T2",
+        "2F77B-TNFGY-69QQF-B8YKP-D69TJ",
+        "2F77B-TNFGY-69QQF-B8YKP",
+        "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ",
+        "DCPHK-NFMTC-H88MJ-PFHPY",
+        "QFFDN-GRT3P-VKWWX-X7T3R-8B639",
+        "QFFDN-GRT3P-VKWWX-X7T3R",
+        "M7XTQ-FN8P6-TTKYV-9D4CC-J462D",
+        "M7XTQ-FN8P6-TTKYV-9D4CC",
+        "92NFX-8DJQP-P6BBQ-THF9C-7CG2H",
+        "92NFX-8DJQP-P6BBQ-THF9C",
+        "CPWHC-NT2C7-VYW78-DHDB2-PG3GK",
+        "CPWHC-NT2C7-VYW78-DHDB2",
+        "7NBT4-WGBQX-MP4H7-QXFF8-YP3KX",
+        "7NBT4-WGBQX-MP4H7-QXFF8",
+        "NBTWJ-3DR69-3C4V8-C26MC-GQ9M6",
+        "NBTWJ-3DR69-3C4V8-C26MC",
+        "M9Q9P-WNJJT-6PXPY-DWX8H-6XWKK",
+        "M9Q9P-WNJJT-6PXPY-DWX8H",
+        "7B9N3-D94CG-YTVHR-QBPX3-RJP64",
+        "7B9N3-D94CG-YTVHR-QBPX3",
+        "BB6NG-PQ82V-VRDPW-8XVD2-V8P66",
+        "BB6NG-PQ82V-VRDPW-8XVD2",
+        "NCTT7-2RGK8-WMHRF-RY7YQ-JTXG3",
+        "NCTT7-2RGK8-WMHRF-RY7YQ",
+        "XYTND-K6QKT-K2MRH-66RTM-43JKP",
+        "XYTND-K6QKT-K2MRH-66RTM",
+        "GCRJD-8NW9H-F2CDX-CCM8D-9D6T9",
+        "GCRJD-8NW9H-F2CDX-CCM8D",
+        "HMCNV-VVBFX-7HMBH-CTY9B-B4FXY",
+        "HMCNV-VVBFX-7HMBH-CTY9B",
+        "789NJ-TQK6T-6XTH8-J39CJ-J8D3P",
+        "789NJ-TQK6T-6XTH8-J39CJ",
+        "MHF9N-XY6XB-WVXMC-BTDCT-MKKG7",
+        "MHF9N-XY6XB-WVXMC-BTDCT",
+        "TT4HM-HN7YT-62K67-RGRQJ-JFFXW",
+        "TT4HM-HN7YT-62K67-RGRQJ",
+        "NMMPB-38DD4-R2823-62W8D-VXKJB",
+        "NMMPB-38DD4-R2823-62W8D",
+        "FNFKF-PWTVT-9RC8H-32HB2-JB34X",
+        "FNFKF-PWTVT-9RC8H-32HB2",
+        "VHXM3-NR6FT-RY6RT-CK882-KW2CJ",
+        "VHXM3-NR6FT-RY6RT-CK882",
+        "3PY8R-QHNP9-W7XQD-G6DPH-3J2C9",
+        "3PY8R-QHNP9-W7XQD-G6DPH",
+        "Q6HTR-N24GM-PMJFP-69CD8-2GXKR",
+        "Q6HTR-N24GM-PMJFP-69CD8",
+        "KF37N-VDV38-GRRTV-XH8X6-6F3BB",
+        "KF37N-VDV38-GRRTV-XH8X6",
+        "R962J-37N87-9VVK2-WJ74P-XTMHR",
+        "R962J-37N87-9VVK2-WJ74P",
+        "MX3RK-9HNGX-K3QKC-6PJ3F-W8D7B",
+        "MX3RK-9HNGX-K3QKC-6PJ3F",
+        "TNFGH-2R6PB-8XM3K-QYHX2-J4296",
+        "TNFGH-2R6PB-8XM3K-QYHX2",
+        "BN3D2-R7TKB-3YPBD-8DRP2-27GG4",
+        "BN3D2-R7TKB-3YPBD-8DRP2",
+        "8N2M2-HWPGY-7PGT9-HGDD8-GVGGY",
+        "8N2M2-HWPGY-7PGT9-HGDD8",
+        "2WN2H-YGCQR-KFX6K-CD6TF-84YXQ",
+        "2WN2H-YGCQR-KFX6K-CD6TF",
+        "4K36P-JN4VD-GDC6V-KDT89-DYFKP",
+        "4K36P-JN4VD-GDC6V-KDT89",
+        "DXHJF-N9KQX-MFPVR-GHGQK-Y7RKV",
+        "DXHJF-N9KQX-MFPVR-GHGQK",
+        "NG4HW-VH26C-733KW-K6F98-J8CK4",
+        "NG4HW-VH26C-733KW-K6F98",
+        "XCVCF-2NXM9-723PB-MHCB7-2RYQQ",
+        "XCVCF-2NXM9-723PB-MHCB7",
+        "GNBB8-YVD74-QJHX6-27H4K-8QHDG",
+        "GNBB8-YVD74-QJHX6-27H4K",
+        "32JNW-9KQ84-P47T8-D8GGY-CWCK7",
+        "32JNW-9KQ84-P47T8-D8GGY",
+        "JMNMF-RHW7P-DMY6X-RF3DR-X2BQT",
+        "JMNMF-RHW7P-DMY6X-RF3DR",
+        "RYXVT-BNQG7-VD29F-DBMRY-HT73M",
+        "RYXVT-BNQG7-VD29F-DBMRY",
+        "NKB3R-R2F8T-3XCDP-7Q2KW-XWYQ2",
+        "NKB3R-R2F8T-3XCDP-7Q2KW",
+        "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4",
+        "FJ82H-XT6CR-J8D7P-XQJJ2",
+        "MRPKT-YTG23-K7D7T-X2JMM-QY7MG",
+        "MRPKT-YTG23-K7D7T-X2JMM",
+        "W82YF-2Q76Y-63HXB-FGJG9-GF7QX",
+        "W82YF-2Q76Y-63HXB-FGJG9",
+        "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH",
+        "33PXH-7Y6KF-2VJC9-XBBR8",
+        "YDRBP-3D83W-TY26F-D46B2-XCKRJ",
+        "YDRBP-3D83W-TY26F-D46B2",
+        "C29WB-22CC8-VJ326-GHFJW-H9DH4",
+        "C29WB-22CC8-VJ326-GHFJW",
+        "YBYF6-BHCR3-JPKRB-CDW7B-F9BK4",
+        "YBYF6-BHCR3-JPKRB-CDW7B",
+        "XGY72-BRBBT-FF8MH-2GG8H-W7KCW",
+        "XGY72-BRBBT-FF8MH-2GG8H",
+        "73KQT-CD9G6-K7TQG-66MRP-CQ22C",
+        "73KQT-CD9G6-K7TQG-66MRP",
+        "N69G4-B89J2-4G8F4-WWYCC-J464C",
+        "N69G4-B89J2-4G8F4-WWYCC",
+        "WMDGN-G9PQG-XVVXX-R3X43-63DFG",
+        "WMDGN-G9PQG-XVVXX-R3X43",
+        "WVDHN-86M7X-466P6-VHXV7-YY726",
+        "WVDHN-86M7X-466P6-VHXV7",
+        "FDNH6-VW9RW-BXPJ7-4XTYG-239TB",
+        "FDNH6-VW9RW-BXPJ7-4XTYG",
+        "N2KJX-J94YW-TQVFB-DG9YT-724CC",
+        "N2KJX-J94YW-TQVFB-DG9YT",
+        "6NMRW-2C8FM-D24W7-TQWMY-CWH2D",
+        "6NMRW-2C8FM-D24W7-TQWMY",
+        "GRFBW-QNDC4-6QBHG-CCK3B-2PR88",
+        "GRFBW-QNDC4-6QBHG-CCK3B",
+        "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY",
+        "WC2BQ-8NRM3-FDDYY-2BFGV",
+        "CB7KF-BWN84-R7R2Y-793K2-8XDDG",
+        "CB7KF-BWN84-R7R2Y-793K2",
+        "JCKRF-N37P4-C2D82-9YXRT-4M63B",
+        "JCKRF-N37P4-C2D82-9YXRT",
+        "QN4C6-GBJD2-FB422-GHWJK-GJG2R",
+        "QN4C6-GBJD2-FB422-GHWJK",
+        "VP34G-4NPPG-79JTQ-864T4-R3MQX",
+        "VP34G-4NPPG-79JTQ-864T4",
+        "PTXN8-JFHJM-4WC78-MPCBR-9W4KR",
+        "PTXN8-JFHJM-4WC78-MPCBR",
+        "2HXDN-KRXHB-GPYC7-YCKFJ-7FVDG",
+        "2HXDN-KRXHB-GPYC7-YCKFJ",
+        "K9FYF-G6NCK-73M32-XMVPY-F9DRR",
+        "K9FYF-G6NCK-73M32-XMVPY",
+        "D2N9P-3P6X9-2R39C-7RTCD-MDVJX",
+        "D2N9P-3P6X9-2R39C-7RTCD",
+        "W3GGN-FT8W3-Y4M27-J84CP-Q3VJ9",
+        "W3GGN-FT8W3-Y4M27-J84CP",
+        "KNC87-3J2TX-XB4WP-VCPJV-M4FWM",
+        "KNC87-3J2TX-XB4WP-VCPJV",
+        "3NPTF-33KPT-GGBPR-YX76B-39KDD",
+        "3NPTF-33KPT-GGBPR-YX76B",
+        "XC9B7-NBPP2-83J2H-RHMBY-92BT4",
+        "XC9B7-NBPP2-83J2H-RHMBY",
+        "48HP8-DN98B-MYWDG-T2DCC-8W83P",
+        "48HP8-DN98B-MYWDG-T2DCC",
+        "HM7DN-YVMH3-46JC3-XYTG7-CYQJJ",
+        "HM7DN-YVMH3-46JC3-XYTG7",
+        "XNH6W-2V9GX-RGJ4K-Y8X6F-QGJ2G",
+        "XNH6W-2V9GX-RGJ4K-Y8X6F",
+        "6TPJF-RBVHG-WBW2R-86QPH-6RTM4",
+        "6TPJF-RBVHG-WBW2R-86QPH",
+        "TT8MH-CG224-D3D7Q-498W2-9QCTX",
+        "TT8MH-CG224-D3D7Q-498W2"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Home",
+          "code": "TX9XD-98N7V-6WMQ6-BX7FG-H8Q99"
+        },
+        {
+          "label": "H8Q99 Home",
+          "code": "TX9XD-98N7V-6WMQ6-BX7FG"
+        },
+        {
+          "label": "Home N",
+          "code": "3KHY7-WNT83-DGQKR-F7HPR-844BM"
+        },
+        {
+          "label": "844BM Home N",
+          "code": "3KHY7-WNT83-DGQKR-F7HPR"
+        },
+        {
+          "label": "Home Single Language",
+          "code": "7HNRX-D7KGG-3K4RQ-4WPJ4-YTDFH"
+        },
+        {
+          "label": "YTDFH Home Single Language",
+          "code": "7HNRX-D7KGG-3K4RQ-4WPJ4"
+        },
+        {
+          "label": "Home China",
+          "code": "PVMJN-6DFY6-9CCP6-7BKTT-D3WVR"
+        },
+        {
+          "label": "D3WVR Home China",
+          "code": "PVMJN-6DFY6-9CCP6-7BKTT"
+        },
+        {
+          "label": "Pro",
+          "code": "W269N-WFGWX-YVC9B-4J6C9-T83GX"
+        },
+        {
+          "label": "T83GX Pro",
+          "code": "W269N-WFGWX-YVC9B-4J6C9"
+        },
+        {
+          "label": "Pro N",
+          "code": "MH37W-N47XK-V7XM9-C7227-GCQG9"
+        },
+        {
+          "label": "GCQG9 Pro N",
+          "code": "MH37W-N47XK-V7XM9-C7227"
+        },
+        {
+          "label": "Pro Education",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y"
+        },
+        {
+          "label": "J447Y Pro Education",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP"
+        },
+        {
+          "label": "Pro Education N",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC"
+        },
+        {
+          "label": "66QFC Pro Education N",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99"
+        },
+        {
+          "label": "Pro Workstation",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J"
+        },
+        {
+          "label": "6Q84J Pro Workstation",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF"
+        },
+        {
+          "label": "Pro Workstation N",
+          "code": "9FNHH-K3HBT-3W4TD-6383H-6XYWF"
+        },
+        {
+          "label": "6XYWF Pro Workstation N",
+          "code": "9FNHH-K3HBT-3W4TD-6383H"
+        },
+        {
+          "label": "Education",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2"
+        },
+        {
+          "label": "VCFB2 Education",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6"
+        },
+        {
+          "label": "Education N",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ"
+        },
+        {
+          "label": "MDWWJ Education N",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q"
+        },
+        {
+          "label": "Enterprise",
+          "code": "NPPR9-FWDCX-D2C8J-H872K-2YT43"
+        },
+        {
+          "label": "2YT43 Enterprise",
+          "code": "NPPR9-FWDCX-D2C8J-H872K"
+        },
+        {
+          "label": "Enterprise N",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4"
+        },
+        {
+          "label": "KHJW4 Enterprise N",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H"
+        },
+        {
+          "label": "Enterprise G",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T-4M68B"
+        },
+        {
+          "label": "4M68B Enterprise G",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T"
+        },
+        {
+          "label": "Enterprise G N",
+          "code": "44RPN-FTY23-9VTTB-MP9BX-T84FV"
+        },
+        {
+          "label": "T84FV Enterprise G N",
+          "code": "44RPN-FTY23-9VTTB-MP9BX"
+        },
+        {
+          "label": "Enterprise 2015 LTSB",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2-76DF9"
+        },
+        {
+          "label": "76DF9 Enterprise 2015 LTSB",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2"
+        },
+        {
+          "label": "Enterprise 2015 LTSB N",
+          "code": "2F77B-TNFGY-69QQF-B8YKP-D69TJ"
+        },
+        {
+          "label": "D69TJ Enterprise 2015 LTSB N",
+          "code": "2F77B-TNFGY-69QQF-B8YKP"
+        },
+        {
+          "label": "Enterprise 2016 LTSB",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ"
+        },
+        {
+          "label": "QJ4BJ Enterprise 2016 LTSB",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY"
+        },
+        {
+          "label": "Enterprise 2016 LTSB N",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R-8B639"
+        },
+        {
+          "label": "8B639 Enterprise 2016 LTSB N",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R"
+        },
+        {
+          "label": "Enterprise LTSC 2019",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC-J462D"
+        },
+        {
+          "label": "J462D Enterprise LTSC 2019",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC"
+        },
+        {
+          "label": "Enterprise LTSC 2019 N",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C-7CG2H"
+        },
+        {
+          "label": "7CG2H Enterprise LTSC 2019 N",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C"
+        },
+        {
+          "label": "Enterprise for Virtual Desktops",
+          "code": "CPWHC-NT2C7-VYW78-DHDB2-PG3GK"
+        },
+        {
+          "label": "PG3GK Enterprise for Virtual Desktops",
+          "code": "CPWHC-NT2C7-VYW78-DHDB2"
+        },
+        {
+          "label": "Remote Server",
+          "code": "7NBT4-WGBQX-MP4H7-QXFF8-YP3KX"
+        },
+        {
+          "label": "YP3KX Remote Server",
+          "code": "7NBT4-WGBQX-MP4H7-QXFF8"
+        },
+        {
+          "label": "Lean",
+          "code": "NBTWJ-3DR69-3C4V8-C26MC-GQ9M6"
+        },
+        {
+          "label": "GQ9M6 Lean",
+          "code": "NBTWJ-3DR69-3C4V8-C26MC"
+        },
+        {
+          "label": "Core",
+          "code": "M9Q9P-WNJJT-6PXPY-DWX8H-6XWKK"
+        },
+        {
+          "label": "6XWKK Core",
+          "code": "M9Q9P-WNJJT-6PXPY-DWX8H"
+        },
+        {
+          "label": "Core N",
+          "code": "7B9N3-D94CG-YTVHR-QBPX3-RJP64"
+        },
+        {
+          "label": "RJP64 Core N",
+          "code": "7B9N3-D94CG-YTVHR-QBPX3"
+        },
+        {
+          "label": "Core Single Language",
+          "code": "BB6NG-PQ82V-VRDPW-8XVD2-V8P66"
+        },
+        {
+          "label": "V8P66 Core Single Language",
+          "code": "BB6NG-PQ82V-VRDPW-8XVD2"
+        },
+        {
+          "label": "Core China",
+          "code": "NCTT7-2RGK8-WMHRF-RY7YQ-JTXG3"
+        },
+        {
+          "label": "JTXG3 Core China",
+          "code": "NCTT7-2RGK8-WMHRF-RY7YQ"
+        },
+        {
+          "label": "Core ARM",
+          "code": "XYTND-K6QKT-K2MRH-66RTM-43JKP"
+        },
+        {
+          "label": "43JKP Core ARM",
+          "code": "XYTND-K6QKT-K2MRH-66RTM"
+        },
+        {
+          "label": "Pro",
+          "code": "GCRJD-8NW9H-F2CDX-CCM8D-9D6T9"
+        },
+        {
+          "label": "9D6T9 Pro",
+          "code": "GCRJD-8NW9H-F2CDX-CCM8D"
+        },
+        {
+          "label": "Pro N",
+          "code": "HMCNV-VVBFX-7HMBH-CTY9B-B4FXY"
+        },
+        {
+          "label": "B4FXY Pro N",
+          "code": "HMCNV-VVBFX-7HMBH-CTY9B"
+        },
+        {
+          "label": "Pro with Media Center",
+          "code": "789NJ-TQK6T-6XTH8-J39CJ-J8D3P"
+        },
+        {
+          "label": "J8D3P Pro with Media Center",
+          "code": "789NJ-TQK6T-6XTH8-J39CJ"
+        },
+        {
+          "label": "Enterprise",
+          "code": "MHF9N-XY6XB-WVXMC-BTDCT-MKKG7"
+        },
+        {
+          "label": "MKKG7 Enterprise",
+          "code": "MHF9N-XY6XB-WVXMC-BTDCT"
+        },
+        {
+          "label": "Enterprise N",
+          "code": "TT4HM-HN7YT-62K67-RGRQJ-JFFXW"
+        },
+        {
+          "label": "JFFXW Enterprise N",
+          "code": "TT4HM-HN7YT-62K67-RGRQJ"
+        },
+        {
+          "label": "Embedded Industry Pro",
+          "code": "NMMPB-38DD4-R2823-62W8D-VXKJB"
+        },
+        {
+          "label": "VXKJB Embedded Industry Pro",
+          "code": "NMMPB-38DD4-R2823-62W8D"
+        },
+        {
+          "label": "Embedded Industry Enterprise",
+          "code": "FNFKF-PWTVT-9RC8H-32HB2-JB34X"
+        },
+        {
+          "label": "JB34X Embedded Industry Enterprise",
+          "code": "FNFKF-PWTVT-9RC8H-32HB2"
+        },
+        {
+          "label": "Embedded Industry Automotive",
+          "code": "VHXM3-NR6FT-RY6RT-CK882-KW2CJ"
+        },
+        {
+          "label": "KW2CJ Embedded Industry Automotive",
+          "code": "VHXM3-NR6FT-RY6RT-CK882"
+        },
+        {
+          "label": "with Bing",
+          "code": "3PY8R-QHNP9-W7XQD-G6DPH-3J2C9"
+        },
+        {
+          "label": "3J2C9 with Bing",
+          "code": "3PY8R-QHNP9-W7XQD-G6DPH"
+        },
+        {
+          "label": "with Bing N",
+          "code": "Q6HTR-N24GM-PMJFP-69CD8-2GXKR"
+        },
+        {
+          "label": "2GXKR with Bing N",
+          "code": "Q6HTR-N24GM-PMJFP-69CD8"
+        },
+        {
+          "label": "with Bing Single Language",
+          "code": "KF37N-VDV38-GRRTV-XH8X6-6F3BB"
+        },
+        {
+          "label": "6F3BB with Bing Single Language",
+          "code": "KF37N-VDV38-GRRTV-XH8X6"
+        },
+        {
+          "label": "with Bing China",
+          "code": "R962J-37N87-9VVK2-WJ74P-XTMHR"
+        },
+        {
+          "label": "XTMHR with Bing China",
+          "code": "R962J-37N87-9VVK2-WJ74P"
+        },
+        {
+          "label": "Pro for Students",
+          "code": "MX3RK-9HNGX-K3QKC-6PJ3F-W8D7B"
+        },
+        {
+          "label": "W8D7B Pro for Students",
+          "code": "MX3RK-9HNGX-K3QKC-6PJ3F"
+        },
+        {
+          "label": "Pro for Students N",
+          "code": "TNFGH-2R6PB-8XM3K-QYHX2-J4296"
+        },
+        {
+          "label": "J4296 Pro for Students N",
+          "code": "TNFGH-2R6PB-8XM3K-QYHX2"
+        },
+        {
+          "label": "Core",
+          "code": "BN3D2-R7TKB-3YPBD-8DRP2-27GG4"
+        },
+        {
+          "label": "27GG4 Core",
+          "code": "BN3D2-R7TKB-3YPBD-8DRP2"
+        },
+        {
+          "label": "Core N",
+          "code": "8N2M2-HWPGY-7PGT9-HGDD8-GVGGY"
+        },
+        {
+          "label": "GVGGY Core N",
+          "code": "8N2M2-HWPGY-7PGT9-HGDD8"
+        },
+        {
+          "label": "Core Single Language",
+          "code": "2WN2H-YGCQR-KFX6K-CD6TF-84YXQ"
+        },
+        {
+          "label": "84YXQ Core Single Language",
+          "code": "2WN2H-YGCQR-KFX6K-CD6TF"
+        },
+        {
+          "label": "Core China",
+          "code": "4K36P-JN4VD-GDC6V-KDT89-DYFKP"
+        },
+        {
+          "label": "DYFKP Core China",
+          "code": "4K36P-JN4VD-GDC6V-KDT89"
+        },
+        {
+          "label": "Core ARM",
+          "code": "DXHJF-N9KQX-MFPVR-GHGQK-Y7RKV"
+        },
+        {
+          "label": "Y7RKV Core ARM",
+          "code": "DXHJF-N9KQX-MFPVR-GHGQK"
+        },
+        {
+          "label": "Pro",
+          "code": "NG4HW-VH26C-733KW-K6F98-J8CK4"
+        },
+        {
+          "label": "J8CK4 Pro",
+          "code": "NG4HW-VH26C-733KW-K6F98"
+        },
+        {
+          "label": "Pro N",
+          "code": "XCVCF-2NXM9-723PB-MHCB7-2RYQQ"
+        },
+        {
+          "label": "2RYQQ Pro N",
+          "code": "XCVCF-2NXM9-723PB-MHCB7"
+        },
+        {
+          "label": "Pro with Media Center",
+          "code": "GNBB8-YVD74-QJHX6-27H4K-8QHDG"
+        },
+        {
+          "label": "8QHDG Pro with Media Center",
+          "code": "GNBB8-YVD74-QJHX6-27H4K"
+        },
+        {
+          "label": "Enterprise",
+          "code": "32JNW-9KQ84-P47T8-D8GGY-CWCK7"
+        },
+        {
+          "label": "CWCK7 Enterprise",
+          "code": "32JNW-9KQ84-P47T8-D8GGY"
+        },
+        {
+          "label": "Enterprise N",
+          "code": "JMNMF-RHW7P-DMY6X-RF3DR-X2BQT"
+        },
+        {
+          "label": "X2BQT Enterprise N",
+          "code": "JMNMF-RHW7P-DMY6X-RF3DR"
+        },
+        {
+          "label": "Embedded Industry Pro",
+          "code": "RYXVT-BNQG7-VD29F-DBMRY-HT73M"
+        },
+        {
+          "label": "HT73M Embedded Industry Pro",
+          "code": "RYXVT-BNQG7-VD29F-DBMRY"
+        },
+        {
+          "label": "Embedded Industry Enterprise",
+          "code": "NKB3R-R2F8T-3XCDP-7Q2KW-XWYQ2"
+        },
+        {
+          "label": "XWYQ2 Embedded Industry Enterprise",
+          "code": "NKB3R-R2F8T-3XCDP-7Q2KW"
+        },
+        {
+          "label": "Professional",
+          "code": "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4"
+        },
+        {
+          "label": "GPDD4 Professional",
+          "code": "FJ82H-XT6CR-J8D7P-XQJJ2"
+        },
+        {
+          "label": "Professional N",
+          "code": "MRPKT-YTG23-K7D7T-X2JMM-QY7MG"
+        },
+        {
+          "label": "QY7MG Professional N",
+          "code": "MRPKT-YTG23-K7D7T-X2JMM"
+        },
+        {
+          "label": "Professional E",
+          "code": "W82YF-2Q76Y-63HXB-FGJG9-GF7QX"
+        },
+        {
+          "label": "GF7QX Professional E",
+          "code": "W82YF-2Q76Y-63HXB-FGJG9"
+        },
+        {
+          "label": "Enterprise",
+          "code": "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH"
+        },
+        {
+          "label": "HVTHH Enterprise",
+          "code": "33PXH-7Y6KF-2VJC9-XBBR8"
+        },
+        {
+          "label": "Enterprise N",
+          "code": "YDRBP-3D83W-TY26F-D46B2-XCKRJ"
+        },
+        {
+          "label": "XCKRJ Enterprise N",
+          "code": "YDRBP-3D83W-TY26F-D46B2"
+        },
+        {
+          "label": "Enterprise E",
+          "code": "C29WB-22CC8-VJ326-GHFJW-H9DH4"
+        },
+        {
+          "label": "H9DH4 Enterprise E",
+          "code": "C29WB-22CC8-VJ326-GHFJW"
+        },
+        {
+          "label": "Embedded POSReady 7",
+          "code": "YBYF6-BHCR3-JPKRB-CDW7B-F9BK4"
+        },
+        {
+          "label": "F9BK4 Embedded POSReady 7",
+          "code": "YBYF6-BHCR3-JPKRB-CDW7B"
+        },
+        {
+          "label": "Embedded Standard",
+          "code": "XGY72-BRBBT-FF8MH-2GG8H-W7KCW"
+        },
+        {
+          "label": "W7KCW Embedded Standard",
+          "code": "XGY72-BRBBT-FF8MH-2GG8H"
+        },
+        {
+          "label": "Embedded ThinPC",
+          "code": "73KQT-CD9G6-K7TQG-66MRP-CQ22C"
+        },
+        {
+          "label": "CQ22C Embedded ThinPC",
+          "code": "73KQT-CD9G6-K7TQG-66MRP"
+        },
+        {
+          "label": "Standard",
+          "code": "N69G4-B89J2-4G8F4-WWYCC-J464C"
+        },
+        {
+          "label": "J464C Standard",
+          "code": "N69G4-B89J2-4G8F4-WWYCC"
+        },
+        {
+          "label": "Datacenter",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43-63DFG"
+        },
+        {
+          "label": "63DFG Datacenter",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43"
+        },
+        {
+          "label": "Essentials",
+          "code": "WVDHN-86M7X-466P6-VHXV7-YY726"
+        },
+        {
+          "label": "YY726 Essentials",
+          "code": "WVDHN-86M7X-466P6-VHXV7"
+        },
+        {
+          "label": "Azure Core",
+          "code": "FDNH6-VW9RW-BXPJ7-4XTYG-239TB"
+        },
+        {
+          "label": "239TB Azure Core",
+          "code": "FDNH6-VW9RW-BXPJ7-4XTYG"
+        },
+        {
+          "label": "Standard ACor",
+          "code": "N2KJX-J94YW-TQVFB-DG9YT-724CC"
+        },
+        {
+          "label": "724CC Standard ACor",
+          "code": "N2KJX-J94YW-TQVFB-DG9YT"
+        },
+        {
+          "label": "Datacenter ACor",
+          "code": "6NMRW-2C8FM-D24W7-TQWMY-CWH2D"
+        },
+        {
+          "label": "CWH2D Datacenter ACor",
+          "code": "6NMRW-2C8FM-D24W7-TQWMY"
+        },
+        {
+          "label": "ServerARM64",
+          "code": "GRFBW-QNDC4-6QBHG-CCK3B-2PR88"
+        },
+        {
+          "label": "2PR88 ServerARM64",
+          "code": "GRFBW-QNDC4-6QBHG-CCK3B"
+        },
+        {
+          "label": "Standard",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY"
+        },
+        {
+          "label": "KHKQY Standard",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV"
+        },
+        {
+          "label": "Datacenter",
+          "code": "CB7KF-BWN84-R7R2Y-793K2-8XDDG"
+        },
+        {
+          "label": "8XDDG Datacenter",
+          "code": "CB7KF-BWN84-R7R2Y-793K2"
+        },
+        {
+          "label": "Essentials",
+          "code": "JCKRF-N37P4-C2D82-9YXRT-4M63B"
+        },
+        {
+          "label": "4M63B Essentials",
+          "code": "JCKRF-N37P4-C2D82-9YXRT"
+        },
+        {
+          "label": "Cloud Storage",
+          "code": "QN4C6-GBJD2-FB422-GHWJK-GJG2R"
+        },
+        {
+          "label": "GJG2R Cloud Storage",
+          "code": "QN4C6-GBJD2-FB422-GHWJK"
+        },
+        {
+          "label": "Azure Core",
+          "code": "VP34G-4NPPG-79JTQ-864T4-R3MQX"
+        },
+        {
+          "label": "R3MQX Azure Core",
+          "code": "VP34G-4NPPG-79JTQ-864T4"
+        },
+        {
+          "label": "Standard ACor",
+          "code": "PTXN8-JFHJM-4WC78-MPCBR-9W4KR"
+        },
+        {
+          "label": "9W4KR Standard ACor",
+          "code": "PTXN8-JFHJM-4WC78-MPCBR"
+        },
+        {
+          "label": "Datacenter ACor",
+          "code": "2HXDN-KRXHB-GPYC7-YCKFJ-7FVDG"
+        },
+        {
+          "label": "7FVDG Datacenter ACor",
+          "code": "2HXDN-KRXHB-GPYC7-YCKFJ"
+        },
+        {
+          "label": "ServerARM64",
+          "code": "K9FYF-G6NCK-73M32-XMVPY-F9DRR"
+        },
+        {
+          "label": "F9DRR ServerARM64",
+          "code": "K9FYF-G6NCK-73M32-XMVPY"
+        },
+        {
+          "label": "Standard",
+          "code": "D2N9P-3P6X9-2R39C-7RTCD-MDVJX"
+        },
+        {
+          "label": "MDVJX Standard",
+          "code": "D2N9P-3P6X9-2R39C-7RTCD"
+        },
+        {
+          "label": "Datacenter",
+          "code": "W3GGN-FT8W3-Y4M27-J84CP-Q3VJ9"
+        },
+        {
+          "label": "Q3VJ9 Datacenter",
+          "code": "W3GGN-FT8W3-Y4M27-J84CP"
+        },
+        {
+          "label": "Essentials",
+          "code": "KNC87-3J2TX-XB4WP-VCPJV-M4FWM"
+        },
+        {
+          "label": "M4FWM Essentials",
+          "code": "KNC87-3J2TX-XB4WP-VCPJV"
+        },
+        {
+          "label": "Cloud Storage",
+          "code": "3NPTF-33KPT-GGBPR-YX76B-39KDD"
+        },
+        {
+          "label": "39KDD Cloud Storage",
+          "code": "3NPTF-33KPT-GGBPR-YX76B"
+        },
+        {
+          "label": "Standard",
+          "code": "XC9B7-NBPP2-83J2H-RHMBY-92BT4"
+        },
+        {
+          "label": "92BT4 Standard",
+          "code": "XC9B7-NBPP2-83J2H-RHMBY"
+        },
+        {
+          "label": "Datacenter",
+          "code": "48HP8-DN98B-MYWDG-T2DCC-8W83P"
+        },
+        {
+          "label": "8W83P Datacenter",
+          "code": "48HP8-DN98B-MYWDG-T2DCC"
+        },
+        {
+          "label": "MultiPoint Standard",
+          "code": "HM7DN-YVMH3-46JC3-XYTG7-CYQJJ"
+        },
+        {
+          "label": "CYQJJ MultiPoint Standard",
+          "code": "HM7DN-YVMH3-46JC3-XYTG7"
+        },
+        {
+          "label": "MultiPoint Premium",
+          "code": "XNH6W-2V9GX-RGJ4K-Y8X6F-QGJ2G"
+        },
+        {
+          "label": "QGJ2G MultiPoint Premium",
+          "code": "XNH6W-2V9GX-RGJ4K-Y8X6F"
+        },
+        {
+          "label": "Web",
+          "code": "6TPJF-RBVHG-WBW2R-86QPH-6RTM4"
+        },
+        {
+          "label": "6RTM4 Web",
+          "code": "6TPJF-RBVHG-WBW2R-86QPH"
+        },
+        {
+          "label": "HPC",
+          "code": "TT8MH-CG224-D3D7Q-498W2-9QCTX"
+        },
+        {
+          "label": "9QCTX HPC",
+          "code": "TT8MH-CG224-D3D7Q-498W2"
+        }
+      ],
+      "snippet": "Extracted 180 labeled keys/commands directly from MAS_1.2/Separate-Files-Version/Activators/Online_KMS_Activation/_ReadMe.txt.",
+      "source": "GitHub (Code File)",
+      "url": "https://github.com/MinhHuyNTU/windows-activation/blob/de0fb31d28246b3814b2b03f9a4a0dbed13532d3/MAS_1.2/Separate-Files-Version/Activators/Online_KMS_Activation/_ReadMe.txt",
+      "stars": 680,
+      "checkedAt": "2026-12-07T10:04:47Z"
+    },
+    {
+      "id": "kf_d7c0723f2b98",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "MinhHuyNTU/windows-activation / MAS_1.4/Separate-Files-Version/Activators/Online_KMS_Activation/_ReadMe.txt",
+      "extractedCodes": [
+        "TX9XD-98N7V-6WMQ6-BX7FG-H8Q99",
+        "TX9XD-98N7V-6WMQ6-BX7FG",
+        "3KHY7-WNT83-DGQKR-F7HPR-844BM",
+        "3KHY7-WNT83-DGQKR-F7HPR",
+        "7HNRX-D7KGG-3K4RQ-4WPJ4-YTDFH",
+        "7HNRX-D7KGG-3K4RQ-4WPJ4",
+        "PVMJN-6DFY6-9CCP6-7BKTT-D3WVR",
+        "PVMJN-6DFY6-9CCP6-7BKTT",
+        "W269N-WFGWX-YVC9B-4J6C9-T83GX",
+        "W269N-WFGWX-YVC9B-4J6C9",
+        "MH37W-N47XK-V7XM9-C7227-GCQG9",
+        "MH37W-N47XK-V7XM9-C7227",
+        "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y",
+        "6TP4R-GNPTD-KYYHQ-7B7DP",
+        "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC",
+        "YVWGF-BXNMC-HTQYQ-CPQ99",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF",
+        "9FNHH-K3HBT-3W4TD-6383H-6XYWF",
+        "9FNHH-K3HBT-3W4TD-6383H",
+        "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2",
+        "NW6C2-QMPVW-D7KKK-3GKT6",
+        "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ",
+        "2WH4N-8QGBV-H22JP-CT43Q",
+        "NPPR9-FWDCX-D2C8J-H872K-2YT43",
+        "NPPR9-FWDCX-D2C8J-H872K",
+        "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4",
+        "DPH2V-TTNVB-4X9Q3-TJR4H",
+        "YYVX9-NTFWV-6MDM3-9PT4T-4M68B",
+        "YYVX9-NTFWV-6MDM3-9PT4T",
+        "44RPN-FTY23-9VTTB-MP9BX-T84FV",
+        "44RPN-FTY23-9VTTB-MP9BX",
+        "WNMTR-4C88C-JK8YV-HQ7T2-76DF9",
+        "WNMTR-4C88C-JK8YV-HQ7T2",
+        "2F77B-TNFGY-69QQF-B8YKP-D69TJ",
+        "2F77B-TNFGY-69QQF-B8YKP",
+        "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ",
+        "DCPHK-NFMTC-H88MJ-PFHPY",
+        "QFFDN-GRT3P-VKWWX-X7T3R-8B639",
+        "QFFDN-GRT3P-VKWWX-X7T3R",
+        "M7XTQ-FN8P6-TTKYV-9D4CC-J462D",
+        "M7XTQ-FN8P6-TTKYV-9D4CC",
+        "92NFX-8DJQP-P6BBQ-THF9C-7CG2H",
+        "92NFX-8DJQP-P6BBQ-THF9C",
+        "CPWHC-NT2C7-VYW78-DHDB2-PG3GK",
+        "CPWHC-NT2C7-VYW78-DHDB2",
+        "7NBT4-WGBQX-MP4H7-QXFF8-YP3KX",
+        "7NBT4-WGBQX-MP4H7-QXFF8",
+        "NBTWJ-3DR69-3C4V8-C26MC-GQ9M6",
+        "NBTWJ-3DR69-3C4V8-C26MC",
+        "M9Q9P-WNJJT-6PXPY-DWX8H-6XWKK",
+        "M9Q9P-WNJJT-6PXPY-DWX8H",
+        "7B9N3-D94CG-YTVHR-QBPX3-RJP64",
+        "7B9N3-D94CG-YTVHR-QBPX3",
+        "BB6NG-PQ82V-VRDPW-8XVD2-V8P66",
+        "BB6NG-PQ82V-VRDPW-8XVD2",
+        "NCTT7-2RGK8-WMHRF-RY7YQ-JTXG3",
+        "NCTT7-2RGK8-WMHRF-RY7YQ",
+        "XYTND-K6QKT-K2MRH-66RTM-43JKP",
+        "XYTND-K6QKT-K2MRH-66RTM",
+        "GCRJD-8NW9H-F2CDX-CCM8D-9D6T9",
+        "GCRJD-8NW9H-F2CDX-CCM8D",
+        "HMCNV-VVBFX-7HMBH-CTY9B-B4FXY",
+        "HMCNV-VVBFX-7HMBH-CTY9B",
+        "789NJ-TQK6T-6XTH8-J39CJ-J8D3P",
+        "789NJ-TQK6T-6XTH8-J39CJ",
+        "MHF9N-XY6XB-WVXMC-BTDCT-MKKG7",
+        "MHF9N-XY6XB-WVXMC-BTDCT",
+        "TT4HM-HN7YT-62K67-RGRQJ-JFFXW",
+        "TT4HM-HN7YT-62K67-RGRQJ",
+        "NMMPB-38DD4-R2823-62W8D-VXKJB",
+        "NMMPB-38DD4-R2823-62W8D",
+        "FNFKF-PWTVT-9RC8H-32HB2-JB34X",
+        "FNFKF-PWTVT-9RC8H-32HB2",
+        "VHXM3-NR6FT-RY6RT-CK882-KW2CJ",
+        "VHXM3-NR6FT-RY6RT-CK882",
+        "3PY8R-QHNP9-W7XQD-G6DPH-3J2C9",
+        "3PY8R-QHNP9-W7XQD-G6DPH",
+        "Q6HTR-N24GM-PMJFP-69CD8-2GXKR",
+        "Q6HTR-N24GM-PMJFP-69CD8",
+        "KF37N-VDV38-GRRTV-XH8X6-6F3BB",
+        "KF37N-VDV38-GRRTV-XH8X6",
+        "R962J-37N87-9VVK2-WJ74P-XTMHR",
+        "R962J-37N87-9VVK2-WJ74P",
+        "MX3RK-9HNGX-K3QKC-6PJ3F-W8D7B",
+        "MX3RK-9HNGX-K3QKC-6PJ3F",
+        "TNFGH-2R6PB-8XM3K-QYHX2-J4296",
+        "TNFGH-2R6PB-8XM3K-QYHX2",
+        "BN3D2-R7TKB-3YPBD-8DRP2-27GG4",
+        "BN3D2-R7TKB-3YPBD-8DRP2",
+        "8N2M2-HWPGY-7PGT9-HGDD8-GVGGY",
+        "8N2M2-HWPGY-7PGT9-HGDD8",
+        "2WN2H-YGCQR-KFX6K-CD6TF-84YXQ",
+        "2WN2H-YGCQR-KFX6K-CD6TF",
+        "4K36P-JN4VD-GDC6V-KDT89-DYFKP",
+        "4K36P-JN4VD-GDC6V-KDT89",
+        "DXHJF-N9KQX-MFPVR-GHGQK-Y7RKV",
+        "DXHJF-N9KQX-MFPVR-GHGQK",
+        "NG4HW-VH26C-733KW-K6F98-J8CK4",
+        "NG4HW-VH26C-733KW-K6F98",
+        "XCVCF-2NXM9-723PB-MHCB7-2RYQQ",
+        "XCVCF-2NXM9-723PB-MHCB7",
+        "GNBB8-YVD74-QJHX6-27H4K-8QHDG",
+        "GNBB8-YVD74-QJHX6-27H4K",
+        "32JNW-9KQ84-P47T8-D8GGY-CWCK7",
+        "32JNW-9KQ84-P47T8-D8GGY",
+        "JMNMF-RHW7P-DMY6X-RF3DR-X2BQT",
+        "JMNMF-RHW7P-DMY6X-RF3DR",
+        "RYXVT-BNQG7-VD29F-DBMRY-HT73M",
+        "RYXVT-BNQG7-VD29F-DBMRY",
+        "NKB3R-R2F8T-3XCDP-7Q2KW-XWYQ2",
+        "NKB3R-R2F8T-3XCDP-7Q2KW",
+        "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4",
+        "FJ82H-XT6CR-J8D7P-XQJJ2",
+        "MRPKT-YTG23-K7D7T-X2JMM-QY7MG",
+        "MRPKT-YTG23-K7D7T-X2JMM",
+        "W82YF-2Q76Y-63HXB-FGJG9-GF7QX",
+        "W82YF-2Q76Y-63HXB-FGJG9",
+        "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH",
+        "33PXH-7Y6KF-2VJC9-XBBR8",
+        "YDRBP-3D83W-TY26F-D46B2-XCKRJ",
+        "YDRBP-3D83W-TY26F-D46B2",
+        "C29WB-22CC8-VJ326-GHFJW-H9DH4",
+        "C29WB-22CC8-VJ326-GHFJW",
+        "YBYF6-BHCR3-JPKRB-CDW7B-F9BK4",
+        "YBYF6-BHCR3-JPKRB-CDW7B",
+        "XGY72-BRBBT-FF8MH-2GG8H-W7KCW",
+        "XGY72-BRBBT-FF8MH-2GG8H",
+        "73KQT-CD9G6-K7TQG-66MRP-CQ22C",
+        "73KQT-CD9G6-K7TQG-66MRP",
+        "N69G4-B89J2-4G8F4-WWYCC-J464C",
+        "N69G4-B89J2-4G8F4-WWYCC",
+        "WMDGN-G9PQG-XVVXX-R3X43-63DFG",
+        "WMDGN-G9PQG-XVVXX-R3X43",
+        "WVDHN-86M7X-466P6-VHXV7-YY726",
+        "WVDHN-86M7X-466P6-VHXV7",
+        "FDNH6-VW9RW-BXPJ7-4XTYG-239TB",
+        "FDNH6-VW9RW-BXPJ7-4XTYG",
+        "N2KJX-J94YW-TQVFB-DG9YT-724CC",
+        "N2KJX-J94YW-TQVFB-DG9YT",
+        "6NMRW-2C8FM-D24W7-TQWMY-CWH2D",
+        "6NMRW-2C8FM-D24W7-TQWMY",
+        "GRFBW-QNDC4-6QBHG-CCK3B-2PR88",
+        "GRFBW-QNDC4-6QBHG-CCK3B",
+        "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY",
+        "WC2BQ-8NRM3-FDDYY-2BFGV",
+        "CB7KF-BWN84-R7R2Y-793K2-8XDDG",
+        "CB7KF-BWN84-R7R2Y-793K2",
+        "JCKRF-N37P4-C2D82-9YXRT-4M63B",
+        "JCKRF-N37P4-C2D82-9YXRT",
+        "QN4C6-GBJD2-FB422-GHWJK-GJG2R",
+        "QN4C6-GBJD2-FB422-GHWJK",
+        "VP34G-4NPPG-79JTQ-864T4-R3MQX",
+        "VP34G-4NPPG-79JTQ-864T4",
+        "PTXN8-JFHJM-4WC78-MPCBR-9W4KR",
+        "PTXN8-JFHJM-4WC78-MPCBR",
+        "2HXDN-KRXHB-GPYC7-YCKFJ-7FVDG",
+        "2HXDN-KRXHB-GPYC7-YCKFJ",
+        "K9FYF-G6NCK-73M32-XMVPY-F9DRR",
+        "K9FYF-G6NCK-73M32-XMVPY",
+        "D2N9P-3P6X9-2R39C-7RTCD-MDVJX",
+        "D2N9P-3P6X9-2R39C-7RTCD",
+        "W3GGN-FT8W3-Y4M27-J84CP-Q3VJ9",
+        "W3GGN-FT8W3-Y4M27-J84CP",
+        "KNC87-3J2TX-XB4WP-VCPJV-M4FWM",
+        "KNC87-3J2TX-XB4WP-VCPJV",
+        "3NPTF-33KPT-GGBPR-YX76B-39KDD",
+        "3NPTF-33KPT-GGBPR-YX76B",
+        "XC9B7-NBPP2-83J2H-RHMBY-92BT4",
+        "XC9B7-NBPP2-83J2H-RHMBY",
+        "48HP8-DN98B-MYWDG-T2DCC-8W83P",
+        "48HP8-DN98B-MYWDG-T2DCC",
+        "HM7DN-YVMH3-46JC3-XYTG7-CYQJJ",
+        "HM7DN-YVMH3-46JC3-XYTG7",
+        "XNH6W-2V9GX-RGJ4K-Y8X6F-QGJ2G",
+        "XNH6W-2V9GX-RGJ4K-Y8X6F",
+        "6TPJF-RBVHG-WBW2R-86QPH-6RTM4",
+        "6TPJF-RBVHG-WBW2R-86QPH",
+        "TT8MH-CG224-D3D7Q-498W2-9QCTX",
+        "TT8MH-CG224-D3D7Q-498W2"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Home",
+          "code": "TX9XD-98N7V-6WMQ6-BX7FG-H8Q99"
+        },
+        {
+          "label": "H8Q99 Home",
+          "code": "TX9XD-98N7V-6WMQ6-BX7FG"
+        },
+        {
+          "label": "Home N",
+          "code": "3KHY7-WNT83-DGQKR-F7HPR-844BM"
+        },
+        {
+          "label": "844BM Home N",
+          "code": "3KHY7-WNT83-DGQKR-F7HPR"
+        },
+        {
+          "label": "Home Single Language",
+          "code": "7HNRX-D7KGG-3K4RQ-4WPJ4-YTDFH"
+        },
+        {
+          "label": "YTDFH Home Single Language",
+          "code": "7HNRX-D7KGG-3K4RQ-4WPJ4"
+        },
+        {
+          "label": "Home China",
+          "code": "PVMJN-6DFY6-9CCP6-7BKTT-D3WVR"
+        },
+        {
+          "label": "D3WVR Home China",
+          "code": "PVMJN-6DFY6-9CCP6-7BKTT"
+        },
+        {
+          "label": "Pro",
+          "code": "W269N-WFGWX-YVC9B-4J6C9-T83GX"
+        },
+        {
+          "label": "T83GX Pro",
+          "code": "W269N-WFGWX-YVC9B-4J6C9"
+        },
+        {
+          "label": "Pro N",
+          "code": "MH37W-N47XK-V7XM9-C7227-GCQG9"
+        },
+        {
+          "label": "GCQG9 Pro N",
+          "code": "MH37W-N47XK-V7XM9-C7227"
+        },
+        {
+          "label": "Pro Education",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y"
+        },
+        {
+          "label": "J447Y Pro Education",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP"
+        },
+        {
+          "label": "Pro Education N",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC"
+        },
+        {
+          "label": "66QFC Pro Education N",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99"
+        },
+        {
+          "label": "Pro Workstation",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J"
+        },
+        {
+          "label": "6Q84J Pro Workstation",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF"
+        },
+        {
+          "label": "Pro Workstation N",
+          "code": "9FNHH-K3HBT-3W4TD-6383H-6XYWF"
+        },
+        {
+          "label": "6XYWF Pro Workstation N",
+          "code": "9FNHH-K3HBT-3W4TD-6383H"
+        },
+        {
+          "label": "Education",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2"
+        },
+        {
+          "label": "VCFB2 Education",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6"
+        },
+        {
+          "label": "Education N",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ"
+        },
+        {
+          "label": "MDWWJ Education N",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q"
+        },
+        {
+          "label": "Enterprise",
+          "code": "NPPR9-FWDCX-D2C8J-H872K-2YT43"
+        },
+        {
+          "label": "2YT43 Enterprise",
+          "code": "NPPR9-FWDCX-D2C8J-H872K"
+        },
+        {
+          "label": "Enterprise N",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4"
+        },
+        {
+          "label": "KHJW4 Enterprise N",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H"
+        },
+        {
+          "label": "Enterprise G",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T-4M68B"
+        },
+        {
+          "label": "4M68B Enterprise G",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T"
+        },
+        {
+          "label": "Enterprise G N",
+          "code": "44RPN-FTY23-9VTTB-MP9BX-T84FV"
+        },
+        {
+          "label": "T84FV Enterprise G N",
+          "code": "44RPN-FTY23-9VTTB-MP9BX"
+        },
+        {
+          "label": "Enterprise 2015 LTSB",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2-76DF9"
+        },
+        {
+          "label": "76DF9 Enterprise 2015 LTSB",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2"
+        },
+        {
+          "label": "Enterprise 2015 LTSB N",
+          "code": "2F77B-TNFGY-69QQF-B8YKP-D69TJ"
+        },
+        {
+          "label": "D69TJ Enterprise 2015 LTSB N",
+          "code": "2F77B-TNFGY-69QQF-B8YKP"
+        },
+        {
+          "label": "Enterprise 2016 LTSB",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ"
+        },
+        {
+          "label": "QJ4BJ Enterprise 2016 LTSB",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY"
+        },
+        {
+          "label": "Enterprise 2016 LTSB N",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R-8B639"
+        },
+        {
+          "label": "8B639 Enterprise 2016 LTSB N",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R"
+        },
+        {
+          "label": "Enterprise LTSC 2019",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC-J462D"
+        },
+        {
+          "label": "J462D Enterprise LTSC 2019",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC"
+        },
+        {
+          "label": "Enterprise LTSC 2019 N",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C-7CG2H"
+        },
+        {
+          "label": "7CG2H Enterprise LTSC 2019 N",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C"
+        },
+        {
+          "label": "Enterprise for Virtual Desktops",
+          "code": "CPWHC-NT2C7-VYW78-DHDB2-PG3GK"
+        },
+        {
+          "label": "PG3GK Enterprise for Virtual Desktops",
+          "code": "CPWHC-NT2C7-VYW78-DHDB2"
+        },
+        {
+          "label": "Remote Server",
+          "code": "7NBT4-WGBQX-MP4H7-QXFF8-YP3KX"
+        },
+        {
+          "label": "YP3KX Remote Server",
+          "code": "7NBT4-WGBQX-MP4H7-QXFF8"
+        },
+        {
+          "label": "Lean",
+          "code": "NBTWJ-3DR69-3C4V8-C26MC-GQ9M6"
+        },
+        {
+          "label": "GQ9M6 Lean",
+          "code": "NBTWJ-3DR69-3C4V8-C26MC"
+        },
+        {
+          "label": "Core",
+          "code": "M9Q9P-WNJJT-6PXPY-DWX8H-6XWKK"
+        },
+        {
+          "label": "6XWKK Core",
+          "code": "M9Q9P-WNJJT-6PXPY-DWX8H"
+        },
+        {
+          "label": "Core N",
+          "code": "7B9N3-D94CG-YTVHR-QBPX3-RJP64"
+        },
+        {
+          "label": "RJP64 Core N",
+          "code": "7B9N3-D94CG-YTVHR-QBPX3"
+        },
+        {
+          "label": "Core Single Language",
+          "code": "BB6NG-PQ82V-VRDPW-8XVD2-V8P66"
+        },
+        {
+          "label": "V8P66 Core Single Language",
+          "code": "BB6NG-PQ82V-VRDPW-8XVD2"
+        },
+        {
+          "label": "Core China",
+          "code": "NCTT7-2RGK8-WMHRF-RY7YQ-JTXG3"
+        },
+        {
+          "label": "JTXG3 Core China",
+          "code": "NCTT7-2RGK8-WMHRF-RY7YQ"
+        },
+        {
+          "label": "Core ARM",
+          "code": "XYTND-K6QKT-K2MRH-66RTM-43JKP"
+        },
+        {
+          "label": "43JKP Core ARM",
+          "code": "XYTND-K6QKT-K2MRH-66RTM"
+        },
+        {
+          "label": "Pro",
+          "code": "GCRJD-8NW9H-F2CDX-CCM8D-9D6T9"
+        },
+        {
+          "label": "9D6T9 Pro",
+          "code": "GCRJD-8NW9H-F2CDX-CCM8D"
+        },
+        {
+          "label": "Pro N",
+          "code": "HMCNV-VVBFX-7HMBH-CTY9B-B4FXY"
+        },
+        {
+          "label": "B4FXY Pro N",
+          "code": "HMCNV-VVBFX-7HMBH-CTY9B"
+        },
+        {
+          "label": "Pro with Media Center",
+          "code": "789NJ-TQK6T-6XTH8-J39CJ-J8D3P"
+        },
+        {
+          "label": "J8D3P Pro with Media Center",
+          "code": "789NJ-TQK6T-6XTH8-J39CJ"
+        },
+        {
+          "label": "Enterprise",
+          "code": "MHF9N-XY6XB-WVXMC-BTDCT-MKKG7"
+        },
+        {
+          "label": "MKKG7 Enterprise",
+          "code": "MHF9N-XY6XB-WVXMC-BTDCT"
+        },
+        {
+          "label": "Enterprise N",
+          "code": "TT4HM-HN7YT-62K67-RGRQJ-JFFXW"
+        },
+        {
+          "label": "JFFXW Enterprise N",
+          "code": "TT4HM-HN7YT-62K67-RGRQJ"
+        },
+        {
+          "label": "Embedded Industry Pro",
+          "code": "NMMPB-38DD4-R2823-62W8D-VXKJB"
+        },
+        {
+          "label": "VXKJB Embedded Industry Pro",
+          "code": "NMMPB-38DD4-R2823-62W8D"
+        },
+        {
+          "label": "Embedded Industry Enterprise",
+          "code": "FNFKF-PWTVT-9RC8H-32HB2-JB34X"
+        },
+        {
+          "label": "JB34X Embedded Industry Enterprise",
+          "code": "FNFKF-PWTVT-9RC8H-32HB2"
+        },
+        {
+          "label": "Embedded Industry Automotive",
+          "code": "VHXM3-NR6FT-RY6RT-CK882-KW2CJ"
+        },
+        {
+          "label": "KW2CJ Embedded Industry Automotive",
+          "code": "VHXM3-NR6FT-RY6RT-CK882"
+        },
+        {
+          "label": "with Bing",
+          "code": "3PY8R-QHNP9-W7XQD-G6DPH-3J2C9"
+        },
+        {
+          "label": "3J2C9 with Bing",
+          "code": "3PY8R-QHNP9-W7XQD-G6DPH"
+        },
+        {
+          "label": "with Bing N",
+          "code": "Q6HTR-N24GM-PMJFP-69CD8-2GXKR"
+        },
+        {
+          "label": "2GXKR with Bing N",
+          "code": "Q6HTR-N24GM-PMJFP-69CD8"
+        },
+        {
+          "label": "with Bing Single Language",
+          "code": "KF37N-VDV38-GRRTV-XH8X6-6F3BB"
+        },
+        {
+          "label": "6F3BB with Bing Single Language",
+          "code": "KF37N-VDV38-GRRTV-XH8X6"
+        },
+        {
+          "label": "with Bing China",
+          "code": "R962J-37N87-9VVK2-WJ74P-XTMHR"
+        },
+        {
+          "label": "XTMHR with Bing China",
+          "code": "R962J-37N87-9VVK2-WJ74P"
+        },
+        {
+          "label": "Pro for Students",
+          "code": "MX3RK-9HNGX-K3QKC-6PJ3F-W8D7B"
+        },
+        {
+          "label": "W8D7B Pro for Students",
+          "code": "MX3RK-9HNGX-K3QKC-6PJ3F"
+        },
+        {
+          "label": "Pro for Students N",
+          "code": "TNFGH-2R6PB-8XM3K-QYHX2-J4296"
+        },
+        {
+          "label": "J4296 Pro for Students N",
+          "code": "TNFGH-2R6PB-8XM3K-QYHX2"
+        },
+        {
+          "label": "Core",
+          "code": "BN3D2-R7TKB-3YPBD-8DRP2-27GG4"
+        },
+        {
+          "label": "27GG4 Core",
+          "code": "BN3D2-R7TKB-3YPBD-8DRP2"
+        },
+        {
+          "label": "Core N",
+          "code": "8N2M2-HWPGY-7PGT9-HGDD8-GVGGY"
+        },
+        {
+          "label": "GVGGY Core N",
+          "code": "8N2M2-HWPGY-7PGT9-HGDD8"
+        },
+        {
+          "label": "Core Single Language",
+          "code": "2WN2H-YGCQR-KFX6K-CD6TF-84YXQ"
+        },
+        {
+          "label": "84YXQ Core Single Language",
+          "code": "2WN2H-YGCQR-KFX6K-CD6TF"
+        },
+        {
+          "label": "Core China",
+          "code": "4K36P-JN4VD-GDC6V-KDT89-DYFKP"
+        },
+        {
+          "label": "DYFKP Core China",
+          "code": "4K36P-JN4VD-GDC6V-KDT89"
+        },
+        {
+          "label": "Core ARM",
+          "code": "DXHJF-N9KQX-MFPVR-GHGQK-Y7RKV"
+        },
+        {
+          "label": "Y7RKV Core ARM",
+          "code": "DXHJF-N9KQX-MFPVR-GHGQK"
+        },
+        {
+          "label": "Pro",
+          "code": "NG4HW-VH26C-733KW-K6F98-J8CK4"
+        },
+        {
+          "label": "J8CK4 Pro",
+          "code": "NG4HW-VH26C-733KW-K6F98"
+        },
+        {
+          "label": "Pro N",
+          "code": "XCVCF-2NXM9-723PB-MHCB7-2RYQQ"
+        },
+        {
+          "label": "2RYQQ Pro N",
+          "code": "XCVCF-2NXM9-723PB-MHCB7"
+        },
+        {
+          "label": "Pro with Media Center",
+          "code": "GNBB8-YVD74-QJHX6-27H4K-8QHDG"
+        },
+        {
+          "label": "8QHDG Pro with Media Center",
+          "code": "GNBB8-YVD74-QJHX6-27H4K"
+        },
+        {
+          "label": "Enterprise",
+          "code": "32JNW-9KQ84-P47T8-D8GGY-CWCK7"
+        },
+        {
+          "label": "CWCK7 Enterprise",
+          "code": "32JNW-9KQ84-P47T8-D8GGY"
+        },
+        {
+          "label": "Enterprise N",
+          "code": "JMNMF-RHW7P-DMY6X-RF3DR-X2BQT"
+        },
+        {
+          "label": "X2BQT Enterprise N",
+          "code": "JMNMF-RHW7P-DMY6X-RF3DR"
+        },
+        {
+          "label": "Embedded Industry Pro",
+          "code": "RYXVT-BNQG7-VD29F-DBMRY-HT73M"
+        },
+        {
+          "label": "HT73M Embedded Industry Pro",
+          "code": "RYXVT-BNQG7-VD29F-DBMRY"
+        },
+        {
+          "label": "Embedded Industry Enterprise",
+          "code": "NKB3R-R2F8T-3XCDP-7Q2KW-XWYQ2"
+        },
+        {
+          "label": "XWYQ2 Embedded Industry Enterprise",
+          "code": "NKB3R-R2F8T-3XCDP-7Q2KW"
+        },
+        {
+          "label": "Professional",
+          "code": "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4"
+        },
+        {
+          "label": "GPDD4 Professional",
+          "code": "FJ82H-XT6CR-J8D7P-XQJJ2"
+        },
+        {
+          "label": "Professional N",
+          "code": "MRPKT-YTG23-K7D7T-X2JMM-QY7MG"
+        },
+        {
+          "label": "QY7MG Professional N",
+          "code": "MRPKT-YTG23-K7D7T-X2JMM"
+        },
+        {
+          "label": "Professional E",
+          "code": "W82YF-2Q76Y-63HXB-FGJG9-GF7QX"
+        },
+        {
+          "label": "GF7QX Professional E",
+          "code": "W82YF-2Q76Y-63HXB-FGJG9"
+        },
+        {
+          "label": "Enterprise",
+          "code": "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH"
+        },
+        {
+          "label": "HVTHH Enterprise",
+          "code": "33PXH-7Y6KF-2VJC9-XBBR8"
+        },
+        {
+          "label": "Enterprise N",
+          "code": "YDRBP-3D83W-TY26F-D46B2-XCKRJ"
+        },
+        {
+          "label": "XCKRJ Enterprise N",
+          "code": "YDRBP-3D83W-TY26F-D46B2"
+        },
+        {
+          "label": "Enterprise E",
+          "code": "C29WB-22CC8-VJ326-GHFJW-H9DH4"
+        },
+        {
+          "label": "H9DH4 Enterprise E",
+          "code": "C29WB-22CC8-VJ326-GHFJW"
+        },
+        {
+          "label": "Embedded POSReady 7",
+          "code": "YBYF6-BHCR3-JPKRB-CDW7B-F9BK4"
+        },
+        {
+          "label": "F9BK4 Embedded POSReady 7",
+          "code": "YBYF6-BHCR3-JPKRB-CDW7B"
+        },
+        {
+          "label": "Embedded Standard",
+          "code": "XGY72-BRBBT-FF8MH-2GG8H-W7KCW"
+        },
+        {
+          "label": "W7KCW Embedded Standard",
+          "code": "XGY72-BRBBT-FF8MH-2GG8H"
+        },
+        {
+          "label": "Embedded ThinPC",
+          "code": "73KQT-CD9G6-K7TQG-66MRP-CQ22C"
+        },
+        {
+          "label": "CQ22C Embedded ThinPC",
+          "code": "73KQT-CD9G6-K7TQG-66MRP"
+        },
+        {
+          "label": "Standard",
+          "code": "N69G4-B89J2-4G8F4-WWYCC-J464C"
+        },
+        {
+          "label": "J464C Standard",
+          "code": "N69G4-B89J2-4G8F4-WWYCC"
+        },
+        {
+          "label": "Datacenter",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43-63DFG"
+        },
+        {
+          "label": "63DFG Datacenter",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43"
+        },
+        {
+          "label": "Essentials",
+          "code": "WVDHN-86M7X-466P6-VHXV7-YY726"
+        },
+        {
+          "label": "YY726 Essentials",
+          "code": "WVDHN-86M7X-466P6-VHXV7"
+        },
+        {
+          "label": "Azure Core",
+          "code": "FDNH6-VW9RW-BXPJ7-4XTYG-239TB"
+        },
+        {
+          "label": "239TB Azure Core",
+          "code": "FDNH6-VW9RW-BXPJ7-4XTYG"
+        },
+        {
+          "label": "Standard ACor",
+          "code": "N2KJX-J94YW-TQVFB-DG9YT-724CC"
+        },
+        {
+          "label": "724CC Standard ACor",
+          "code": "N2KJX-J94YW-TQVFB-DG9YT"
+        },
+        {
+          "label": "Datacenter ACor",
+          "code": "6NMRW-2C8FM-D24W7-TQWMY-CWH2D"
+        },
+        {
+          "label": "CWH2D Datacenter ACor",
+          "code": "6NMRW-2C8FM-D24W7-TQWMY"
+        },
+        {
+          "label": "ServerARM64",
+          "code": "GRFBW-QNDC4-6QBHG-CCK3B-2PR88"
+        },
+        {
+          "label": "2PR88 ServerARM64",
+          "code": "GRFBW-QNDC4-6QBHG-CCK3B"
+        },
+        {
+          "label": "Standard",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY"
+        },
+        {
+          "label": "KHKQY Standard",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV"
+        },
+        {
+          "label": "Datacenter",
+          "code": "CB7KF-BWN84-R7R2Y-793K2-8XDDG"
+        },
+        {
+          "label": "8XDDG Datacenter",
+          "code": "CB7KF-BWN84-R7R2Y-793K2"
+        },
+        {
+          "label": "Essentials",
+          "code": "JCKRF-N37P4-C2D82-9YXRT-4M63B"
+        },
+        {
+          "label": "4M63B Essentials",
+          "code": "JCKRF-N37P4-C2D82-9YXRT"
+        },
+        {
+          "label": "Cloud Storage",
+          "code": "QN4C6-GBJD2-FB422-GHWJK-GJG2R"
+        },
+        {
+          "label": "GJG2R Cloud Storage",
+          "code": "QN4C6-GBJD2-FB422-GHWJK"
+        },
+        {
+          "label": "Azure Core",
+          "code": "VP34G-4NPPG-79JTQ-864T4-R3MQX"
+        },
+        {
+          "label": "R3MQX Azure Core",
+          "code": "VP34G-4NPPG-79JTQ-864T4"
+        },
+        {
+          "label": "Standard ACor",
+          "code": "PTXN8-JFHJM-4WC78-MPCBR-9W4KR"
+        },
+        {
+          "label": "9W4KR Standard ACor",
+          "code": "PTXN8-JFHJM-4WC78-MPCBR"
+        },
+        {
+          "label": "Datacenter ACor",
+          "code": "2HXDN-KRXHB-GPYC7-YCKFJ-7FVDG"
+        },
+        {
+          "label": "7FVDG Datacenter ACor",
+          "code": "2HXDN-KRXHB-GPYC7-YCKFJ"
+        },
+        {
+          "label": "ServerARM64",
+          "code": "K9FYF-G6NCK-73M32-XMVPY-F9DRR"
+        },
+        {
+          "label": "F9DRR ServerARM64",
+          "code": "K9FYF-G6NCK-73M32-XMVPY"
+        },
+        {
+          "label": "Standard",
+          "code": "D2N9P-3P6X9-2R39C-7RTCD-MDVJX"
+        },
+        {
+          "label": "MDVJX Standard",
+          "code": "D2N9P-3P6X9-2R39C-7RTCD"
+        },
+        {
+          "label": "Datacenter",
+          "code": "W3GGN-FT8W3-Y4M27-J84CP-Q3VJ9"
+        },
+        {
+          "label": "Q3VJ9 Datacenter",
+          "code": "W3GGN-FT8W3-Y4M27-J84CP"
+        },
+        {
+          "label": "Essentials",
+          "code": "KNC87-3J2TX-XB4WP-VCPJV-M4FWM"
+        },
+        {
+          "label": "M4FWM Essentials",
+          "code": "KNC87-3J2TX-XB4WP-VCPJV"
+        },
+        {
+          "label": "Cloud Storage",
+          "code": "3NPTF-33KPT-GGBPR-YX76B-39KDD"
+        },
+        {
+          "label": "39KDD Cloud Storage",
+          "code": "3NPTF-33KPT-GGBPR-YX76B"
+        },
+        {
+          "label": "Standard",
+          "code": "XC9B7-NBPP2-83J2H-RHMBY-92BT4"
+        },
+        {
+          "label": "92BT4 Standard",
+          "code": "XC9B7-NBPP2-83J2H-RHMBY"
+        },
+        {
+          "label": "Datacenter",
+          "code": "48HP8-DN98B-MYWDG-T2DCC-8W83P"
+        },
+        {
+          "label": "8W83P Datacenter",
+          "code": "48HP8-DN98B-MYWDG-T2DCC"
+        },
+        {
+          "label": "MultiPoint Standard",
+          "code": "HM7DN-YVMH3-46JC3-XYTG7-CYQJJ"
+        },
+        {
+          "label": "CYQJJ MultiPoint Standard",
+          "code": "HM7DN-YVMH3-46JC3-XYTG7"
+        },
+        {
+          "label": "MultiPoint Premium",
+          "code": "XNH6W-2V9GX-RGJ4K-Y8X6F-QGJ2G"
+        },
+        {
+          "label": "QGJ2G MultiPoint Premium",
+          "code": "XNH6W-2V9GX-RGJ4K-Y8X6F"
+        },
+        {
+          "label": "Web",
+          "code": "6TPJF-RBVHG-WBW2R-86QPH-6RTM4"
+        },
+        {
+          "label": "6RTM4 Web",
+          "code": "6TPJF-RBVHG-WBW2R-86QPH"
+        },
+        {
+          "label": "HPC",
+          "code": "TT8MH-CG224-D3D7Q-498W2-9QCTX"
+        },
+        {
+          "label": "9QCTX HPC",
+          "code": "TT8MH-CG224-D3D7Q-498W2"
+        }
+      ],
+      "snippet": "Extracted 180 labeled keys/commands directly from MAS_1.4/Separate-Files-Version/Activators/Online_KMS_Activation/_ReadMe.txt.",
+      "source": "GitHub (Code File)",
+      "url": "https://github.com/MinhHuyNTU/windows-activation/blob/de0fb31d28246b3814b2b03f9a4a0dbed13532d3/MAS_1.4/Separate-Files-Version/Activators/Online_KMS_Activation/_ReadMe.txt",
+      "stars": 680,
+      "checkedAt": "2026-12-07T10:04:47Z"
+    },
+    {
+      "id": "kf_6c24deea595b",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "MinhHuyNTU/windows-activation / MAS_1.3/Separate-Files-Version/Activators/Online_KMS_Activation/_ReadMe.txt",
+      "extractedCodes": [
+        "TX9XD-98N7V-6WMQ6-BX7FG-H8Q99",
+        "TX9XD-98N7V-6WMQ6-BX7FG",
+        "3KHY7-WNT83-DGQKR-F7HPR-844BM",
+        "3KHY7-WNT83-DGQKR-F7HPR",
+        "7HNRX-D7KGG-3K4RQ-4WPJ4-YTDFH",
+        "7HNRX-D7KGG-3K4RQ-4WPJ4",
+        "PVMJN-6DFY6-9CCP6-7BKTT-D3WVR",
+        "PVMJN-6DFY6-9CCP6-7BKTT",
+        "W269N-WFGWX-YVC9B-4J6C9-T83GX",
+        "W269N-WFGWX-YVC9B-4J6C9",
+        "MH37W-N47XK-V7XM9-C7227-GCQG9",
+        "MH37W-N47XK-V7XM9-C7227",
+        "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y",
+        "6TP4R-GNPTD-KYYHQ-7B7DP",
+        "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC",
+        "YVWGF-BXNMC-HTQYQ-CPQ99",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF",
+        "9FNHH-K3HBT-3W4TD-6383H-6XYWF",
+        "9FNHH-K3HBT-3W4TD-6383H",
+        "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2",
+        "NW6C2-QMPVW-D7KKK-3GKT6",
+        "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ",
+        "2WH4N-8QGBV-H22JP-CT43Q",
+        "NPPR9-FWDCX-D2C8J-H872K-2YT43",
+        "NPPR9-FWDCX-D2C8J-H872K",
+        "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4",
+        "DPH2V-TTNVB-4X9Q3-TJR4H",
+        "YYVX9-NTFWV-6MDM3-9PT4T-4M68B",
+        "YYVX9-NTFWV-6MDM3-9PT4T",
+        "44RPN-FTY23-9VTTB-MP9BX-T84FV",
+        "44RPN-FTY23-9VTTB-MP9BX",
+        "WNMTR-4C88C-JK8YV-HQ7T2-76DF9",
+        "WNMTR-4C88C-JK8YV-HQ7T2",
+        "2F77B-TNFGY-69QQF-B8YKP-D69TJ",
+        "2F77B-TNFGY-69QQF-B8YKP",
+        "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ",
+        "DCPHK-NFMTC-H88MJ-PFHPY",
+        "QFFDN-GRT3P-VKWWX-X7T3R-8B639",
+        "QFFDN-GRT3P-VKWWX-X7T3R",
+        "M7XTQ-FN8P6-TTKYV-9D4CC-J462D",
+        "M7XTQ-FN8P6-TTKYV-9D4CC",
+        "92NFX-8DJQP-P6BBQ-THF9C-7CG2H",
+        "92NFX-8DJQP-P6BBQ-THF9C",
+        "CPWHC-NT2C7-VYW78-DHDB2-PG3GK",
+        "CPWHC-NT2C7-VYW78-DHDB2",
+        "7NBT4-WGBQX-MP4H7-QXFF8-YP3KX",
+        "7NBT4-WGBQX-MP4H7-QXFF8",
+        "NBTWJ-3DR69-3C4V8-C26MC-GQ9M6",
+        "NBTWJ-3DR69-3C4V8-C26MC",
+        "M9Q9P-WNJJT-6PXPY-DWX8H-6XWKK",
+        "M9Q9P-WNJJT-6PXPY-DWX8H",
+        "7B9N3-D94CG-YTVHR-QBPX3-RJP64",
+        "7B9N3-D94CG-YTVHR-QBPX3",
+        "BB6NG-PQ82V-VRDPW-8XVD2-V8P66",
+        "BB6NG-PQ82V-VRDPW-8XVD2",
+        "NCTT7-2RGK8-WMHRF-RY7YQ-JTXG3",
+        "NCTT7-2RGK8-WMHRF-RY7YQ",
+        "XYTND-K6QKT-K2MRH-66RTM-43JKP",
+        "XYTND-K6QKT-K2MRH-66RTM",
+        "GCRJD-8NW9H-F2CDX-CCM8D-9D6T9",
+        "GCRJD-8NW9H-F2CDX-CCM8D",
+        "HMCNV-VVBFX-7HMBH-CTY9B-B4FXY",
+        "HMCNV-VVBFX-7HMBH-CTY9B",
+        "789NJ-TQK6T-6XTH8-J39CJ-J8D3P",
+        "789NJ-TQK6T-6XTH8-J39CJ",
+        "MHF9N-XY6XB-WVXMC-BTDCT-MKKG7",
+        "MHF9N-XY6XB-WVXMC-BTDCT",
+        "TT4HM-HN7YT-62K67-RGRQJ-JFFXW",
+        "TT4HM-HN7YT-62K67-RGRQJ",
+        "NMMPB-38DD4-R2823-62W8D-VXKJB",
+        "NMMPB-38DD4-R2823-62W8D",
+        "FNFKF-PWTVT-9RC8H-32HB2-JB34X",
+        "FNFKF-PWTVT-9RC8H-32HB2",
+        "VHXM3-NR6FT-RY6RT-CK882-KW2CJ",
+        "VHXM3-NR6FT-RY6RT-CK882",
+        "3PY8R-QHNP9-W7XQD-G6DPH-3J2C9",
+        "3PY8R-QHNP9-W7XQD-G6DPH",
+        "Q6HTR-N24GM-PMJFP-69CD8-2GXKR",
+        "Q6HTR-N24GM-PMJFP-69CD8",
+        "KF37N-VDV38-GRRTV-XH8X6-6F3BB",
+        "KF37N-VDV38-GRRTV-XH8X6",
+        "R962J-37N87-9VVK2-WJ74P-XTMHR",
+        "R962J-37N87-9VVK2-WJ74P",
+        "MX3RK-9HNGX-K3QKC-6PJ3F-W8D7B",
+        "MX3RK-9HNGX-K3QKC-6PJ3F",
+        "TNFGH-2R6PB-8XM3K-QYHX2-J4296",
+        "TNFGH-2R6PB-8XM3K-QYHX2",
+        "BN3D2-R7TKB-3YPBD-8DRP2-27GG4",
+        "BN3D2-R7TKB-3YPBD-8DRP2",
+        "8N2M2-HWPGY-7PGT9-HGDD8-GVGGY",
+        "8N2M2-HWPGY-7PGT9-HGDD8",
+        "2WN2H-YGCQR-KFX6K-CD6TF-84YXQ",
+        "2WN2H-YGCQR-KFX6K-CD6TF",
+        "4K36P-JN4VD-GDC6V-KDT89-DYFKP",
+        "4K36P-JN4VD-GDC6V-KDT89",
+        "DXHJF-N9KQX-MFPVR-GHGQK-Y7RKV",
+        "DXHJF-N9KQX-MFPVR-GHGQK",
+        "NG4HW-VH26C-733KW-K6F98-J8CK4",
+        "NG4HW-VH26C-733KW-K6F98",
+        "XCVCF-2NXM9-723PB-MHCB7-2RYQQ",
+        "XCVCF-2NXM9-723PB-MHCB7",
+        "GNBB8-YVD74-QJHX6-27H4K-8QHDG",
+        "GNBB8-YVD74-QJHX6-27H4K",
+        "32JNW-9KQ84-P47T8-D8GGY-CWCK7",
+        "32JNW-9KQ84-P47T8-D8GGY",
+        "JMNMF-RHW7P-DMY6X-RF3DR-X2BQT",
+        "JMNMF-RHW7P-DMY6X-RF3DR",
+        "RYXVT-BNQG7-VD29F-DBMRY-HT73M",
+        "RYXVT-BNQG7-VD29F-DBMRY",
+        "NKB3R-R2F8T-3XCDP-7Q2KW-XWYQ2",
+        "NKB3R-R2F8T-3XCDP-7Q2KW",
+        "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4",
+        "FJ82H-XT6CR-J8D7P-XQJJ2",
+        "MRPKT-YTG23-K7D7T-X2JMM-QY7MG",
+        "MRPKT-YTG23-K7D7T-X2JMM",
+        "W82YF-2Q76Y-63HXB-FGJG9-GF7QX",
+        "W82YF-2Q76Y-63HXB-FGJG9",
+        "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH",
+        "33PXH-7Y6KF-2VJC9-XBBR8",
+        "YDRBP-3D83W-TY26F-D46B2-XCKRJ",
+        "YDRBP-3D83W-TY26F-D46B2",
+        "C29WB-22CC8-VJ326-GHFJW-H9DH4",
+        "C29WB-22CC8-VJ326-GHFJW",
+        "YBYF6-BHCR3-JPKRB-CDW7B-F9BK4",
+        "YBYF6-BHCR3-JPKRB-CDW7B",
+        "XGY72-BRBBT-FF8MH-2GG8H-W7KCW",
+        "XGY72-BRBBT-FF8MH-2GG8H",
+        "73KQT-CD9G6-K7TQG-66MRP-CQ22C",
+        "73KQT-CD9G6-K7TQG-66MRP",
+        "N69G4-B89J2-4G8F4-WWYCC-J464C",
+        "N69G4-B89J2-4G8F4-WWYCC",
+        "WMDGN-G9PQG-XVVXX-R3X43-63DFG",
+        "WMDGN-G9PQG-XVVXX-R3X43",
+        "WVDHN-86M7X-466P6-VHXV7-YY726",
+        "WVDHN-86M7X-466P6-VHXV7",
+        "FDNH6-VW9RW-BXPJ7-4XTYG-239TB",
+        "FDNH6-VW9RW-BXPJ7-4XTYG",
+        "N2KJX-J94YW-TQVFB-DG9YT-724CC",
+        "N2KJX-J94YW-TQVFB-DG9YT",
+        "6NMRW-2C8FM-D24W7-TQWMY-CWH2D",
+        "6NMRW-2C8FM-D24W7-TQWMY",
+        "GRFBW-QNDC4-6QBHG-CCK3B-2PR88",
+        "GRFBW-QNDC4-6QBHG-CCK3B",
+        "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY",
+        "WC2BQ-8NRM3-FDDYY-2BFGV",
+        "CB7KF-BWN84-R7R2Y-793K2-8XDDG",
+        "CB7KF-BWN84-R7R2Y-793K2",
+        "JCKRF-N37P4-C2D82-9YXRT-4M63B",
+        "JCKRF-N37P4-C2D82-9YXRT",
+        "QN4C6-GBJD2-FB422-GHWJK-GJG2R",
+        "QN4C6-GBJD2-FB422-GHWJK",
+        "VP34G-4NPPG-79JTQ-864T4-R3MQX",
+        "VP34G-4NPPG-79JTQ-864T4",
+        "PTXN8-JFHJM-4WC78-MPCBR-9W4KR",
+        "PTXN8-JFHJM-4WC78-MPCBR",
+        "2HXDN-KRXHB-GPYC7-YCKFJ-7FVDG",
+        "2HXDN-KRXHB-GPYC7-YCKFJ",
+        "K9FYF-G6NCK-73M32-XMVPY-F9DRR",
+        "K9FYF-G6NCK-73M32-XMVPY",
+        "D2N9P-3P6X9-2R39C-7RTCD-MDVJX",
+        "D2N9P-3P6X9-2R39C-7RTCD",
+        "W3GGN-FT8W3-Y4M27-J84CP-Q3VJ9",
+        "W3GGN-FT8W3-Y4M27-J84CP",
+        "KNC87-3J2TX-XB4WP-VCPJV-M4FWM",
+        "KNC87-3J2TX-XB4WP-VCPJV",
+        "3NPTF-33KPT-GGBPR-YX76B-39KDD",
+        "3NPTF-33KPT-GGBPR-YX76B",
+        "XC9B7-NBPP2-83J2H-RHMBY-92BT4",
+        "XC9B7-NBPP2-83J2H-RHMBY",
+        "48HP8-DN98B-MYWDG-T2DCC-8W83P",
+        "48HP8-DN98B-MYWDG-T2DCC",
+        "HM7DN-YVMH3-46JC3-XYTG7-CYQJJ",
+        "HM7DN-YVMH3-46JC3-XYTG7",
+        "XNH6W-2V9GX-RGJ4K-Y8X6F-QGJ2G",
+        "XNH6W-2V9GX-RGJ4K-Y8X6F",
+        "6TPJF-RBVHG-WBW2R-86QPH-6RTM4",
+        "6TPJF-RBVHG-WBW2R-86QPH",
+        "TT8MH-CG224-D3D7Q-498W2-9QCTX",
+        "TT8MH-CG224-D3D7Q-498W2"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Home",
+          "code": "TX9XD-98N7V-6WMQ6-BX7FG-H8Q99"
+        },
+        {
+          "label": "H8Q99 Home",
+          "code": "TX9XD-98N7V-6WMQ6-BX7FG"
+        },
+        {
+          "label": "Home N",
+          "code": "3KHY7-WNT83-DGQKR-F7HPR-844BM"
+        },
+        {
+          "label": "844BM Home N",
+          "code": "3KHY7-WNT83-DGQKR-F7HPR"
+        },
+        {
+          "label": "Home Single Language",
+          "code": "7HNRX-D7KGG-3K4RQ-4WPJ4-YTDFH"
+        },
+        {
+          "label": "YTDFH Home Single Language",
+          "code": "7HNRX-D7KGG-3K4RQ-4WPJ4"
+        },
+        {
+          "label": "Home China",
+          "code": "PVMJN-6DFY6-9CCP6-7BKTT-D3WVR"
+        },
+        {
+          "label": "D3WVR Home China",
+          "code": "PVMJN-6DFY6-9CCP6-7BKTT"
+        },
+        {
+          "label": "Pro",
+          "code": "W269N-WFGWX-YVC9B-4J6C9-T83GX"
+        },
+        {
+          "label": "T83GX Pro",
+          "code": "W269N-WFGWX-YVC9B-4J6C9"
+        },
+        {
+          "label": "Pro N",
+          "code": "MH37W-N47XK-V7XM9-C7227-GCQG9"
+        },
+        {
+          "label": "GCQG9 Pro N",
+          "code": "MH37W-N47XK-V7XM9-C7227"
+        },
+        {
+          "label": "Pro Education",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y"
+        },
+        {
+          "label": "J447Y Pro Education",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP"
+        },
+        {
+          "label": "Pro Education N",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC"
+        },
+        {
+          "label": "66QFC Pro Education N",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99"
+        },
+        {
+          "label": "Pro Workstation",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J"
+        },
+        {
+          "label": "6Q84J Pro Workstation",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF"
+        },
+        {
+          "label": "Pro Workstation N",
+          "code": "9FNHH-K3HBT-3W4TD-6383H-6XYWF"
+        },
+        {
+          "label": "6XYWF Pro Workstation N",
+          "code": "9FNHH-K3HBT-3W4TD-6383H"
+        },
+        {
+          "label": "Education",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2"
+        },
+        {
+          "label": "VCFB2 Education",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6"
+        },
+        {
+          "label": "Education N",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ"
+        },
+        {
+          "label": "MDWWJ Education N",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q"
+        },
+        {
+          "label": "Enterprise",
+          "code": "NPPR9-FWDCX-D2C8J-H872K-2YT43"
+        },
+        {
+          "label": "2YT43 Enterprise",
+          "code": "NPPR9-FWDCX-D2C8J-H872K"
+        },
+        {
+          "label": "Enterprise N",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4"
+        },
+        {
+          "label": "KHJW4 Enterprise N",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H"
+        },
+        {
+          "label": "Enterprise G",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T-4M68B"
+        },
+        {
+          "label": "4M68B Enterprise G",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T"
+        },
+        {
+          "label": "Enterprise G N",
+          "code": "44RPN-FTY23-9VTTB-MP9BX-T84FV"
+        },
+        {
+          "label": "T84FV Enterprise G N",
+          "code": "44RPN-FTY23-9VTTB-MP9BX"
+        },
+        {
+          "label": "Enterprise 2015 LTSB",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2-76DF9"
+        },
+        {
+          "label": "76DF9 Enterprise 2015 LTSB",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2"
+        },
+        {
+          "label": "Enterprise 2015 LTSB N",
+          "code": "2F77B-TNFGY-69QQF-B8YKP-D69TJ"
+        },
+        {
+          "label": "D69TJ Enterprise 2015 LTSB N",
+          "code": "2F77B-TNFGY-69QQF-B8YKP"
+        },
+        {
+          "label": "Enterprise 2016 LTSB",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ"
+        },
+        {
+          "label": "QJ4BJ Enterprise 2016 LTSB",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY"
+        },
+        {
+          "label": "Enterprise 2016 LTSB N",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R-8B639"
+        },
+        {
+          "label": "8B639 Enterprise 2016 LTSB N",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R"
+        },
+        {
+          "label": "Enterprise LTSC 2019",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC-J462D"
+        },
+        {
+          "label": "J462D Enterprise LTSC 2019",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC"
+        },
+        {
+          "label": "Enterprise LTSC 2019 N",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C-7CG2H"
+        },
+        {
+          "label": "7CG2H Enterprise LTSC 2019 N",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C"
+        },
+        {
+          "label": "Enterprise for Virtual Desktops",
+          "code": "CPWHC-NT2C7-VYW78-DHDB2-PG3GK"
+        },
+        {
+          "label": "PG3GK Enterprise for Virtual Desktops",
+          "code": "CPWHC-NT2C7-VYW78-DHDB2"
+        },
+        {
+          "label": "Remote Server",
+          "code": "7NBT4-WGBQX-MP4H7-QXFF8-YP3KX"
+        },
+        {
+          "label": "YP3KX Remote Server",
+          "code": "7NBT4-WGBQX-MP4H7-QXFF8"
+        },
+        {
+          "label": "Lean",
+          "code": "NBTWJ-3DR69-3C4V8-C26MC-GQ9M6"
+        },
+        {
+          "label": "GQ9M6 Lean",
+          "code": "NBTWJ-3DR69-3C4V8-C26MC"
+        },
+        {
+          "label": "Core",
+          "code": "M9Q9P-WNJJT-6PXPY-DWX8H-6XWKK"
+        },
+        {
+          "label": "6XWKK Core",
+          "code": "M9Q9P-WNJJT-6PXPY-DWX8H"
+        },
+        {
+          "label": "Core N",
+          "code": "7B9N3-D94CG-YTVHR-QBPX3-RJP64"
+        },
+        {
+          "label": "RJP64 Core N",
+          "code": "7B9N3-D94CG-YTVHR-QBPX3"
+        },
+        {
+          "label": "Core Single Language",
+          "code": "BB6NG-PQ82V-VRDPW-8XVD2-V8P66"
+        },
+        {
+          "label": "V8P66 Core Single Language",
+          "code": "BB6NG-PQ82V-VRDPW-8XVD2"
+        },
+        {
+          "label": "Core China",
+          "code": "NCTT7-2RGK8-WMHRF-RY7YQ-JTXG3"
+        },
+        {
+          "label": "JTXG3 Core China",
+          "code": "NCTT7-2RGK8-WMHRF-RY7YQ"
+        },
+        {
+          "label": "Core ARM",
+          "code": "XYTND-K6QKT-K2MRH-66RTM-43JKP"
+        },
+        {
+          "label": "43JKP Core ARM",
+          "code": "XYTND-K6QKT-K2MRH-66RTM"
+        },
+        {
+          "label": "Pro",
+          "code": "GCRJD-8NW9H-F2CDX-CCM8D-9D6T9"
+        },
+        {
+          "label": "9D6T9 Pro",
+          "code": "GCRJD-8NW9H-F2CDX-CCM8D"
+        },
+        {
+          "label": "Pro N",
+          "code": "HMCNV-VVBFX-7HMBH-CTY9B-B4FXY"
+        },
+        {
+          "label": "B4FXY Pro N",
+          "code": "HMCNV-VVBFX-7HMBH-CTY9B"
+        },
+        {
+          "label": "Pro with Media Center",
+          "code": "789NJ-TQK6T-6XTH8-J39CJ-J8D3P"
+        },
+        {
+          "label": "J8D3P Pro with Media Center",
+          "code": "789NJ-TQK6T-6XTH8-J39CJ"
+        },
+        {
+          "label": "Enterprise",
+          "code": "MHF9N-XY6XB-WVXMC-BTDCT-MKKG7"
+        },
+        {
+          "label": "MKKG7 Enterprise",
+          "code": "MHF9N-XY6XB-WVXMC-BTDCT"
+        },
+        {
+          "label": "Enterprise N",
+          "code": "TT4HM-HN7YT-62K67-RGRQJ-JFFXW"
+        },
+        {
+          "label": "JFFXW Enterprise N",
+          "code": "TT4HM-HN7YT-62K67-RGRQJ"
+        },
+        {
+          "label": "Embedded Industry Pro",
+          "code": "NMMPB-38DD4-R2823-62W8D-VXKJB"
+        },
+        {
+          "label": "VXKJB Embedded Industry Pro",
+          "code": "NMMPB-38DD4-R2823-62W8D"
+        },
+        {
+          "label": "Embedded Industry Enterprise",
+          "code": "FNFKF-PWTVT-9RC8H-32HB2-JB34X"
+        },
+        {
+          "label": "JB34X Embedded Industry Enterprise",
+          "code": "FNFKF-PWTVT-9RC8H-32HB2"
+        },
+        {
+          "label": "Embedded Industry Automotive",
+          "code": "VHXM3-NR6FT-RY6RT-CK882-KW2CJ"
+        },
+        {
+          "label": "KW2CJ Embedded Industry Automotive",
+          "code": "VHXM3-NR6FT-RY6RT-CK882"
+        },
+        {
+          "label": "with Bing",
+          "code": "3PY8R-QHNP9-W7XQD-G6DPH-3J2C9"
+        },
+        {
+          "label": "3J2C9 with Bing",
+          "code": "3PY8R-QHNP9-W7XQD-G6DPH"
+        },
+        {
+          "label": "with Bing N",
+          "code": "Q6HTR-N24GM-PMJFP-69CD8-2GXKR"
+        },
+        {
+          "label": "2GXKR with Bing N",
+          "code": "Q6HTR-N24GM-PMJFP-69CD8"
+        },
+        {
+          "label": "with Bing Single Language",
+          "code": "KF37N-VDV38-GRRTV-XH8X6-6F3BB"
+        },
+        {
+          "label": "6F3BB with Bing Single Language",
+          "code": "KF37N-VDV38-GRRTV-XH8X6"
+        },
+        {
+          "label": "with Bing China",
+          "code": "R962J-37N87-9VVK2-WJ74P-XTMHR"
+        },
+        {
+          "label": "XTMHR with Bing China",
+          "code": "R962J-37N87-9VVK2-WJ74P"
+        },
+        {
+          "label": "Pro for Students",
+          "code": "MX3RK-9HNGX-K3QKC-6PJ3F-W8D7B"
+        },
+        {
+          "label": "W8D7B Pro for Students",
+          "code": "MX3RK-9HNGX-K3QKC-6PJ3F"
+        },
+        {
+          "label": "Pro for Students N",
+          "code": "TNFGH-2R6PB-8XM3K-QYHX2-J4296"
+        },
+        {
+          "label": "J4296 Pro for Students N",
+          "code": "TNFGH-2R6PB-8XM3K-QYHX2"
+        },
+        {
+          "label": "Core",
+          "code": "BN3D2-R7TKB-3YPBD-8DRP2-27GG4"
+        },
+        {
+          "label": "27GG4 Core",
+          "code": "BN3D2-R7TKB-3YPBD-8DRP2"
+        },
+        {
+          "label": "Core N",
+          "code": "8N2M2-HWPGY-7PGT9-HGDD8-GVGGY"
+        },
+        {
+          "label": "GVGGY Core N",
+          "code": "8N2M2-HWPGY-7PGT9-HGDD8"
+        },
+        {
+          "label": "Core Single Language",
+          "code": "2WN2H-YGCQR-KFX6K-CD6TF-84YXQ"
+        },
+        {
+          "label": "84YXQ Core Single Language",
+          "code": "2WN2H-YGCQR-KFX6K-CD6TF"
+        },
+        {
+          "label": "Core China",
+          "code": "4K36P-JN4VD-GDC6V-KDT89-DYFKP"
+        },
+        {
+          "label": "DYFKP Core China",
+          "code": "4K36P-JN4VD-GDC6V-KDT89"
+        },
+        {
+          "label": "Core ARM",
+          "code": "DXHJF-N9KQX-MFPVR-GHGQK-Y7RKV"
+        },
+        {
+          "label": "Y7RKV Core ARM",
+          "code": "DXHJF-N9KQX-MFPVR-GHGQK"
+        },
+        {
+          "label": "Pro",
+          "code": "NG4HW-VH26C-733KW-K6F98-J8CK4"
+        },
+        {
+          "label": "J8CK4 Pro",
+          "code": "NG4HW-VH26C-733KW-K6F98"
+        },
+        {
+          "label": "Pro N",
+          "code": "XCVCF-2NXM9-723PB-MHCB7-2RYQQ"
+        },
+        {
+          "label": "2RYQQ Pro N",
+          "code": "XCVCF-2NXM9-723PB-MHCB7"
+        },
+        {
+          "label": "Pro with Media Center",
+          "code": "GNBB8-YVD74-QJHX6-27H4K-8QHDG"
+        },
+        {
+          "label": "8QHDG Pro with Media Center",
+          "code": "GNBB8-YVD74-QJHX6-27H4K"
+        },
+        {
+          "label": "Enterprise",
+          "code": "32JNW-9KQ84-P47T8-D8GGY-CWCK7"
+        },
+        {
+          "label": "CWCK7 Enterprise",
+          "code": "32JNW-9KQ84-P47T8-D8GGY"
+        },
+        {
+          "label": "Enterprise N",
+          "code": "JMNMF-RHW7P-DMY6X-RF3DR-X2BQT"
+        },
+        {
+          "label": "X2BQT Enterprise N",
+          "code": "JMNMF-RHW7P-DMY6X-RF3DR"
+        },
+        {
+          "label": "Embedded Industry Pro",
+          "code": "RYXVT-BNQG7-VD29F-DBMRY-HT73M"
+        },
+        {
+          "label": "HT73M Embedded Industry Pro",
+          "code": "RYXVT-BNQG7-VD29F-DBMRY"
+        },
+        {
+          "label": "Embedded Industry Enterprise",
+          "code": "NKB3R-R2F8T-3XCDP-7Q2KW-XWYQ2"
+        },
+        {
+          "label": "XWYQ2 Embedded Industry Enterprise",
+          "code": "NKB3R-R2F8T-3XCDP-7Q2KW"
+        },
+        {
+          "label": "Professional",
+          "code": "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4"
+        },
+        {
+          "label": "GPDD4 Professional",
+          "code": "FJ82H-XT6CR-J8D7P-XQJJ2"
+        },
+        {
+          "label": "Professional N",
+          "code": "MRPKT-YTG23-K7D7T-X2JMM-QY7MG"
+        },
+        {
+          "label": "QY7MG Professional N",
+          "code": "MRPKT-YTG23-K7D7T-X2JMM"
+        },
+        {
+          "label": "Professional E",
+          "code": "W82YF-2Q76Y-63HXB-FGJG9-GF7QX"
+        },
+        {
+          "label": "GF7QX Professional E",
+          "code": "W82YF-2Q76Y-63HXB-FGJG9"
+        },
+        {
+          "label": "Enterprise",
+          "code": "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH"
+        },
+        {
+          "label": "HVTHH Enterprise",
+          "code": "33PXH-7Y6KF-2VJC9-XBBR8"
+        },
+        {
+          "label": "Enterprise N",
+          "code": "YDRBP-3D83W-TY26F-D46B2-XCKRJ"
+        },
+        {
+          "label": "XCKRJ Enterprise N",
+          "code": "YDRBP-3D83W-TY26F-D46B2"
+        },
+        {
+          "label": "Enterprise E",
+          "code": "C29WB-22CC8-VJ326-GHFJW-H9DH4"
+        },
+        {
+          "label": "H9DH4 Enterprise E",
+          "code": "C29WB-22CC8-VJ326-GHFJW"
+        },
+        {
+          "label": "Embedded POSReady 7",
+          "code": "YBYF6-BHCR3-JPKRB-CDW7B-F9BK4"
+        },
+        {
+          "label": "F9BK4 Embedded POSReady 7",
+          "code": "YBYF6-BHCR3-JPKRB-CDW7B"
+        },
+        {
+          "label": "Embedded Standard",
+          "code": "XGY72-BRBBT-FF8MH-2GG8H-W7KCW"
+        },
+        {
+          "label": "W7KCW Embedded Standard",
+          "code": "XGY72-BRBBT-FF8MH-2GG8H"
+        },
+        {
+          "label": "Embedded ThinPC",
+          "code": "73KQT-CD9G6-K7TQG-66MRP-CQ22C"
+        },
+        {
+          "label": "CQ22C Embedded ThinPC",
+          "code": "73KQT-CD9G6-K7TQG-66MRP"
+        },
+        {
+          "label": "Standard",
+          "code": "N69G4-B89J2-4G8F4-WWYCC-J464C"
+        },
+        {
+          "label": "J464C Standard",
+          "code": "N69G4-B89J2-4G8F4-WWYCC"
+        },
+        {
+          "label": "Datacenter",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43-63DFG"
+        },
+        {
+          "label": "63DFG Datacenter",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43"
+        },
+        {
+          "label": "Essentials",
+          "code": "WVDHN-86M7X-466P6-VHXV7-YY726"
+        },
+        {
+          "label": "YY726 Essentials",
+          "code": "WVDHN-86M7X-466P6-VHXV7"
+        },
+        {
+          "label": "Azure Core",
+          "code": "FDNH6-VW9RW-BXPJ7-4XTYG-239TB"
+        },
+        {
+          "label": "239TB Azure Core",
+          "code": "FDNH6-VW9RW-BXPJ7-4XTYG"
+        },
+        {
+          "label": "Standard ACor",
+          "code": "N2KJX-J94YW-TQVFB-DG9YT-724CC"
+        },
+        {
+          "label": "724CC Standard ACor",
+          "code": "N2KJX-J94YW-TQVFB-DG9YT"
+        },
+        {
+          "label": "Datacenter ACor",
+          "code": "6NMRW-2C8FM-D24W7-TQWMY-CWH2D"
+        },
+        {
+          "label": "CWH2D Datacenter ACor",
+          "code": "6NMRW-2C8FM-D24W7-TQWMY"
+        },
+        {
+          "label": "ServerARM64",
+          "code": "GRFBW-QNDC4-6QBHG-CCK3B-2PR88"
+        },
+        {
+          "label": "2PR88 ServerARM64",
+          "code": "GRFBW-QNDC4-6QBHG-CCK3B"
+        },
+        {
+          "label": "Standard",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY"
+        },
+        {
+          "label": "KHKQY Standard",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV"
+        },
+        {
+          "label": "Datacenter",
+          "code": "CB7KF-BWN84-R7R2Y-793K2-8XDDG"
+        },
+        {
+          "label": "8XDDG Datacenter",
+          "code": "CB7KF-BWN84-R7R2Y-793K2"
+        },
+        {
+          "label": "Essentials",
+          "code": "JCKRF-N37P4-C2D82-9YXRT-4M63B"
+        },
+        {
+          "label": "4M63B Essentials",
+          "code": "JCKRF-N37P4-C2D82-9YXRT"
+        },
+        {
+          "label": "Cloud Storage",
+          "code": "QN4C6-GBJD2-FB422-GHWJK-GJG2R"
+        },
+        {
+          "label": "GJG2R Cloud Storage",
+          "code": "QN4C6-GBJD2-FB422-GHWJK"
+        },
+        {
+          "label": "Azure Core",
+          "code": "VP34G-4NPPG-79JTQ-864T4-R3MQX"
+        },
+        {
+          "label": "R3MQX Azure Core",
+          "code": "VP34G-4NPPG-79JTQ-864T4"
+        },
+        {
+          "label": "Standard ACor",
+          "code": "PTXN8-JFHJM-4WC78-MPCBR-9W4KR"
+        },
+        {
+          "label": "9W4KR Standard ACor",
+          "code": "PTXN8-JFHJM-4WC78-MPCBR"
+        },
+        {
+          "label": "Datacenter ACor",
+          "code": "2HXDN-KRXHB-GPYC7-YCKFJ-7FVDG"
+        },
+        {
+          "label": "7FVDG Datacenter ACor",
+          "code": "2HXDN-KRXHB-GPYC7-YCKFJ"
+        },
+        {
+          "label": "ServerARM64",
+          "code": "K9FYF-G6NCK-73M32-XMVPY-F9DRR"
+        },
+        {
+          "label": "F9DRR ServerARM64",
+          "code": "K9FYF-G6NCK-73M32-XMVPY"
+        },
+        {
+          "label": "Standard",
+          "code": "D2N9P-3P6X9-2R39C-7RTCD-MDVJX"
+        },
+        {
+          "label": "MDVJX Standard",
+          "code": "D2N9P-3P6X9-2R39C-7RTCD"
+        },
+        {
+          "label": "Datacenter",
+          "code": "W3GGN-FT8W3-Y4M27-J84CP-Q3VJ9"
+        },
+        {
+          "label": "Q3VJ9 Datacenter",
+          "code": "W3GGN-FT8W3-Y4M27-J84CP"
+        },
+        {
+          "label": "Essentials",
+          "code": "KNC87-3J2TX-XB4WP-VCPJV-M4FWM"
+        },
+        {
+          "label": "M4FWM Essentials",
+          "code": "KNC87-3J2TX-XB4WP-VCPJV"
+        },
+        {
+          "label": "Cloud Storage",
+          "code": "3NPTF-33KPT-GGBPR-YX76B-39KDD"
+        },
+        {
+          "label": "39KDD Cloud Storage",
+          "code": "3NPTF-33KPT-GGBPR-YX76B"
+        },
+        {
+          "label": "Standard",
+          "code": "XC9B7-NBPP2-83J2H-RHMBY-92BT4"
+        },
+        {
+          "label": "92BT4 Standard",
+          "code": "XC9B7-NBPP2-83J2H-RHMBY"
+        },
+        {
+          "label": "Datacenter",
+          "code": "48HP8-DN98B-MYWDG-T2DCC-8W83P"
+        },
+        {
+          "label": "8W83P Datacenter",
+          "code": "48HP8-DN98B-MYWDG-T2DCC"
+        },
+        {
+          "label": "MultiPoint Standard",
+          "code": "HM7DN-YVMH3-46JC3-XYTG7-CYQJJ"
+        },
+        {
+          "label": "CYQJJ MultiPoint Standard",
+          "code": "HM7DN-YVMH3-46JC3-XYTG7"
+        },
+        {
+          "label": "MultiPoint Premium",
+          "code": "XNH6W-2V9GX-RGJ4K-Y8X6F-QGJ2G"
+        },
+        {
+          "label": "QGJ2G MultiPoint Premium",
+          "code": "XNH6W-2V9GX-RGJ4K-Y8X6F"
+        },
+        {
+          "label": "Web",
+          "code": "6TPJF-RBVHG-WBW2R-86QPH-6RTM4"
+        },
+        {
+          "label": "6RTM4 Web",
+          "code": "6TPJF-RBVHG-WBW2R-86QPH"
+        },
+        {
+          "label": "HPC",
+          "code": "TT8MH-CG224-D3D7Q-498W2-9QCTX"
+        },
+        {
+          "label": "9QCTX HPC",
+          "code": "TT8MH-CG224-D3D7Q-498W2"
+        }
+      ],
+      "snippet": "Extracted 180 labeled keys/commands directly from MAS_1.3/Separate-Files-Version/Activators/Online_KMS_Activation/_ReadMe.txt.",
+      "source": "GitHub (Code File)",
+      "url": "https://github.com/MinhHuyNTU/windows-activation/blob/de0fb31d28246b3814b2b03f9a4a0dbed13532d3/MAS_1.3/Separate-Files-Version/Activators/Online_KMS_Activation/_ReadMe.txt",
+      "stars": 680,
+      "checkedAt": "2026-12-07T10:04:47Z"
     },
     {
       "id": "kf_b819f71de97c",
@@ -5494,7 +8271,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-07T07:14:01Z"
+      "checkedAt": "2026-12-07T10:04:26Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -5940,7 +8717,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 284,
-      "checkedAt": "2026-12-07T00:44:14Z"
+      "checkedAt": "2026-12-07T10:04:53Z"
     },
     {
       "id": "kf_e9b978a9a96f",
@@ -6572,7 +9349,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-07T07:14:01Z"
+      "checkedAt": "2026-12-07T10:04:26Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -7584,7 +10361,7 @@
       "source": "GitHub (Deep +4)",
       "url": "https://github.com/kkkgo/KMS_VL_ALL",
       "stars": 3040,
-      "checkedAt": "2026-12-06T18:36:46Z"
+      "checkedAt": "2026-12-07T10:05:23Z"
     },
     {
       "id": "kf_8145a1fd3d32",
@@ -8037,9 +10814,17 @@
     },
     {
       "id": "kf_62879427b8ea",
-      "program": "Microsoft Scripts Mas Irm",
+      "program": "Microsoft Office",
       "aliases": [
-        "microsoft scripts mas irm"
+        "office",
+        "اوفيس",
+        "أوفيس",
+        "word",
+        "excel",
+        "visio",
+        "project",
+        "ospp",
+        "gvlk"
       ],
       "category": "script",
       "title": "Microsoft Activation Scripts | MAS",
@@ -8056,7 +10841,7 @@
       "source": "Web Crawl",
       "url": "https://massgrave.dev/",
       "stars": 201,
-      "checkedAt": "2026-12-07T00:44:29Z"
+      "checkedAt": "2026-12-07T10:04:50Z"
     },
     {
       "id": "kf_436afe6f5e01",
