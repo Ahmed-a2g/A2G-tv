@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-store-router","appName":"A2G Store Hub & Universal Router","currentVersion":"1.0.0","appliedPatches":[]} -->
+  <!-- A2G-META: {"appId":"a2g-store-router","appName":"A2G Store Hub & Universal Router","currentVersion":"1.1.0","appliedPatches":[]} -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="a2g-layout" content="only-html">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#050914">
@@ -28,15 +28,27 @@
     }
     *, *::before, *::after { box-sizing: border-box; min-width: 0; }
     html, body {
-      margin: 0; padding: 0; width: 100%; min-height: 100vh;
-      background: radial-gradient(circle at top right, #0f1f3d 0%, var(--bg) 55%);
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: var(--bg);
       color: var(--text);
       font-family: 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    #a2gRoot {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
       overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      overscroll-behavior-y: contain;
+      background: radial-gradient(circle at top right, #0f1f3d 0%, var(--bg) 55%);
     }
     a { color: inherit; text-decoration: none; }
     .loader-wrap {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      min-height: 100%; display: flex; align-items: center; justify-content: center;
       padding: 24px; text-align: center;
     }
     .loader-box {
@@ -52,10 +64,10 @@
 
     .topbar {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(5, 9, 20, 0.92); backdrop-filter: blur(10px);
+      background: rgba(5, 9, 20, 0.94); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
     }
     .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .brand-logo {
@@ -64,7 +76,7 @@
       display: flex; align-items: center; justify-content: center;
       font-weight: 900; font-size: 14px; color: #050914; flex-shrink: 0;
     }
-    .brand-title { font-size: 16.5px; font-weight: 900; color: #fde047; }
+    .brand-title { font-size: 16px; font-weight: 900; color: #fde047; }
     .ver-badge {
       background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45);
       color: #86efac; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
@@ -76,14 +88,14 @@
     }
     .lang-btn.active { background: var(--blue); color: #05131f; border-color: var(--blue); }
 
-    .shell { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
+    .shell { max-width: 1180px; margin: 0 auto; padding: 18px 16px 32px; }
     .hero {
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 58, 138, 0.45));
       border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 18px;
-      padding: 20px 18px; margin-bottom: 18px;
+      padding: 18px 16px; margin-bottom: 16px;
       display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
     }
-    .hero h1 { margin: 0 0 6px; font-size: 21px; color: #fff; }
+    .hero h1 { margin: 0 0 6px; font-size: 20px; color: #fff; }
     .hero p { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.7; max-width: 720px; }
 
     .controls {
@@ -104,7 +116,7 @@
     .pill.active { background: var(--blue); color: #05131f; border-color: var(--blue); }
 
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
       gap: 14px;
     }
     .card {
@@ -138,10 +150,10 @@
     .btn-blue { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; }
     .btn-purple { background: rgba(168, 85, 247, 0.2); border-color: rgba(192, 132, 252, 0.55); color: #e9d5ff; }
 
-    .detail-wrap { max-width: 760px; margin: 22px auto; }
+    .detail-wrap { max-width: 760px; margin: 16px auto; }
     .detail-card {
       background: var(--panel); border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 18px; padding: 24px 20px; box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
+      border-radius: 18px; padding: 22px 18px; box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
     }
     .steps-box {
       background: #070d1c; border: 1px solid var(--border); border-radius: 13px;
@@ -156,8 +168,8 @@
       padding: 36px 18px; text-align: center; color: var(--muted); font-size: 13.5px;
     }
     footer.ft {
-      text-align: center; padding: 18px 14px 28px; font-size: 12px;
-      color: var(--muted); border-top: 1px solid #162238; margin-top: 28px;
+      text-align: center; padding: 18px 14px calc(76px + env(safe-area-inset-bottom, 0px)); font-size: 12px;
+      color: var(--muted); border-top: 1px solid #162238; margin-top: 24px;
     }
     .social-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
   </style>
@@ -183,6 +195,19 @@
       const GH_RAW = 'https://raw.githubusercontent.com/' + DEFAULT_REPO + '/main';
       const GH_CDN = 'https://cdn.jsdelivr.net/gh/' + DEFAULT_REPO + '@main';
       const CATALOG_PATH = '/data/store_catalog.json';
+
+      /* Unlock parent Hostinger iframe scroll/height if same-origin */
+      (function unlockHostingerFrame() {
+        try {
+          if (window.frameElement) {
+            window.frameElement.setAttribute('scrolling', 'yes');
+            window.frameElement.style.height = '100dvh';
+            window.frameElement.style.minHeight = '100vh';
+            window.frameElement.style.width = '100%';
+            window.frameElement.style.border = '0';
+          }
+        } catch (e) {}
+      })();
 
       const I18N = {
         ar: {
@@ -322,7 +347,8 @@
         }
       };
 
-      let curLang = localStorage.getItem(STORE_PREFIX + 'lang') || 'ar';
+      let curLang = 'ar';
+      try { curLang = localStorage.getItem(STORE_PREFIX + 'lang') || 'ar'; } catch (e) {}
       if (!I18N[curLang]) curLang = 'ar';
       let catalogData = null;
       let curFilter = 'all';
@@ -330,6 +356,51 @@
 
       function t(k) { return (I18N[curLang] && I18N[curLang][k]) || I18N.ar[k] || k; }
       function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+      function extractIdFromUrlStr(urlStr) {
+        if (!urlStr) return '';
+        try {
+          var u = new URL(urlStr, 'https://a2g.website');
+          var id = (u.searchParams.get('id') || u.searchParams.get('app') || '').trim();
+          if (id) return id.replace(/[^a-zA-Z0-9_-]/g, '');
+          var h = String(u.hash || '').replace(/^#/, '');
+          if (h.indexOf('id=') === 0) return h.slice(3).replace(/[^a-zA-Z0-9_-]/g, '');
+        } catch (e) {}
+        return '';
+      }
+
+      /* Multi-layer ID resolver: works standalone AND inside Hostinger iframes (same-origin, srcdoc, referrer, or postMessage) */
+      function getTargetId() {
+        var id = extractIdFromUrlStr(window.location.href);
+        if (id) return id;
+        try {
+          if (window.parent && window.parent !== window) {
+            id = extractIdFromUrlStr(window.parent.location.href);
+            if (id) return id;
+          }
+        } catch (e) {}
+        try {
+          if (window.top && window.top !== window) {
+            id = extractIdFromUrlStr(window.top.location.href);
+            if (id) return id;
+          }
+        } catch (e) {}
+        if (document.referrer) {
+          id = extractIdFromUrlStr(document.referrer);
+          if (id) return id;
+        }
+        return '';
+      }
+
+      function syncUrlId(newId) {
+        try {
+          var tgtWin = (window.top && window.top.location && window.top.location.origin === window.location.origin) ? window.top : window;
+          var u = new URL(tgtWin.location.href);
+          if (newId) u.searchParams.set('id', newId);
+          else u.searchParams.delete('id');
+          tgtWin.history.replaceState({}, '', u.toString());
+        } catch (e) {}
+      }
 
       function openCacheDb() {
         return new Promise(function(res, rej) {
@@ -378,17 +449,6 @@
         });
       }
 
-      function getTargetId() {
-        try {
-          var qs = new URLSearchParams(window.location.search);
-          var id = (qs.get('id') || qs.get('app') || '').trim();
-          if (id) return id.replace(/[^a-zA-Z0-9_-]/g, '');
-        } catch (e) {}
-        var h = String(window.location.hash || '').replace(/^#/, '');
-        if (h.startsWith('id=')) return h.slice(3).replace(/[^a-zA-Z0-9_-]/g, '');
-        return '';
-      }
-
       function loadCatalog() {
         var bust = '?t=' + Date.now();
         return fetchT(GH_RAW + CATALOG_PATH + bust, 7000, true)
@@ -419,11 +479,14 @@
         var metaPath = '/' + ((item && item.meta_path) || (appId === 'a2g-tv' ? 'app/meta.json' : ('apps/' + appId + '/app/meta.json'))).replace(/^\/+/, '');
         var appPath  = '/' + ((item && item.app_path)  || (appId === 'a2g-tv' ? 'app/index.html' : ('apps/' + appId + '/app/index.html'))).replace(/^\/+/, '');
 
-        root.innerHTML = '<div class="loader-wrap"><div class="loader-box"><div class="ring" id="ldrRing"></div><h2 style="margin:0 0 6px;color:#38bdf8;font-size:18px;">' + esc(appName) + '</h2><p id="ldrMsg" style="margin:0 0 14px;color:#94a3b8;font-size:13px;">' + esc(t('loadingApp')) + '</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button id="ldrRetry" class="btn btn-primary" style="display:none;flex:0;" onclick="location.reload()">' + esc(t('retry')) + '</button><a class="btn btn-blue" href="' + esc(window.location.pathname) + '">' + esc(t('backStore')) + '</a></div></div></div>';
+        root.scrollTop = 0;
+        root.innerHTML = '<div class="loader-wrap"><div class="loader-box"><div class="ring" id="ldrRing"></div><h2 style="margin:0 0 6px;color:#38bdf8;font-size:18px;">' + esc(appName) + '</h2><p id="ldrMsg" style="margin:0 0 14px;color:#94a3b8;font-size:13px;">' + esc(t('loadingApp')) + '</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button type="button" id="ldrRetry" class="btn btn-primary" style="display:none;flex:0;">' + esc(t('retry')) + '</button><button type="button" id="ldrBack" class="btn btn-blue">' + esc(t('backStore')) + '</button></div></div></div>';
 
         var msg = document.getElementById('ldrMsg');
         var retry = document.getElementById('ldrRetry');
         var ring = document.getElementById('ldrRing');
+        document.getElementById('ldrBack').onclick = function() { syncUrlId(''); renderStorefront(); };
+        retry.onclick = function() { launchWebApp(appId, item); };
 
         function execHtml(html) {
           document.open();
@@ -466,18 +529,33 @@
         return { cls: 'py', lbl: t('generic') };
       }
 
+      function openProjectById(appId) {
+        if (!appId) { syncUrlId(''); return renderStorefront(); }
+        syncUrlId(appId);
+        var hit = (catalogData && catalogData.items || []).find(function(x) { return x && x.id === appId; });
+        if (hit && hit.type !== 'web_html' && hit.type !== 'android_app') {
+          return renderDetailLanding(hit);
+        }
+        if (hit && hit.custom_site_url && hit.custom_site_url.indexOf('/my-github') === -1) {
+          try { window.top.location.href = hit.custom_site_url; return; } catch (e) {}
+        }
+        return launchWebApp(appId, hit || null);
+      }
+
       function renderDetailLanding(item) {
         document.documentElement.lang = curLang;
         document.documentElement.dir = t('dir');
+        var root = document.getElementById('a2gRoot');
+        root.scrollTop = 0;
         var tm = typeMeta(item.type);
         var stepsTitle = item.type === 'chrome_ext' ? t('installTitleChrome') : (item.type === 'community_plugin' ? t('installTitleBD') : t('installTitleGeneric'));
         var stepsArr = item.type === 'chrome_ext' ? t('installChrome') : (item.type === 'community_plugin' ? t('installBD') : t('installGeneric'));
         var dlUrl = item.download_url || item.primary_url || '#';
 
-        document.getElementById('a2gRoot').innerHTML =
+        root.innerHTML =
           '<header class="topbar">' +
             '<div class="brand-row"><div class="brand-logo">A2G</div><span class="brand-title">' + esc(t('brand')) + '</span></div>' +
-            '<div class="lang-bar"><a class="btn btn-blue" href="' + esc(window.location.pathname) + '">' + esc(t('backStore')) + '</a></div>' +
+            '<div class="lang-bar"><button type="button" class="btn btn-blue" id="btnBackToStore">' + esc(t('backStore')) + '</button></div>' +
           '</header>' +
           '<main class="shell detail-wrap">' +
             '<div class="detail-card">' +
@@ -485,7 +563,7 @@
                 '<span class="tag ' + tm.cls + '">' + esc(tm.lbl) + '</span>' +
                 '<span class="ver-badge">v' + esc(item.version || '1.0.0') + '</span>' +
               '</div>' +
-              '<h1 style="margin:0 0 10px;font-size:23px;color:#fde047;">' + esc(item.name) + '</h1>' +
+              '<h1 style="margin:0 0 10px;font-size:22px;color:#fde047;">' + esc(item.name) + '</h1>' +
               '<p style="margin:0 0 18px;font-size:13.5px;color:#cbd5e1;line-height:1.75;">' + esc(item.description || '') + '</p>' +
               '<div style="display:flex;gap:9px;flex-wrap:wrap;">' +
                 '<a class="btn btn-primary" href="' + esc(dlUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t('downloadNow')) + '</a>' +
@@ -498,11 +576,14 @@
             '</div>' +
           '</main>' +
           '<footer class="ft">' + esc(t('credit')) + '</footer>';
+
+        document.getElementById('btnBackToStore').onclick = function() { syncUrlId(''); renderStorefront(); };
       }
 
       function renderStorefront() {
         document.documentElement.lang = curLang;
         document.documentElement.dir = t('dir');
+        var root = document.getElementById('a2gRoot');
         var items = (catalogData && Array.isArray(catalogData.items)) ? catalogData.items : [];
         var tgUrl = (catalogData && catalogData.telegram_url) || 'https://t.me/a2gwebsite';
 
@@ -516,14 +597,10 @@
           return true;
         });
 
-        var baseUrl = window.location.pathname;
         var cardsHtml = filtered.length ? filtered.map(function(it) {
           var tm = typeMeta(it.type);
           var isWeb = (it.type === 'web_html' || it.type === 'android_app');
-          var openHref = isWeb
-            ? (it.custom_site_url || (baseUrl + '?id=' + encodeURIComponent(it.id)))
-            : (baseUrl + '?id=' + encodeURIComponent(it.id));
-          var dlHref = it.download_url || openHref;
+          var dlHref = it.download_url || '#';
           return '<article class="card">' +
             '<div class="card-top">' +
               '<span class="tag ' + tm.cls + '">' + esc(tm.lbl) + '</span>' +
@@ -537,15 +614,15 @@
             '</div>' +
             '<div class="card-actions">' +
               (isWeb
-                ? '<a class="btn btn-primary" href="' + esc(openHref) + '">' + esc(t('openApp')) + '</a>'
+                ? '<button type="button" class="btn btn-primary" data-open-id="' + esc(it.id) + '">' + esc(t('openApp')) + '</button>'
                 : '<a class="btn btn-primary" href="' + esc(dlHref) + '" target="_blank" rel="noopener noreferrer">' + esc(t('downloadNow')) + '</a>' +
-                  '<a class="btn btn-blue" href="' + esc(openHref) + '">' + esc(t('details')) + '</a>'
+                  '<button type="button" class="btn btn-blue" data-open-id="' + esc(it.id) + '">' + esc(t('details')) + '</button>'
               ) +
             '</div>' +
           '</article>';
         }).join('') : '<div class="empty-box">' + esc(t('noResults')) + '</div>';
 
-        document.getElementById('a2gRoot').innerHTML =
+        root.innerHTML =
           '<header class="topbar">' +
             '<div class="brand-row">' +
               '<div class="brand-logo">A2G</div>' +
@@ -583,6 +660,9 @@
             '<div>' + esc(t('credit')) + '</div>' +
           '</footer>';
 
+        document.querySelectorAll('[data-open-id]').forEach(function(b) {
+          b.onclick = function() { openProjectById(b.dataset.openId); };
+        });
         document.querySelectorAll('[data-lang]').forEach(function(b) {
           b.onclick = function() {
             curLang = b.dataset.lang;
@@ -604,16 +684,19 @@
         }
       }
 
+      /* Support optional postMessage bridge from Hostinger parent page */
+      window.addEventListener('message', function(ev) {
+        if (ev && ev.data && ev.data.a2gTargetId && catalogData) {
+          openProjectById(String(ev.data.a2gTargetId).replace(/[^a-zA-Z0-9_-]/g, ''));
+        }
+      });
+
       /* @ANCHOR:JS_AFTER_BOOT */
       var targetId = getTargetId();
       loadCatalog().then(function(cat) {
         catalogData = cat;
         if (targetId) {
-          var hit = (cat.items || []).find(function(x) { return x && x.id === targetId; });
-          if (hit && hit.type !== 'web_html' && hit.type !== 'android_app') {
-            return renderDetailLanding(hit);
-          }
-          return launchWebApp(targetId, hit || null);
+          return openProjectById(targetId);
         }
         renderStorefront();
       });
