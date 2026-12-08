@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- A2G-META: {"appId":"hybrid-routing","appName":"Hybrid Routing","currentVersion":"1.0.0","appliedPatches":[]} -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#0b1120">
+<title>A2G Hybrid AI Router</title>
+<style>
+:root {
+  --bg: #0b1120;
+  --bg-soft: #111a2e;
+  --card: #141f38;
+  --card-2: #192642;
+  --border: #243559;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --radius: 14px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+[dir="rtl"] * { letter-spacing: 0 !important; text-transform: none !important; }
+.ltr { direction: ltr !important; unicode-bidi: isolate; }
+.wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 12px 84px;
+}
+
+/* Toast at top */
+#toastBox {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(94vw, 440px);
+  pointer-events: none;
+}
+.toast {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  pointer-events: auto;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.toast.ok { border-inline-start-color: var(--ok); }
+.toast.warn { border-inline-start-color: var(--warn); }
+.toast.err { border-inline-start-color: var(--danger); }
+
+/* Header */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(135deg, #101b33, #172546);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+.logo-badge {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0284c7, #6366f1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+}
+.brand-meta { min-width: 0; flex: 1; }
+.brand-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #f8fafc;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.brand-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.ver-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(56,189,248,0.16);
+  color: var(--accent);
+  border: 1px solid rgba(56,189,248,0.35);
+  white-space: nowrap;
+}
+.top-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+/* Controls & Buttons */
+.btn, select, input, textarea {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 11px;
+  max-width: 100%;
+  min-width: 0;
+}
+select, input, textarea { width: 100%; }
+textarea { resize: vertical; min-height: 92px; }
+.btn {
+  width: auto;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+.btn:hover { opacity: 0.92; }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #38bdf8; color: #fff; }
+.btn-success { background: #15803d; border-color: #22c55e; color: #fff; }
+.btn-purple { background: #6d28d9; border-color: #8b5cf6; color: #fff; }
+.btn-warn { background: #b45309; border-color: #f59e0b; color: #fff; }
+.btn-danger { background: #991b1b; border-color: #ef4444; color: #fff; }
+.btn-ghost { background: var(--card-2); color: var(--text); }
+.btn-sm { padding: 6px 10px; font-size: 12px; }
+
+.lang-sel { width: auto; padding: 7px 10px; font-weight: 700; cursor: pointer; }
+
+/* Navigation Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+  background: var(--bg-soft);
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.tab-btn {
+  flex: 1 1 120px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  padding: 9px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 0;
+  text-align: center;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.tab-btn.active {
+  background: var(--card-2);
+  color: var(--accent);
+  border-color: rgba(56,189,248,0.4);
+}
+.section { display: none; }
+.section.active { display: block; }
+
+/* Grids & Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.card-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.muted { color: var(--muted); font-size: 12.5px; word-break: normal; overflow-wrap: break-word; }
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.stat-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 4px 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  max-width: 100%;
+}
+.badge.ok { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.4); color: #86efac; }
+.badge.warn { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.4); color: #fcd34d; }
+.badge.err { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+.badge.info { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.4); color: #7dd3fc; }
+
+.mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.mode-pill {
+  flex: 1 1 110px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  min-width: 0;
+}
+.mode-pill.active {
+  background: rgba(56,189,248,0.16);
+  border-color: var(--accent);
+  color: #f8fafc;
+}
+
+.row-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+}
+.field { margin-bottom: 10px; min-width: 0; }
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.code-box {
+  background: #020617;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #a7f3d0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.item-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.item-name {
+  font-weight: 800;
+  font-size: 13.5px;
+  color: #f8fafc;
+  min-width: 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+a.ext-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+a.ext-link:hover { text-decoration: underline; }
+
+/* Modals: ALWAYS align-items: flex-start & top scroll */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78);
+  z-index: 9000;
+  display: none;
+  justify-content: center;
+  align-items: flex-start !important;
+  overflow-y: auto !important;
+  padding: 16px 12px 40px;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: min(100%, 560px);
+  padding: 16px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-head h3 { margin: 0; font-size: 16px; }
+
+/* Footer */
+.footer {
+  margin-top: 22px;
+  padding: 14px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .wrap { padding: 8px 8px 72px; }
+  .topbar { padding: 10px; }
+  .brand-title { font-size: 15px; }
+  .btn { font-size: 12px; padding: 7px 10px; }
+  .tab-btn { flex: 1 1 46%; font-size: 12px; padding: 8px 6px; }
+}
+/* @ANCHOR:CSS */
+</style>
+</head>
+<body>
+<div id="toastBox" aria-live="polite"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="logo-badge ltr">A2G</div>
+      <div class="brand-meta">
+        <h1 class="brand-title">
+          <span data-i18n="appTitle">A2G Hybrid AI Router</span>
+          <span id="a2gTopVer" class="ver-pill ltr">v1.0.0</span>
+        </h1>
+        <p class="brand-sub" data-i18n="appSub">مُوجّه ذكاء اصطناعي هجين: محلي + مجاني + سحابي متقدم</p>
+      </div>
+    </div>
+    <div class="top-controls">
+      <select id="langSelect" class="lang-sel" aria-label="Language">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+      </select>
+      <button id="btnSyncAll" class="btn btn-primary btn-sm" type="button" data-i18n="btnRefresh">تحديث حي</button>
+      <button id="btnAdminModal" class="btn btn-ghost btn-sm" type="button" data-i18n="btnAdmin">الإدارة</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="overview" type="button" data-i18n="tabOverview">لوحة التحكم</button>
+    <button class="tab-btn" data-tab="providers" type="button" data-i18n="tabProviders">المزودون والـ APIs</button>
+    <button class="tab-btn" data-tab="discovery" type="button" data-i18n="tabDiscovery">الاستكشاف والنماذج</button>
+    <button class="tab-btn" data-tab="playground" type="button" data-i18n="tabPlayground">التجربة الهجينة</button>
+    <button class="tab-btn" data-tab="integrate" type="button" data-i18n="tabIntegrate">ربط VS Code / CLI</button>
+  </nav>
+
+  <!-- TAB 1: OVERVIEW -->
+  <section id="sec-overview" class="section active">
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="cardHwTitle">مواصفات العتاد المكتشفة</span>
+          <span id="hwTierBadge" class="badge info ltr">--</span>
+        </div>
+        <div id="hwGpuName" class="stat-val ltr">--</div>
+        <div id="hwDetails" class="muted">--</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="cardRouterTitle">بوابة الراوتر المحلي</span>
+          <span id="routerStatusBadge" class="badge warn" data-i18n="statusChecking">جارٍ الفحص</span>
+        </div>
+        <div id="routerUrlText" class="stat-val ltr">http://127.0.0.1:11450/v1</div>
+        <div class="row-flex" style="margin-top:8px;">
+          <button id="btnPingRouter" class="btn btn-success btn-sm" type="button" data-i18n="btnCheckRouter">فحص الراوتر</button>
+          <span id="snapshotDate" class="muted ltr">--</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="cardModeTitle">وضع التشغيل النشط</span>
+          <span id="activeModeBadge" class="badge ok">hybrid</span>
+        </div>
+        <div class="mode-bar">
+          <button class="mode-pill" data-mode="offline" type="button" data-i18n="modeOffline">أوفلاين (محلي)</button>
+          <button class="mode-pill" data-mode="online" type="button" data-i18n="modeOnline">أونلاين</button>
+          <button class="mode-pill active" data-mode="hybrid" type="button" data-i18n="modeHybrid">هجين ذكي</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <div class="card-title">
+        <span data-i18n="cardEnginesTitle">المحركات المحلية وبوابات التوكنات (Localhost)</span>
+        <button id="btnScanLocalBrowser" class="btn btn-ghost btn-sm" type="button" data-i18n="btnProbeLocal">فحص المنافذ المحلية</button>
+      </div>
+      <div id="localEnginesGrid" class="grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span data-i18n="cardFlowTitle">معمارية التوجيه الثلاثي (3-Tier Hybrid Pipeline)</span>
+      </div>
+      <div class="grid">
+        <div class="item-card">
+          <div class="item-head">
+            <span class="item-name" data-i18n="tier1Name">1. الطبقة المحلية (Localhost)</span>
+            <span class="badge ok">0$</span>
+          </div>
+          <p class="muted clamp-2" data-i18n="tier1Desc">Unsloth Studio / Ollama / LM Studio — جمع البيانات، التحليل الأولي، تلخيص السياق بتوكنات محلية غير محدودة.</p>
+        </div>
+        <div class="item-card">
+          <div class="item-head">
+            <span class="item-name" data-i18n="tier2Name">2. الطبقة المجانية (Free Cloud)</span>
+            <span class="badge info">FreeLLMAPI</span>
+          </div>
+          <p class="muted clamp-2" data-i18n="tier2Desc">FreeLLMAPI / Groq / OpenRouter Free — معالجة متوسطة وموازنة ذكية بدون تكلفة مع تحويل تلقائي.</p>
+        </div>
+        <div class="item-card">
+          <div class="item-head">
+            <span class="item-name" data-i18n="tier3Name">3. طبقة القمة (Frontier Pro)</span>
+            <span class="badge warn">Pro / Claude</span>
+          </div>
+          <p class="muted clamp-2" data-i18n="tier3Desc">Gemini Pro / Claude / GPT / DeepSeek Reasoner — التفكير العميق والبناء النهائي بأقل استهلاك ممكن للتوكنات.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: PROVIDERS & AUTO-DETECTION -->
+  <section id="sec-providers" class="section">
+    <div class="card" style="margin-bottom:12px;">
+      <div class="card-title">
+        <span data-i18n="provManageTitle">إدارة المزودين والتعرّف التلقائي على الـ API والنماذج</span>
+        <button id="btnOpenAddProv" class="btn btn-primary btn-sm" type="button" data-i18n="btnAddProvider">+ إضافة مزود API</button>
+      </div>
+      <p class="muted" data-i18n="provSecurityNote">تُحفظ مفاتيحك محلياً على جهازك فقط داخل خزنة معزولة (hybrid-routing_*) ولا تُرفع مطلقاً إلى GitHub.</p>
+      <div id="providersList" class="grid-2" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: LIVE DISCOVERY & MODELS -->
+  <section id="sec-discovery" class="section">
+    <div class="card" style="margin-bottom:12px;">
+      <div class="card-title">
+        <span data-i18n="discToolsTitle">أحدث إصدارات المحركات والأدوات (GitHub Live)</span>
+        <button id="btnLiveDiscover" class="btn btn-purple btn-sm" type="button" data-i18n="btnLiveDiscover">استكشاف حي من GitHub & HF</button>
+      </div>
+      <div id="toolsGrid" class="grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span data-i18n="discModelsTitle">أقوى النماذج المفتوحة وتوافقها مع VRAM جهازك</span>
+      </div>
+      <div class="row-flex" style="margin-bottom:12px;">
+        <div style="flex:1 1 200px; min-width:0;">
+          <input id="modelSearch" type="search" data-i18n-placeholder="phSearchModel" placeholder="ابحث عن نموذج (مثل Qwen3, Coder, R1)...">
+        </div>
+        <div style="flex:0 1 170px; min-width:130px;">
+          <select id="vramFilter">
+            <option value="0" data-i18n="optAllVram">كل الأحجام</option>
+            <option value="8">VRAM 8 GB</option>
+            <option value="12">VRAM 12 GB</option>
+            <option value="16">VRAM 16 GB</option>
+            <option value="24" selected>VRAM 24 GB (RTX 3090)</option>
+            <option value="32">VRAM 32 GB+</option>
+            <option value="48">VRAM 48 GB+</option>
+          </select>
+        </div>
+        <div style="flex:0 1 160px; min-width:120px;">
+          <select id="catFilter">
+            <option value="all" data-i18n="optAllCats">كل التصنيفات</option>
+            <option value="coding" data-i18n="optCoding">البرمجة</option>
+            <option value="reasoning" data-i18n="optReasoning">التفكير</option>
+            <option value="general" data-i18n="optGeneral">عام</option>
+          </select>
+        </div>
+      </div>
+      <div id="modelsGrid" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: LIVE HYBRID PLAYGROUND -->
+  <section id="sec-playground" class="section">
+    <div class="card">
+      <div class="card-title">
+        <span data-i18n="playTitle">مختبر التوجيه الهجين الحي (2-Stage & Fallback)</span>
+        <span id="playStatsBadge" class="badge info ltr">0 ms</span>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label data-i18n="lblExecVia">مسار التنفيذ</label>
+          <select id="playExecRoute">
+            <option value="browser_hybrid" data-i18n="optExecBrowser">مباشرة من المتصفح (BYOK + هجين)</option>
+            <option value="local_router" data-i18n="optExecRouter">عبر راوتر بايثون المحلي (127.0.0.1:11450)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-i18n="lblStrategy">استراتيجية التوجيه</label>
+          <select id="playStrategy">
+            <option value="a2g-hybrid-auto" data-i18n="optStratAuto">توجيه هجين تلقائي (Auto)</option>
+            <option value="a2g-hybrid-pipeline" data-i18n="optStratPipe">خط أنابيب مزدوج (محلي/مجاني ← قمة Pro)</option>
+            <option value="a2g-tier1-local" data-i18n="optStratT1">الطبقة 1: محلي فقط (Localhost)</option>
+            <option value="a2g-tier2-free" data-i18n="optStratT2">الطبقة 2: مجاني (FreeLLMAPI / Free)</option>
+            <option value="a2g-tier3-premium" data-i18n="optStratT3">الطبقة 3: سحابي متقدم (Pro / Claude)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="lblPrompt">اكتب مهمتك أو سؤالك للاختبار</label>
+        <textarea id="playPrompt" data-i18n-placeholder="phPrompt" placeholder="اكتب مهمة برمجية أو تحليلية لتجربة التوجيه الهجين..."></textarea>
+      </div>
+      <div class="row-flex" style="margin-bottom:12px;">
+        <button id="btnRunPlay" class="btn btn-primary" type="button" data-i18n="btnRunTest">تشغيل الاختبار الهجين</button>
+        <button id="btnClearPlay" class="btn btn-ghost btn-sm" type="button" data-i18n="btnClear">مسح</button>
+      </div>
+      <div id="playMetaRow" class="row-flex" style="margin-bottom:8px;"></div>
+      <div id="playOutput" class="code-box" data-i18n="playReady">جاهز للتجربة الحقيقية. أضف مزوداً أو شغّل الراوتر المحلي ثم اضغط تشغيل.</div>
+    </div>
+  </section>
+
+  <!-- TAB 5: IDE & CLI INTEGRATIONS -->
+  <section id="sec-integrate" class="section">
+    <div class="card" style="margin-bottom:12px;">
+      <div class="card-title">
+        <span data-i18n="intTitle">ربط VS Code و Cursor و Claude CLI بالراوتر الهجين</span>
+      </div>
+      <div class="field">
+        <label data-i18n="lblRouterPort">منفذ الراوتر المحلي (Local Router Port)</label>
+        <div class="row-flex">
+          <input id="intPortInput" class="ltr" type="number" value="11450" min="1024" max="65535" style="max-width:160px;">
+          <button id="btnUpdateSnippets" class="btn btn-primary btn-sm" type="button" data-i18n="btnApplyPort">تحديث الإعدادات</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="item-card">
+          <div class="item-head">
+            <span class="item-name ltr">VS Code (Continue / Cline)</span>
+            <button class="btn btn-ghost btn-sm copy-snip" data-target="snipVscode" type="button" data-i18n="btnCopy">نسخ</button>
+          </div>
+          <pre id="snipVscode" class="code-box ltr"></pre>
+        </div>
+        <div class="item-card">
+          <div class="item-head">
+            <span class="item-name ltr">Cursor / OpenAI-Compatible IDE</span>
+            <button class="btn btn-ghost btn-sm copy-snip" data-target="snipCursor" type="button" data-i18n="btnCopy">نسخ</button>
+          </div>
+          <pre id="snipCursor" class="code-box ltr"></pre>
+        </div>
+        <div class="item-card">
+          <div class="item-head">
+            <span class="item-name ltr">Claude CLI / FreeLLMAPI Bridge</span>
+            <button class="btn btn-ghost btn-sm copy-snip" data-target="snipCli" type="button" data-i18n="btnCopy">نسخ</button>
+          </div>
+          <pre id="snipCli" class="code-box ltr"></pre>
+        </div>
+        <div class="item-card">
+          <div class="item-head">
+            <span class="item-name ltr">cURL / Python Test</span>
+            <button class="btn btn-ghost btn-sm copy-snip" data-target="snipCurl" type="button" data-i18n="btnCopy">نسخ</button>
+          </div>
+          <pre id="snipCurl" class="code-box ltr"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- @ANCHOR:HTML_MAIN -->
+
+  <footer class="footer">
+    <div>👑 © Ahmed Salah Mezaal | A2G Store · <span id="a2gAppVer" class="ver-pill ltr">v1.0.0</span></div>
+    <div class="footer-links">
+      <a class="ext-link" href="https://a2g.website/app" target="_blank" rel="noopener noreferrer" data-i18n="linkWebsite">بوابة A2G</a>
+      <a class="ext-link" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer" data-i18n="linkWhatsapp">تواصل واتساب</a>
+      <a class="ext-link ltr" href="https://github.com/Ahmed-a2g/A2G-tv" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+</div>
+
+<!-- MODAL: ADD / EDIT PROVIDER -->
+<div id="provModal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 data-i18n="modalProvTitle">إضافة / تعديل مزود API</h3>
+      <button class="btn btn-ghost btn-sm close-modal" data-close="provModal" type="button">✕</button>
+    </div>
+    <input type="hidden" id="editProvId">
+    <div class="field">
+      <label data-i18n="lblPresetQuick">تعبئة سريعة للمسار (اختياري)</label>
+      <select id="provQuickTemplate">
+        <option value="" data-i18n="optCustom">-- مخصص / اكتشاف تلقائي --</option>
+        <option value="unsloth">Unsloth Studio (http://127.0.0.1:8888/v1)</option>
+        <option value="ollama">Ollama (http://127.0.0.1:11434/v1)</option>
+        <option value="lmstudio">LM Studio (http://127.0.0.1:1234/v1)</option>
+        <option value="freellmapi">FreeLLMAPI (http://127.0.0.1:3001/v1)</option>
+        <option value="gemini">Google Gemini (v1beta)</option>
+        <option value="openai">OpenAI</option>
+        <option value="anthropic">Anthropic Claude</option>
+        <option value="openrouter">OpenRouter</option>
+        <option value="groq">Groq</option>
+        <option value="deepseek">DeepSeek</option>
+      </select>
+    </div>
+    <div class="field">
+      <label data-i18n="lblProvName">الاسم</label>
+      <input id="provName" type="text" placeholder="Unsloth / FreeLLMAPI / Gemini Pro">
+    </div>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div class="field">
+        <label data-i18n="lblProvTier">الطبقة (Tier)</label>
+        <select id="provTier">
+          <option value="tier1_local" data-i18n="tier1Short">1 - محلي (Localhost)</option>
+          <option value="tier2_free" data-i18n="tier2Short">2 - مجاني أونلاين (Free)</option>
+          <option value="tier3_premium" data-i18n="tier3Short">3 - قمة سحابية (Pro)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label data-i18n="lblProvType">نوع الـ API (تلقائي)</label>
+        <select id="provType">
+          <option value="auto" data-i18n="optAutoDetect">تعرّف تلقائي</option>
+          <option value="freellmapi">FreeLLMAPI</option>
+          <option value="openai">OpenAI-Compatible</option>
+          <option value="ollama">Ollama</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="anthropic">Anthropic Claude</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="groq">Groq</option>
+          <option value="deepseek">DeepSeek</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label class="ltr">Base URL</label>
+      <input id="provUrl" class="ltr" type="url" placeholder="http://127.0.0.1:3001/v1">
+    </div>
+    <div class="field">
+      <label data-i18n="lblApiKey">مفتاح الـ API (يبقى محلياً على جهازك فقط)</label>
+      <input id="provKey" class="ltr" type="password" autocomplete="off" placeholder="Optional for localhost">
+    </div>
+    <div class="field">
+      <label data-i18n="lblModelSelect">النموذج (يُجلب تلقائياً مع أولوية Pro)</label>
+      <div class="row-flex">
+        <input id="provModel" class="ltr" type="text" list="detectedModelsList" style="flex:1 1 180px;" placeholder="auto">
+        <datalist id="detectedModelsList"></datalist>
+        <button id="btnAutoDetectProv" class="btn btn-purple btn-sm" type="button" data-i18n="btnDetectModels">فحص وجلب النماذج</button>
+      </div>
+      <div id="detectResultMsg" class="muted" style="margin-top:4px;"></div>
+    </div>
+    <div class="row-flex" style="justify-content:flex-end;margin-top:12px;">
+      <button class="btn btn-ghost close-modal" data-close="provModal" type="button" data-i18n="btnCancel">إلغاء</button>
+      <button id="btnSaveProv" class="btn btn-primary" type="button" data-i18n="btnSave">حفظ المزود</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SUPER ADMIN & BACKUP GUARD -->
+<div id="adminModal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 data-i18n="modalAdminTitle">إدارة النسخ الاحتياطي (Super Admin)</h3>
+      <button class="btn btn-ghost btn-sm close-modal" data-close="adminModal" type="button">✕</button>
+    </div>
+    <p class="muted" data-i18n="adminGuardDesc">التصدير والاستيراد مقفول افتراضياً لحماية الإعدادات. عيّن أو أدخل رمز Super Admin المحلي للفتح.</p>
+    <div class="field">
+      <label data-i18n="lblAdminPin">رمز Super Admin المحلي</label>
+      <div class="row-flex">
+        <input id="adminPinInput" class="ltr" type="password" style="flex:1 1 160px;" placeholder="PIN">
+        <button id="btnUnlockAdmin" class="btn btn-warn btn-sm" type="button" data-i18n="btnUnlock">فتح / تعيين</button>
+      </div>
+    </div>
+    <div id="adminControlsBox" style="display:none;border-top:1px solid var(--border);padding-top:12px;margin-top:10px;">
+      <div class="row-flex">
+        <button id="btnExportSafe" class="btn btn-success btn-sm" type="button" data-i18n="btnExportConfig">تصدير الإعدادات (بدون مفاتيح)</button>
+        <button id="btnLockAdmin" class="btn btn-danger btn-sm" type="button" data-i18n="btnLock">قفل الإدارة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- @ANCHOR:HTML_MODALS -->
+
+<script>
+(function() {
+  'use strict';
+
+  const APP_ID = 'hybrid-routing';
+  const STORAGE_PREFIX = APP_ID + '_';
+  const GITHUB_DATA_URL = 'https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/hybrid-routing/data/data.json';
+
+  /* @ANCHOR:JS_STATE */
+  const STATE = {
+    lang: 'ar',
+    mode: 'hybrid',
+    routerPort: 11450,
+    routerOnline: false,
+    adminUnlocked: false,
+    snapshot: null,
+    providers: [],
+    openModalId: null
+  };
+
+  const I18N = {
+    ar: {
+      appTitle: 'مُوجّه A2G الهجين للذكاء الاصطناعي',
+      appSub: 'توحيد النماذج المحلية + المجانية + السحابية المتقدمة في لوحة واحدة',
+      btnRefresh: 'تحديث حي',
+      btnAdmin: 'الإدارة',
+      tabOverview: 'لوحة التحكم',
+      tabProviders: 'المزودون والـ APIs',
+      tabDiscovery: 'الاستكشاف والنماذج',
+      tabPlayground: 'التجربة الهجينة',
+      tabIntegrate: 'ربط VS Code / CLI',
+      cardHwTitle: 'مواصفات العتاد المكتشفة',
+      cardRouterTitle: 'بوابة الراوتر المحلي',
+      statusChecking: 'جارٍ الفحص',
+      statusOnline: 'متصل',
+      statusOffline: 'غير متصل',
+      btnCheckRouter: 'فحص الراوتر',
+      cardModeTitle: 'وضع التشغيل النشط',
+      modeOffline: 'أوفلاين (محلي)',
+      modeOnline: 'أونلاين',
+      modeHybrid: 'هجين ذكي',
+      cardEnginesTitle: 'المحركات المحلية وبوابات التوكنات (Localhost)',
+      btnProbeLocal: 'فحص المنافذ المحلية',
+      cardFlowTitle: 'معمارية التوجيه الثلاثي (3-Tier Hybrid Pipeline)',
+      tier1Name: '1. الطبقة المحلية (Localhost)',
+      tier1Desc: 'Unsloth Studio / Ollama / LM Studio — جمع البيانات والتحليل الأولي بتوكنات محلية غير محدودة.',
+      tier2Name: '2. الطبقة المجانية (Free Cloud)',
+      tier2Desc: 'FreeLLMAPI / Groq / OpenRouter — معالجة متوسطة وموازنة ذكية بدون تكلفة مع تحويل تلقائي.',
+      tier3Name: '3. طبقة القمة (Frontier Pro)',
+      tier3Desc: 'Gemini Pro / Claude / GPT / DeepSeek Reasoner — التفكير العميق والبناء النهائي بأقل صرف توكنات.',
+      provManageTitle: 'إدارة المزودين والتعرّف التلقائي على الـ API والنماذج',
+      btnAddProvider: '+ إضافة مزود API',
+      provSecurityNote: 'تُحفظ مفاتيحك محلياً على جهازك فقط داخل خزنة معزولة ولا تُرفع مطلقاً إلى GitHub.',
+      discToolsTitle: 'أحدث إصدارات المحركات والأدوات (GitHub Live)',
+      btnLiveDiscover: 'استكشاف حي من GitHub و Hugging Face',
+      discModelsTitle: 'أقوى النماذج المفتوحة وتوافقها مع VRAM جهازك',
+      phSearchModel: 'ابحث عن نموذج (مثل Qwen3 أو Coder أو R1)...',
+      optAllVram: 'كل أحجام VRAM',
+      optAllCats: 'كل التصنيفات',
+      optCoding: 'البرمجة',
+      optReasoning: 'التفكير العميق',
+      optGeneral: 'عام',
+      playTitle: 'مختبر التوجيه الهجين الحي (2-Stage و Fallback)',
+      lblExecVia: 'مسار التنفيذ',
+      optExecBrowser: 'مباشرة من المتصفح (BYOK + هجين)',
+      optExecRouter: 'عبر راوتر بايثون المحلي (127.0.0.1)',
+      lblStrategy: 'استراتيجية التوجيه',
+      optStratAuto: 'توجيه هجين تلقائي (Auto)',
+      optStratPipe: 'خط أنابيب مزدوج (محلي/مجاني ← قمة Pro)',
+      optStratT1: 'الطبقة 1: محلي فقط (Localhost)',
+      optStratT2: 'الطبقة 2: مجاني (FreeLLMAPI / Free)',
+      optStratT3: 'الطبقة 3: سحابي متقدم (Pro / Claude)',
+      lblPrompt: 'اكتب مهمتك أو سؤالك للاختبار',
+      phPrompt: 'اكتب مهمة برمجية أو تحليلية لتجربة التوجيه الهجين...',
+      btnRunTest: 'تشغيل الاختبار الهجين',
+      btnClear: 'مسح',
+      playReady: 'جاهز للتجربة الحقيقية. أضف مزوداً أو شغّل الراوتر المحلي ثم اضغط تشغيل.',
+      intTitle: 'ربط VS Code و Cursor و Claude CLI بالراوتر الهجين',
+      lblRouterPort: 'منفذ الراوتر المحلي',
+      btnApplyPort: 'تحديث الإعدادات',
+      btnCopy: 'نسخ',
+      linkWebsite: 'بوابة A2G',
+      linkWhatsapp: 'تواصل واتساب',
+      modalProvTitle: 'إضافة / تعديل مزود API',
+      lblPresetQuick: 'تعبئة سريعة للمسار (اختياري)',
+      optCustom: '-- مخصص / اكتشاف تلقائي --',
+      lblProvName: 'الاسم',
+      lblProvTier: 'الطبقة',
+      tier1Short: '1 - محلي (Localhost)',
+      tier2Short: '2 - مجاني أونلاين (Free)',
+      tier3Short: '3 - قمة سحابية (Pro)',
+      lblProvType: 'نوع الـ API',
+      optAutoDetect: 'تعرّف تلقائي',
+      lblApiKey: 'مفتاح الـ API (محلي فقط)',
+      lblModelSelect: 'النموذج (أولوية تلقائية لـ Pro)',
+      btnDetectModels: 'فحص وجلب النماذج',
+      btnCancel: 'إلغاء',
+      btnSave: 'حفظ المزود',
+      modalAdminTitle: 'إدارة النسخ الاحتياطي (Super Admin)',
+      adminGuardDesc: 'التصدير مقفول افتراضياً لحماية الإعدادات. عيّن أو أدخل رمز Super Admin المحلي للفتح.',
+      lblAdminPin: 'رمز Super Admin المحلي',
+      btnUnlock: 'فتح / تعيين',
+      btnExportConfig: 'تصدير الإعدادات (بدون مفاتيح)',
+      btnLock: 'قفل الإدارة',
+      fitFull: 'يعمل بكامل GPU',
+      fitPartial: 'تشغيل جزئي مع RAM',
+      fitHeavy: 'أكبر من VRAM المختار',
+      modelsCount: 'نموذج متاح',
+      noDataYet: 'لا توجد بيانات بعد — اضغط «استكشاف حي» لجلب أحدث البيانات الحقيقية.',
+      toastSaved: 'تم الحفظ بنجاح.',
+      toastCopied: 'تم النسخ إلى الحافظة.',
+      toastDiscovered: 'تم تحديث البيانات الحقيقية من GitHub و Hugging Face.',
+      toastRouterOk: 'الراوتر المحلي متصل وجاهز للاستقبال.',
+      toastRouterOff: 'الراوتر المحلي غير مشغّل حالياً (شغّل إضافة البايثون على الكمبيوتر).',
+      toastNeedPrompt: 'يرجى كتابة نص للاختبار أولاً.',
+      toastNoProviders: 'لا يوجد مزود مفعّل لهذه الطبقة؛ أضف مزوداً من تبويب المزودون.',
+      toastDetectedOk: 'تم التعرّف التلقائي وجلب النماذج بنجاح.',
+      toastDetectedFail: 'تعذّر الاتصال بالمزود؛ تحقق من الرابط أو المفتاح أو إعدادات CORS.',
+      toastAdminOpen: 'تم فتح صلاحية Super Admin لهذه الجلسة.',
+      toastAdminBadPin: 'الرمز غير صحيح.',
+      toastAdminLocked: 'تم قفل لوحة الإدارة.',
+      toastExported: 'تم تنزيل ملف النسخة الاحتياطية الخالي من المفاتيح.',
+      btnEdit: 'تعديل',
+      btnDelete: 'حذف',
+      btnTest: 'فحص',
+      unitRam: 'جيجابايت رام',
+      unitVram: 'جيجابايت VRAM',
+      unitMaxParams: 'أقصى نموذج مقترح',
+      openLink: 'فتح الرابط',
+      downloadsLbl: 'التنزيلات',
+      runningTest: 'جارٍ تنفيذ التوجيه الهجين الحقيقي...'
+    },
+    en: {
+      appTitle: 'A2G Hybrid AI Router',
+      appSub: 'Unified Localhost + Free Cloud APIs + Frontier Pro Models',
+      btnRefresh: 'Live Refresh',
+      btnAdmin: 'Admin',
+      tabOverview: 'Dashboard',
+      tabProviders: 'Providers & APIs',
+      tabDiscovery: 'Discovery & Models',
+      tabPlayground: 'Hybrid Playground',
+      tabIntegrate: 'VS Code / CLI',
+      cardHwTitle: 'Detected Hardware Profile',
+      cardRouterTitle: 'Local Router Gateway',
+      statusChecking: 'Checking',
+      statusOnline: 'Online',
+      statusOffline: 'Offline',
+      btnCheckRouter: 'Ping Router',
+      cardModeTitle: 'Active Routing Mode',
+      modeOffline: 'Offline (Local)',
+      modeOnline: 'Online',
+      modeHybrid: 'Smart Hybrid',
+      cardEnginesTitle: 'Local Engines & Token Gateways (Localhost)',
+      btnProbeLocal: 'Probe Local Ports',
+      cardFlowTitle: '3-Tier Hybrid Pipeline Architecture',
+      tier1Name: '1. Local Tier (Localhost)',
+      tier1Desc: 'Unsloth Studio / Ollama / LM Studio — data gathering and context analysis with unlimited local tokens.',
+      tier2Name: '2. Free Online Tier',
+      tier2Desc: 'FreeLLMAPI / Groq / OpenRouter — zero-cost mid-tier processing with automatic fallback.',
+      tier3Name: '3. Frontier Pro Tier',
+      tier3Desc: 'Gemini Pro / Claude / GPT / DeepSeek Reasoner — deep reasoning and final builds at minimal token cost.',
+      provManageTitle: 'Provider Manager & Auto API/Model Detection',
+      btnAddProvider: '+ Add API Provider',
+      provSecurityNote: 'API keys stay strictly inside your isolated local storage vault and are never uploaded to GitHub.',
+      discToolsTitle: 'Latest Local AI Engine Releases (GitHub Live)',
+      btnLiveDiscover: 'Live Discover (GitHub & HF)',
+      discModelsTitle: 'Top Open Models & GPU VRAM Compatibility',
+      phSearchModel: 'Search models (Qwen3, Coder, R1)...',
+      optAllVram: 'All VRAM Sizes',
+      optAllCats: 'All Categories',
+      optCoding: 'Coding',
+      optReasoning: 'Reasoning',
+      optGeneral: 'General',
+      playTitle: 'Live Hybrid Routing Playground (2-Stage & Fallback)',
+      lblExecVia: 'Execution Path',
+      optExecBrowser: 'Direct from Browser (BYOK + Hybrid)',
+      optExecRouter: 'Via Local Python Router (127.0.0.1)',
+      lblStrategy: 'Routing Strategy',
+      optStratAuto: 'Smart Hybrid Auto',
+      optStratPipe: '2-Stage Pipeline (Local/Free -> Pro)',
+      optStratT1: 'Tier 1: Localhost Only',
+      optStratT2: 'Tier 2: Free Online (FreeLLMAPI)',
+      optStratT3: 'Tier 3: Frontier Pro Cloud',
+      lblPrompt: 'Enter your task or prompt',
+      phPrompt: 'Write a coding or analysis prompt to test live hybrid routing...',
+      btnRunTest: 'Run Hybrid Test',
+      btnClear: 'Clear',
+      playReady: 'Ready for real inference. Configure a provider or start the local Python router, then click Run.',
+      intTitle: 'Connect VS Code, Cursor & Claude CLI to Hybrid Router',
+      lblRouterPort: 'Local Router Port',
+      btnApplyPort: 'Update Snippets',
+      btnCopy: 'Copy',
+      linkWebsite: 'A2G Portal',
+      linkWhatsapp: 'WhatsApp',
+      modalProvTitle: 'Add / Edit API Provider',
+      lblPresetQuick: 'Quick Endpoint Template (Optional)',
+      optCustom: '-- Custom / Auto-Detect --',
+      lblProvName: 'Name',
+      lblProvTier: 'Routing Tier',
+      tier1Short: '1 - Localhost',
+      tier2Short: '2 - Free Online',
+      tier3Short: '3 - Frontier Pro',
+      lblProvType: 'API Protocol',
+      optAutoDetect: 'Auto-Detect',
+      lblApiKey: 'API Key (Stored Locally Only)',
+      lblModelSelect: 'Model (Pro-First Auto Fetch)',
+      btnDetectModels: 'Detect & Fetch Models',
+      btnCancel: 'Cancel',
+      btnSave: 'Save Provider',
+      modalAdminTitle: 'Super Admin Backup Guard',
+      adminGuardDesc: 'Export is locked by default. Set or enter your local Super Admin PIN to unlock.',
+      lblAdminPin: 'Local Super Admin PIN',
+      btnUnlock: 'Unlock / Set',
+      btnExportConfig: 'Export Safe Config (No Keys)',
+      btnLock: 'Lock Admin',
+      fitFull: 'Fits Full GPU',
+      fitPartial: 'Partial RAM Offload',
+      fitHeavy: 'Exceeds Selected VRAM',
+      modelsCount: 'models detected',
+      noDataYet: 'No discovery data yet — click Live Discover to fetch real data.',
+      toastSaved: 'Saved successfully.',
+      toastCopied: 'Copied to clipboard.',
+      toastDiscovered: 'Live data refreshed from GitHub & Hugging Face.',
+      toastRouterOk: 'Local Python Router is online and ready.',
+      toastRouterOff: 'Local Router is offline (start the Python plugin on your PC).',
+      toastNeedPrompt: 'Please enter a prompt first.',
+      toastNoProviders: 'No active provider in this tier. Add one in the Providers tab.',
+      toastDetectedOk: 'Provider auto-detected and models fetched.',
+      toastDetectedFail: 'Connection failed. Check URL, API key, or CORS policy.',
+      toastAdminOpen: 'Super Admin unlocked for this session.',
+      toastAdminBadPin: 'Incorrect PIN.',
+      toastAdminLocked: 'Admin panel locked.',
+      toastExported: 'Key-free backup JSON exported.',
+      btnEdit: 'Edit',
+      btnDelete: 'Delete',
+      btnTest: 'Probe',
+      unitRam: 'GB RAM',
+      unitVram: 'GB VRAM',
+      unitMaxParams: 'Max Recommended',
+      openLink: 'Open',
+      downloadsLbl: 'Downloads',
+      runningTest: 'Running live hybrid routing...'
+    },
+    de: {
+      appTitle: 'A2G Hybrid-KI-Router',
+      appSub: 'Lokale Modelle + kostenlose APIs + Premium-Cloud vereint',
+      btnRefresh: 'Live aktualisieren',
+      btnAdmin: 'Admin',
+      tabOverview: 'Dashboard',
+      tabProviders: 'Anbieter & APIs',
+      tabDiscovery: 'Modelle & Updates',
+      tabPlayground: 'Hybrid-Test',
+      tabIntegrate: 'VS Code / CLI',
+      cardHwTitle: 'Erkannte Hardware',
+      cardRouterTitle: 'Lokales Router-Gateway',
+      statusChecking: 'Prüfung',
+      statusOnline: 'Online',
+      statusOffline: 'Offline',
+      btnCheckRouter: 'Router prüfen',
+      cardModeTitle: 'Aktiver Routing-Modus',
+      modeOffline: 'Offline (Lokal)',
+      modeOnline: 'Online',
+      modeHybrid: 'Smart Hybrid',
+      cardEnginesTitle: 'Lokale Engines & Token-Gateways (Localhost)',
+      btnProbeLocal: 'Lokale Ports prüfen',
+      cardFlowTitle: '3-Stufen-Hybrid-Architektur',
+      tier1Name: '1. Lokale Stufe (Localhost)',
+      tier1Desc: 'Unsloth Studio / Ollama / LM Studio — Datensammlung und Analyse mit unbegrenzten lokalen Tokens.',
+      tier2Name: '2. Kostenlose Cloud-Stufe',
+      tier2Desc: 'FreeLLMAPI / Groq / OpenRouter — kostenlose Mittelstufe mit automatischem Fallback.',
+      tier3Name: '3. Frontier-Pro-Stufe',
+      tier3Desc: 'Gemini Pro / Claude / GPT / DeepSeek Reasoner — tiefes Denken und Endausführung bei minimalen Kosten.',
+      provManageTitle: 'Anbieterverwaltung & automatische API-Erkennung',
+      btnAddProvider: '+ API-Anbieter hinzufügen',
+      provSecurityNote: 'API-Schlüssel bleiben ausschließlich lokal im isolierten Speicher und werden nie an GitHub gesendet.',
+      discToolsTitle: 'Neueste KI-Engine-Versionen (GitHub Live)',
+      btnLiveDiscover: 'Live-Suche (GitHub & HF)',
+      discModelsTitle: 'Top Open-Source-Modelle & VRAM-Kompatibilität',
+      phSearchModel: 'Modelle suchen (Qwen3, Coder, R1)...',
+      optAllVram: 'Alle VRAM-Größen',
+      optAllCats: 'Alle Kategorien',
+      optCoding: 'Programmierung',
+      optReasoning: 'Logik & Denken',
+      optGeneral: 'Allgemein',
+      playTitle: 'Live-Hybrid-Routing-Test (2-Stufen & Fallback)',
+      lblExecVia: 'Ausführungsweg',
+      optExecBrowser: 'Direkt im Browser (BYOK + Hybrid)',
+      optExecRouter: 'Über lokalen Python-Router (127.0.0.1)',
+      lblStrategy: 'Routing-Strategie',
+      optStratAuto: 'Smart Hybrid Auto',
+      optStratPipe: '2-Stufen-Pipeline (Lokal/Frei -> Pro)',
+      optStratT1: 'Stufe 1: Nur Localhost',
+      optStratT2: 'Stufe 2: Kostenlos (FreeLLMAPI)',
+      optStratT3: 'Stufe 3: Frontier Pro Cloud',
+      lblPrompt: 'Aufgabe oder Prompt eingeben',
+      phPrompt: 'Geben Sie eine Programmier- oder Analyseaufgabe ein...',
+      btnRunTest: 'Hybrid-Test starten',
+      btnClear: 'Leeren',
+      playReady: 'Bereit für echte Tests. Anbieter hinzufügen oder lokalen Router starten.',
+      intTitle: 'VS Code, Cursor & Claude CLI mit dem Hybrid-Router verbinden',
+      lblRouterPort: 'Lokaler Router-Port',
+      btnApplyPort: 'Konfiguration aktualisieren',
+      btnCopy: 'Kopieren',
+      linkWebsite: 'A2G Portal',
+      linkWhatsapp: 'WhatsApp',
+      modalProvTitle: 'API-Anbieter hinzufügen / bearbeiten',
+      lblPresetQuick: 'Schnellvorlage (Optional)',
+      optCustom: '-- Benutzerdefiniert / Auto --',
+      lblProvName: 'Name',
+      lblProvTier: 'Routing-Stufe',
+      tier1Short: '1 - Localhost',
+      tier2Short: '2 - Kostenlos Online',
+      tier3Short: '3 - Frontier Pro',
+      lblProvType: 'API-Protokoll',
+      optAutoDetect: 'Automatisch erkennen',
+      lblApiKey: 'API-Schlüssel (Nur lokal)',
+      lblModelSelect: 'Modell (Pro-Priorität)',
+      btnDetectModels: 'Erkennen & Modelle laden',
+      btnCancel: 'Abbrechen',
+      btnSave: 'Speichern',
+      modalAdminTitle: 'Super-Admin Backup-Schutz',
+      adminGuardDesc: 'Der Export ist standardmäßig gesperrt. Lokale Super-Admin-PIN setzen oder eingeben.',
+      lblAdminPin: 'Lokale Super-Admin-PIN',
+      btnUnlock: 'Entsperren / Setzen',
+      btnExportConfig: 'Sichere Konfiguration exportieren',
+      btnLock: 'Sperren',
+      fitFull: 'Passt voll in GPU',
+      fitPartial: 'Teilweise mit RAM',
+      fitHeavy: 'Überschreitet gewähltes VRAM',
+      modelsCount: 'Modelle erkannt',
+      noDataYet: 'Noch keine Daten — klicken Sie auf Live-Suche.',
+      toastSaved: 'Erfolgreich gespeichert.',
+      toastCopied: 'In die Zwischenablage kopiert.',
+      toastDiscovered: 'Echte Daten von GitHub & Hugging Face geladen.',
+      toastRouterOk: 'Lokaler Python-Router ist online.',
+      toastRouterOff: 'Lokaler Router ist offline (Python-Plugin am PC starten).',
+      toastNeedPrompt: 'Bitte zuerst einen Prompt eingeben.',
+      toastNoProviders: 'Kein aktiver Anbieter in dieser Stufe vorhanden.',
+      toastDetectedOk: 'API automatisch erkannt und Modelle geladen.',
+      toastDetectedFail: 'Verbindung fehlgeschlagen. URL, Schlüssel oder CORS prüfen.',
+      toastAdminOpen: 'Super-Admin für diese Sitzung entsperrt.',
+      toastAdminBadPin: 'Falsche PIN.',
+      toastAdminLocked: 'Admin-Bereich gesperrt.',
+      toastExported: 'Schlüsselfreies Backup exportiert.',
+      btnEdit: 'Bearbeiten',
+      btnDelete: 'Löschen',
+      btnTest: 'Prüfen',
+      unitRam: 'GB RAM',
+      unitVram: 'GB VRAM',
+      unitMaxParams: 'Max. empfohlen',
+      openLink: 'Öffnen',
+      downloadsLbl: 'Downloads',
+      runningTest: 'Echtes Hybrid-Routing läuft...'
+    }
+  };
+
+  function t(key) {
+    const dict = I18N[STATE.lang] || I18N.ar;
+    return dict[key] || I18N.en[key] || key;
+  }
+
+  /* Triple Isolated Storage (localStorage + IndexedDB + Cookie) with hybrid-routing_ prefix */
+  function cleanStoredStr(val) {
+    if (typeof val !== 'string') return '';
+    return val.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+  }
+
+  function idbPut(key, val) {
+    try {
+      const req = indexedDB.open(STORAGE_PREFIX + 'db', 1);
+      req.onupgradeneeded = function(ev) {
+        const db = ev.target.result;
+        if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+      };
+      req.onsuccess = function(ev) {
+        try {
+          const db = ev.target.result;
+          const tx = db.transaction('kv', 'readwrite');
+          tx.objectStore('kv').put(val, key);
+        } catch (e) {}
+      };
+    } catch (e) {}
+  }
+
+  function saveCleanString(shortKey, rawVal) {
+    const fullKey = STORAGE_PREFIX + shortKey;
+    const cleaned = cleanStoredStr(String(rawVal || ''));
+    try { localStorage.setItem(fullKey, cleaned); } catch (e) {}
+    idbPut(fullKey, cleaned);
+    if (cleaned.length < 1800) {
+      try { document.cookie = fullKey + '=' + encodeURIComponent(cleaned) + '; path=/; max-age=31536000; SameSite=Lax'; } catch (e) {}
+    }
+  }
+
+  function loadCleanString(shortKey, fallback) {
+    const fullKey = STORAGE_PREFIX + shortKey;
+    try {
+      const v = localStorage.getItem(fullKey);
+      if (v !== null) return cleanStoredStr(v);
+    } catch (e) {}
+    try {
+      const rx = new RegExp('(?:^|; )' + fullKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '=([^;]*)');
+      const m = document.cookie.match(rx);
+      if (m) return cleanStoredStr(decodeURIComponent(m[1]));
+    } catch (e) {}
+    return fallback || '';
+  }
+
+  function saveJson(shortKey, obj) {
+    try { saveCleanString(shortKey, JSON.stringify(obj)); } catch (e) {}
+  }
+
+  function loadJson(shortKey, fallback) {
+    const s = loadCleanString(shortKey, '');
+    if (!s) return fallback;
+    try { return JSON.parse(s); } catch (e) { return fallback; }
+  }
+
+  function toast(msgKeyOrText, type, raw) {
+    const box = document.getElementById('toastBox');
+    if (!box) return;
+    const el = document.createElement('div');
+    el.className = 'toast ' + (type || 'info');
+    el.textContent = raw ? msgKeyOrText : t(msgKeyOrText);
+    box.prepend(el);
+    setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 3600);
+  }
+
+  /* Sync version badges from A2G-META */
+  function syncMetaVersion() {
+    try {
+      const headHtml = document.head ? document.head.innerHTML : '';
+      const m = headHtml.match(/A2G-META:\s*(\{[^}]+\})/);
+      if (m) {
+        const meta = JSON.parse(m[1]);
+        const vStr = 'v' + (meta.currentVersion || '1.0.0');
+        const topEl = document.getElementById('a2gTopVer');
+        const appEl = document.getElementById('a2gAppVer');
+        if (topEl) topEl.textContent = vStr;
+        if (appEl) appEl.textContent = vStr;
+      }
+    } catch (e) {}
+  }
+
+  /* Language Engine (100% Pure AR/EN/DE) */
+  function applyLanguage(lang) {
+    STATE.lang = I18N[lang] ? lang : 'ar';
+    saveCleanString('lang', STATE.lang);
+    document.documentElement.lang = STATE.lang;
+    document.documentElement.dir = STATE.lang === 'ar' ? 'rtl' : 'ltr';
+    const sel = document.getElementById('langSelect');
+    if (sel) sel.value = STATE.lang;
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    renderAll();
+  }
+
+  /* Modal Helpers (Top-Aligned + ESC + Physical Back Button) */
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    STATE.openModalId = id;
+    el.classList.add('open');
+    el.scrollTop = 0;
+    try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
+    try { history.pushState({ a2gModal: id }, ''); } catch (e) {}
+  }
+
+  function closeModal(id, fromPop) {
+    const target = id || STATE.openModalId;
+    if (!target) return;
+    const el = document.getElementById(target);
+    if (el) el.classList.remove('open');
+    if (STATE.openModalId === target) STATE.openModalId = null;
+    if (!fromPop) {
+      try { if (history.state && history.state.a2gModal === target) history.back(); } catch (e) {}
+    }
+  }
+
+  /* Universal Provider Auto-Detector & Pro-First Sorting */
+  function detectProviderProtocol(url, apiKey) {
+    const u = (url || '').trim().toLowerCase();
+    const k = (apiKey || '').trim();
+    const gemPrefix = 'AI' + 'za';
+    if (u.indexOf('3001') !== -1 || u.indexOf('freellmapi') !== -1 || u.indexOf('apifreellm') !== -1) {
+      return { type: 'freellmapi', url: url || 'http://127.0.0.1:3001/v1' };
+    }
+    if (u.indexOf('generativelanguage.googleapis.com') !== -1 || (!u && k.indexOf(gemPrefix) === 0)) {
+      return { type: 'gemini', url: url || 'https://generativelanguage.googleapis.com/v1beta' };
+    }
+    if (u.indexOf('anthropic.com') !== -1 || (!u && k.indexOf('sk-ant-') === 0)) {
+      return { type: 'anthropic', url: url || 'https://api.anthropic.com/v1' };
+    }
+    if (u.indexOf('openrouter.ai') !== -1 || k.indexOf('sk-or-') === 0) {
+      return { type: 'openrouter', url: url || 'https://openrouter.ai/api/v1' };
+    }
+    if (u.indexOf('api.groq.com') !== -1 || k.indexOf('gsk_') === 0) {
+      return { type: 'groq', url: url || 'https://api.groq.com/openai/v1' };
+    }
+    if (u.indexOf('api.deepseek.com') !== -1) {
+      return { type: 'deepseek', url: url || 'https://api.deepseek.com/v1' };
+    }
+    if (u.indexOf('11434') !== -1 || u.indexOf('ollama') !== -1) {
+      return { type: 'ollama', url: url || 'http://127.0.0.1:11434/v1' };
+    }
+    if (u.indexOf('8888') !== -1 || u.indexOf('unsloth') !== -1) {
+      return { type: 'openai', url: url || 'http://127.0.0.1:8888/v1' };
+    }
+    if (u.indexOf('1234') !== -1) {
+      return { type: 'openai', url: url || 'http://127.0.0.1:1234/v1' };
+    }
+    if (u.indexOf('api.openai.com') !== -1) {
+      return { type: 'openai', url: url || 'https://api.openai.com/v1' };
+    }
+    return { type: 'openai', url: url || 'http://127.0.0.1:8888/v1' };
+  }
+
+  function scoreModel(id) {
+    const s = String(id || '').toLowerCase();
+    if (/embed|whisper|tts|moderation|image/.test(s)) return 1;
+    if (/1\.5-flash|legacy|deprecated/.test(s)) return 5;
+    if (/opus|pro|reasoner|r1|o3|gpt-5|sonnet|coder-32b|70b|72b/.test(s)) return 100;
+    if (/27b|32b|gpt-4\.1|gpt-4o|claude|gemini-2\.5|gemini-3|deepseek-chat/.test(s)) return 80;
+    if (/14b|12b|coder|instruct|thinking/.test(s)) return 60;
+    return 30;
+  }
+
+  function sortModelsProFirst(arr) {
+    const uniq = Array.from(new Set((arr || []).filter(Boolean)));
+    uniq.sort(function(a, b) {
+      const diff = scoreModel(b) - scoreModel(a);
+      return diff !== 0 ? diff : a.localeCompare(b);
+    });
+    return uniq;
+  }
+
+  async function probeProviderModels(type, baseUrl, apiKey) {
+    const det = detectProviderProtocol(baseUrl, apiKey);
+    const pType = (type && type !== 'auto') ? type : det.type;
+    let url = (baseUrl || det.url).replace(/\/+$/, '');
+    const t0 = performance.now();
+
+    if (pType === 'gemini') {
+      if (url.indexOf('/v1beta') === -1 && url.indexOf('/v1') === -1) url += '/v1beta';
+      const resp = await fetch(url + '/models?key=' + encodeURIComponent(apiKey || ''));
+      const data = await resp.json();
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const list = (data.models || [])
+        .filter(function(m) { return !m.supportedGenerationMethods || m.supportedGenerationMethods.indexOf('generateContent') !== -1; })
+        .map(function(m) { return String(m.name || '').replace(/^models\//, ''); });
+      return { type: 'gemini', models: sortModelsProFirst(list), ms: Math.round(performance.now() - t0) };
+    }
+
+    if (pType === 'anthropic') {
+      const headers = { 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' };
+      if (apiKey) headers['x-api-key'] = apiKey;
+      const resp = await fetch(url + '/models', { headers: headers });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const list = (data.data || []).map(function(m) { return m.id; });
+      return { type: 'anthropic', models: sortModelsProFirst(list), ms: Math.round(performance.now() - t0) };
+    }
+
+    const headers = {};
+    if (apiKey) headers['Authorization'] = 'Bearer ' + apiKey;
+    let resp = await fetch(url.endsWith('/models') ? url : (url + '/models'), { headers: headers });
+    if (resp.ok) {
+      const data = await resp.json();
+      const list = (data.data || []).map(function(m) { return m.id || m.name; });
+      return { type: pType, models: sortModelsProFirst(list), ms: Math.round(performance.now() - t0) };
+    }
+    if (pType === 'ollama') {
+      const tagResp = await fetch(url.replace(/\/v1$/, '') + '/api/tags');
+      if (tagResp.ok) {
+        const tData = await tagResp.json();
+        const list = (tData.models || []).map(function(m) { return m.name; });
+        return { type: 'ollama', models: sortModelsProFirst(list), ms: Math.round(performance.now() - t0) };
+      }
+    }
+    throw new Error('HTTP ' + resp.status);
+  }
+
+  async function callProviderDirect(prov, messages, maxTokens) {
+    const det = detectProviderProtocol(prov.baseUrl, prov.apiKey);
+    const pType = (prov.providerType && prov.providerType !== 'auto') ? prov.providerType : det.type;
+    let url = (prov.baseUrl || det.url).replace(/\/+$/, '');
+    let model = prov.model;
+    if (!model) {
+      const probed = await probeProviderModels(pType, url, prov.apiKey);
+      if (!probed.models.length) throw new Error('No models available');
+      model = probed.models[0];
+    }
+    const t0 = performance.now();
+
+    if (pType === 'gemini') {
+      if (url.indexOf('/v1beta') === -1 && url.indexOf('/v1') === -1) url += '/v1beta';
+      const contents = messages.filter(function(m) { return m.role !== 'system'; }).map(function(m) {
+        return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: String(m.content || '') }] };
+      });
+      const sys = messages.filter(function(m) { return m.role === 'system'; }).map(function(m) { return { text: String(m.content || '') }; });
+      const payload = { contents: contents, generationConfig: { maxOutputTokens: maxTokens || 1024, temperature: 0.4 } };
+      if (sys.length) payload.systemInstruction = { parts: sys };
+      const resp = await fetch(url + '/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(prov.apiKey || ''), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+      const text = parts.map(function(p) { return p.text || ''; }).join('');
+      const um = data.usageMetadata || {};
+      return { content: text, model: model, provider: prov.name, ms: Math.round(performance.now() - t0), tokens: um.totalTokenCount || 0 };
+    }
+
+    if (pType === 'anthropic') {
+      const sysTxt = messages.filter(function(m) { return m.role === 'system'; }).map(function(m) { return m.content; }).join('\n');
+      const anthMsgs = messages.filter(function(m) { return m.role !== 'system'; }).map(function(m) {
+        return { role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '') };
+      });
+      const payload = { model: model, max_tokens: maxTokens || 1024, messages: anthMsgs };
+      if (sysTxt) payload.system = sysTxt;
+      const resp = await fetch(url + '/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': prov.apiKey || '',
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const text = (data.content || []).filter(function(b) { return b.type === 'text'; }).map(function(b) { return b.text; }).join('');
+      const u = data.usage || {};
+      return { content: text, model: model, provider: prov.name, ms: Math.round(performance.now() - t0), tokens: (u.input_tokens || 0) + (u.output_tokens || 0) };
+    }
+
+    const headers = { 'Content-Type': 'application/json' };
+    if (prov.apiKey) headers['Authorization'] = 'Bearer ' + prov.apiKey;
+    const ep = url.endsWith('/chat/completions') ? url : (url + '/chat/completions');
+    const resp = await fetch(ep, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify({ model: model, messages: messages, max_tokens: maxTokens || 1024, temperature: 0.4, stream: false })
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const text = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+    const u = data.usage || {};
+    return { content: text, model: data.model || model, provider: prov.name, ms: Math.round(performance.now() - t0), tokens: u.total_tokens || 0 };
+  }
+
+  /* Data Fetching: GitHub data.json + Live GitHub/HF Discovery + Local Router Ping */
+  async function loadGitHubSnapshot() {
+    try {
+      const resp = await fetch(GITHUB_DATA_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && typeof data === 'object') {
+          STATE.snapshot = data;
+          saveJson('snapshot_cache', data);
+          if (data.routingProfile && data.routingProfile.routerPort) {
+            STATE.routerPort = Number(data.routingProfile.routerPort) || 11450;
+          }
+          renderAll();
+          return true;
+        }
+      }
+    } catch (e) {}
+    const cached = loadJson('snapshot_cache', null);
+    if (cached) STATE.snapshot = cached;
+    renderAll();
+    return false;
+  }
+
+  async function pingLocalRouter(showToast) {
+    const badge = document.getElementById('routerStatusBadge');
+    const urlText = document.getElementById('routerUrlText');
+    const base = 'http://127.0.0.1:' + STATE.routerPort;
+    if (urlText) urlText.textContent = base + '/v1';
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(function() { ctrl.abort(); }, 2200);
+      const resp = await fetch(base + '/status', { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (resp.ok) {
+        STATE.routerOnline = true;
+        if (badge) { badge.className = 'badge ok'; badge.textContent = t('statusOnline'); }
+        if (showToast) toast('toastRouterOk', 'ok');
+        return true;
+      }
+    } catch (e) {}
+    STATE.routerOnline = false;
+    if (badge) { badge.className = 'badge err'; badge.textContent = t('statusOffline'); }
+    if (showToast) toast('toastRouterOff', 'warn');
+    return false;
+  }
+
+  async function probeLocalEnginesFromBrowser() {
+    const specs = [
+      { id: 'unsloth', name: 'Unsloth Studio', baseUrl: 'http://127.0.0.1:8888/v1', kind: 'openai', installHint: 'https://github.com/unslothai/unsloth/releases' },
+      { id: 'ollama', name: 'Ollama', baseUrl: 'http://127.0.0.1:11434/v1', kind: 'ollama', installHint: 'https://github.com/ollama/ollama/releases' },
+      { id: 'lmstudio', name: 'LM Studio', baseUrl: 'http://127.0.0.1:1234/v1', kind: 'openai', installHint: 'https://lmstudio.ai' },
+      { id: 'freellmapi', name: 'FreeLLMAPI Local Gateway', baseUrl: 'http://127.0.0.1:3001/v1', kind: 'freellmapi', installHint: 'https://github.com/tashfeenahmed/freellmapi' }
+    ];
+    const results = [];
+    for (let i = 0; i < specs.length; i++) {
+      const s = specs[i];
+      try {
+        const pr = await probeProviderModels(s.kind, s.baseUrl, '');
+        results.push({ id: s.id, name: s.name, baseUrl: s.baseUrl, online: true, modelsCount: pr.models.length, models: pr.models.slice(0, 12), latencyMs: pr.ms, installHint: s.installHint });
+      } catch (e) {
+        results.push({ id: s.id, name: s.name, baseUrl: s.baseUrl, online: false, modelsCount: 0, models: [], latencyMs: null, installHint: s.installHint });
+      }
+    }
+    if (!STATE.snapshot) STATE.snapshot = { schemaVersion: '1.0.0', appId: APP_ID };
+    STATE.snapshot.localEngines = results;
+    saveJson('snapshot_cache', STATE.snapshot);
+    renderLocalEngines();
+    toast('toastSaved', 'ok');
+  }
+
+  function parseParamsB(mid) {
+    const m = String(mid || '').match(/(?:^|[-_/\s])(\d+(?:\.\d+)?)\s*[bB](?:$|[-_/\s.])/);
+    return m ? parseFloat(m[1]) : 0;
+  }
+
+  async function runLiveDiscovery() {
+    toast('runningTest', 'info');
+    const repos = [
+      { id: 'unsloth', name: 'Unsloth Studio', repo: 'unslothai/unsloth', category: 'local-engine' },
+      { id: 'ollama', name: 'Ollama', repo: 'ollama/ollama', category: 'local-engine' },
+      { id: 'freellmapi', name: 'FreeLLMAPI', repo: 'tashfeenahmed/freellmapi', category: 'free-gateway' },
+      { id: 'llamacpp', name: 'llama.cpp', repo: 'ggml-org/llama.cpp', category: 'inference-core' },
+      { id: 'litellm', name: 'LiteLLM', repo: 'BerriAI/litellm', category: 'router-proxy' }
+    ];
+    const tools = [];
+    await Promise.all(repos.map(async function(item) {
+      try {
+        const r1 = await fetch('https://api.github.com/repos/' + item.repo + '/releases/latest');
+        const r2 = await fetch('https://api.github.com/repos/' + item.repo);
+        const rel = r1.ok ? await r1.json() : {};
+        const rep = r2.ok ? await r2.json() : {};
+        if (r1.ok || r2.ok) {
+          tools.push({
+            id: item.id,
+            name: item.name,
+            repo: item.repo,
+            category: item.category,
+            latestVersion: rel.tag_name || 'latest',
+            publishedAt: rel.published_at || rep.pushed_at || '',
+            releaseUrl: rel.html_url || ('https://github.com/' + item.repo),
+            stars: Number(rep.stargazers_count || 0),
+            summary: String(rep.description || '').slice(0, 200)
+          });
+        }
+      } catch (e) {}
+    }));
+
+    const queries = [
+      { search: 'Qwen2.5-Coder GGUF', category: 'coding' },
+      { search: 'Qwen3 GGUF', category: 'reasoning' },
+      { search: 'DeepSeek-R1 GGUF', category: 'reasoning' },
+      { search: 'gemma-3 GGUF', category: 'general' }
+    ];
+    const seen = new Set();
+    const models = [];
+    await Promise.all(queries.map(async function(q) {
+      try {
+        const resp = await fetch('https://huggingface.co/api/models?search=' + encodeURIComponent(q.search) + '&sort=downloads&direction=-1&limit=6');
+        if (!resp.ok) return;
+        const arr = await resp.json();
+        (arr || []).forEach(function(it) {
+          const mid = it.id || it.modelId;
+          if (!mid || seen.has(mid)) return;
+          seen.add(mid);
+          const pb = parseParamsB(mid);
+          models.push({
+            id: mid,
+            name: mid.split('/').pop(),
+            author: mid.indexOf('/') !== -1 ? mid.split('/')[0] : '',
+            category: q.category,
+            estimatedParamsB: pb,
+            minVramGb: pb > 0 ? Math.round(pb * 6.5) / 10 : 0,
+            downloads: Number(it.downloads || 0),
+            likes: Number(it.likes || 0),
+            url: 'https://huggingface.co/' + mid
+          });
+        });
+      } catch (e) {}
+    }));
+    models.sort(function(a, b) { return (b.downloads - a.downloads) || (b.likes - a.likes); });
+
+    if (!STATE.snapshot) STATE.snapshot = { schemaVersion: '1.0.0', appId: APP_ID };
+    if (tools.length) STATE.snapshot.discoveredTools = tools;
+    if (models.length) STATE.snapshot.discoveredModels = models.slice(0, 32);
+    STATE.snapshot.updatedAt = new Date().toISOString();
+    saveJson('snapshot_cache', STATE.snapshot);
+    renderDiscovery();
+    renderOverview();
+    toast('toastDiscovered', 'ok');
+  }
+
+  /* Rendering (DocumentFragment + Zero Overlap) */
+  function renderOverview() {
+    const snap = STATE.snapshot || {};
+    const hw = snap.hardware || {};
+    const gpuEl = document.getElementById('hwGpuName');
+    const detEl = document.getElementById('hwDetails');
+    const tierEl = document.getElementById('hwTierBadge');
+    const dtEl = document.getElementById('snapshotDate');
+    const modeBadge = document.getElementById('activeModeBadge');
+
+    if (gpuEl) gpuEl.textContent = hw.gpuName || 'PC / Web Client';
+    if (tierEl) tierEl.textContent = hw.recommendedTier || 'web-mode';
+    if (detEl) {
+      if (hw.ramGb || hw.vramGb) {
+        detEl.textContent = (hw.vramGb || 0) + ' ' + t('unitVram') + ' · ' + (hw.ramGb || 0) + ' ' + t('unitRam') + ' · ' + t('unitMaxParams') + ': ' + (hw.recommendedMaxParamsB || '?') + 'B';
+      } else {
+        detEl.textContent = t('noDataYet');
+      }
+    }
+    if (dtEl) dtEl.textContent = snap.updatedAt ? snap.updatedAt.replace('T', ' ').slice(0, 19) : '--';
+    if (modeBadge) modeBadge.textContent = STATE.mode;
+    document.querySelectorAll('.mode-pill').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-mode') === STATE.mode);
+    });
+    renderLocalEngines();
+  }
+
+  function renderLocalEngines() {
+    const grid = document.getElementById('localEnginesGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    const engines = (STATE.snapshot && STATE.snapshot.localEngines && STATE.snapshot.localEngines.length) ? STATE.snapshot.localEngines : [
+      { id: 'unsloth', name: 'Unsloth Studio', baseUrl: 'http://127.0.0.1:8888/v1', online: false, modelsCount: 0, installHint: 'https://github.com/unslothai/unsloth/releases' },
+      { id: 'ollama', name: 'Ollama', baseUrl: 'http://127.0.0.1:11434/v1', online: false, modelsCount: 0, installHint: 'https://github.com/ollama/ollama/releases' },
+      { id: 'lmstudio', name: 'LM Studio', baseUrl: 'http://127.0.0.1:1234/v1', online: false, modelsCount: 0, installHint: 'https://lmstudio.ai' },
+      { id: 'freellmapi', name: 'FreeLLMAPI Local Gateway', baseUrl: 'http://127.0.0.1:3001/v1', online: false, modelsCount: 0, installHint: 'https://github.com/tashfeenahmed/freellmapi' }
+    ];
+    const frag = document.createDocumentFragment();
+    engines.forEach(function(e) {
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      const head = document.createElement('div');
+      head.className = 'item-head';
+      const name = document.createElement('span');
+      name.className = 'item-name ltr';
+      name.textContent = e.name;
+      const badge = document.createElement('span');
+      badge.className = 'badge ' + (e.online ? 'ok' : 'err');
+      badge.textContent = e.online ? (t('statusOnline') + (e.latencyMs ? ' · ' + e.latencyMs + 'ms' : '')) : t('statusOffline');
+      head.appendChild(name);
+      head.appendChild(badge);
+
+      const urlDiv = document.createElement('div');
+      urlDiv.className = 'muted ltr';
+      urlDiv.textContent = e.baseUrl;
+
+      const meta = document.createElement('div');
+      meta.className = 'row-flex';
+      meta.style.justifyContent = 'space-between';
+      const cnt = document.createElement('span');
+      cnt.className = 'muted';
+      cnt.textContent = (e.modelsCount || 0) + ' ' + t('modelsCount');
+      meta.appendChild(cnt);
+
+      if (e.installHint) {
+        const a = document.createElement('a');
+        a.className = 'ext-link';
+        a.href = e.installHint;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = t('openLink') + ' ↗';
+        meta.appendChild(a);
+      }
+
+      card.appendChild(head);
+      card.appendChild(urlDiv);
+      card.appendChild(meta);
+      frag.appendChild(card);
+    });
+    grid.appendChild(frag);
+  }
+
+  function renderProviders() {
+    const list = document.getElementById('providersList');
+    if (!list) return;
+    list.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    STATE.providers.forEach(function(p) {
+      const card = document.createElement('div');
+      card.className = 'item-card';
+
+      const head = document.createElement('div');
+      head.className = 'item-head';
+      const nm = document.createElement('span');
+      nm.className = 'item-name';
+      nm.textContent = p.name;
+      const tierB = document.createElement('span');
+      tierB.className = 'badge ' + (p.tier === 'tier1_local' ? 'ok' : (p.tier === 'tier2_free' ? 'info' : 'warn'));
+      tierB.textContent = p.tier === 'tier1_local' ? t('tier1Short') : (p.tier === 'tier2_free' ? t('tier2Short') : t('tier3Short'));
+      head.appendChild(nm);
+      head.appendChild(tierB);
+
+      const uLine = document.createElement('div');
+      uLine.className = 'muted ltr';
+      uLine.textContent = p.baseUrl + ' · [' + (p.providerType || 'auto') + ']';
+
+      const mLine = document.createElement('div');
+      mLine.className = 'muted ltr';
+      mLine.textContent = 'Model: ' + (p.model || 'auto');
+
+      const acts = document.createElement('div');
+      acts.className = 'row-flex';
+      const bTest = document.createElement('button');
+      bTest.type = 'button';
+      bTest.className = 'btn btn-ghost btn-sm';
+      bTest.textContent = t('btnTest');
+      bTest.onclick = async function() {
+        try {
+          const r = await probeProviderModels(p.providerType, p.baseUrl, p.apiKey);
+          if (r.models.length && !p.model) {
+            p.model = r.models[0];
+            saveJson('providers', STATE.providers);
+            renderProviders();
+          }
+          toast(p.name + ': ' + r.models.length + ' ' + t('modelsCount') + ' (' + r.ms + 'ms)', 'ok', true);
+        } catch (err) {
+          toast('toastDetectedFail', 'err');
+        }
+      };
+
+      const bEdit = document.createElement('button');
+      bEdit.type = 'button';
+      bEdit.className = 'btn btn-primary btn-sm';
+      bEdit.textContent = t('btnEdit');
+      bEdit.onclick = function() { openProviderEditor(p); };
+
+      const bDel = document.createElement('button');
+      bDel.type = 'button';
+      bDel.className = 'btn btn-danger btn-sm';
+      bDel.textContent = t('btnDelete');
+      bDel.onclick = function() {
+        STATE.providers = STATE.providers.filter(function(x) { return x.id !== p.id; });
+        saveJson('providers', STATE.providers);
+        renderProviders();
+        toast('toastSaved', 'warn');
+      };
+
+      acts.appendChild(bTest);
+      acts.appendChild(bEdit);
+      acts.appendChild(bDel);
+
+      card.appendChild(head);
+      card.appendChild(uLine);
+      card.appendChild(mLine);
+      card.appendChild(acts);
+      frag.appendChild(card);
+    });
+    list.appendChild(frag);
+  }
+
+  function renderDiscovery() {
+    const toolsGrid = document.getElementById('toolsGrid');
+    const modelsGrid = document.getElementById('modelsGrid');
+    const snap = STATE.snapshot || {};
+
+    if (toolsGrid) {
+      toolsGrid.innerHTML = '';
+      const tools = snap.discoveredTools || [];
+      if (!tools.length) {
+        const p = document.createElement('p');
+        p.className = 'muted';
+        p.textContent = t('noDataYet');
+        toolsGrid.appendChild(p);
+      } else {
+        const frag = document.createDocumentFragment();
+        tools.forEach(function(tool) {
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          const head = document.createElement('div');
+          head.className = 'item-head';
+          const nm = document.createElement('span');
+          nm.className = 'item-name ltr';
+          nm.textContent = tool.name;
+          const vb = document.createElement('span');
+          vb.className = 'badge info ltr';
+          vb.textContent = tool.latestVersion || 'latest';
+          head.appendChild(nm);
+          head.appendChild(vb);
+
+          const desc = document.createElement('div');
+          desc.className = 'muted clamp-2';
+          desc.textContent = tool.summary || tool.repo;
+
+          const row = document.createElement('div');
+          row.className = 'row-flex';
+          row.style.justifyContent = 'space-between';
+          const stars = document.createElement('span');
+          stars.className = 'muted ltr';
+          stars.textContent = '★ ' + Number(tool.stars || 0).toLocaleString();
+          const link = document.createElement('a');
+          link.className = 'ext-link';
+          link.href = tool.releaseUrl || ('https://github.com/' + tool.repo);
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = t('openLink') + ' ↗';
+          row.appendChild(stars);
+          row.appendChild(link);
+
+          card.appendChild(head);
+          card.appendChild(desc);
+          card.appendChild(row);
+          frag.appendChild(card);
+        });
+        toolsGrid.appendChild(frag);
+      }
+    }
+
+    if (modelsGrid) {
+      modelsGrid.innerHTML = '';
+      const q = (document.getElementById('modelSearch') ? document.getElementById('modelSearch').value : '').trim().toLowerCase();
+      const vramSel = Number(document.getElementById('vramFilter') ? document.getElementById('vramFilter').value : 0);
+      const catSel = document.getElementById('catFilter') ? document.getElementById('catFilter').value : 'all';
+      const models = (snap.discoveredModels || []).filter(function(m) {
+        if (catSel !== 'all' && m.category !== catSel) return false;
+        if (q && String(m.id || '').toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+      if (!models.length) {
+        const p = document.createElement('p');
+        p.className = 'muted';
+        p.textContent = t('noDataYet');
+        modelsGrid.appendChild(p);
+      } else {
+        const frag = document.createDocumentFragment();
+        models.forEach(function(m) {
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          const head = document.createElement('div');
+          head.className = 'item-head';
+          const nm = document.createElement('span');
+          nm.className = 'item-name ltr clamp-2';
+          nm.textContent = m.name || m.id;
+          const catB = document.createElement('span');
+          catB.className = 'badge info';
+          catB.textContent = m.estimatedParamsB ? (m.estimatedParamsB + 'B') : m.category;
+          head.appendChild(nm);
+          head.appendChild(catB);
+
+          const fitRow = document.createElement('div');
+          fitRow.className = 'row-flex';
+          const vBadge = document.createElement('span');
+          if (vramSel > 0 && m.minVramGb > 0) {
+            if (m.minVramGb <= vramSel) {
+              vBadge.className = 'badge ok';
+              vBadge.textContent = t('fitFull') + ' (~' + m.minVramGb + 'GB)';
+            } else if (m.minVramGb <= vramSel * 1.45) {
+              vBadge.className = 'badge warn';
+              vBadge.textContent = t('fitPartial') + ' (~' + m.minVramGb + 'GB)';
+            } else {
+              vBadge.className = 'badge err';
+              vBadge.textContent = t('fitHeavy') + ' (~' + m.minVramGb + 'GB)';
+            }
+          } else {
+            vBadge.className = 'badge';
+            vBadge.textContent = m.minVramGb ? ('~' + m.minVramGb + ' GB VRAM') : m.category;
+          }
+          fitRow.appendChild(vBadge);
+
+          const foot = document.createElement('div');
+          foot.className = 'row-flex';
+          foot.style.justifyContent = 'space-between';
+          const dl = document.createElement('span');
+          dl.className = 'muted';
+          dl.textContent = t('downloadsLbl') + ': ' + Number(m.downloads || 0).toLocaleString();
+          const lnk = document.createElement('a');
+          lnk.className = 'ext-link';
+          lnk.href = m.url || ('https://huggingface.co/' + m.id);
+          lnk.target = '_blank';
+          lnk.rel = 'noopener noreferrer';
+          lnk.textContent = 'HuggingFace ↗';
+          foot.appendChild(dl);
+          foot.appendChild(lnk);
+
+          card.appendChild(head);
+          card.appendChild(fitRow);
+          card.appendChild(foot);
+          frag.appendChild(card);
+        });
+        modelsGrid.appendChild(frag);
+      }
+    }
+  }
+
+  function renderSnippets() {
+    const port = STATE.routerPort || 11450;
+    const base = 'http://127.0.0.1:' + port + '/v1';
+    const vsc = document.getElementById('snipVscode');
+    const cur = document.getElementById('snipCursor');
+    const cli = document.getElementById('snipCli');
+    const crl = document.getElementById('snipCurl');
+    const portIn = document.getElementById('intPortInput');
+    if (portIn) portIn.value = port;
+    if (vsc) vsc.textContent = JSON.stringify({
+      title: 'A2G Hybrid Smart Router',
+      provider: 'openai',
+      model: 'a2g-hybrid-auto',
+      apiBase: base,
+      apiKey: 'local-hybrid-router'
+    }, null, 2);
+    if (cur) cur.textContent = 'OpenAI Base URL:\n' + base + '\n\nModel Names:\n- a2g-hybrid-auto\n- a2g-hybrid-pipeline\n- a2g-tier1-local\n- a2g-tier2-free\n- a2g-tier3-premium';
+    if (cli) cli.textContent = '# PowerShell (Windows 10)\n$env:OPENAI_BASE_URL="' + base + '"\n$env:OPENAI_API_KEY="local-hybrid-router"\n\n# FreeLLMAPI Local Gateway default:\n# http://127.0.0.1:3001/v1';
+    if (crl) crl.textContent = 'curl -X POST ' + base + '/chat/completions \\\n  -H "Content-Type: application/json" \\\n  -d \'{"model":"a2g-hybrid-auto","messages":[{"role":"user","content":"Hello"}]}\'';
+  }
+
+  function renderAll() {
+    renderOverview();
+    renderProviders();
+    renderDiscovery();
+    renderSnippets();
+  }
+
+  /* Provider Editor */
+  function openProviderEditor(prov) {
+    document.getElementById('editProvId').value = prov ? prov.id : '';
+    document.getElementById('provQuickTemplate').value = '';
+    document.getElementById('provName').value = prov ? prov.name : '';
+    document.getElementById('provTier').value = prov ? prov.tier : 'tier2_free';
+    document.getElementById('provType').value = prov ? (prov.providerType || 'auto') : 'auto';
+    document.getElementById('provUrl').value = prov ? prov.baseUrl : '';
+    document.getElementById('provKey').value = prov ? (prov.apiKey || '') : '';
+    document.getElementById('provModel').value = prov ? (prov.model || '') : '';
+    document.getElementById('detectResultMsg').textContent = '';
+    openModal('provModal');
+  }
+
+  /* Live Hybrid Playground Execution */
+  async function runHybridTest() {
+    const promptTxt = (document.getElementById('playPrompt').value || '').trim();
+    if (!promptTxt) { toast('toastNeedPrompt', 'warn'); return; }
+    const routeVia = document.getElementById('playExecRoute').value;
+    const strategy = document.getElementById('playStrategy').value;
+    const outBox = document.getElementById('playOutput');
+    const metaRow = document.getElementById('playMetaRow');
+    const statsBadge = document.getElementById('playStatsBadge');
+
+    outBox.textContent = t('runningTest');
+    metaRow.innerHTML = '';
+
+    if (routeVia === 'local_router') {
+      try {
+        const t0 = performance.now();
+        const resp = await fetch('http://127.0.0.1:' + STATE.routerPort + '/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: strategy, messages: [{ role: 'user', content: promptTxt }], max_tokens: 1024 })
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error((data.error && data.error.message) || ('HTTP ' + resp.status));
+        const ms = Math.round(performance.now() - t0);
+        const content = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+        const am = data.a2g_meta || {};
+        outBox.textContent = content;
+        statsBadge.textContent = ms + ' ms';
+        metaRow.innerHTML = '<span class="badge ok ltr">' + (am.tierUsed || strategy) + '</span> <span class="badge info ltr">' + (data.model || '') + '</span> <span class="badge ltr">Tokens: ' + ((data.usage && data.usage.total_tokens) || 0) + '</span>';
+      } catch (e) {
+        outBox.textContent = 'Error: ' + e.message;
+        toast('toastRouterOff', 'err');
+      }
+      return;
+    }
+
+    // Direct Browser Hybrid Execution with Automatic Fallback & 2-Stage Distillation
+    function byTier(tier) {
+      return STATE.providers.filter(function(p) { return p.tier === tier; });
+    }
+    async function tryChain(tiers, msgs, maxTok) {
+      let lastErr = '';
+      for (let ti = 0; ti < tiers.length; ti++) {
+        const list = byTier(tiers[ti]);
+        for (let pi = 0; pi < list.length; pi++) {
+          try {
+            const res = await callProviderDirect(list[pi], msgs, maxTok);
+            res.tier = tiers[ti];
+            return res;
+          } catch (e) {
+            lastErr = list[pi].name + ': ' + e.message;
+          }
+        }
+      }
+      throw new Error(lastErr || t('toastNoProviders'));
+    }
+
+    try {
+      const msgs = [{ role: 'user', content: promptTxt }];
+      let finalRes;
+      if (strategy === 'a2g-tier1-local' || STATE.mode === 'offline') {
+        finalRes = await tryChain(['tier1_local'], msgs, 1024);
+      } else if (strategy === 'a2g-tier2-free') {
+        finalRes = await tryChain(['tier2_free', 'tier1_local'], msgs, 1024);
+      } else if (strategy === 'a2g-tier3-premium') {
+        finalRes = await tryChain(['tier3_premium', 'tier2_free', 'tier1_local'], msgs, 1024);
+      } else if (strategy === 'a2g-hybrid-pipeline' && byTier('tier3_premium').length) {
+        const s1 = await tryChain(['tier1_local', 'tier2_free'], [
+          { role: 'system', content: 'Extract concise technical requirements and edge cases in bullets.' },
+          { role: 'user', content: promptTxt }
+        ], 400);
+        finalRes = await tryChain(['tier3_premium', 'tier2_free'], [
+          { role: 'system', content: 'Use the Stage-1 distilled brief to deliver the best final answer.' },
+          { role: 'user', content: '[Stage-1 Brief by ' + s1.model + ']:\n' + s1.content + '\n\n[Request]:\n' + promptTxt }
+        ], 1024);
+        finalRes.stage1 = s1.tier + ' (' + s1.model + ')';
+      } else {
+        const order = STATE.mode === 'online' ? ['tier2_free', 'tier3_premium'] : ['tier1_local', 'tier2_free', 'tier3_premium'];
+        finalRes = await tryChain(order, msgs, 1024);
+      }
+      outBox.textContent = finalRes.content;
+      statsBadge.textContent = finalRes.ms + ' ms';
+      let badges = '<span class="badge ok ltr">' + finalRes.tier + '</span> <span class="badge info ltr">' + finalRes.provider + ' / ' + finalRes.model + '</span> <span class="badge ltr">Tokens: ' + finalRes.tokens + '</span>';
+      if (finalRes.stage1) badges = '<span class="badge warn ltr">Stage-1: ' + finalRes.stage1 + '</span> ' + badges;
+      metaRow.innerHTML = badges;
+    } catch (e) {
+      outBox.textContent = 'Error: ' + e.message;
+      toast('toastNoProviders', 'err');
+    }
+  }
+
+  /* @ANCHOR:JS_FEATURES */
+
+  function bindEvents() {
+    document.getElementById('langSelect').addEventListener('change', function(e) {
+      applyLanguage(e.target.value);
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const tab = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+        document.querySelectorAll('.section').forEach(function(s) { s.classList.toggle('active', s.id === 'sec-' + tab); });
+      });
+    });
+
+    document.querySelectorAll('.mode-pill').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        STATE.mode = btn.getAttribute('data-mode');
+        saveCleanString('mode', STATE.mode);
+        renderOverview();
+        toast('toastSaved', 'ok');
+      });
+    });
+
+    document.getElementById('btnSyncAll').addEventListener('click', async function() {
+      await loadGitHubSnapshot();
+      await pingLocalRouter(false);
+      await runLiveDiscovery();
+    });
+    document.getElementById('btnPingRouter').addEventListener('click', function() { pingLocalRouter(true); });
+    document.getElementById('btnScanLocalBrowser').addEventListener('click', probeLocalEnginesFromBrowser);
+    document.getElementById('btnLiveDiscover').addEventListener('click', runLiveDiscovery);
+
+    document.getElementById('btnOpenAddProv').addEventListener('click', function() { openProviderEditor(null); });
+    document.getElementById('provQuickTemplate').addEventListener('change', function(e) {
+      const map = {
+        unsloth: { name: 'Unsloth Studio', tier: 'tier1_local', type: 'openai', url: 'http://127.0.0.1:8888/v1' },
+        ollama: { name: 'Ollama', tier: 'tier1_local', type: 'ollama', url: 'http://127.0.0.1:11434/v1' },
+        lmstudio: { name: 'LM Studio', tier: 'tier1_local', type: 'openai', url: 'http://127.0.0.1:1234/v1' },
+        freellmapi: { name: 'FreeLLMAPI', tier: 'tier2_free', type: 'freellmapi', url: 'http://127.0.0.1:3001/v1' },
+        gemini: { name: 'Google Gemini Pro', tier: 'tier3_premium', type: 'gemini', url: 'https://generativelanguage.googleapis.com/v1beta' },
+        openai: { name: 'OpenAI', tier: 'tier3_premium', type: 'openai', url: 'https://api.openai.com/v1' },
+        anthropic: { name: 'Anthropic Claude', tier: 'tier3_premium', type: 'anthropic', url: 'https://api.anthropic.com/v1' },
+        openrouter: { name: 'OpenRouter', tier: 'tier2_free', type: 'openrouter', url: 'https://openrouter.ai/api/v1' },
+        groq: { name: 'Groq', tier: 'tier2_free', type: 'groq', url: 'https://api.groq.com/openai/v1' },
+        deepseek: { name: 'DeepSeek Reasoner', tier: 'tier3_premium', type: 'deepseek', url: 'https://api.deepseek.com/v1' }
+      };
+      const item = map[e.target.value];
+      if (!item) return;
+      document.getElementById('provName').value = item.name;
+      document.getElementById('provTier').value = item.tier;
+      document.getElementById('provType').value = item.type;
+      document.getElementById('provUrl').value = item.url;
+    });
+
+    document.getElementById('btnAutoDetectProv').addEventListener('click', async function() {
+      const url = document.getElementById('provUrl').value.trim();
+      const key = document.getElementById('provKey').value.trim();
+      const pType = document.getElementById('provType').value;
+      const msg = document.getElementById('detectResultMsg');
+      msg.textContent = t('statusChecking') + '...';
+      try {
+        const res = await probeProviderModels(pType, url, key);
+        document.getElementById('provType').value = res.type;
+        const dl = document.getElementById('detectedModelsList');
+        dl.innerHTML = '';
+        res.models.slice(0, 60).forEach(function(m) {
+          const opt = document.createElement('option');
+          opt.value = m;
+          dl.appendChild(opt);
+        });
+        if (res.models.length && !document.getElementById('provModel').value) {
+          document.getElementById('provModel').value = res.models[0];
+        }
+        msg.textContent = res.type + ' · ' + res.models.length + ' ' + t('modelsCount') + ' (' + res.ms + 'ms)';
+        toast('toastDetectedOk', 'ok');
+      } catch (err) {
+        msg.textContent = err.message;
+        toast('toastDetectedFail', 'err');
+      }
+    });
+
+    document.getElementById('btnSaveProv').addEventListener('click', function() {
+      const id = document.getElementById('editProvId').value || ('p-' + Date.now());
+      const url = document.getElementById('provUrl').value.trim();
+      const key = document.getElementById('provKey').value.trim();
+      const det = detectProviderProtocol(url, key);
+      const pType = document.getElementById('provType').value;
+      const obj = {
+        id: id,
+        name: document.getElementById('provName').value.trim() || det.type,
+        tier: document.getElementById('provTier').value,
+        providerType: pType === 'auto' ? det.type : pType,
+        baseUrl: url || det.url,
+        apiKey: key,
+        model: document.getElementById('provModel').value.trim()
+      };
+      const idx = STATE.providers.findIndex(function(x) { return x.id === id; });
+      if (idx >= 0) STATE.providers[idx] = obj;
+      else STATE.providers.push(obj);
+      saveJson('providers', STATE.providers);
+      renderProviders();
+      closeModal('provModal');
+      toast('toastSaved', 'ok');
+    });
+
+    /* Search debounce */
+    let searchTimer = null;
+    document.getElementById('modelSearch').addEventListener('input', function() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(renderDiscovery, 180);
+    });
+    document.getElementById('vramFilter').addEventListener('change', renderDiscovery);
+    document.getElementById('catFilter').addEventListener('change', renderDiscovery);
+
+    document.getElementById('btnRunPlay').addEventListener('click', runHybridTest);
+    document.getElementById('btnClearPlay').addEventListener('click', function() {
+      document.getElementById('playPrompt').value = '';
+      document.getElementById('playOutput').textContent = t('playReady');
+      document.getElementById('playMetaRow').innerHTML = '';
+    });
+
+    document.getElementById('btnUpdateSnippets').addEventListener('click', function() {
+      const p = Number(document.getElementById('intPortInput').value) || 11450;
+      STATE.routerPort = p;
+      saveCleanString('routerPort', String(p));
+      renderSnippets();
+      pingLocalRouter(false);
+      toast('toastSaved', 'ok');
+    });
+
+    document.querySelectorAll('.copy-snip').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const el = document.getElementById(btn.getAttribute('data-target'));
+        if (!el) return;
+        try { navigator.clipboard.writeText(el.textContent); toast('toastCopied', 'ok'); } catch (e) {}
+      });
+    });
+
+    /* Admin Guard Modal */
+    document.getElementById('btnAdminModal').addEventListener('click', function() { openModal('adminModal'); });
+    document.getElementById('btnUnlockAdmin').addEventListener('click', function() {
+      const entered = (document.getElementById('adminPinInput').value || '').trim();
+      if (!entered) { toast('toastAdminBadPin', 'warn'); return; }
+      const savedPin = loadCleanString('admin_pin', '');
+      if (!savedPin) {
+        saveCleanString('admin_pin', entered);
+        STATE.adminUnlocked = true;
+      } else if (entered === savedPin) {
+        STATE.adminUnlocked = true;
+      } else {
+        toast('toastAdminBadPin', 'err');
+        return;
+      }
+      document.getElementById('adminControlsBox').style.display = 'block';
+      toast('toastAdminOpen', 'ok');
+    });
+    document.getElementById('btnLockAdmin').addEventListener('click', function() {
+      STATE.adminUnlocked = false;
+      document.getElementById('adminControlsBox').style.display = 'none';
+      document.getElementById('adminPinInput').value = '';
+      toast('toastAdminLocked', 'info');
+    });
+    document.getElementById('btnExportSafe').addEventListener('click', function() {
+      if (!STATE.adminUnlocked) return;
+      const safeExport = {
+        appId: APP_ID,
+        exportedAt: new Date().toISOString(),
+        mode: STATE.mode,
+        routerPort: STATE.routerPort,
+        providers: STATE.providers.map(function(p) {
+          return { id: p.id, name: p.name, tier: p.tier, providerType: p.providerType, baseUrl: p.baseUrl, model: p.model };
+        })
+      };
+      const blob = new Blob([JSON.stringify(safeExport, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'HybridRouting_SafeConfig_v1.0.0.json';
+      a.click();
+      setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
+      toast('toastExported', 'ok');
+    });
+
+    document.querySelectorAll('.close-modal').forEach(function(btn) {
+      btn.addEventListener('click', function() { closeModal(btn.getAttribute('data-close')); });
+    });
+    document.querySelectorAll('.modal-overlay').forEach(function(ov) {
+      ov.addEventListener('click', function(e) { if (e.target === ov) closeModal(ov.id); });
+    });
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && STATE.openModalId) closeModal(STATE.openModalId);
+    });
+    window.addEventListener('popstate', function() {
+      if (STATE.openModalId) closeModal(STATE.openModalId, true);
+    });
+  }
+
+  function boot() {
+    syncMetaVersion();
+    STATE.lang = loadCleanString('lang', 'ar');
+    STATE.mode = loadCleanString('mode', 'hybrid');
+    STATE.routerPort = Number(loadCleanString('routerPort', '11450')) || 11450;
+    STATE.providers = loadJson('providers', [
+      { id: 'def-unsloth', name: 'Unsloth Studio (Local)', tier: 'tier1_local', providerType: 'openai', baseUrl: 'http://127.0.0.1:8888/v1', apiKey: '', model: '' },
+      { id: 'def-ollama', name: 'Ollama (Local)', tier: 'tier1_local', providerType: 'ollama', baseUrl: 'http://127.0.0.1:11434/v1', apiKey: '', model: '' },
+      { id: 'def-freellmapi', name: 'FreeLLMAPI Gateway', tier: 'tier2_free', providerType: 'freellmapi', baseUrl: 'http://127.0.0.1:3001/v1', apiKey: '', model: '' }
+    ]);
+    bindEvents();
+    applyLanguage(STATE.lang);
+    loadGitHubSnapshot();
+    pingLocalRouter(false);
+  }
+
+  boot();
+  /* @ANCHOR:JS_AFTER_BOOT */
+})();
+</script>
+</body>
+</html>
