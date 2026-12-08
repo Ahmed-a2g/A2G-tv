@@ -1,9 +1,9 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-08T09:58:48Z",
+  "updatedAt": "2026-12-08T13:01:40Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 0,
+  "frontierQueueSize": 3,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
@@ -8272,7 +8272,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-08T09:58:22Z"
+      "checkedAt": "2026-12-08T13:00:49Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -9691,7 +9691,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-08T09:58:22Z"
+      "checkedAt": "2026-12-08T13:00:49Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -10133,7 +10133,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/M4rdom/VMware-Workstation-Pro-17-License-Keys",
       "stars": 0,
-      "checkedAt": "2026-12-08T09:58:23Z"
+      "checkedAt": "2026-12-08T13:00:51Z"
     },
     {
       "id": "kf_5f8264e14e1c",
@@ -11003,7 +11003,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/rahul-joy/VMware-Workstation-17-Pro-with-License-Keys",
       "stars": 0,
-      "checkedAt": "2026-12-08T09:58:24Z"
+      "checkedAt": "2026-12-08T13:00:52Z"
     },
     {
       "id": "kf_8a72a4c35749",
@@ -11084,7 +11084,7 @@
       "source": "GitHub (Deep +1)",
       "url": "https://github.com/rcmehedi15/Free-VMware-Workstation-Pro-17-full-license-keys",
       "stars": 0,
-      "checkedAt": "2026-12-08T09:58:25Z"
+      "checkedAt": "2026-12-08T13:00:53Z"
     },
     {
       "id": "kf_dadbdbfadff7",
@@ -11228,7 +11228,7 @@
       "source": "Web Crawl",
       "url": "https://gist.github.com/rafi021/bc18325a098a2a1eb4a92f601b70580e",
       "stars": 210,
-      "checkedAt": "2026-12-08T09:58:36Z"
+      "checkedAt": "2026-12-08T13:00:54Z"
     },
     {
       "id": "kf_36a6566d2202",
@@ -11583,7 +11583,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/GraiemBell/VMware-Workstation-Pro-17-full-license-keys",
       "stars": 0,
-      "checkedAt": "2026-12-08T09:58:24Z"
+      "checkedAt": "2026-12-08T13:00:51Z"
     },
     {
       "id": "kf_b6f433738318",
@@ -11883,7 +11883,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/desandro/classie",
       "stars": 853,
-      "checkedAt": "2026-12-07T21:49:36Z"
+      "checkedAt": "2026-12-08T13:01:40Z"
     },
     {
       "id": "kf_512ae215b0a5",
