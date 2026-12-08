@@ -20,13 +20,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - <<'PY'
-          import datetime
-          import json
-          import os
-          import re
-          import urllib.error
-          import urllib.parse
-          import urllib.request
+          import datetime, json, os, re, urllib.parse, urllib.request
           from pathlib import Path
 
           DATA_PATH = Path("apps/hybrid-routing/data/data.json")
@@ -48,7 +42,7 @@ jobs:
           ]
 
           def fetch_json(url, headers=None):
-              hdrs = {"User-Agent": "A2G-HybridRouting-AutoSync/1.0.0", "Accept": "application/json"}
+              hdrs = {"User-Agent": "A2G-HybridRouting-AutoSync/1.1.0", "Accept": "application/json"}
               if headers:
                   hdrs.update(headers)
               req = urllib.request.Request(url, headers=hdrs)
