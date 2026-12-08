@@ -1,17 +1,17 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-08T18:48:52Z",
+  "updatedAt": "2026-12-08T21:45:27Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 0,
+  "frontierQueueSize": 9,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 55,
-  "totalCodes": 2148,
+  "totalItems": 56,
+  "totalCodes": 2289,
   "programs": [
     "Aida64 Extreme Product",
     "Desandro Classie",
@@ -6256,6 +6256,732 @@
       "checkedAt": "2026-12-05T18:41:00Z"
     },
     {
+      "id": "kf_b97ba9b8ab07",
+      "program": "VMware",
+      "aliases": [
+        "vmware",
+        "workstation",
+        "vsphere",
+        "esxi"
+      ],
+      "category": "key",
+      "title": "itFlakky/VMware",
+      "extractedCodes": [
+        "YA7RA-F6Y46-H889Z-LZMXZ-WF8UA",
+        "YA7RA-F6Y46-H889Z-LZMXZ",
+        "ZV7HR-4YX17-M80EP-JDMQG-PF0RF",
+        "ZV7HR-4YX17-M80EP-JDMQG",
+        "UC3XK-8DD1J-089NP-MYPXT-QGU80",
+        "UC3XK-8DD1J-089NP-MYPXT",
+        "GV100-84W16-M85JP-WXZ7E-ZP2R6",
+        "GV100-84W16-M85JP-WXZ7E",
+        "YF5X2-8MW91-4888Y-DNWGC-W68TF",
+        "YF5X2-8MW91-4888Y-DNWGC",
+        "AY1XK-0NG5P-0855Y-K6ZXG-YK0T4",
+        "AY1XK-0NG5P-0855Y-K6ZXG",
+        "FC3D0-FTFE5-H81WQ-RNWZX-PV894",
+        "FC3D0-FTFE5-H81WQ-RNWZX",
+        "AU3TA-8VFDP-08DUZ-VMM7X-YK8GF",
+        "AU3TA-8VFDP-08DUZ-VMM7X",
+        "ZF3XK-22F5K-M88AQ-ZMWQV-QCRGA",
+        "ZF3XK-22F5K-M88AQ-ZMWQV",
+        "FF718-6JDEK-M8DRQ-FNWEX-QG2X4",
+        "FF718-6JDEK-M8DRQ-FNWEX",
+        "ZA3DA-43Z9J-089TQ-36N5V-NLHEF",
+        "ZA3DA-43Z9J-089TQ-36N5V",
+        "YY19A-6TX94-H88KQ-4NNXG-XAUF6",
+        "YY19A-6TX94-H88KQ-4NNXG",
+        "MC60H-DWHD5-H80U9-6V85M-8280D",
+        "MC60H-DWHD5-H80U9-6V85M",
+        "4A4RR-813DK-M81A9-4U35H-06KND",
+        "4A4RR-813DK-M81A9-4U35H",
+        "NZ4RR-FTK5H-H81C1-Q30QH-1V2LA",
+        "NZ4RR-FTK5H-H81C1-Q30QH",
+        "JU090-6039P-08409-8J0QH-2YR7F",
+        "JU090-6039P-08409-8J0QH",
+        "4Y09U-AJK97-089Z0-A3054-83KLA",
+        "4Y09U-AJK97-089Z0-A3054",
+        "4C21U-2KK9Q-M8130-4V2QH-CF810",
+        "4C21U-2KK9Q-M8130-4V2QH",
+        "HY45K-8KK96-MJ8E0-0UCQ4-0UH72",
+        "HY45K-8KK96-MJ8E0-0UCQ4",
+        "JC0D8-F93E4-HJ9Q9-088N6-96A7F",
+        "JC0D8-F93E4-HJ9Q9-088N6",
+        "NG0RK-2DK9L-HJDF8-1LAXP-1ARQ0",
+        "NG0RK-2DK9L-HJDF8-1LAXP",
+        "0U2J0-2E19P-HJEX1-132Q2-8AKK6",
+        "0U2J0-2E19P-HJEX1-132Q2",
+        "4U612-DN31H-MJEJ0-0V0Z4-978HD",
+        "4U612-DN31H-MJEJ0-0V0Z4",
+        "5G44H-ACH50-0J4C9-1VC5P-CY0QD",
+        "5G44H-ACH50-0J4C9-1VC5P",
+        "JC000-8G047-MJDF1-0H3E6-8QR5F",
+        "JC000-8G047-MJDF1-0H3E6",
+        "JV2NU-0XL5N-0J4Q8-0T0E6-8GH56",
+        "JV2NU-0XL5N-0J4Q8-0T0E6",
+        "JZ6E0-4R1E0-HJ1Q0-1R8NH-3AK28",
+        "JZ6E0-4R1E0-HJ1Q0-1R8NH",
+        "0Z48K-4X29Q-MJE80-113GK-C7K3A",
+        "0Z48K-4X29Q-MJE80-113GK",
+        "HF4H0-46K80-MJ8D9-1KAZP-CKK12",
+        "HF4H0-46K80-MJ8D9-1KAZP",
+        "NY69H-2N05P-HJ170-1V1ZM-CG222",
+        "NY69H-2N05P-HJ170-1V1ZM",
+        "4C45A-D8J0H-HJ5T0-1T25H-92A76",
+        "4C45A-D8J0H-HJ5T0-1T25H",
+        "0Z4H2-0WK9K-4JE10-0T9G6-9C8M4",
+        "0Z4H2-0WK9K-4JE10-0T9G6",
+        "5F0TK-A5J05-MJDU9-103ZP-2GUL0",
+        "5F0TK-A5J05-MJDU9-103ZP",
+        "HY0W0-8NK11-HJ4D8-02AE2-1GH54",
+        "HY0W0-8NK11-HJ4D8-02AE2",
+        "JV4RK-4Y29N-MJ5F8-12CXP-8L836",
+        "JV4RK-4Y29N-MJ5F8-12CXP",
+        "5F4RU-D5351-4J8V1-0U2X2-06078",
+        "5F4RU-D5351-4J8V1-0U2X2",
+        "104HH-D4343-07879-MV08K-2D2H2",
+        "104HH-D4343-07879-MV08K",
+        "410NA-DW28H-H74K1-ZK882-948L4",
+        "410NA-DW28H-H74K1-ZK882",
+        "406DK-FWHEH-075K8-XAC06-0JH08",
+        "406DK-FWHEH-075K8-XAC06",
+        "JJ2WR-25L9P-H71A8-6J20P-C0K3F",
+        "JJ2WR-25L9P-H71A8-6J20P",
+        "HN2X0-0DH5M-M78Q1-780HH-CN214",
+        "HN2X0-0DH5M-M78Q1-780HH",
+        "JH09A-2YL84-M7EC8-FL0K2-3N2J2",
+        "JH09A-2YL84-M7EC8-FL0K2",
+        "J1608-4GJEQ-071L8-9VA0H-2MUK6",
+        "J1608-4GJEQ-071L8-9VA0H",
+        "M10DH-8YL47-474L1-DV3U0-8H054",
+        "M10DH-8YL47-474L1-DV3U0",
+        "MM4MR-2G005-H7039-JVCAP-2RAL8",
+        "MM4MR-2G005-H7039-JVCAP",
+        "UC3RA-D3XD4-H817Z-UEMNG-WC0WF",
+        "UC3RA-D3XD4-H817Z-UEMNG",
+        "4J6VQ-DTHEQ-58TX9-00AU6-3T952",
+        "4J6VQ-DTHEQ-58TX9-00AU6",
+        "4F2DG-44K11-VZP61-9L3N0-03K0E",
+        "4F2DG-44K11-VZP61-9L3N0",
+        "0A679-40081-GZ880-J2A74-82057",
+        "0A679-40081-GZ880-J2A74",
+        "AC79A-DDG4K-48EWZ-DEZ7X-X6HFF",
+        "AC79A-DDG4K-48EWZ-DEZ7X",
+        "YA5TK-6WY85-M88GP-66MZC-MG8W0",
+        "YA5TK-6WY85-M88GP-66MZC",
+        "HN0D8-AAJ1Q-07D00-6U924-CX224",
+        "HN0D8-AAJ1Q-07D00-6U924",
+        "50008-221DH-M7E99-A9CKM-A1030",
+        "50008-221DH-M7E99-A9CKM",
+        "HN0NH-62051-H75E9-P38RM-0H870",
+        "HN0NH-62051-H75E9-P38RM",
+        "GC7N2-2NZDM-H88NY-GWQ7G-YF0E0",
+        "GC7N2-2NZDM-H88NY-GWQ7G",
+        "AA1NK-2LG0L-48DQY-G5XNX-P6KVA",
+        "AA1NK-2LG0L-48DQY-G5XNX",
+        "CU3M2-8LZ47-485GZ-XQM7G-NY8G2",
+        "CU3M2-8LZ47-485GZ-XQM7G",
+        "CA518-ALY17-4849Z-YYYET-YFRCD",
+        "CA518-ALY17-4849Z-YYYET",
+        "YF1JA-41Y9N-480MP-1GQ5G-MF8VD",
+        "YF1JA-41Y9N-480MP-1GQ5G",
+        "UZ308-FUF8H-0815P-NGYQZ-N6RUF",
+        "UZ308-FUF8H-0815P-NGYQZ",
+        "ZG3J2-FAY90-484RQ-M7MGG-WKHG8",
+        "ZG3J2-FAY90-484RQ-M7MGG",
+        "FU11R-4DW8Q-48DLZ-UYMEG-XKAXF",
+        "FU11R-4DW8Q-48DLZ-UYMEG",
+        "YZ7HU-69W1K-089UY-1GWNZ-YYAVD",
+        "YZ7HU-69W1K-089UY-1GWNZ",
+        "FV3E0-2WF1N-488NP-XFXN9-ZU0R2",
+        "FV3E0-2WF1N-488NP-XFXN9",
+        "0U45K-D9295-489Y9-XR3QM-AQ8M2",
+        "0U45K-D9295-489Y9-XR3QM",
+        "NC69K-4L040-M81T0-W98ZK-AFA40",
+        "NC69K-4L040-M81T0-W98ZK",
+        "HG40K-0Y1E0-M80D0-0J9ZM",
+        "HG00K-03H8K-48929-8K1NP-3LUJ4",
+        "HG00K-03H8K-48929-8K1NP",
+        "4F40H-4ML1K-M89U0-0C2N4-1AKL4",
+        "4F40H-4ML1K-M89U0-0C2N4",
+        "4F282-0MLD2-M8869-T89G0-CF240",
+        "4F282-0MLD2-M8869-T89G0",
+        "0F41K-0MJ4H-M88U1-0C3N0-0A214",
+        "0F41K-0MJ4H-M88U1-0C3N0"
+      ],
+      "labeledCodes": [
+        {
+          "label": "",
+          "code": "YA7RA-F6Y46-H889Z-LZMXZ-WF8UA"
+        },
+        {
+          "label": "WF8UA",
+          "code": "YA7RA-F6Y46-H889Z-LZMXZ"
+        },
+        {
+          "label": "",
+          "code": "ZV7HR-4YX17-M80EP-JDMQG-PF0RF"
+        },
+        {
+          "label": "PF0RF",
+          "code": "ZV7HR-4YX17-M80EP-JDMQG"
+        },
+        {
+          "label": "",
+          "code": "UC3XK-8DD1J-089NP-MYPXT-QGU80"
+        },
+        {
+          "label": "QGU80",
+          "code": "UC3XK-8DD1J-089NP-MYPXT"
+        },
+        {
+          "label": "",
+          "code": "GV100-84W16-M85JP-WXZ7E-ZP2R6"
+        },
+        {
+          "label": "ZP2R6",
+          "code": "GV100-84W16-M85JP-WXZ7E"
+        },
+        {
+          "label": "",
+          "code": "YF5X2-8MW91-4888Y-DNWGC-W68TF"
+        },
+        {
+          "label": "W68TF",
+          "code": "YF5X2-8MW91-4888Y-DNWGC"
+        },
+        {
+          "label": "",
+          "code": "AY1XK-0NG5P-0855Y-K6ZXG-YK0T4"
+        },
+        {
+          "label": "YK0T4",
+          "code": "AY1XK-0NG5P-0855Y-K6ZXG"
+        },
+        {
+          "label": "",
+          "code": "FC3D0-FTFE5-H81WQ-RNWZX-PV894"
+        },
+        {
+          "label": "PV894",
+          "code": "FC3D0-FTFE5-H81WQ-RNWZX"
+        },
+        {
+          "label": "",
+          "code": "AU3TA-8VFDP-08DUZ-VMM7X-YK8GF"
+        },
+        {
+          "label": "YK8GF",
+          "code": "AU3TA-8VFDP-08DUZ-VMM7X"
+        },
+        {
+          "label": "",
+          "code": "ZF3XK-22F5K-M88AQ-ZMWQV-QCRGA"
+        },
+        {
+          "label": "QCRGA",
+          "code": "ZF3XK-22F5K-M88AQ-ZMWQV"
+        },
+        {
+          "label": "",
+          "code": "FF718-6JDEK-M8DRQ-FNWEX-QG2X4"
+        },
+        {
+          "label": "QG2X4",
+          "code": "FF718-6JDEK-M8DRQ-FNWEX"
+        },
+        {
+          "label": "",
+          "code": "ZA3DA-43Z9J-089TQ-36N5V-NLHEF"
+        },
+        {
+          "label": "NLHEF",
+          "code": "ZA3DA-43Z9J-089TQ-36N5V"
+        },
+        {
+          "label": "",
+          "code": "YY19A-6TX94-H88KQ-4NNXG-XAUF6"
+        },
+        {
+          "label": "XAUF6",
+          "code": "YY19A-6TX94-H88KQ-4NNXG"
+        },
+        {
+          "label": "",
+          "code": "MC60H-DWHD5-H80U9-6V85M-8280D"
+        },
+        {
+          "label": "8280D",
+          "code": "MC60H-DWHD5-H80U9-6V85M"
+        },
+        {
+          "label": "",
+          "code": "4A4RR-813DK-M81A9-4U35H-06KND"
+        },
+        {
+          "label": "06KND",
+          "code": "4A4RR-813DK-M81A9-4U35H"
+        },
+        {
+          "label": "",
+          "code": "NZ4RR-FTK5H-H81C1-Q30QH-1V2LA"
+        },
+        {
+          "label": "1V2LA",
+          "code": "NZ4RR-FTK5H-H81C1-Q30QH"
+        },
+        {
+          "label": "",
+          "code": "JU090-6039P-08409-8J0QH-2YR7F"
+        },
+        {
+          "label": "2YR7F",
+          "code": "JU090-6039P-08409-8J0QH"
+        },
+        {
+          "label": "",
+          "code": "4Y09U-AJK97-089Z0-A3054-83KLA"
+        },
+        {
+          "label": "83KLA",
+          "code": "4Y09U-AJK97-089Z0-A3054"
+        },
+        {
+          "label": "",
+          "code": "4C21U-2KK9Q-M8130-4V2QH-CF810"
+        },
+        {
+          "label": "CF810",
+          "code": "4C21U-2KK9Q-M8130-4V2QH"
+        },
+        {
+          "label": "",
+          "code": "HY45K-8KK96-MJ8E0-0UCQ4-0UH72"
+        },
+        {
+          "label": "0UH72",
+          "code": "HY45K-8KK96-MJ8E0-0UCQ4"
+        },
+        {
+          "label": "",
+          "code": "JC0D8-F93E4-HJ9Q9-088N6-96A7F"
+        },
+        {
+          "label": "96A7F",
+          "code": "JC0D8-F93E4-HJ9Q9-088N6"
+        },
+        {
+          "label": "",
+          "code": "NG0RK-2DK9L-HJDF8-1LAXP-1ARQ0"
+        },
+        {
+          "label": "1ARQ0",
+          "code": "NG0RK-2DK9L-HJDF8-1LAXP"
+        },
+        {
+          "label": "",
+          "code": "0U2J0-2E19P-HJEX1-132Q2-8AKK6"
+        },
+        {
+          "label": "8AKK6",
+          "code": "0U2J0-2E19P-HJEX1-132Q2"
+        },
+        {
+          "label": "",
+          "code": "4U612-DN31H-MJEJ0-0V0Z4-978HD"
+        },
+        {
+          "label": "978HD",
+          "code": "4U612-DN31H-MJEJ0-0V0Z4"
+        },
+        {
+          "label": "",
+          "code": "5G44H-ACH50-0J4C9-1VC5P-CY0QD"
+        },
+        {
+          "label": "CY0QD",
+          "code": "5G44H-ACH50-0J4C9-1VC5P"
+        },
+        {
+          "label": "",
+          "code": "JC000-8G047-MJDF1-0H3E6-8QR5F"
+        },
+        {
+          "label": "8QR5F",
+          "code": "JC000-8G047-MJDF1-0H3E6"
+        },
+        {
+          "label": "",
+          "code": "JV2NU-0XL5N-0J4Q8-0T0E6-8GH56"
+        },
+        {
+          "label": "8GH56",
+          "code": "JV2NU-0XL5N-0J4Q8-0T0E6"
+        },
+        {
+          "label": "",
+          "code": "JZ6E0-4R1E0-HJ1Q0-1R8NH-3AK28"
+        },
+        {
+          "label": "3AK28",
+          "code": "JZ6E0-4R1E0-HJ1Q0-1R8NH"
+        },
+        {
+          "label": "",
+          "code": "0Z48K-4X29Q-MJE80-113GK-C7K3A"
+        },
+        {
+          "label": "C7K3A",
+          "code": "0Z48K-4X29Q-MJE80-113GK"
+        },
+        {
+          "label": "",
+          "code": "HF4H0-46K80-MJ8D9-1KAZP-CKK12"
+        },
+        {
+          "label": "CKK12",
+          "code": "HF4H0-46K80-MJ8D9-1KAZP"
+        },
+        {
+          "label": "",
+          "code": "NY69H-2N05P-HJ170-1V1ZM-CG222"
+        },
+        {
+          "label": "CG222",
+          "code": "NY69H-2N05P-HJ170-1V1ZM"
+        },
+        {
+          "label": "",
+          "code": "4C45A-D8J0H-HJ5T0-1T25H-92A76"
+        },
+        {
+          "label": "92A76",
+          "code": "4C45A-D8J0H-HJ5T0-1T25H"
+        },
+        {
+          "label": "",
+          "code": "0Z4H2-0WK9K-4JE10-0T9G6-9C8M4"
+        },
+        {
+          "label": "9C8M4",
+          "code": "0Z4H2-0WK9K-4JE10-0T9G6"
+        },
+        {
+          "label": "",
+          "code": "5F0TK-A5J05-MJDU9-103ZP-2GUL0"
+        },
+        {
+          "label": "2GUL0",
+          "code": "5F0TK-A5J05-MJDU9-103ZP"
+        },
+        {
+          "label": "",
+          "code": "HY0W0-8NK11-HJ4D8-02AE2-1GH54"
+        },
+        {
+          "label": "1GH54",
+          "code": "HY0W0-8NK11-HJ4D8-02AE2"
+        },
+        {
+          "label": "",
+          "code": "JV4RK-4Y29N-MJ5F8-12CXP-8L836"
+        },
+        {
+          "label": "8L836",
+          "code": "JV4RK-4Y29N-MJ5F8-12CXP"
+        },
+        {
+          "label": "",
+          "code": "5F4RU-D5351-4J8V1-0U2X2-06078"
+        },
+        {
+          "label": "06078",
+          "code": "5F4RU-D5351-4J8V1-0U2X2"
+        },
+        {
+          "label": "",
+          "code": "104HH-D4343-07879-MV08K-2D2H2"
+        },
+        {
+          "label": "2D2H2",
+          "code": "104HH-D4343-07879-MV08K"
+        },
+        {
+          "label": "",
+          "code": "410NA-DW28H-H74K1-ZK882-948L4"
+        },
+        {
+          "label": "948L4",
+          "code": "410NA-DW28H-H74K1-ZK882"
+        },
+        {
+          "label": "",
+          "code": "406DK-FWHEH-075K8-XAC06-0JH08"
+        },
+        {
+          "label": "0JH08",
+          "code": "406DK-FWHEH-075K8-XAC06"
+        },
+        {
+          "label": "",
+          "code": "JJ2WR-25L9P-H71A8-6J20P-C0K3F"
+        },
+        {
+          "label": "C0K3F",
+          "code": "JJ2WR-25L9P-H71A8-6J20P"
+        },
+        {
+          "label": "",
+          "code": "HN2X0-0DH5M-M78Q1-780HH-CN214"
+        },
+        {
+          "label": "CN214",
+          "code": "HN2X0-0DH5M-M78Q1-780HH"
+        },
+        {
+          "label": "",
+          "code": "JH09A-2YL84-M7EC8-FL0K2-3N2J2"
+        },
+        {
+          "label": "3N2J2",
+          "code": "JH09A-2YL84-M7EC8-FL0K2"
+        },
+        {
+          "label": "",
+          "code": "J1608-4GJEQ-071L8-9VA0H-2MUK6"
+        },
+        {
+          "label": "2MUK6",
+          "code": "J1608-4GJEQ-071L8-9VA0H"
+        },
+        {
+          "label": "",
+          "code": "M10DH-8YL47-474L1-DV3U0-8H054"
+        },
+        {
+          "label": "8H054",
+          "code": "M10DH-8YL47-474L1-DV3U0"
+        },
+        {
+          "label": "",
+          "code": "MM4MR-2G005-H7039-JVCAP-2RAL8"
+        },
+        {
+          "label": "2RAL8",
+          "code": "MM4MR-2G005-H7039-JVCAP"
+        },
+        {
+          "label": "NSX for vSphere - Enterprise",
+          "code": "UC3RA-D3XD4-H817Z-UEMNG-WC0WF"
+        },
+        {
+          "label": "WC0WF - NSX for vSphere - Enterprise",
+          "code": "UC3RA-D3XD4-H817Z-UEMNG"
+        },
+        {
+          "label": "NSX for vSheild",
+          "code": "4J6VQ-DTHEQ-58TX9-00AU6-3T952"
+        },
+        {
+          "label": "3T952 - NSX for vSheild",
+          "code": "4J6VQ-DTHEQ-58TX9-00AU6"
+        },
+        {
+          "label": "",
+          "code": "4F2DG-44K11-VZP61-9L3N0-03K0E"
+        },
+        {
+          "label": "03K0E",
+          "code": "4F2DG-44K11-VZP61-9L3N0"
+        },
+        {
+          "label": "",
+          "code": "0A679-40081-GZ880-J2A74-82057"
+        },
+        {
+          "label": "82057",
+          "code": "0A679-40081-GZ880-J2A74"
+        },
+        {
+          "label": "",
+          "code": "AC79A-DDG4K-48EWZ-DEZ7X-X6HFF"
+        },
+        {
+          "label": "X6HFF",
+          "code": "AC79A-DDG4K-48EWZ-DEZ7X"
+        },
+        {
+          "label": "",
+          "code": "YA5TK-6WY85-M88GP-66MZC-MG8W0"
+        },
+        {
+          "label": "MG8W0",
+          "code": "YA5TK-6WY85-M88GP-66MZC"
+        },
+        {
+          "label": "",
+          "code": "HN0D8-AAJ1Q-07D00-6U924-CX224"
+        },
+        {
+          "label": "CX224",
+          "code": "HN0D8-AAJ1Q-07D00-6U924"
+        },
+        {
+          "label": "",
+          "code": "50008-221DH-M7E99-A9CKM-A1030"
+        },
+        {
+          "label": "A1030",
+          "code": "50008-221DH-M7E99-A9CKM"
+        },
+        {
+          "label": "",
+          "code": "HN0NH-62051-H75E9-P38RM-0H870"
+        },
+        {
+          "label": "0H870",
+          "code": "HN0NH-62051-H75E9-P38RM"
+        },
+        {
+          "label": "",
+          "code": "GC7N2-2NZDM-H88NY-GWQ7G-YF0E0"
+        },
+        {
+          "label": "YF0E0",
+          "code": "GC7N2-2NZDM-H88NY-GWQ7G"
+        },
+        {
+          "label": "",
+          "code": "AA1NK-2LG0L-48DQY-G5XNX-P6KVA"
+        },
+        {
+          "label": "P6KVA",
+          "code": "AA1NK-2LG0L-48DQY-G5XNX"
+        },
+        {
+          "label": "",
+          "code": "CU3M2-8LZ47-485GZ-XQM7G-NY8G2"
+        },
+        {
+          "label": "NY8G2",
+          "code": "CU3M2-8LZ47-485GZ-XQM7G"
+        },
+        {
+          "label": "",
+          "code": "CA518-ALY17-4849Z-YYYET-YFRCD"
+        },
+        {
+          "label": "YFRCD",
+          "code": "CA518-ALY17-4849Z-YYYET"
+        },
+        {
+          "label": "",
+          "code": "YF1JA-41Y9N-480MP-1GQ5G-MF8VD"
+        },
+        {
+          "label": "MF8VD",
+          "code": "YF1JA-41Y9N-480MP-1GQ5G"
+        },
+        {
+          "label": "",
+          "code": "UZ308-FUF8H-0815P-NGYQZ-N6RUF"
+        },
+        {
+          "label": "N6RUF",
+          "code": "UZ308-FUF8H-0815P-NGYQZ"
+        },
+        {
+          "label": "",
+          "code": "ZG3J2-FAY90-484RQ-M7MGG-WKHG8"
+        },
+        {
+          "label": "WKHG8",
+          "code": "ZG3J2-FAY90-484RQ-M7MGG"
+        },
+        {
+          "label": "",
+          "code": "FU11R-4DW8Q-48DLZ-UYMEG-XKAXF"
+        },
+        {
+          "label": "XKAXF",
+          "code": "FU11R-4DW8Q-48DLZ-UYMEG"
+        },
+        {
+          "label": "",
+          "code": "YZ7HU-69W1K-089UY-1GWNZ-YYAVD"
+        },
+        {
+          "label": "YYAVD",
+          "code": "YZ7HU-69W1K-089UY-1GWNZ"
+        },
+        {
+          "label": "",
+          "code": "FV3E0-2WF1N-488NP-XFXN9-ZU0R2"
+        },
+        {
+          "label": "ZU0R2",
+          "code": "FV3E0-2WF1N-488NP-XFXN9"
+        },
+        {
+          "label": "",
+          "code": "0U45K-D9295-489Y9-XR3QM-AQ8M2"
+        },
+        {
+          "label": "AQ8M2",
+          "code": "0U45K-D9295-489Y9-XR3QM"
+        },
+        {
+          "label": "",
+          "code": "NC69K-4L040-M81T0-W98ZK-AFA40"
+        },
+        {
+          "label": "AFA40",
+          "code": "NC69K-4L040-M81T0-W98ZK"
+        },
+        {
+          "label": "8UH6",
+          "code": "HG40K-0Y1E0-M80D0-0J9ZM"
+        },
+        {
+          "label": "",
+          "code": "HG00K-03H8K-48929-8K1NP-3LUJ4"
+        },
+        {
+          "label": "3LUJ4",
+          "code": "HG00K-03H8K-48929-8K1NP"
+        },
+        {
+          "label": "",
+          "code": "4F40H-4ML1K-M89U0-0C2N4-1AKL4"
+        },
+        {
+          "label": "1AKL4",
+          "code": "4F40H-4ML1K-M89U0-0C2N4"
+        },
+        {
+          "label": "",
+          "code": "4F282-0MLD2-M8869-T89G0-CF240"
+        },
+        {
+          "label": "CF240",
+          "code": "4F282-0MLD2-M8869-T89G0"
+        },
+        {
+          "label": "",
+          "code": "0F41K-0MJ4H-M88U1-0C3N0-0A214"
+        },
+        {
+          "label": "0A214",
+          "code": "0F41K-0MJ4H-M88U1-0C3N0"
+        }
+      ],
+      "snippet": "Hello everyone, in this repository I have located all the necessary keys and other important tools for working with a product like VMware",
+      "source": "GitHub (Deep +3)",
+      "url": "https://github.com/itFlakky/VMware",
+      "stars": 7,
+      "checkedAt": "2026-12-08T21:45:27Z"
+    },
+    {
       "id": "kf_c9fa3c381f77",
       "program": "Microsoft Office",
       "aliases": [
@@ -8272,7 +8998,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-08T18:48:36Z"
+      "checkedAt": "2026-12-08T21:44:16Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -9691,7 +10417,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-08T18:48:36Z"
+      "checkedAt": "2026-12-08T21:44:16Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -10133,7 +10859,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/M4rdom/VMware-Workstation-Pro-17-License-Keys",
       "stars": 0,
-      "checkedAt": "2026-12-08T13:00:51Z"
+      "checkedAt": "2026-12-08T21:44:18Z"
     },
     {
       "id": "kf_5f8264e14e1c",
@@ -11003,7 +11729,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/rahul-joy/VMware-Workstation-17-Pro-with-License-Keys",
       "stars": 0,
-      "checkedAt": "2026-12-08T13:00:52Z"
+      "checkedAt": "2026-12-08T21:44:19Z"
     },
     {
       "id": "kf_8a72a4c35749",
@@ -11084,7 +11810,7 @@
       "source": "GitHub (Deep +1)",
       "url": "https://github.com/rcmehedi15/Free-VMware-Workstation-Pro-17-full-license-keys",
       "stars": 0,
-      "checkedAt": "2026-12-08T13:00:53Z"
+      "checkedAt": "2026-12-08T21:44:20Z"
     },
     {
       "id": "kf_dadbdbfadff7",
@@ -11228,7 +11954,7 @@
       "source": "Web Crawl",
       "url": "https://gist.github.com/rafi021/bc18325a098a2a1eb4a92f601b70580e",
       "stars": 210,
-      "checkedAt": "2026-12-08T13:00:54Z"
+      "checkedAt": "2026-12-08T21:44:22Z"
     },
     {
       "id": "kf_36a6566d2202",
@@ -11583,7 +12309,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/GraiemBell/VMware-Workstation-Pro-17-full-license-keys",
       "stars": 0,
-      "checkedAt": "2026-12-08T13:00:51Z"
+      "checkedAt": "2026-12-08T21:44:19Z"
     },
     {
       "id": "kf_b6f433738318",
