@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- A2G-META: {"appId":"a2g-store-router","appName":"A2G Store Hub & Universal Router","currentVersion":"1.0.0","appliedPatches":[]} -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="a2g-layout" content="only-html">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#050914">
+  <title>A2G Store Hub — متجر ومنصة أدوات A2G</title>
+  <!-- only-html -->
+  <style>
+    /* @ANCHOR:CSS */
+    :root {
+      --bg: #050914;
+      --bg2: #0a1224;
+      --panel: #0e172b;
+      --card: #121f3a;
+      --border: #233352;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --cyan: #06b6d4;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --red: #ef4444;
+    }
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100vh;
+      background: radial-gradient(circle at top right, #0f1f3d 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .loader-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 24px; text-align: center;
+    }
+    .loader-box {
+      max-width: 420px; width: 100%; background: var(--panel);
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 18px;
+      padding: 28px 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .ring {
+      width: 46px; height: 46px; border: 4px solid #1e293b; border-top-color: var(--blue);
+      border-radius: 50%; margin: 0 auto 14px; animation: a2gSpin .75s linear infinite;
+    }
+    @keyframes a2gSpin { to { transform: rotate(360deg); } }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(5, 9, 20, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 14px; color: #050914; flex-shrink: 0;
+    }
+    .brand-title { font-size: 16.5px; font-weight: 900; color: #fde047; }
+    .ver-badge {
+      background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    }
+    .lang-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .lang-btn {
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--blue); color: #05131f; border-color: var(--blue); }
+
+    .shell { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 58, 138, 0.45));
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 18px;
+      padding: 20px 18px; margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 21px; color: #fff; }
+    .hero p { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.7; max-width: 720px; }
+
+    .controls {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+      margin-bottom: 16px;
+    }
+    .search-in {
+      flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 11px;
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      font-size: 13px; outline: none;
+    }
+    .search-in:focus { border-color: var(--blue); }
+    .filters { display: flex; gap: 7px; flex-wrap: wrap; }
+    .pill {
+      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      background: var(--panel); color: #cbd5e1; border: 1px solid var(--border); cursor: pointer;
+    }
+    .pill.active { background: var(--blue); color: #05131f; border-color: var(--blue); }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+      transition: transform .16s ease, border-color .16s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--blue); background: var(--card); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+      border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: #080f20; border: 1px solid var(--border); color: #7dd3fc;
+    }
+    .tag.web { border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; }
+    .tag.ext { border-color: rgba(168, 85, 247, 0.55); color: #e9d5ff; }
+    .tag.bd  { border-color: rgba(245, 158, 11, 0.55); color: #fde047; }
+    .tag.py  { border-color: rgba(34, 197, 94, 0.55); color: #86efac; }
+    .card-title { font-size: 16px; font-weight: 900; color: #fff; margin: 0; }
+    .card-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.65; margin: 0; flex: 1; }
+    .card-meta { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .card-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 4px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 800;
+      border: 1px solid var(--border); background: #1a2845; color: #fff; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--blue); }
+    .btn-primary { background: linear-gradient(135deg, #22c55e, #16a34a); border-color: #22c55e; color: #052e16; flex: 1; }
+    .btn-blue { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; }
+    .btn-purple { background: rgba(168, 85, 247, 0.2); border-color: rgba(192, 132, 252, 0.55); color: #e9d5ff; }
+
+    .detail-wrap { max-width: 760px; margin: 22px auto; }
+    .detail-card {
+      background: var(--panel); border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 18px; padding: 24px 20px; box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
+    }
+    .steps-box {
+      background: #070d1c; border: 1px solid var(--border); border-radius: 13px;
+      padding: 14px 16px; margin-top: 16px;
+    }
+    .steps-box h3 { margin: 0 0 10px; font-size: 14.5px; color: #7dd3fc; }
+    .steps-box ol { margin: 0; padding-inline-start: 20px; font-size: 13px; color: #e2e8f0; line-height: 1.9; }
+    code { background: #131f38; color: #fde047; padding: 2px 6px; border-radius: 6px; direction: ltr; display: inline-block; }
+
+    .empty-box {
+      background: var(--panel); border: 1px dashed var(--border); border-radius: 16px;
+      padding: 36px 18px; text-align: center; color: var(--muted); font-size: 13.5px;
+    }
+    footer.ft {
+      text-align: center; padding: 18px 14px 28px; font-size: 12px;
+      color: var(--muted); border-top: 1px solid #162238; margin-top: 28px;
+    }
+    .social-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <!-- @ANCHOR:HTML_MAIN -->
+  <div id="a2gRoot">
+    <div class="loader-wrap">
+      <div class="loader-box">
+        <div class="ring"></div>
+        <h2 style="margin:0 0 6px;color:#38bdf8;font-size:18px;">A2G Store Hub</h2>
+        <p id="bootMsg" style="margin:0;color:#94a3b8;font-size:13px;">جاري التحميل...</p>
+      </div>
+    </div>
+  </div>
+  <!-- @ANCHOR:HTML_MODALS -->
+
+  <script>
+    (function() {
+      /* @ANCHOR:JS_STATE */
+      const STORE_PREFIX = 'a2g_store_router_';
+      const DEFAULT_REPO = 'Ahmed-a2g/A2G-tv';
+      const GH_RAW = 'https://raw.githubusercontent.com/' + DEFAULT_REPO + '/main';
+      const GH_CDN = 'https://cdn.jsdelivr.net/gh/' + DEFAULT_REPO + '@main';
+      const CATALOG_PATH = '/data/store_catalog.json';
+
+      const I18N = {
+        ar: {
+          dir: 'rtl',
+          brand: 'متجر ومنصة A2G',
+          heroTitle: 'دليل التطبيقات والإضافات الذكية',
+          heroSub: 'جميع تطبيقات الويب، إضافات جوجل كروم، إضافات BetterDiscord، وأدوات الأتمتة في مكان واحد — محدّثة تلقائياً من GitHub بدون إعلانات أو تسجيل دخول.',
+          searchPh: 'ابحث باسم التطبيق أو الوصف...',
+          all: 'الكل',
+          web_html: 'تطبيقات ويب',
+          chrome_ext: 'إضافات كروم',
+          community_plugin: 'إضافات BetterDiscord وسكربتات',
+          generic: 'أدوات بايثون وهجين',
+          openApp: 'فتح التطبيق الآن',
+          downloadNow: 'تحميل أحدث نسخة',
+          details: 'التفاصيل والتثبيت',
+          backStore: 'العودة إلى متجر A2G',
+          retry: 'إعادة المحاولة',
+          loadingApp: 'جاري تشغيل أحدث إصدار...',
+          downloadingVer: 'جاري تنزيل التحديث',
+          loadFailed: 'تعذّر تحميل التطبيق — تأكد من نشره وتفعيل حالته كـ «عام» من مركز إدارة A2G.',
+          noResults: 'لا توجد مشاريع عامة مطابقة لبحثك حالياً.',
+          installTitleChrome: 'طريقة التثبيت على Google Chrome (4 خطوات)',
+          installChrome: [
+            'اضغط زر «تحميل أحدث نسخة» وفك الضغط عن ملف ZIP داخل أي مجلد.',
+            'افتح متصفح كروم واكتب في شريط العنوان: chrome://extensions',
+            'فعّل خيار «وضع مطوّر البرامج» (Developer mode) من الزاوية العلوية.',
+            'اضغط «تحميل إضافة غير مضغوطة» (Load unpacked) واختر المجلد — ومبروك!'
+          ],
+          installTitleBD: 'طريقة التثبيت في BetterDiscord / Userscript',
+          installBD: [
+            'اضغط زر «تحميل أحدث نسخة» لحفظ ملف الإضافة (.plugin.js أو .user.js).',
+            'في BetterDiscord: افتح Settings ← Plugins ← Open Plugins Folder والصق الملف بداخله.',
+            'فعّل الإضافة من قائمة Plugins داخل ديسكورد.',
+            'لسكربتات المتصفح (.user.js): ثبّت Tampermonkey وافتح الملف ليُثبّت بضغطة زر.'
+          ],
+          installTitleGeneric: 'طريقة التشغيل والاستخدام',
+          installGeneric: [
+            'حمّل الملفات من الزر أعلاه أو افتح مجلد المشروع على GitHub.',
+            'اتبع التعليمات المختصرة الموجودة في وصف المشروع.',
+            'يتحدّث هذا الرابط تلقائياً مع كل إصدار جديد.'
+          ],
+          telegram: 'قناة التليجرام',
+          updated: 'آخر تحديث',
+          countLbl: 'مشروع متاح',
+          credit: 'تطوير: أحمد صلاح مزعل | A2G Store — منصة مفتوحة بدون تسجيل دخول'
+        },
+        en: {
+          dir: 'ltr',
+          brand: 'A2G Store Hub',
+          heroTitle: 'Smart Web Apps, Extensions & Plugins',
+          heroSub: 'All standalone HTML5 apps, Chrome extensions, BetterDiscord plugins, and automation tools in one auto-synced hub powered by GitHub — zero ads, zero login.',
+          searchPh: 'Search apps, extensions, or tools...',
+          all: 'All',
+          web_html: 'Web Apps',
+          chrome_ext: 'Chrome Extensions',
+          community_plugin: 'BetterDiscord & Scripts',
+          generic: 'Python & Hybrid Tools',
+          openApp: 'Launch App',
+          downloadNow: 'Download Latest',
+          details: 'Details & Install',
+          backStore: 'Back to A2G Store',
+          retry: 'Retry',
+          loadingApp: 'Loading latest version...',
+          downloadingVer: 'Downloading update',
+          loadFailed: 'Could not load this app. Make sure it is published and set to Public in A2G Control Center.',
+          noResults: 'No matching public projects found right now.',
+          installTitleChrome: 'How to install on Google Chrome (4 steps)',
+          installChrome: [
+            'Click "Download Latest" and unzip the archive into any folder.',
+            'Open Google Chrome and go to: chrome://extensions',
+            'Enable "Developer mode" in the top corner.',
+            'Click "Load unpacked" and select the extracted folder.'
+          ],
+          installTitleBD: 'How to install BetterDiscord Plugin / Userscript',
+          installBD: [
+            'Click "Download Latest" to save the plugin file (.plugin.js or .user.js).',
+            'For BetterDiscord: open Settings -> Plugins -> Open Plugins Folder and move the file there.',
+            'Enable the plugin toggle inside Discord.',
+            'For .user.js scripts: open with Tampermonkey to install in one click.'
+          ],
+          installTitleGeneric: 'How to use',
+          installGeneric: [
+            'Download the latest release using the button above or view the GitHub folder.',
+            'Follow the quick notes in the project summary.',
+            'This link always points to the newest release automatically.'
+          ],
+          telegram: 'Telegram Channel',
+          updated: 'Updated',
+          countLbl: 'available projects',
+          credit: 'Developed by Ahmed Salah Mezaal | A2G Store — No login, no ads'
+        },
+        de: {
+          dir: 'ltr',
+          brand: 'A2G Store Hub',
+          heroTitle: 'Web-Apps, Erweiterungen & Plugins',
+          heroSub: 'Alle eigenständigen HTML5-Apps, Chrome-Erweiterungen, BetterDiscord-Plugins und Automatisierungstools zentral über GitHub synchronisiert — werbefrei und ohne Anmeldung.',
+          searchPh: 'Nach Apps, Erweiterungen oder Tools suchen...',
+          all: 'Alle',
+          web_html: 'Web-Apps',
+          chrome_ext: 'Chrome-Erweiterungen',
+          community_plugin: 'BetterDiscord & Skripte',
+          generic: 'Python & Hybrid-Tools',
+          openApp: 'App starten',
+          downloadNow: 'Neueste Version laden',
+          details: 'Details & Anleitung',
+          backStore: 'Zurück zum A2G Store',
+          retry: 'Erneut versuchen',
+          loadingApp: 'Neueste Version wird geladen...',
+          downloadingVer: 'Update wird geladen',
+          loadFailed: 'Die App konnte nicht geladen werden. Bitte prüfen Sie, ob sie im A2G Control Center öffentlich publiziert ist.',
+          noResults: 'Derzeit keine passenden öffentlichen Projekte gefunden.',
+          installTitleChrome: 'Installation in Google Chrome (4 Schritte)',
+          installChrome: [
+            'Klicken Sie auf „Neueste Version laden“ und entpacken Sie die ZIP-Datei.',
+            'Öffnen Sie Google Chrome und rufen Sie chrome://extensions auf.',
+            'Aktivieren Sie oben rechts den „Entwicklermodus“.',
+            'Klicken Sie auf „Entpackte Erweiterung laden“ und wählen Sie den Ordner aus.'
+          ],
+          installTitleBD: 'Installation für BetterDiscord / Userscript',
+          installBD: [
+            'Laden Sie die Plugin-Datei (.plugin.js oder .user.js) über den Button herunter.',
+            'BetterDiscord: Einstellungen -> Plugins -> Plugin-Ordner öffnen und Datei dort einfügen.',
+            'Aktivieren Sie das Plugin in Discord.',
+            'Für .user.js-Skripte: Mit Tampermonkey per Klick installieren.'
+          ],
+          installTitleGeneric: 'Verwendung',
+          installGeneric: [
+            'Laden Sie die neueste Version oben herunter oder öffnen Sie das GitHub-Verzeichnis.',
+            'Folgen Sie den Hinweisen in der Projektbeschreibung.',
+            'Dieser Link liefert immer automatisch das aktuelle Release.'
+          ],
+          telegram: 'Telegram-Kanal',
+          updated: 'Aktualisiert',
+          countLbl: 'Projekte verfügbar',
+          credit: 'Entwickelt von Ahmed Salah Mezaal | A2G Store — Ohne Login & werbefrei'
+        }
+      };
+
+      let curLang = localStorage.getItem(STORE_PREFIX + 'lang') || 'ar';
+      if (!I18N[curLang]) curLang = 'ar';
+      let catalogData = null;
+      let curFilter = 'all';
+      let curQuery = '';
+
+      function t(k) { return (I18N[curLang] && I18N[curLang][k]) || I18N.ar[k] || k; }
+      function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+      function openCacheDb() {
+        return new Promise(function(res, rej) {
+          if (!window.indexedDB) return rej(new Error('no_idb'));
+          var req = indexedDB.open('A2G_Apps_Cache_DB', 1);
+          req.onupgradeneeded = function(e) {
+            var db = e.target.result;
+            if (!db.objectStoreNames.contains('apps')) db.createObjectStore('apps');
+          };
+          req.onsuccess = function() { res(req.result); };
+          req.onerror = function() { rej(req.error); };
+        });
+      }
+      function cacheGet(key) {
+        return openCacheDb().then(function(db) {
+          return new Promise(function(res) {
+            var tx = db.transaction('apps', 'readonly').objectStore('apps').get(key);
+            tx.onsuccess = function() { res(tx.result || null); };
+            tx.onerror = function() { res(null); };
+          });
+        }).catch(function() {
+          try { return JSON.parse(localStorage.getItem(STORE_PREFIX + 'cache_' + key) || 'null'); } catch (e) { return null; }
+        });
+      }
+      function cacheSet(key, val) {
+        return openCacheDb().then(function(db) {
+          return new Promise(function(res) {
+            var tx = db.transaction('apps', 'readwrite');
+            tx.objectStore('apps').put(val, key);
+            tx.oncomplete = function() { res(true); };
+            tx.onerror = function() { res(false); };
+          });
+        }).catch(function() {
+          try { localStorage.setItem(STORE_PREFIX + 'cache_' + key, JSON.stringify(val)); } catch (e) {}
+        });
+      }
+
+      function fetchT(url, ms, asJson) {
+        return new Promise(function(res, rej) {
+          var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var tm = setTimeout(function() { if (ctrl) ctrl.abort(); rej(new Error('timeout')); }, ms);
+          fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+            .then(function(r) { clearTimeout(tm); if (!r.ok) throw new Error('HTTP ' + r.status); return asJson ? r.json() : r.text(); })
+            .then(res)
+            .catch(function(e) { clearTimeout(tm); rej(e); });
+        });
+      }
+
+      function getTargetId() {
+        try {
+          var qs = new URLSearchParams(window.location.search);
+          var id = (qs.get('id') || qs.get('app') || '').trim();
+          if (id) return id.replace(/[^a-zA-Z0-9_-]/g, '');
+        } catch (e) {}
+        var h = String(window.location.hash || '').replace(/^#/, '');
+        if (h.startsWith('id=')) return h.slice(3).replace(/[^a-zA-Z0-9_-]/g, '');
+        return '';
+      }
+
+      function loadCatalog() {
+        var bust = '?t=' + Date.now();
+        return fetchT(GH_RAW + CATALOG_PATH + bust, 7000, true)
+          .catch(function() { return fetchT(GH_CDN + CATALOG_PATH + bust, 7000, true); })
+          .then(function(data) {
+            if (data && Array.isArray(data.items)) {
+              try { localStorage.setItem(STORE_PREFIX + 'catalog_cache', JSON.stringify(data)); } catch (e) {}
+              return data;
+            }
+            throw new Error('invalid_catalog');
+          })
+          .catch(function() {
+            try {
+              var cached = JSON.parse(localStorage.getItem(STORE_PREFIX + 'catalog_cache') || 'null');
+              if (cached && Array.isArray(cached.items)) return cached;
+            } catch (e) {}
+            return { items: [], telegram_url: 'https://t.me/a2gwebsite', repo: DEFAULT_REPO };
+          });
+      }
+
+      /* @ANCHOR:JS_FEATURES */
+      function launchWebApp(appId, item) {
+        var root = document.getElementById('a2gRoot');
+        var appName = (item && item.name) || appId;
+        var repo = (item && item.repo) || DEFAULT_REPO;
+        var ghRaw = 'https://raw.githubusercontent.com/' + repo + '/main';
+        var ghCdn = 'https://cdn.jsdelivr.net/gh/' + repo + '@main';
+        var metaPath = '/' + ((item && item.meta_path) || (appId === 'a2g-tv' ? 'app/meta.json' : ('apps/' + appId + '/app/meta.json'))).replace(/^\/+/, '');
+        var appPath  = '/' + ((item && item.app_path)  || (appId === 'a2g-tv' ? 'app/index.html' : ('apps/' + appId + '/app/index.html'))).replace(/^\/+/, '');
+
+        root.innerHTML = '<div class="loader-wrap"><div class="loader-box"><div class="ring" id="ldrRing"></div><h2 style="margin:0 0 6px;color:#38bdf8;font-size:18px;">' + esc(appName) + '</h2><p id="ldrMsg" style="margin:0 0 14px;color:#94a3b8;font-size:13px;">' + esc(t('loadingApp')) + '</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button id="ldrRetry" class="btn btn-primary" style="display:none;flex:0;" onclick="location.reload()">' + esc(t('retry')) + '</button><a class="btn btn-blue" href="' + esc(window.location.pathname) + '">' + esc(t('backStore')) + '</a></div></div></div>';
+
+        var msg = document.getElementById('ldrMsg');
+        var retry = document.getElementById('ldrRetry');
+        var ring = document.getElementById('ldrRing');
+
+        function execHtml(html) {
+          document.open();
+          document.write(html);
+          document.close();
+        }
+
+        cacheGet(appId).then(function(cached) {
+          var cachedHtml = cached && cached.html ? cached.html : '';
+          var cachedTs = cached && cached.updatedAt ? String(cached.updatedAt) : '';
+          var bust = '?t=' + Date.now();
+          return fetchT(ghRaw + metaPath + bust, cachedHtml ? 3500 : 8000, true)
+            .catch(function() { return fetchT(ghCdn + metaPath + bust, 5000, true); })
+            .then(function(meta) {
+              if (!meta || !meta.updatedAt) throw new Error('no_meta');
+              if (cachedHtml && cachedTs === String(meta.updatedAt)) return execHtml(cachedHtml);
+              msg.textContent = t('downloadingVer') + ' (v' + (meta.ver || '1.0.0') + ')...';
+              return fetchT(ghRaw + appPath + '?v=' + encodeURIComponent(meta.updatedAt), 15000, false)
+                .catch(function() { return fetchT(ghCdn + appPath + '?v=' + encodeURIComponent(meta.updatedAt), 15000, false); })
+                .then(function(html) {
+                  if (!html || html.length < 300) throw new Error('empty_html');
+                  return cacheSet(appId, { updatedAt: meta.updatedAt, ver: meta.ver || '', html: html }).then(function() { execHtml(html); });
+                });
+            })
+            .catch(function() {
+              if (cachedHtml) execHtml(cachedHtml);
+              else {
+                ring.style.display = 'none';
+                msg.textContent = t('loadFailed');
+                retry.style.display = 'inline-flex';
+              }
+            });
+        });
+      }
+
+      function typeMeta(tp) {
+        if (tp === 'chrome_ext') return { cls: 'ext', lbl: t('chrome_ext') };
+        if (tp === 'community_plugin') return { cls: 'bd', lbl: t('community_plugin') };
+        if (tp === 'web_html' || tp === 'android_app') return { cls: 'web', lbl: t('web_html') };
+        return { cls: 'py', lbl: t('generic') };
+      }
+
+      function renderDetailLanding(item) {
+        document.documentElement.lang = curLang;
+        document.documentElement.dir = t('dir');
+        var tm = typeMeta(item.type);
+        var stepsTitle = item.type === 'chrome_ext' ? t('installTitleChrome') : (item.type === 'community_plugin' ? t('installTitleBD') : t('installTitleGeneric'));
+        var stepsArr = item.type === 'chrome_ext' ? t('installChrome') : (item.type === 'community_plugin' ? t('installBD') : t('installGeneric'));
+        var dlUrl = item.download_url || item.primary_url || '#';
+
+        document.getElementById('a2gRoot').innerHTML =
+          '<header class="topbar">' +
+            '<div class="brand-row"><div class="brand-logo">A2G</div><span class="brand-title">' + esc(t('brand')) + '</span></div>' +
+            '<div class="lang-bar"><a class="btn btn-blue" href="' + esc(window.location.pathname) + '">' + esc(t('backStore')) + '</a></div>' +
+          '</header>' +
+          '<main class="shell detail-wrap">' +
+            '<div class="detail-card">' +
+              '<div class="card-top" style="margin-bottom:12px;">' +
+                '<span class="tag ' + tm.cls + '">' + esc(tm.lbl) + '</span>' +
+                '<span class="ver-badge">v' + esc(item.version || '1.0.0') + '</span>' +
+              '</div>' +
+              '<h1 style="margin:0 0 10px;font-size:23px;color:#fde047;">' + esc(item.name) + '</h1>' +
+              '<p style="margin:0 0 18px;font-size:13.5px;color:#cbd5e1;line-height:1.75;">' + esc(item.description || '') + '</p>' +
+              '<div style="display:flex;gap:9px;flex-wrap:wrap;">' +
+                '<a class="btn btn-primary" href="' + esc(dlUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t('downloadNow')) + '</a>' +
+                (item.github_url ? '<a class="btn btn-blue" href="' + esc(item.github_url) + '" target="_blank" rel="noopener noreferrer">GitHub</a>' : '') +
+              '</div>' +
+              '<div class="steps-box">' +
+                '<h3>' + esc(stepsTitle) + '</h3>' +
+                '<ol>' + stepsArr.map(function(s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+              '</div>' +
+            '</div>' +
+          '</main>' +
+          '<footer class="ft">' + esc(t('credit')) + '</footer>';
+      }
+
+      function renderStorefront() {
+        document.documentElement.lang = curLang;
+        document.documentElement.dir = t('dir');
+        var items = (catalogData && Array.isArray(catalogData.items)) ? catalogData.items : [];
+        var tgUrl = (catalogData && catalogData.telegram_url) || 'https://t.me/a2gwebsite';
+
+        var filtered = items.filter(function(it) {
+          var tpNorm = (it.type === 'android_app') ? 'web_html' : (it.type || 'generic');
+          if (curFilter !== 'all' && tpNorm !== curFilter) return false;
+          if (curQuery) {
+            var hay = ((it.name || '') + ' ' + (it.description || '') + ' ' + (it.id || '')).toLowerCase();
+            if (hay.indexOf(curQuery) === -1) return false;
+          }
+          return true;
+        });
+
+        var baseUrl = window.location.pathname;
+        var cardsHtml = filtered.length ? filtered.map(function(it) {
+          var tm = typeMeta(it.type);
+          var isWeb = (it.type === 'web_html' || it.type === 'android_app');
+          var openHref = isWeb
+            ? (it.custom_site_url || (baseUrl + '?id=' + encodeURIComponent(it.id)))
+            : (baseUrl + '?id=' + encodeURIComponent(it.id));
+          var dlHref = it.download_url || openHref;
+          return '<article class="card">' +
+            '<div class="card-top">' +
+              '<span class="tag ' + tm.cls + '">' + esc(tm.lbl) + '</span>' +
+              '<span class="ver-badge">v' + esc(it.version || '1.0.0') + '</span>' +
+            '</div>' +
+            '<h2 class="card-title">' + esc(it.name) + '</h2>' +
+            '<p class="card-desc">' + esc(it.description || '') + '</p>' +
+            '<div class="card-meta">' +
+              '<span>' + esc(t('updated')) + ': ' + esc(it.updated_at || '') + '</span>' +
+              '<span style="direction:ltr;">' + esc(it.id) + '</span>' +
+            '</div>' +
+            '<div class="card-actions">' +
+              (isWeb
+                ? '<a class="btn btn-primary" href="' + esc(openHref) + '">' + esc(t('openApp')) + '</a>'
+                : '<a class="btn btn-primary" href="' + esc(dlHref) + '" target="_blank" rel="noopener noreferrer">' + esc(t('downloadNow')) + '</a>' +
+                  '<a class="btn btn-blue" href="' + esc(openHref) + '">' + esc(t('details')) + '</a>'
+              ) +
+            '</div>' +
+          '</article>';
+        }).join('') : '<div class="empty-box">' + esc(t('noResults')) + '</div>';
+
+        document.getElementById('a2gRoot').innerHTML =
+          '<header class="topbar">' +
+            '<div class="brand-row">' +
+              '<div class="brand-logo">A2G</div>' +
+              '<span class="brand-title">' + esc(t('brand')) + '</span>' +
+              '<span class="ver-badge">' + items.length + ' ' + esc(t('countLbl')) + '</span>' +
+            '</div>' +
+            '<div class="lang-bar">' +
+              '<button type="button" class="lang-btn ' + (curLang === 'ar' ? 'active' : '') + '" data-lang="ar">العربية</button>' +
+              '<button type="button" class="lang-btn ' + (curLang === 'en' ? 'active' : '') + '" data-lang="en">EN</button>' +
+              '<button type="button" class="lang-btn ' + (curLang === 'de' ? 'active' : '') + '" data-lang="de">DE</button>' +
+            '</div>' +
+          '</header>' +
+          '<main class="shell">' +
+            '<section class="hero">' +
+              '<div><h1>' + esc(t('heroTitle')) + '</h1><p>' + esc(t('heroSub')) + '</p></div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                '<a class="btn btn-blue" href="' + esc(tgUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t('telegram')) + '</a>' +
+                '<a class="btn btn-purple" href="https://github.com/' + esc((catalogData && catalogData.repo) || DEFAULT_REPO) + '" target="_blank" rel="noopener noreferrer">GitHub</a>' +
+              '</div>' +
+            '</section>' +
+            '<div class="controls">' +
+              '<input type="search" id="a2gSearch" class="search-in" value="' + esc(curQuery) + '" placeholder="' + esc(t('searchPh')) + '">' +
+              '<div class="filters">' +
+                '<button type="button" class="pill ' + (curFilter === 'all' ? 'active' : '') + '" data-f="all">' + esc(t('all')) + '</button>' +
+                '<button type="button" class="pill ' + (curFilter === 'web_html' ? 'active' : '') + '" data-f="web_html">' + esc(t('web_html')) + '</button>' +
+                '<button type="button" class="pill ' + (curFilter === 'chrome_ext' ? 'active' : '') + '" data-f="chrome_ext">' + esc(t('chrome_ext')) + '</button>' +
+                '<button type="button" class="pill ' + (curFilter === 'community_plugin' ? 'active' : '') + '" data-f="community_plugin">' + esc(t('community_plugin')) + '</button>' +
+                '<button type="button" class="pill ' + (curFilter === 'generic' ? 'active' : '') + '" data-f="generic">' + esc(t('generic')) + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<section class="grid">' + cardsHtml + '</section>' +
+          '</main>' +
+          '<footer class="ft">' +
+            '<div class="social-row"><a class="tag" href="' + esc(tgUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t('telegram')) + '</a></div>' +
+            '<div>' + esc(t('credit')) + '</div>' +
+          '</footer>';
+
+        document.querySelectorAll('[data-lang]').forEach(function(b) {
+          b.onclick = function() {
+            curLang = b.dataset.lang;
+            try { localStorage.setItem(STORE_PREFIX + 'lang', curLang); } catch (e) {}
+            renderStorefront();
+          };
+        });
+        document.querySelectorAll('[data-f]').forEach(function(b) {
+          b.onclick = function() { curFilter = b.dataset.f; renderStorefront(); };
+        });
+        var srch = document.getElementById('a2gSearch');
+        if (srch) {
+          srch.oninput = function() {
+            curQuery = srch.value.trim().toLowerCase();
+            renderStorefront();
+            var ns = document.getElementById('a2gSearch');
+            if (ns) { ns.focus(); ns.setSelectionRange(ns.value.length, ns.value.length); }
+          };
+        }
+      }
+
+      /* @ANCHOR:JS_AFTER_BOOT */
+      var targetId = getTargetId();
+      loadCatalog().then(function(cat) {
+        catalogData = cat;
+        if (targetId) {
+          var hit = (cat.items || []).find(function(x) { return x && x.id === targetId; });
+          if (hit && hit.type !== 'web_html' && hit.type !== 'android_app') {
+            return renderDetailLanding(hit);
+          }
+          return launchWebApp(targetId, hit || null);
+        }
+        renderStorefront();
+      });
+    })();
+  </script>
+</body>
+</html>
