@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-store-router","appName":"A2G Store Hub & Universal Router","currentVersion":"1.1.0","appliedPatches":[]} -->
+  <!-- A2G-META: {"appId":"a2g-store-router","appName":"A2G Store Hub & Universal Router","currentVersion":"1.3.0","appliedPatches":[]} -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="a2g-layout" content="only-html">
@@ -149,6 +149,11 @@
     .btn-primary { background: linear-gradient(135deg, #22c55e, #16a34a); border-color: #22c55e; color: #052e16; flex: 1; }
     .btn-blue { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; }
     .btn-purple { background: rgba(168, 85, 247, 0.2); border-color: rgba(192, 132, 252, 0.55); color: #e9d5ff; }
+    .btn-play { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.55); color: #86efac; }
+    .btn-chrome { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.55); color: #fde047; }
+    .btn-yt { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.55); color: #fca5a5; }
+    .extra-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+    .extra-links .btn { padding: 6px 10px; font-size: 11.5px; }
 
     .detail-wrap { max-width: 760px; margin: 16px auto; }
     .detail-card {
@@ -355,6 +360,23 @@
       let curQuery = '';
 
       function t(k) { return (I18N[curLang] && I18N[curLang][k]) || I18N.ar[k] || k; }
+      function itemDesc(it) {
+        if (!it) return '';
+        var key = 'desc_' + curLang;
+        return (it[key] && String(it[key]).trim()) || (it.desc_ar && curLang === 'ar' && it.desc_ar) || (it.desc_en && curLang !== 'ar' && it.desc_en) || it.description || it.desc_ar || it.desc_en || it.desc_de || '';
+      }
+      function renderExtraLinksHtml(links) {
+        if (!Array.isArray(links) || !links.length) return '';
+        var btns = links.filter(function(l) { return l && l.url && /^https?:\/\//i.test(l.url); }).map(function(l) {
+          var tp = String(l.type || 'custom').toLowerCase();
+          var cls = tp === 'play_store' ? 'btn-play' : (tp === 'chrome_store' ? 'btn-chrome' : (tp === 'youtube' ? 'btn-yt' : 'btn-blue'));
+          var ico = tp === 'play_store' ? '📱 ' : (tp === 'chrome_store' ? '🧩 ' : (tp === 'youtube' ? '🎬 ' : (tp === 'github' ? '🐙 ' : '🔗 ')));
+          var lbl = String(l.label || (tp === 'play_store' ? 'Google Play' : (tp === 'chrome_store' ? 'Chrome Web Store' : (tp === 'youtube' ? 'YouTube' : 'Link')))).trim();
+          if (/^[\u{1F300}-\u{1FAFF}]/u.test(lbl)) ico = '';
+          return '<a class="btn ' + cls + '" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + ico + esc(lbl) + '</a>';
+        }).join('');
+        return btns ? ('<div class="extra-links">' + btns + '</div>') : '';
+      }
       function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
       function extractIdFromUrlStr(urlStr) {
@@ -555,7 +577,7 @@
         root.innerHTML =
           '<header class="topbar">' +
             '<div class="brand-row"><div class="brand-logo">A2G</div><span class="brand-title">' + esc(t('brand')) + '</span></div>' +
-            '<div class="lang-bar"><button type="button" class="btn btn-blue" id="btnBackToStore">' + esc(t('backStore')) + '</button></div>' +
+            '<div class="lang-bar">' + '<button type="button" class="lang-btn ' + (curLang === 'ar' ? 'active' : '') + '" data-dlang="ar">العربية</button>' + '<button type="button" class="lang-btn ' + (curLang === 'en' ? 'active' : '') + '" data-dlang="en">EN</button>' + '<button type="button" class="lang-btn ' + (curLang === 'de' ? 'active' : '') + '" data-dlang="de">DE</button>' + '<button type="button" class="btn btn-blue" id="btnBackToStore">' + esc(t('backStore')) + '</button></div>' +
           '</header>' +
           '<main class="shell detail-wrap">' +
             '<div class="detail-card">' +
@@ -564,11 +586,12 @@
                 '<span class="ver-badge">v' + esc(item.version || '1.0.0') + '</span>' +
               '</div>' +
               '<h1 style="margin:0 0 10px;font-size:22px;color:#fde047;">' + esc(item.name) + '</h1>' +
-              '<p style="margin:0 0 18px;font-size:13.5px;color:#cbd5e1;line-height:1.75;">' + esc(item.description || '') + '</p>' +
+              '<p style="margin:0 0 18px;font-size:13.5px;color:#cbd5e1;line-height:1.75;white-space:pre-line;">' + esc(itemDesc(item)) + '</p>' +
               '<div style="display:flex;gap:9px;flex-wrap:wrap;">' +
                 '<a class="btn btn-primary" href="' + esc(dlUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t('downloadNow')) + '</a>' +
                 (item.github_url ? '<a class="btn btn-blue" href="' + esc(item.github_url) + '" target="_blank" rel="noopener noreferrer">GitHub</a>' : '') +
               '</div>' +
+              (Array.isArray(item.extra_links) && item.extra_links.length ? ('<div style="margin-top:12px;">' + renderExtraLinksHtml(item.extra_links) + '</div>') : '') +
               '<div class="steps-box">' +
                 '<h3>' + esc(stepsTitle) + '</h3>' +
                 '<ol>' + stepsArr.map(function(s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
@@ -578,6 +601,13 @@
           '<footer class="ft">' + esc(t('credit')) + '</footer>';
 
         document.getElementById('btnBackToStore').onclick = function() { syncUrlId(''); renderStorefront(); };
+        document.querySelectorAll('[data-dlang]').forEach(function(b) {
+          b.onclick = function() {
+            curLang = b.dataset.dlang;
+            try { localStorage.setItem(STORE_PREFIX + 'lang', curLang); } catch (e) {}
+            renderDetailLanding(item);
+          };
+        });
       }
 
       function renderStorefront() {
@@ -591,7 +621,7 @@
           var tpNorm = (it.type === 'android_app') ? 'web_html' : (it.type || 'generic');
           if (curFilter !== 'all' && tpNorm !== curFilter) return false;
           if (curQuery) {
-            var hay = ((it.name || '') + ' ' + (it.description || '') + ' ' + (it.id || '')).toLowerCase();
+            var hay = ((it.name || '') + ' ' + itemDesc(it) + ' ' + (it.desc_ar || '') + ' ' + (it.desc_en || '') + ' ' + (it.desc_de || '') + ' ' + (it.id || '')).toLowerCase();
             if (hay.indexOf(curQuery) === -1) return false;
           }
           return true;
@@ -607,7 +637,7 @@
               '<span class="ver-badge">v' + esc(it.version || '1.0.0') + '</span>' +
             '</div>' +
             '<h2 class="card-title">' + esc(it.name) + '</h2>' +
-            '<p class="card-desc">' + esc(it.description || '') + '</p>' +
+            '<p class="card-desc">' + esc(itemDesc(it)) + '</p>' + renderExtraLinksHtml(it.extra_links) +
             '<div class="card-meta">' +
               '<span>' + esc(t('updated')) + ': ' + esc(it.updated_at || '') + '</span>' +
               '<span style="direction:ltr;">' + esc(it.id) + '</span>' +
@@ -684,19 +714,41 @@
         }
       }
 
-      /* Support optional postMessage bridge from Hostinger parent page */
+      /* Bulletproof postMessage handshake with Hostinger parent page (zero race conditions) */
+      var pendingTargetId = getTargetId();
+      var catalogReady = false;
+      var activeLaunchedId = '';
+
+      function handleIncomingTarget(rawId) {
+        var clean = String(rawId || '').replace(/[^a-zA-Z0-9_-]/g, '');
+        if (!clean || clean === activeLaunchedId) return;
+        pendingTargetId = clean;
+        if (catalogReady) {
+          activeLaunchedId = clean;
+          openProjectById(clean);
+        }
+      }
+
       window.addEventListener('message', function(ev) {
-        if (ev && ev.data && ev.data.a2gTargetId && catalogData) {
-          openProjectById(String(ev.data.a2gTargetId).replace(/[^a-zA-Z0-9_-]/g, ''));
+        if (ev && ev.data && ev.data.a2gTargetId) {
+          handleIncomingTarget(ev.data.a2gTargetId);
         }
       });
 
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ a2gRouterReady: true }, '*');
+        }
+      } catch (e) {}
+
       /* @ANCHOR:JS_AFTER_BOOT */
-      var targetId = getTargetId();
       loadCatalog().then(function(cat) {
         catalogData = cat;
-        if (targetId) {
-          return openProjectById(targetId);
+        catalogReady = true;
+        var finalId = pendingTargetId || getTargetId();
+        if (finalId) {
+          activeLaunchedId = finalId;
+          return openProjectById(finalId);
         }
         renderStorefront();
       });
