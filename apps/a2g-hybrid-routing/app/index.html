@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<!-- A2G-META: {"appId":"hybrid-routing","appName":"Hybrid Routing","currentVersion":"1.0.0","appliedPatches":[]} -->
+<!-- A2G-META: {"appId":"hybrid-routing","appName":"Hybrid Routing","currentVersion":"1.1.0","appliedPatches":["p001-auto-workflow-link"]} -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="theme-color" content="#0b1120">
@@ -457,7 +457,7 @@ a.ext-link:hover { text-decoration: underline; }
       <div class="brand-meta">
         <h1 class="brand-title">
           <span data-i18n="appTitle">A2G Hybrid AI Router</span>
-          <span id="a2gTopVer" class="ver-pill ltr">v1.0.0</span>
+          <span id="a2gTopVer" class="ver-pill ltr">v1.1.0</span>
         </h1>
         <p class="brand-sub" data-i18n="appSub">مُوجّه ذكاء اصطناعي هجين: محلي + مجاني + سحابي متقدم</p>
       </div>
@@ -501,6 +501,8 @@ a.ext-link:hover { text-decoration: underline; }
         <div id="routerUrlText" class="stat-val ltr">http://127.0.0.1:11450/v1</div>
         <div class="row-flex" style="margin-top:8px;">
           <button id="btnPingRouter" class="btn btn-success btn-sm" type="button" data-i18n="btnCheckRouter">فحص الراوتر</button>
+          <button id="btnPluginLiveScan" class="btn btn-primary btn-sm" type="button" title="Scan via Python Plugin">⚡ Scan PC</button>
+          <span id="a2gWfBadge" class="badge info ltr">YML: ...</span>
           <span id="snapshotDate" class="muted ltr">--</span>
         </div>
       </div>
@@ -698,7 +700,7 @@ a.ext-link:hover { text-decoration: underline; }
   <!-- @ANCHOR:HTML_MAIN -->
 
   <footer class="footer">
-    <div>👑 © Ahmed Salah Mezaal | A2G Store · <span id="a2gAppVer" class="ver-pill ltr">v1.0.0</span></div>
+    <div>👑 © Ahmed Salah Mezaal | A2G Store · <span id="a2gAppVer" class="ver-pill ltr">v1.1.0</span></div>
     <div class="footer-links">
       <a class="ext-link" href="https://a2g.website/app" target="_blank" rel="noopener noreferrer" data-i18n="linkWebsite">بوابة A2G</a>
       <a class="ext-link" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer" data-i18n="linkWhatsapp">تواصل واتساب</a>
@@ -2042,7 +2044,54 @@ a.ext-link:hover { text-decoration: underline; }
     }
   }
 
-  /* @ANCHOR:JS_FEATURES */
+    /* p001: Auto-detect GitHub Actions Workflow (.yml) & Live Plugin Scan */
+  async function a2gAutoDetectWorkflow() {
+    const wfBadge = document.getElementById('a2gWfBadge');
+    if (!wfBadge) return;
+    const wfRawUrl = 'https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/.github/workflows/HybridRouting_AutoSync_v1.0.0.yml?t=' + Date.now();
+    try {
+      const resp = await fetch(wfRawUrl, { cache: 'no-store' });
+      if (resp.ok) {
+        wfBadge.className = 'badge ok ltr';
+        wfBadge.textContent = 'YML: Auto-Linked ✓';
+        return true;
+      }
+      wfBadge.className = 'badge warn ltr';
+      wfBadge.textContent = 'YML: Not Uploaded';
+      return false;
+    } catch (e) {
+      wfBadge.className = 'badge warn ltr';
+      wfBadge.textContent = 'YML: Offline';
+      return false;
+    }
+  }
+
+  async function a2gPluginDirectScan() {
+    const base = 'http://127.0.0.1:' + (STATE.routerPort || 11450) + '/a2g/scan';
+    try {
+      toast('runningTest', 'info');
+      const resp = await fetch(base, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ discover: true })
+      });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      if (data && data.snapshot) {
+        STATE.snapshot = data.snapshot;
+        STATE.routerOnline = true;
+        saveJson('snapshot_cache', data.snapshot);
+        renderAll();
+        toast('toastRouterOk', 'ok');
+        return true;
+      }
+    } catch (e) {
+      toast('toastRouterOff', 'warn');
+    }
+    return false;
+  }
+
+/* @ANCHOR:JS_FEATURES */
 
   function bindEvents() {
     document.getElementById('langSelect').addEventListener('change', function(e) {
