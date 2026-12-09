@@ -1,7 +1,7 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-09T00:58:02Z",
+  "updatedAt": "2026-12-09T04:15:10Z",
   "crawlCycle": 1,
   "frontierQueueSize": 16,
   "sourcesScanned": [
@@ -8998,7 +8998,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-09T00:57:23Z"
+      "checkedAt": "2026-12-09T04:14:26Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -9444,7 +9444,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 284,
-      "checkedAt": "2026-12-09T00:57:29Z"
+      "checkedAt": "2026-12-09T04:14:33Z"
     },
     {
       "id": "kf_f018b3c78fdc",
@@ -10417,7 +10417,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-09T00:57:23Z"
+      "checkedAt": "2026-12-09T04:14:26Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -12129,7 +12129,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/answers/questions/2238195/windows-11-pro-activation-via-kms-client-side-requ",
       "stars": 204,
-      "checkedAt": "2026-12-06T00:43:08Z"
+      "checkedAt": "2026-12-09T04:14:29Z"
     },
     {
       "id": "kf_68205390b4d8",
@@ -12211,7 +12211,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/office/volume-license-activation/activate-office-by-using-kms",
       "stars": 202,
-      "checkedAt": "2026-12-09T00:57:31Z"
+      "checkedAt": "2026-12-09T04:14:36Z"
     },
     {
       "id": "kf_8653fcdf5f60",
@@ -12363,7 +12363,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/answers/questions/5682809/windows-10-enterprise-ltsc-activation-key",
       "stars": 201,
-      "checkedAt": "2026-12-09T00:57:29Z"
+      "checkedAt": "2026-12-09T04:14:33Z"
     },
     {
       "id": "kf_62879427b8ea",
@@ -12386,7 +12386,7 @@
       "source": "Web Crawl",
       "url": "https://massgrave.dev/",
       "stars": 201,
-      "checkedAt": "2026-12-09T00:57:42Z"
+      "checkedAt": "2026-12-09T04:14:48Z"
     },
     {
       "id": "kf_436afe6f5e01",
@@ -12411,7 +12411,7 @@
       "source": "Web Crawl",
       "url": "https://toxic-trr.github.io/IDM-Activator/",
       "stars": 201,
-      "checkedAt": "2026-12-09T00:57:49Z"
+      "checkedAt": "2026-12-09T04:14:57Z"
     },
     {
       "id": "kf_e3364e2b7055",
@@ -12577,7 +12577,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/MicrosoftDocs/windowsserverdocs",
       "stars": 1645,
-      "checkedAt": "2026-12-09T00:58:01Z"
+      "checkedAt": "2026-12-09T04:15:09Z"
     },
     {
       "id": "kf_16201e98ebeb",
