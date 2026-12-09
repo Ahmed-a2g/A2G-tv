@@ -1,9 +1,9 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-09T18:50:55Z",
+  "updatedAt": "2026-12-09T21:58:10Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 10,
+  "frontierQueueSize": 0,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
@@ -10713,7 +10713,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-09T18:50:33Z"
+      "checkedAt": "2026-12-09T21:57:52Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -12132,7 +12132,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-09T18:50:33Z"
+      "checkedAt": "2026-12-09T21:57:52Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -13669,7 +13669,7 @@
       "source": "Web Crawl",
       "url": "https://gist.github.com/rafi021/bc18325a098a2a1eb4a92f601b70580e",
       "stars": 210,
-      "checkedAt": "2026-12-09T13:16:56Z"
+      "checkedAt": "2026-12-09T21:57:56Z"
     },
     {
       "id": "kf_36a6566d2202",
