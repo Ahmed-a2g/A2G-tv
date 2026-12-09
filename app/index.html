@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"3.0.0","currentVersion":"3.0.0","appliedPatches":[]} -->
+  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"3.1.0","currentVersion":"3.1.0","appliedPatches":[]} -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1201,6 +1201,113 @@
       .ch-logo { width: 60px; height: 60px; }
       .app-footer { margin: 20px 22px 18px; }
     }
+
+    /* ===== Sticky Mini-Player on Scroll (Zero-Freeze IntersectionObserver) ===== */
+    #a2gPlayerSentinel { width: 100%; height: 1px; pointer-events: none; }
+    body.mini-pin-on:not(.tv-pro) .player-wrapper { position: sticky; top: 49px; z-index: 220; }
+    body.mini-pin-on:not(.tv-pro) .player-wrapper.is-mini .video-stage { max-height: 24vh; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.78); }
+    body.mini-pin-on:not(.tv-pro) .player-wrapper.is-mini .sources-bar { padding: 4px 10px; }
+    body.mini-pin-on:not(.tv-pro) .player-wrapper.is-mini #vodControlsBar.visible { padding: 5px 10px; }
+    @media (min-width: 900px) {
+      body.mini-pin-on:not(.tv-pro) .player-wrapper { top: 52px; }
+      body.mini-pin-on:not(.tv-pro) .player-wrapper.is-mini .video-stage { max-height: 225px; }
+    }
+    html.a2g-fs-lock .player-wrapper, html.a2g-rotating .player-wrapper { position: static !important; top: auto !important; }
+    html.a2g-fs-lock .player-wrapper.is-mini .video-stage, html.a2g-rotating .player-wrapper.is-mini .video-stage { max-height: none !important; }
+    .hud-btn.pin-active, .btn.pin-active { background: var(--accent-soft) !important; border-color: var(--accent) !important; color: var(--accent) !important; }
+
+    /* Floating Return-to-Browse Pill */
+    #a2gReturnScrollFab {
+      position: fixed; bottom: 18px; inset-inline-end: 14px; z-index: 450;
+      display: none; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.65);
+      font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+    #a2gReturnScrollFab.show { display: inline-flex; }
+
+    /* Clean Iframe Match Ad-Crop Bar */
+    #iframePlayer { transform: scale(var(--iframe-crop, 1)); transform-origin: center center; transition: transform 0.2s ease; }
+    #iframeCropBar {
+      position: absolute; bottom: 8px; left: 8px; right: 8px; z-index: 22;
+      display: none; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      padding: 5px 9px; border-radius: 10px; background: rgba(7, 10, 16, 0.86);
+      border: 1px solid var(--accent-border); font-size: 11px;
+    }
+    #iframeCropBar.visible { display: flex; }
+
+    /* Latest Favorite Badge & PC Horizontal Drag Scroll */
+    .latest-fav-tag {
+      margin-top: 4px; padding: 1px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800;
+      background: rgba(244, 63, 94, 0.18); border: 1px solid rgba(244, 63, 94, 0.45); color: #fda4af;
+    }
+    .tabs { cursor: grab; }
+    .tabs.dragging-tabs { cursor: grabbing; }
+
+    /* Sleek Text+Icon Sports Sub-Bar */
+    #sportsSubBar {
+      display: none; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+      padding: 7px 10px; margin-bottom: 10px; border-radius: 12px;
+      background: linear-gradient(90deg, var(--surface), rgba(245, 158, 11, 0.08));
+      border: 1px solid var(--accent-border);
+    }
+    #sportsSubBar::-webkit-scrollbar { display: none; }
+    #sportsSubBar.visible { display: flex; }
+    .ssb-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+      font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .ssb-pill.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .ssb-pill.live-pill.active { background: var(--danger); color: #fff; border-color: #f87171; }
+    .ssb-pill.lang-on { border-color: rgba(34, 197, 94, 0.6); color: #86efac; background: rgba(34, 197, 94, 0.14); }
+    #sportsLiveTodayGrid { display: none; margin-bottom: 12px; }
+    #sportsLiveTodayGrid.visible { display: block; }
+
+    /* Match Card Expandable Details */
+    .match-details-btn {
+      align-self: flex-start; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.38); color: #7dd3fc; cursor: pointer;
+    }
+    .match-details-box {
+      display: none; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border); font-size: 11px; color: var(--muted); line-height: 1.6;
+    }
+    .match-details-box.open { display: flex; }
+
+    /* Smart TV Fullscreen OSD Bar */
+    body.tv-fs-active { overflow: hidden !important; }
+    body.tv-fs-active .player-wrapper { position: static !important; overflow: visible !important; }
+    body.tv-fs-active .video-stage {
+      position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important;
+      max-height: none !important; aspect-ratio: auto !important; border: 0 !important; border-radius: 0 !important; z-index: 6000 !important;
+    }
+    #a2gTvOsd {
+      position: fixed; left: 18px; right: 18px; bottom: 18px; z-index: 6200;
+      background: rgba(7, 10, 16, 0.94); border: 1px solid var(--accent); border-radius: 14px;
+      padding: 12px 14px; display: none; flex-direction: column; gap: 9px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
+    }
+    #a2gTvOsd.show { display: flex; }
+    .osd-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .osd-id { display: flex; align-items: center; gap: 9px; }
+    .osd-id img { width: 38px; height: 38px; border-radius: 50%; background: #fff; object-fit: contain; padding: 2px; }
+    .osd-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Isolated Internal Vault Player (stays completely inside Settings Modal) */
+    .vault-player-box {
+      display: none; background: #000; border: 1px solid rgba(239, 68, 68, 0.55); border-radius: 12px;
+      overflow: hidden; margin-bottom: 10px;
+    }
+    .vault-player-box.open { display: block; }
+    .vault-player-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 10px;
+      background: #0b1120; border-bottom: 1px solid rgba(239, 68, 68, 0.35); font-size: 12px;
+    }
+    .vault-video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 290px; background: #000; }
+    #vaultVideo, #vaultIframe { width: 100%; height: 100%; display: block; border: 0; background: #000; object-fit: contain; }
+    #vaultIframe { display: none; }
+    .sub-only-pill.active { background: rgba(168, 85, 247, 0.26) !important; border-color: #c084fc !important; color: #f3e8ff !important; }
+
     /* @ANCHOR:CSS */
   </style>
 </head>
@@ -1212,7 +1319,7 @@
     <div class="top-group">
       <div class="brand-mark">
         <span>A2G TV</span>
-        <span class="brand-ver ltr" id="a2gTopVer">v3.0.0</span>
+        <span class="brand-ver ltr" id="a2gTopVer">v3.1.0</span>
       </div>
       <button type="button" class="nav-btn active" id="navChannelsBtn">
         <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
@@ -1261,6 +1368,7 @@
   </div>
 
   <!-- Player Stage -->
+  <div id="a2gPlayerSentinel"></div>
   <section class="player-wrapper">
     <div class="video-stage" id="videoStage">
       <div class="video-placeholder" id="videoPlaceholder">
@@ -1270,6 +1378,7 @@
       </div>
       <video id="videoPlayer" controls playsinline webkit-playsinline tabindex="-1"></video>
       <iframe id="iframePlayer" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="no-referrer"></iframe>
+      <div id="iframeCropBar"><span id="iframeCropTitle" style="color:var(--accent);font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">🌐 Web Player</span><div style="display:flex;gap:5px;flex-shrink:0;"><button type="button" class="hud-btn" id="iframeCropBtn">✂️ قص الإعلانات</button><button type="button" class="hud-btn" id="iframeFsBtn">⛶</button><button type="button" class="hud-btn" id="iframeCloseBtn" style="color:#fca5a5;">✕</button></div></div>
       <div class="player-hud" id="playerHud">
         <div class="hud-left">
           <span class="live-dot" id="hudDot"></span>
@@ -1277,6 +1386,7 @@
           <span class="hud-status" id="hudStatus"></span>
         </div>
         <div class="hud-actions">
+          <button type="button" class="hud-btn pin-active" id="hudPinBtn" title="Mini Player">📌</button>
           <button type="button" class="hud-btn" id="hudSyncBtn" title="Sync">🔄</button>
           <button type="button" class="hud-btn" id="hudCastBtn" title="AirPlay / Cast">📡</button>
           <button type="button" class="hud-btn" id="hudFsBtn" title="Fullscreen">⛶</button>
@@ -1289,6 +1399,8 @@
     <div id="vodControlsBar">
       <strong id="vodNowTitle" style="color:var(--accent);font-size:12px;"></strong>
       <div class="vod-bar-tools">
+        <button type="button" class="btn btn-sm pin-active" id="vodPinBtn">📌 مصغّر: مفعل</button>
+        <button type="button" class="btn btn-info btn-sm" id="vodAutoSubBtn">🔍 ترجمة تلقائية</button>
         <select id="vodAudioSel" class="mini-sel" style="display:none;"></select>
         <select id="vodSubSel" class="mini-sel"></select>
         <button type="button" class="btn btn-sm" id="vodSubUploadBtn" data-i18n="uploadSub">ترجمة SRT/VTT</button>
@@ -1306,6 +1418,7 @@
       <button type="button" class="btn btn-sm" id="tvRotateBtn">🔁 0°</button>
       <button type="button" class="btn btn-sm" id="tvPrevChBtn">⏮</button>
       <button type="button" class="btn btn-sm" id="tvNextChBtn">⏭</button>
+      <button type="button" class="btn btn-sm" id="tvAutoPrevBtn">⚡ معاينة: متوقفة</button>
     </div>
   </section>
 
@@ -1329,7 +1442,9 @@
         </div>
       </div>
       <div class="tabs" id="categoryTabs"></div>
+      <div id="sportsSubBar"></div>
     </div>
+    <div id="sportsLiveTodayGrid"></div>
     <div class="channels-grid cols-2" id="channelsGrid"></div>
   </main>
 
@@ -1340,6 +1455,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="search" id="vodSearchInput" class="input" data-i18n-ph="vodSearchPh" placeholder="ابحث عن فيلم أو مسلسل...">
       </div>
+      <button type="button" class="btn btn-sm sub-only-pill" id="vodSubOnlyBtn" data-i18n="subOnlyBtn">💬 المترجم فقط</button>
       <button type="button" class="btn btn-info btn-sm" id="vodRefreshBtn" data-i18n="refresh">🔄 تحديث</button>
     </div>
     <div class="tabs" id="vodTagTabs"></div>
@@ -1361,6 +1477,27 @@
     <div class="matches-grid" id="matchesGrid"></div>
   </section>
 
+  <div id="a2gTvOsd">
+    <div class="osd-top">
+      <div class="osd-id">
+        <img id="osdLogo" src="" alt="">
+        <div>
+          <strong id="osdName" style="font-size:14px;color:#fff;display:block;">A2G TV</strong>
+          <small id="osdMeta" style="font-size:11px;color:var(--accent);"></small>
+        </div>
+      </div>
+      <span id="osdCounter" class="brand-ver ltr"></span>
+    </div>
+    <div class="osd-btns">
+      <button type="button" class="btn btn-sm" id="osdPrevBtn">⏮</button>
+      <button type="button" class="btn btn-sm" id="osdNextBtn">⏭</button>
+      <button type="button" class="btn btn-sm" id="osdSrcBtn">🔄 المصدر</button>
+      <button type="button" class="btn btn-sm" id="osdAspectBtn">📐 16:9</button>
+      <button type="button" class="btn btn-sm" id="osdRotateBtn">🔁 0°</button>
+      <button type="button" class="btn btn-danger btn-sm" id="osdExitBtn">✕ خروج</button>
+    </div>
+  </div>
+  <button type="button" id="a2gReturnScrollFab">↩️ أكمل التصفح</button>
   <!-- @ANCHOR:HTML_MODALS -->
   <!-- Countries Modal -->
   <div id="countriesModal" class="modal-bg">
@@ -1392,6 +1529,7 @@
       <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
         <button type="button" class="btn btn-sm" id="dndResetBtn" data-i18n="resetDefault">♻️ افتراضي</button>
         <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-ok btn-sm" id="dndPublishGhBtn" style="display:none;" data-i18n="publishOrderGh">🚀 نشر الترتيب لـ GitHub</button>
           <button type="button" class="btn btn-info btn-sm" id="dndSyncCloudBtn" data-i18n="syncCloud">☁️ مزامنة GitHub</button>
           <button type="button" class="btn btn-primary btn-sm" id="dndSaveCloseBtn" data-i18n="saveClose">✓ حفظ وإغلاق</button>
         </div>
@@ -1456,7 +1594,7 @@
   <!-- Brand Footer -->
   <footer class="app-footer">
     <div>
-      <strong>👑 © Ahmed Salah Mezaal | A2G Store <span class="brand-ver ltr" id="a2gAppVer">v3.0.0</span></strong>
+      <strong>👑 © Ahmed Salah Mezaal | A2G Store <span class="brand-ver ltr" id="a2gAppVer">v3.1.0</span></strong>
       <div data-i18n="footerSub">للدعم الفني وإضافة القنوات</div>
     </div>
     <a class="wa-btn ltr" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer">WhatsApp: 009647843490434</a>
@@ -1476,7 +1614,8 @@
     const GH_REPO = 'A2G-tv';
     const GH_RAW = 'https://raw.githubusercontent.com/' + GH_OWNER + '/' + GH_REPO + '/main';
     const GH_CDN = 'https://cdn.jsdelivr.net/gh/' + GH_OWNER + '/' + GH_REPO + '@main';
-    const FB_URL = 'https://a2g-tv-default-rtdb.firebaseio.com';
+    const DEFAULT_FB_URL = 'https://a2g-tv-default-rtdb.firebaseio.com';
+    function getFbUrl() { return (state && state.fbUrl && /^https?:\/\//i.test(state.fbUrl)) ? state.fbUrl.replace(/\/+$/, '') : DEFAULT_FB_URL; }
     const DEFAULT_LOGO = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#121826"/><polygon points="26,20 46,32 26,44" fill="#f59e0b"/></svg>');
 
     const THEMES = [
@@ -1558,15 +1697,16 @@
     ];
 
     const LEAGUES = [
-      ['uefa.champions', 'دوري أبطال أوروبا', 'beIN Sports', 'DAZN / Prime DE'],
-      ['uefa.europa', 'الدوري الأوروبي', 'beIN Sports', 'RTL / RTL+'],
-      ['eng.1', 'الدوري الإنجليزي الممتاز', 'beIN Sports', 'Sky Sport DE'],
-      ['esp.1', 'الدوري الإسباني', 'beIN Sports', 'DAZN DE'],
-      ['ger.1', 'الدوري الألماني', 'beIN Sports', 'Sky / DAZN DE'],
-      ['ita.1', 'الدوري الإيطالي', 'AD Sports / StarzPlay', 'DAZN DE'],
-      ['fra.1', 'الدوري الفرنسي', 'beIN Sports', 'DAZN DE'],
-      ['ksa.1', 'دوري روشن السعودي', 'SSC Sports', 'DAZN'],
-      ['fifa.friendly', 'مباريات دولية ودية', 'beIN / الكأس / SSC', 'ARD / ZDF / RTL']
+      ['uefa.champions', 'دوري أبطال أوروبا', 'beIN Sports', 'DAZN / Prime DE', 'سهيل سات ونايل سات • TOD • DAZN'],
+      ['uefa.europa', 'الدوري الأوروبي', 'beIN Sports', 'RTL / RTL+ DE', 'سهيل سات • TOD • RTL+'],
+      ['uefa.europa.conf', 'دوري المؤتمر الأوروبي', 'beIN Sports', 'RTL+ DE', 'سهيل سات • TOD • RTL+'],
+      ['eng.1', 'الدوري الإنجليزي الممتاز', 'beIN Sports', 'Sky Sport DE', 'سهيل سات • TOD • Sky / WOW'],
+      ['esp.1', 'الدوري الإسباني', 'beIN Sports', 'DAZN DE', 'سهيل سات • TOD • DAZN'],
+      ['ger.1', 'الدوري الألماني', 'beIN Sports / شاهد', 'Sky / DAZN / Sat.1', 'سهيل سات • Sky / WOW • DAZN'],
+      ['ita.1', 'الدوري الإيطالي', 'أبوظبي الرياضية / StarzPlay', 'DAZN DE', 'StarzPlay • AD Sports • DAZN'],
+      ['fra.1', 'الدوري الفرنسي', 'beIN Sports', 'DAZN DE', 'سهيل سات • TOD • DAZN'],
+      ['ksa.1', 'دوري روشن السعودي', 'SSC Sports', 'DAZN', 'عرب سات بدر • شاهد VIP • DAZN'],
+      ['fifa.friendly', 'مباريات دولية وتصفيات', 'beIN / الكأس / SSC / العراقية', 'ARD / ZDF / RTL', 'قنوات مفتوحة ومشفرة • داخل التطبيق']
     ];
 
     const TEAM_AR = {
@@ -1599,7 +1739,7 @@
         adminHomeTitle:'⚙️ لوحة إعدادات A2G TV', logoutBtn:'🚪 خروج', okBtn:'حسناً', footerSub:'للدعم الفني وإضافة القنوات',
         otaUpdateNow:'تحديث الآن', uploadSub:'ترجمة SRT/VTT', nextEp:'الحلقة التالية ⏭', tvFullscreen:'⛶ شاشة كاملة',
         subOff:'بدون ترجمة', syncedOk:'✅ تمت المزامنة بنجاح', savedOk:'✅ تم الحفظ بنجاح', deletedOk:'🗑️ تم الحذف النهائي بنجاح',
-        wrongPin:'❌ الرقم السري غير صحيح', noMatches:'لا توجد مباريات بتاريخ اليوم.', noVod:'لا توجد عناصر في هذا القسم حالياً.'
+        wrongPin:'❌ الرقم السري غير صحيح', noMatches:'لا توجد مباريات بتاريخ اليوم.', noVod:'لا توجد عناصر في هذا القسم حالياً.', subOnlyBtn:'💬 المترجم فقط', publishOrderGh:'🚀 نشر الترتيب لـ GitHub', miniOn:'📌 مصغّر: مفعل', miniOff:'📌 مصغّر: متوقف', retBrowse:'↩️ أكمل التصفح', autoSub:'🔍 ترجمة تلقائية', detailsToggle:'📡 القنوات والتفاصيل ▾', hideDetails:'📡 إخفاء التفاصيل ▴', latestFav:'✨ آخر إضافة'
       },
       en: {
         dir:'ltr', locale:'en-US', navChannels:'Live TV', navMovies:'Movies', navSeries:'Series', navMatches:'Matches', navCountries:'Countries', navTvMode:'TV Mode', navPhoneMode:'Phone Mode', navSettings:'Settings',
@@ -1615,7 +1755,7 @@
         adminHomeTitle:'⚙️ A2G TV Settings', logoutBtn:'🚪 Logout', okBtn:'OK', footerSub:'Technical support & channel requests',
         otaUpdateNow:'Update Now', uploadSub:'Load SRT/VTT', nextEp:'Next Episode ⏭', tvFullscreen:'⛶ Fullscreen',
         subOff:'Subtitles Off', syncedOk:'✅ Synced successfully', savedOk:'✅ Saved successfully', deletedOk:'🗑️ Permanently deleted',
-        wrongPin:'❌ Incorrect PIN', noMatches:'No matches scheduled today.', noVod:'No titles found in this section.'
+        wrongPin:'❌ Incorrect PIN', noMatches:'No matches scheduled today.', noVod:'No titles found in this section.', subOnlyBtn:'💬 Subtitled Only', publishOrderGh:'🚀 Publish Order to GitHub', miniOn:'📌 Mini: ON', miniOff:'📌 Mini: OFF', retBrowse:'↩️ Resume Browse', autoSub:'🔍 Auto Sub', detailsToggle:'📡 Channels & Details ▾', hideDetails:'📡 Hide Details ▴', latestFav:'✨ Latest'
       },
       de: {
         dir:'ltr', locale:'de-DE', navChannels:'Live TV', navMovies:'Filme', navSeries:'Serien', navMatches:'Spiele', navCountries:'Länder', navTvMode:'TV-Modus', navPhoneMode:'Handy-Modus', navSettings:'Setup',
@@ -1631,7 +1771,7 @@
         adminHomeTitle:'⚙️ A2G TV Einstellungen', logoutBtn:'🚪 Abmelden', okBtn:'OK', footerSub:'Support & Kanalwünsche',
         otaUpdateNow:'Jetzt aktualisieren', uploadSub:'SRT/VTT laden', nextEp:'Nächste Folge ⏭', tvFullscreen:'⛶ Vollbild',
         subOff:'Untertitel Aus', syncedOk:'✅ Erfolgreich synchronisiert', savedOk:'✅ Gespeichert', deletedOk:'🗑️ Dauerhaft gelöscht',
-        wrongPin:'❌ Falscher PIN', noMatches:'Heute keine Spiele gefunden.', noVod:'Keine Einträge in diesem Bereich.'
+        wrongPin:'❌ Falscher PIN', noMatches:'Heute keine Spiele gefunden.', noVod:'Keine Einträge in diesem Bereich.', subOnlyBtn:'💬 Nur Untertitel', publishOrderGh:'🚀 Auf GitHub speichern', miniOn:'📌 Mini: AN', miniOff:'📌 Mini: AUS', retBrowse:'↩️ Weiter stöbern', autoSub:'🔍 Auto-UT', detailsToggle:'📡 Sender & Details ▾', hideDetails:'📡 Details ausblenden ▴', latestFav:'✨ Zuletzt'
       }
     };
 
@@ -1755,7 +1895,19 @@
       adultPin: lsGet('adult_pin', '2026'),
       adultVault: { channels: [], movies: [], series: [] },
       adultUnlocked: false,
+      fbUrl: cleanStoredStr(localStorage.getItem(PFX + 'fb_url') || DEFAULT_FB_URL),
+      fbAuthToken: cleanStoredStr(localStorage.getItem(PFX + 'fb_auth_tok') || ''),
       ghToken: cleanStoredStr(localStorage.getItem(PFX + 'gh_token') || ''),
+      miniPin: lsGet('mini_pin', true) !== false,
+      sportsSubMode: 'all',
+      sportsLangFilter: lsGet('sports_lang_flt', true) !== false,
+      vodSubOnly: false,
+      autoPreview: !!lsGet('tv_auto_prev', false),
+      iframeCropIdx: 0,
+      adultSubTab: 'channels',
+      adultOpenSeries: null,
+      adultOpenSeason: 1,
+      vaultHls: null,
       isAdmin: false,
       // Indexed O(1) catalog
       allChannels: [],
@@ -2105,7 +2257,8 @@
         '</div>' +
         '<img class="ch-logo" loading="lazy" src="' + esc(ch.logo) + '" onerror="this.onerror=null;this.src=\'' + DEFAULT_LOGO + '\';">' +
         '<div class="ch-name">' + esc(ch.name) + '</div>' +
-        '<div class="ch-cat">' + esc(ch.category) + '</div>';
+        '<div class="ch-cat">' + esc(ch.category) + '</div>' +
+        (state.activeCat === '__FAVS__' && ch._isLatestFav ? '<span class="latest-fav-tag">' + esc(t('latestFav')) + '</span>' : '');
 
       card.querySelector('.fav-btn').onclick = ev => {
         ev.stopPropagation();
@@ -2152,11 +2305,30 @@
       if (chObs) { chObs.disconnect(); chObs = null; }
       grid.innerHTML = '';
 
+      updateSportsSubBarUI();
+      const liveTodayBox = document.getElementById('sportsLiveTodayGrid');
+      const isSpActive = isSportsCat(state.activeCat);
+      if (isSpActive && state.sportsSubMode === 'today_live') {
+        grid.style.display = 'none';
+        renderSportsTodayLiveInsideTab(liveTodayBox);
+        return;
+      }
+      grid.style.display = '';
+      if (liveTodayBox) { liveTodayBox.classList.remove('visible'); liveTodayBox.innerHTML = ''; }
+
       let base = [];
       if (state.activeCat === 'all') base = state.allChannels;
-      else if (state.activeCat === '__FAVS__') base = state.allChannels.filter(isFav).sort((a, b) => (state.favs[b.fp] || 0) - (state.favs[a.fp] || 0));
-      else base = state.catMap.get(state.activeCat) || [];
+      else if (state.activeCat === '__FAVS__') {
+        base = state.allChannels.filter(isFav).sort((a, b) => (state.favs[b.fp] || state.favs[b.id] || 0) - (state.favs[a.fp] || state.favs[a.id] || 0));
+        base.forEach((c, idx) => { c._isLatestFav = (idx === 0); });
+      } else {
+        base = state.catMap.get(state.activeCat) || [];
+      }
 
+      if (isSpActive) {
+        if (state.sportsSubMode === 'pulled') base = base.filter(c => c.isCloud);
+        if (state.sportsLangFilter) base = base.filter(isAllowedSportLang);
+      }
       if (state.workingOnly) base = base.filter(c => getChannelStatus(c) === 'online');
       if (state.search) base = base.filter(c => matchesSearch(c, state.search));
 
@@ -2203,6 +2375,8 @@
       try { videoEl.pause(); videoEl.removeAttribute('src'); videoEl.load(); } catch (e) {}
       iframeEl.src = 'about:blank';
       iframeEl.style.display = 'none';
+      iframeEl.style.setProperty('--iframe-crop', '1');
+      const cb = document.getElementById('iframeCropBar'); if (cb) cb.classList.remove('visible');
       videoEl.style.display = 'block';
     }
 
@@ -2270,7 +2444,12 @@
       state.playSeq++;
       const mySeq = state.playSeq;
 
-      // Iframe / Web player mode
+      const cropBar = document.getElementById('iframeCropBar');
+      if (cropBar) cropBar.classList.remove('visible');
+      state.iframeCropIdx = 0;
+      iframeEl.style.setProperty('--iframe-crop', '1');
+
+      // Iframe / Web player mode with Clean Ad-Cropper
       if (sel.playerType === 'iframe' || !isDirectMedia(sel.url)) {
         videoEl.style.display = 'none';
         iframeEl.style.display = 'block';
@@ -2279,6 +2458,12 @@
         hudDot.className = 'live-dot online';
         hudStatus.textContent = t('webLive');
         sel.status = 'online';
+        if (cropBar) {
+          document.getElementById('iframeCropTitle').textContent = '🌐 ' + ch.name;
+          document.getElementById('iframeCropBtn').textContent = '✂️ قص الإعلانات';
+          cropBar.classList.add('visible');
+        }
+        updateTvOsdInfo();
         return;
       }
 
@@ -2424,6 +2609,7 @@
 
     /* ==================== 9. CINEMA (MOVIES & SERIES + SUBTITLES + RESUME) ==================== */
     const VOD_JUNK_RE = /(\[Not 24\/7\]|\[Geo-blocked\]|\bpluto\s*tv\b|\bbein\b|\bssc\b|\bdazn\b|\bnews\b|\bradio\b|\bchannel\b)/i;
+    const UZBEK_JUNK_RE = /(daxshat|hind\s*kino|premyera|o['’]lmay|qolgan|qasosi|intiqom|tarjima|o['’]zbek|uzbek|uzmovi|asilmedia|farsi|persian|duble|doble|[\u0400-\u04ff]{3,}|[پچژگ])/i;
 
     function normalizeVodCatalog(raw) {
       const movies = [], series = [];
@@ -2432,7 +2618,7 @@
         arr.forEach(m => {
           if (!m || !m.title) return;
           if (state.localDeletedKeys[m.id] || state.localDeletedKeys[fingerprint(m.title)]) return;
-          if (VOD_JUNK_RE.test(m.title)) return;
+          if (VOD_JUNK_RE.test(m.title) || UZBEK_JUNK_RE.test(m.title + ' ' + (m.langTag || ''))) return;
           const srcs = normalizeSources(m);
           if (srcs.length) movies.push({ id: m.id || ('mv_' + fingerprint(m.title)), title: m.title, langTag: m.langTag || 'أفلام', year: m.year || '', logo: sanitizeLogo(m.logo), sources: srcs, subtitles: m.subtitles || [] });
         });
@@ -2578,7 +2764,14 @@
       Array.from(tagCounts.keys()).sort().forEach(k => addTg(k, k, tagCounts.get(k)));
 
       const q = normPlain(state.vodSearch);
-      const filtered = list.filter(x => (state.vodTag === 'all' || (x.langTag || 'عام') === state.vodTag) && (!q || normPlain(x.title + ' ' + (x.langTag || '')).includes(q)));
+      const filtered = list.filter(x => {
+        if (state.vodTag !== 'all' && (x.langTag || 'عام') !== state.vodTag) return false;
+        if (state.vodSubOnly) {
+          const hasS = (Array.isArray(x.subtitles) && x.subtitles.length > 0) || /[\u0600-\u06FF]/.test(x.title) || /(مترجم|مدبلج|عربي|عربية|arabic|sub)/i.test((x.title || '') + ' ' + (x.langTag || ''));
+          if (!hasS) return false;
+        }
+        return !q || normPlain(x.title + ' ' + (x.langTag || '')).includes(q);
+      });
 
       grid.innerHTML = '';
       if (!filtered.length) {
@@ -2628,7 +2821,7 @@
       document.getElementById('matchesSubTitle').textContent = '📅 ' + now.toLocaleDateString(I18N[state.lang].locale, { weekday:'long', year:'numeric', month:'long', day:'numeric' });
 
       const [resArr, embRes] = await Promise.all([
-        Promise.allSettled(LEAGUES.map(async ([slug, arName, arabTv, euroTv]) => {
+        Promise.allSettled(LEAGUES.map(async ([slug, arName, arabTv, euroTv, ways]) => {
           const r = await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/' + slug + '/scoreboard?dates=' + apiDate);
           if (!r.ok) return [];
           const j = await r.json();
@@ -2641,7 +2834,7 @@
             const a = (c.competitors || []).find(x => x.homeAway === 'away') || (c.competitors || [])[1] || {};
             const st = (ev.status && ev.status.type) || {};
             return {
-              id: ev.id, league: arName, arabTv, euroTv,
+              id: ev.id, league: arName, arabTv, euroTv, ways: ways || '',
               home: (h.team && h.team.shortDisplayName) || 'Team 1', homeLogo: sanitizeLogo(h.team && h.team.logo), homeScore: h.score || '0',
               away: (a.team && a.team.shortDisplayName) || 'Team 2', awayLogo: sanitizeLogo(a.team && a.team.logo), awayScore: a.score || '0',
               dateObj: new Date(ev.date), isLive: st.state === 'in', isPost: st.state === 'post',
@@ -2649,7 +2842,7 @@
             };
           });
         })),
-        fetch(FB_URL + '/shared_sources/__live_match_embeds__.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)
+        fetch(getFbUrl() + '/shared_sources/__live_match_embeds__.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)
       ]);
 
       const all = [];
@@ -2720,19 +2913,40 @@
             '<div class="match-score">' + (m.isLive || m.isPost ? (esc(m.homeScore) + ' - ' + esc(m.awayScore)) : 'VS') + '</div>' +
             '<div class="team-col"><img loading="lazy" src="' + esc(m.awayLogo) + '"><span>' + esc(state.lang === 'ar' ? teamAr(m.away) : m.away) + '</span></div>' +
           '</div>' +
-          '<div class="match-times"><span class="time-pill de ltr">🇩🇪 DE: ' + deT + '</span><span class="time-pill iq ltr">🇮🇶 IQ: ' + iqT + '</span></div>' +
-          '<div style="font-size:11px;color:var(--muted);">📡 ' + esc(m.arabTv) + ' • ' + esc(m.euroTv) + '</div>' +
-          '<div class="match-ch-row"></div>';
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
+            '<div class="match-times"><span class="time-pill iq ltr">🇮🇶 ' + iqT + '</span><span class="time-pill de ltr">🇩🇪 ' + deT + '</span></div>' +
+            '<button type="button" class="match-details-btn">' + esc(t('detailsToggle')) + '</button>' +
+          '</div>' +
+          '<div class="match-details-box">' +
+            '<div><b>🌍 عربي:</b> ' + esc(m.arabTv) + '</div>' +
+            '<div><b>🇩🇪 ألمانيا/أوروبا:</b> ' + esc(m.euroTv) + '</div>' +
+            (m.ways ? '<div><b>📺 طرق المشاهدة:</b> ' + esc(m.ways) + '</div>' : '') +
+            '<div class="match-ch-row"></div>' +
+          '</div>';
+        const dBtn = card.querySelector('.match-details-btn');
+        const dBox = card.querySelector('.match-details-box');
+        dBtn.onclick = () => {
+          const open = dBox.classList.toggle('open');
+          dBtn.textContent = open ? t('hideDetails') : t('detailsToggle');
+        };
         const row = card.querySelector('.match-ch-row');
-        appChs.forEach(ch => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'btn btn-ok btn-sm';
-          b.textContent = '▶ ' + ch.name;
-          // Stay in place on Matches tab while playing in top player!
-          b.onclick = () => playChannel(ch, 0, null, true);
-          row.appendChild(b);
-        });
+        if (appChs.length) {
+          appChs.forEach(ch => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn btn-ok btn-sm';
+            b.textContent = '▶ ' + ch.name;
+            b.onclick = () => playChannel(ch, 0, null, true);
+            row.appendChild(b);
+          });
+        } else {
+          const goSp = document.createElement('button');
+          goSp.type = 'button';
+          goSp.className = 'btn btn-info btn-sm';
+          goSp.textContent = '⚽ فتح قنوات الرياضة';
+          goSp.onclick = () => { state.activeCat = '⚽ رياضة Sports'; switchView('channels'); renderTabs(); renderChannelsList(); };
+          row.appendChild(goSp);
+        }
         frag.appendChild(card);
       });
       grid.appendChild(frag);
@@ -2747,6 +2961,7 @@
       try { history.pushState({ a2gModal: id }, ''); } catch (e) {}
     }
     function closeModal(id) {
+      if (id === 'adminModal') closeVaultInternalPlayer();
       const m = document.getElementById(id);
       if (m) m.classList.remove('open');
     }
@@ -2949,6 +3164,8 @@
       picker.innerHTML = state.catOrderList.map(c => '<option value="' + esc(c) + '"' + (c === dndCatSelected ? ' selected' : '') + '>' + esc(c) + ' (' + (state.catMap.get(c) || []).length + ')</option>').join('');
       picker.onchange = () => { dndCatSelected = picker.value; renderReorderModal(); };
 
+      const pubBtn = document.getElementById('dndPublishGhBtn');
+      if (pubBtn) pubBtn.style.display = (state.isAdmin || state.ghToken) ? 'inline-flex' : 'none';
       const listEl = document.getElementById('dndList');
       listEl.innerHTML = '';
 
@@ -3141,7 +3358,7 @@
 
     async function checkPopupNotice() {
       try {
-        const r = await fetch(FB_URL + '/shared_sources/__a2g_popup_notice__.json?t=' + Date.now());
+        const r = await fetch(getFbUrl() + '/shared_sources/__a2g_popup_notice__.json?t=' + Date.now());
         if (!r.ok) return;
         const d = await r.json();
         if (!d || !d.enabled) return;
@@ -3243,19 +3460,143 @@
       }
     }
 
+    function closeVaultInternalPlayer() {
+      if (state.vaultHls) {
+        try { state.vaultHls.stopLoad(); state.vaultHls.detachMedia(); state.vaultHls.destroy(); } catch (e) {}
+        state.vaultHls = null;
+      }
+      const vv = document.getElementById('vaultVideo');
+      const vf = document.getElementById('vaultIframe');
+      const vb = document.getElementById('vaultPlayerBox');
+      if (vv) { try { vv.pause(); vv.removeAttribute('src'); vv.load(); } catch (e) {} }
+      if (vf) { vf.src = 'about:blank'; vf.style.display = 'none'; }
+      if (vv) vv.style.display = 'block';
+      if (vb) vb.classList.remove('open');
+    }
+
+    function playInsideVaultPlayer(title, sources) {
+      const srcs = (sources || []).slice(0, MAX_SOURCES);
+      if (!srcs.length) return showToast('❌ لا يوجد رابط صالح', 'err');
+      stopAllPlayback(); // Pause main public player silently
+      closeVaultInternalPlayer();
+
+      const vb = document.getElementById('vaultPlayerBox');
+      const vt = document.getElementById('vaultPlayerTitle');
+      const vv = document.getElementById('vaultVideo');
+      const vf = document.getElementById('vaultIframe');
+      const vs = document.getElementById('vaultSrcsRow');
+      if (!vb || !vv || !vf) return;
+
+      vb.classList.add('open');
+      vt.textContent = '▶ ' + title;
+      if (vs) {
+        vs.innerHTML = '';
+        if (srcs.length > 1) {
+          srcs.forEach((s, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn btn-sm' + (i === 0 ? ' btn-primary' : '');
+            b.textContent = t('sourceLabel') + ' ' + (i + 1);
+            b.onclick = () => startVaultSource(srcs[i]);
+            vs.appendChild(b);
+          });
+        }
+      }
+
+      function startVaultSource(sel) {
+        if (state.vaultHls) { try { state.vaultHls.destroy(); } catch (e) {} state.vaultHls = null; }
+        if (sel.playerType === 'iframe' || !isDirectMedia(sel.url)) {
+          vv.style.display = 'none';
+          vf.style.display = 'block';
+          vf.src = sel.url;
+          return;
+        }
+        vf.style.display = 'none';
+        vf.src = 'about:blank';
+        vv.style.display = 'block';
+        const isMob = /android|iphone|ipad|ipod|wv|mobile/i.test(navigator.userAgent || '') || window.innerWidth < 920;
+        if (/\.(mp4|webm)(\?|$)/i.test(sel.url)) {
+          vv.src = sel.url;
+          vv.play().catch(() => {});
+        } else if (window.Hls && Hls.isSupported()) {
+          state.vaultHls = new Hls({ enableWorker: !isMob, maxBufferLength: 14, manifestLoadingTimeOut: 5000 });
+          state.vaultHls.loadSource(sel.url);
+          state.vaultHls.attachMedia(vv);
+          state.vaultHls.on(Hls.Events.MANIFEST_PARSED, () => vv.play().catch(() => {}));
+        } else {
+          vv.src = sel.url;
+          vv.play().catch(() => {});
+        }
+      }
+
+      startVaultSource(srcs[0]);
+      vb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    async function realDeleteVodItem(kind, item) {
+      const k = item.id || ('vod_' + fingerprint(item.title));
+      state.localDeletedKeys[k] = 1;
+      state.localDeletedKeys[fingerprint(item.title)] = 1;
+      lsSet('del_keys', state.localDeletedKeys);
+      if (kind === 'movies') state.vodCatalog.movies = state.vodCatalog.movies.filter(x => x.id !== item.id && fingerprint(x.title) !== fingerprint(item.title));
+      else state.vodCatalog.series = state.vodCatalog.series.filter(x => x.id !== item.id && fingerprint(x.title) !== fingerprint(item.title));
+      document.getElementById('moviesCountPill').textContent = state.vodCatalog.movies.length;
+      document.getElementById('seriesCountPill').textContent = state.vodCatalog.series.length;
+      if (state.view === 'movies' || state.view === 'series') renderCinema();
+      showToast(t('deletedOk'), 'ok');
+
+      if (state.ghToken) {
+        try {
+          const raw = await fetchGhJson('/data/vod_catalog.json');
+          if (raw && raw[kind] && typeof raw[kind] === 'object') {
+            let changed = false;
+            const fp = fingerprint(item.title);
+            Object.keys(raw[kind]).forEach(rk => {
+              const v = raw[kind][rk];
+              if (rk === item.id || (v && fingerprint(v.title) === fp)) { delete raw[kind][rk]; changed = true; }
+            });
+            if (changed) {
+              raw.updatedAt = Date.now();
+              await ghUpsertFile('data/vod_catalog.json', JSON.stringify(raw), 'A2G TV v3.1: delete ' + kind + ' ' + item.title);
+              showToast('☁️ ' + t('deletedOk'), 'ok');
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
+    async function publishOrderToGitHub() {
+      if (!state.ghToken) return showToast('⚠️ أدخل GitHub Token في قسم «الحذف والربط» أولاً', 'err');
+      showToast('⏳ جاري نشر الترتيب إلى GitHub...');
+      try {
+        const layout = Object.assign({}, state.appLayout);
+        layout.category_order = state.userCatOrder.length ? state.userCatOrder.slice() : state.catOrderList.slice();
+        layout.channel_order = Object.assign({}, layout.channel_order || {}, state.userChOrder || {});
+        layout.updatedAt = Date.now();
+        const r = await ghUpsertFile('data/app_layout.json', JSON.stringify(layout), 'A2G TV v3.1: update category & channel order');
+        if (r.ok) {
+          state.appLayout = layout;
+          lsSet('app_layout', layout);
+          showToast('✅ تم نشر الترتيب إلى GitHub لجميع المستخدمين!', 'ok');
+        } else {
+          showToast('❌ فشل النشر (HTTP ' + (r.status || '?') + ')', 'err');
+        }
+      } catch (e) { showToast('❌ تعذّر الاتصال بـ GitHub', 'err'); }
+    }
+
     function renderAdminHome() {
+      closeVaultInternalPlayer();
       document.getElementById('adminBackBtn').style.display = 'none';
       document.getElementById('adminHeaderTitle').textContent = t('adminHomeTitle');
       const body = document.getElementById('adminBody');
       body.innerHTML =
         '<div class="admin-tiles">' +
-          '<button type="button" class="admin-tile" data-p="themes"><strong>🎨 ثيمات الألوان</strong><small>5 ثيمات فخمة (ملكي ذهبي، أزرق ليلي، زمردي، ياقوتي، لؤلؤي)</small></button>' +
-          '<button type="button" class="admin-tile" data-p="delete"><strong>🗑️ إدارة وحذف حقيقي + ترتيب</strong><small>حذف نهائي للقنوات والأقسام والأفلام + ربط GitHub Token اختياري من الهاتف</small></button>' +
-          '<button type="button" class="admin-tile" data-p="crawler"><strong>🕷️ زاحف المواقع وإضافة مصدر</strong><small>استخراج روابط بث من موقع أو رابط M3U أو ملف M3U (بسقف 3 مصادر)</small></button>' +
-          '<button type="button" class="admin-tile" data-p="pdf"><strong>📄 تصدير PDF</strong><small>طباعة وحفظ قائمة القنوات الحالية كملف PDF منسّق</small></button>' +
-          '<button type="button" class="admin-tile" data-p="notice"><strong>📢 الإعلان المنبثق (Firebase)</strong><small>إرسال أو إيقاف تنبيه خفيف لكل المستخدمين</small></button>' +
-          '<button type="button" class="admin-tile" data-p="updater"><strong>🚀 التحديثات والتراجع (Rollback)</strong><small>تطبيق باتش JSON من الهاتف + استعادة أي نسخة سابقة بضغطة زر</small></button>' +
-          '<button type="button" class="admin-tile danger" data-p="adult"><strong>🔒 خزنة +18 المخفية</strong><small>مخفية تماماً عن الواجهة العامة ولا تُفتح إلا من هنا برمز سري مستقل</small></button>' +
+          '<button type="button" class="admin-tile" data-p="themes"><strong>🎨 ثيمات الألوان (5)</strong><small>تغيير الثيم محلياً أو تعميمه فوراً لكل المستخدمين عبر Firebase</small></button>' +
+          '<button type="button" class="admin-tile" data-p="delete"><strong>🗑️ الحذف الحقيقي + السحب والإفلات</strong><small>حذف نهائي للأقسام والقنوات والأفلام والمسلسلات + نشر الترتيب لـ GitHub</small></button>' +
+          '<button type="button" class="admin-tile" data-p="firebase"><strong>☁️ إعدادات Firebase والإعلان المنبثق</strong><small>ضبط رابط القاعدة (مفتوحة بدون إجبار تسجيل دخول) ونشر الإعلان المنبثق</small></button>' +
+          '<button type="button" class="admin-tile" data-p="maint"><strong>⚡ فحص الروابط وتصدير PDF</strong><small>فحص القنوات وحذف المتوقف منها + طباعة وحفظ قائمة القنوات PDF</small></button>' +
+          '<button type="button" class="admin-tile" data-p="updater"><strong>🚀 التحديثات والتراجع (Rollback)</strong><small>تطبيق باتش JSON من الهاتف + استعادة وتشغيل أي نسخة سابقة بضغطة زر</small></button>' +
+          '<button type="button" class="admin-tile danger" data-p="adult"><strong>🔒 خزنة +18 المخفية (مشغّل داخلي)</strong><small>قنوات وأفلام ومسلسلات بمشغّل داخلي معزول بالكامل داخل الإعدادات</small></button>' +
         '</div>';
       body.querySelectorAll('.admin-tile').forEach(btn => {
         btn.onclick = () => openAdminPage(btn.dataset.p);
@@ -3263,6 +3604,7 @@
     }
 
     function openAdminPage(page) {
+      closeVaultInternalPlayer();
       const back = document.getElementById('adminBackBtn');
       const title = document.getElementById('adminHeaderTitle');
       const body = document.getElementById('adminBody');
@@ -3270,26 +3612,55 @@
       back.onclick = renderAdminHome;
 
       if (page === 'themes') {
-        title.textContent = '🎨 ثيمات الألوان';
-        body.innerHTML = '<div class="admin-tiles">' + THEMES.map(th =>
-          '<button type="button" class="admin-tile" style="border-color:' + (state.themeId === th.id ? th.vars['--accent'] : 'var(--border)') + ';" data-tid="' + th.id + '">' +
-            '<strong>' + esc(th.name) + '</strong>' +
-            '<div style="display:flex;gap:5px;"><span style="width:18px;height:18px;border-radius:50%;background:' + th.vars['--bg'] + ';border:1px solid #666;"></span><span style="width:18px;height:18px;border-radius:50%;background:' + th.vars['--accent'] + ';"></span><span style="width:18px;height:18px;border-radius:50%;background:' + th.vars['--surface'] + ';border:1px solid #666;"></span></div>' +
-          '</button>'
-        ).join('') + '</div>';
+        title.textContent = '🎨 ثيمات الألوان (5 ثيمات فخمة)';
+        body.innerHTML =
+          '<div class="admin-tiles" style="margin-bottom:12px;">' + THEMES.map(th =>
+            '<button type="button" class="admin-tile" style="border-color:' + (state.themeId === th.id ? th.vars['--accent'] : 'var(--border)') + ';" data-tid="' + th.id + '">' +
+              '<strong>' + esc(th.name) + '</strong>' +
+              '<div style="display:flex;gap:5px;"><span style="width:18px;height:18px;border-radius:50%;background:' + th.vars['--bg'] + ';border:1px solid #666;"></span><span style="width:18px;height:18px;border-radius:50%;background:' + th.vars['--accent'] + ';"></span><span style="width:18px;height:18px;border-radius:50%;background:' + th.vars['--surface'] + ';border:1px solid #666;"></span></div>' +
+            '</button>'
+          ).join('') + '</div>' +
+          '<div class="card-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+            '<span style="font-size:12px;color:var(--muted);">تعميم الثيم المختار حالياً على جميع المستخدمين عبر Firebase:</span>' +
+            '<button type="button" class="btn btn-primary" id="pubThemeFbBtn">☁️ تعميم الثيم للجميع الآن</button>' +
+          '</div>';
         body.querySelectorAll('[data-tid]').forEach(b => {
           b.onclick = () => { applyTheme(b.dataset.tid, true); showToast(t('savedOk'), 'ok'); openAdminPage('themes'); };
         });
+        body.querySelector('#pubThemeFbBtn').onclick = async () => {
+          const authQ = state.fbAuthToken ? ('?auth=' + encodeURIComponent(state.fbAuthToken)) : '';
+          try {
+            const r = await fetch(getFbUrl() + '/shared_sources/__theme_settings__.json' + authQ, {
+              method: 'PUT', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id: state.themeId, updatedAt: Date.now() })
+            });
+            showToast(r.ok ? '✅ تم تعميم الثيم للجميع أونلاين!' : '❌ تعذّر النشر (HTTP ' + r.status + ')', r.ok ? 'ok' : 'err');
+          } catch (e) { showToast('❌ تعذّر الاتصال بـ Firebase', 'err'); }
+        };
         return;
       }
 
       if (page === 'delete') {
-        title.textContent = '🗑️ إدارة وحذف حقيقي + GitHub';
+        title.textContent = '🗑️ الحذف الحقيقي الشامل + الترتيب السحابي';
+        let delTab = 'cats';
         body.innerHTML =
-          '<div class="card-box"><h4>🔑 ربط GitHub Token اختياري (للحذف المباشر على السحابة من الهاتف — يُحفظ بجهازك فقط)</h4>' +
-            '<div style="display:flex;gap:6px;flex-wrap:wrap;"><input type="password" id="admGhTok" class="input ltr" style="flex:1;" value="' + esc(state.ghToken) + '" placeholder="ghp_... (اختياري)"><button type="button" class="btn btn-ok" id="admSaveTok">💾 حفظ</button><button type="button" class="btn btn-info" id="admOpenDnd">🔀 ترتيب السحب والإفلات</button></div></div>' +
-          '<div class="card-box"><h4>📂 حذف حقيقي للأقسام (' + state.catOrderList.length + ')</h4><div style="display:flex;gap:6px;flex-wrap:wrap;" id="admCatDelGrid"></div></div>' +
-          '<div class="card-box"><h4>📺 بحث وحذف حقيقي لقنوات (' + state.allChannels.length + ')</h4><input type="search" id="admChSrch" class="input" placeholder="ابحث عن قناة لحذفها نهائياً..." style="margin-bottom:8px;"><div class="dnd-list" id="admChList"></div></div>';
+          '<div class="card-box"><h4>🔑 ربط GitHub Token اختياري (للحذف المباشر ونشر الترتيب على GitHub من الهاتف — محفوظ بجهازك فقط)</h4>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<input type="password" id="admGhTok" class="input ltr" style="flex:1;" value="' + esc(state.ghToken) + '" placeholder="ghp_... (اختياري)">' +
+              '<button type="button" class="btn btn-ok" id="admSaveTok">💾 حفظ</button>' +
+              '<button type="button" class="btn btn-info" id="admOpenDnd">🔀 نافذة السحب والإفلات</button>' +
+              '<button type="button" class="btn btn-primary" id="admPubOrderNow">🚀 نشر الترتيب لـ GitHub</button>' +
+            '</div></div>' +
+          '<div class="card-box">' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px;" id="delSubTabs">' +
+              '<button type="button" class="btn btn-primary btn-sm" data-dt="cats">📂 الأقسام (' + state.catOrderList.length + ')</button>' +
+              '<button type="button" class="btn btn-sm" data-dt="chs">📺 القنوات (' + state.allChannels.length + ')</button>' +
+              '<button type="button" class="btn btn-sm" data-dt="movies">🎬 الأفلام (' + state.vodCatalog.movies.length + ')</button>' +
+              '<button type="button" class="btn btn-sm" data-dt="series">🎞️ المسلسلات (' + state.vodCatalog.series.length + ')</button>' +
+            '</div>' +
+            '<input type="search" id="admDelSrch" class="input" placeholder="ابحث بالاسم للحذف الحقيقي..." style="margin-bottom:8px;">' +
+            '<div class="dnd-list" id="admDelList"></div>' +
+          '</div>';
 
         body.querySelector('#admSaveTok').onclick = () => {
           state.ghToken = cleanStoredStr(body.querySelector('#admGhTok').value);
@@ -3297,105 +3668,143 @@
           showToast(t('savedOk'), 'ok');
         };
         body.querySelector('#admOpenDnd').onclick = () => { closeModal('adminModal'); openReorderModal('cats'); };
+        body.querySelector('#admPubOrderNow').onclick = publishOrderToGitHub;
 
-        const cg = body.querySelector('#admCatDelGrid');
-        state.catOrderList.forEach(cat => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'btn btn-danger btn-sm';
-          b.textContent = '🗑️ ' + cat + ' (' + (state.catMap.get(cat) || []).length + ')';
-          b.onclick = async () => { if (confirm('حذف قسم «' + cat + '» حذفاً حقيقياً؟')) { await realDeleteCategory(cat); openAdminPage('delete'); } };
-          cg.appendChild(b);
-        });
-
-        const drawChDel = () => {
-          const q = normPlain(body.querySelector('#admChSrch').value || '');
-          const arr = state.allChannels.filter(c => !q || normPlain(c.name + ' ' + c.category).includes(q)).slice(0, 60);
-          const list = body.querySelector('#admChList');
+        const drawDelList = () => {
+          body.querySelectorAll('#delSubTabs button').forEach(b => b.className = 'btn btn-sm' + (b.dataset.dt === delTab ? ' btn-primary' : ''));
+          const q = normPlain(body.querySelector('#admDelSrch').value || '');
+          const list = body.querySelector('#admDelList');
           list.innerHTML = '';
-          arr.forEach(ch => {
-            const r = document.createElement('div');
-            r.className = 'dnd-row';
-            r.innerHTML = '<div class="dnd-info"><span class="dnd-title">' + esc(ch.name) + '</span><span class="dnd-tag">' + esc(ch.category) + '</span></div><button type="button" class="btn btn-danger btn-sm">🗑️ حذف</button>';
-            r.querySelector('button').onclick = async () => { if (confirm('حذف «' + ch.name + '» نهائياً؟')) { await realDeleteChannel(ch); drawChDel(); } };
-            list.appendChild(r);
-          });
+
+          if (delTab === 'cats') {
+            state.catOrderList.filter(c => !q || normPlain(c).includes(q)).forEach(cat => {
+              const r = document.createElement('div');
+              r.className = 'dnd-row';
+              r.innerHTML = '<div class="dnd-info"><span class="dnd-title">' + esc(cat) + '</span><span class="dnd-tag">' + (state.catMap.get(cat) || []).length + '</span></div><button type="button" class="btn btn-danger btn-sm">🗑️ حذف نهائي</button>';
+              r.querySelector('button').onclick = async () => { if (confirm('حذف قسم «' + cat + '» حذفاً حقيقياً؟')) { await realDeleteCategory(cat); drawDelList(); } };
+              list.appendChild(r);
+            });
+          } else if (delTab === 'chs') {
+            state.allChannels.filter(c => !q || normPlain(c.name + ' ' + c.category).includes(q)).slice(0, 80).forEach(ch => {
+              const r = document.createElement('div');
+              r.className = 'dnd-row';
+              r.innerHTML = '<div class="dnd-info"><span class="dnd-title">' + esc(ch.name) + '</span><span class="dnd-tag">' + esc(ch.category) + '</span></div><button type="button" class="btn btn-danger btn-sm">🗑️ حذف</button>';
+              r.querySelector('button').onclick = async () => { if (confirm('حذف «' + ch.name + '» نهائياً؟')) { await realDeleteChannel(ch); drawDelList(); } };
+              list.appendChild(r);
+            });
+          } else {
+            const arr = delTab === 'movies' ? state.vodCatalog.movies : state.vodCatalog.series;
+            arr.filter(x => !q || normPlain(x.title + ' ' + (x.langTag || '')).includes(q)).slice(0, 80).forEach(item => {
+              const r = document.createElement('div');
+              r.className = 'dnd-row';
+              r.innerHTML = '<div class="dnd-info"><span class="dnd-title">' + esc(item.title) + '</span><span class="dnd-tag">' + esc(item.langTag || '') + '</span></div><button type="button" class="btn btn-danger btn-sm">🗑️ حذف</button>';
+              r.querySelector('button').onclick = async () => { if (confirm('حذف «' + item.title + '» حذفاً حقيقياً؟')) { await realDeleteVodItem(delTab, item); drawDelList(); } };
+              list.appendChild(r);
+            });
+          }
+          if (!list.children.length) list.innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px;">لا توجد نتائج مطابقة.</div>';
         };
-        body.querySelector('#admChSrch').oninput = drawChDel;
-        drawChDel();
+
+        body.querySelectorAll('#delSubTabs button').forEach(b => { b.onclick = () => { delTab = b.dataset.dt; drawDelList(); }; });
+        body.querySelector('#admDelSrch').oninput = drawDelList;
+        drawDelList();
         return;
       }
 
-      if (page === 'crawler') {
-        title.textContent = '🕷️ زاحف المواقع وإضافة مصدر';
+      if (page === 'firebase') {
+        title.textContent = '☁️ إعدادات Firebase والإعلان المنبثق';
         body.innerHTML =
-          '<div class="card-box"><h4>➕ إضافة رابط مباشر / M3U / رفع ملف</h4>' +
-            '<div class="form-grid"><input type="url" id="crUrl" class="input ltr" placeholder="https://... (m3u / m3u8 / website)"><input type="text" id="crTitle" class="input" placeholder="اسم القناة أو المصدر (اختياري)"><input type="text" id="crCat" class="input" placeholder="اسم القسم (مثال: ⚽ رياضة Sports)"></div>' +
-            '<div style="display:flex;gap:7px;flex-wrap:wrap;"><button type="button" class="btn btn-primary" id="crRunBtn">🚀 استخراج / زحف</button><button type="button" class="btn btn-info" id="crFileBtn">📂 رفع ملف M3U</button><input type="file" id="crFileIn" accept=".m3u,.m3u8,.txt" style="display:none;"></div>' +
-            '<div id="crLog" class="log-box" style="display:none;"></div></div>';
+          '<div class="card-box"><h4>🔥 رابط قاعدة Firebase (مفتوحة حالياً — بدون إجبار تسجيل دخول)</h4>' +
+            '<div class="form-grid">' +
+              '<input type="url" id="fbUrlIn" class="input ltr" value="' + esc(getFbUrl()) + '" placeholder="https://a2g-tv-default-rtdb.firebaseio.com">' +
+              '<input type="password" id="fbAuthOpt" class="input ltr" value="' + esc(state.fbAuthToken) + '" placeholder="Auth Token اختياري (اتركه فارغاً إذا القاعدة مفتوحة)">' +
+            '</div>' +
+            '<div style="display:flex;gap:7px;flex-wrap:wrap;"><button type="button" class="btn btn-ok" id="fbSaveCfgBtn">💾 حفظ الإعدادات</button><button type="button" class="btn btn-info" id="fbTestBtn">⚡ فحص الاتصال</button></div>' +
+          '</div>' +
+          '<div class="card-box"><h4>📢 نشر إعلان منبثق خفيف لكل المستخدمين</h4>' +
+            '<div class="form-grid"><input type="text" id="ntTitle" class="input" placeholder="عنوان الإعلان"><input type="url" id="ntLink" class="input ltr" placeholder="رابط اختياري (https://...)"></div>' +
+            '<textarea id="ntBody" class="input" style="min-height:82px;margin-bottom:8px;" placeholder="نص الإعلان..."></textarea>' +
+            '<div style="display:flex;gap:7px;flex-wrap:wrap;"><button type="button" class="btn btn-primary" id="ntSend">🚀 نشر الآن</button><button type="button" class="btn btn-danger" id="ntClear">⛔ إيقاف الإعلان</button></div></div>';
 
-        const logEl = body.querySelector('#crLog');
-        const logCr = m => { logEl.style.display = 'block'; logEl.textContent = m + '\n' + logEl.textContent; };
-
-        body.querySelector('#crFileBtn').onclick = () => body.querySelector('#crFileIn').click();
-        body.querySelector('#crFileIn').onchange = ev => {
-          const f = ev.target.files[0]; if (!f) return;
-          const fr = new FileReader();
-          fr.onload = e => {
-            const cat = body.querySelector('#crCat').value.trim();
-            const parsed = parseM3U(e.target.result, cat, '');
-            if (!parsed.length) return showToast('❌ الملف فارغ', 'err');
-            state.customChannels = state.customChannels.concat(parsed);
-            lsSet('custom_channels', state.customChannels);
-            rebuildCatalogIndex(); renderTabs(); renderChannelsList();
-            logCr('✅ تم استيراد ' + parsed.length + ' قناة من ' + f.name);
-            showToast('✅ +' + parsed.length, 'ok');
-          };
-          fr.readAsText(f);
-        };
-
-        body.querySelector('#crRunBtn').onclick = async () => {
-          const url = body.querySelector('#crUrl').value.trim();
-          const nm = body.querySelector('#crTitle').value.trim();
-          const cat = body.querySelector('#crCat').value.trim() || 'قنوات منوعة';
-          if (!/^https?:\/\//i.test(url)) return showToast('❌ رابط غير صالح', 'err');
-          logCr('⏳ جاري فحص الرابط: ' + url);
-          let txt = await fetchTextFast(url, 6000);
-          if (!txt) txt = await fetchTextFast('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url), 6500);
-          if (txt && txt.includes('#EXTINF:')) {
-            const parsed = parseM3U(txt, cat, '');
-            if (parsed.length) {
-              state.customChannels = state.customChannels.concat(parsed);
-              lsSet('custom_channels', state.customChannels);
-              rebuildCatalogIndex(); renderTabs(); renderChannelsList();
-              logCr('✅ تم استخراج ' + parsed.length + ' قناة من قائمة M3U!');
-              showToast('✅ +' + parsed.length, 'ok');
-              return;
-            }
-          }
-          // Extract embedded streams from webpage HTML
-          const found = (txt || '').match(/https?:\/\/[^\s"'<>]+\.(?:m3u8|mp4)(?:\?[^\s"'<>]*)?/gi) || [];
-          const uniq = Array.from(new Set(found)).slice(0, MAX_SOURCES);
-          const item = {
-            id: 'cus_' + Date.now(), name: nm || url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 32),
-            category: cat, logo: DEFAULT_LOGO,
-            sources: uniq.length ? uniq.map((u, i) => ({ name: t('sourceLabel') + ' ' + (i+1), url: u, status: 'unchecked' })) : [{ name: t('sourceLabel') + ' 1', url, status: 'unchecked', playerType: isDirectMedia(url) ? 'hls' : 'iframe' }]
-          };
-          state.customChannels.unshift(item);
-          lsSet('custom_channels', state.customChannels);
-          rebuildCatalogIndex(); renderTabs(); renderChannelsList();
-          logCr('✅ تمت إضافة «' + item.name + '» (' + item.sources.length + ' مصدر)');
+        body.querySelector('#fbSaveCfgBtn').onclick = () => {
+          const u = cleanStoredStr(body.querySelector('#fbUrlIn').value).replace(/\/+$/, '');
+          state.fbUrl = /^https?:\/\//i.test(u) ? u : DEFAULT_FB_URL;
+          state.fbAuthToken = cleanStoredStr(body.querySelector('#fbAuthOpt').value);
+          saveCleanString('fb_url', state.fbUrl);
+          saveCleanString('fb_auth_tok', state.fbAuthToken);
           showToast(t('savedOk'), 'ok');
         };
+        body.querySelector('#fbTestBtn').onclick = async () => {
+          try {
+            const r = await fetch(getFbUrl() + '/shared_sources/__a2g_popup_notice__.json?t=' + Date.now());
+            showToast(r.ok ? '🟢 Firebase متصل ويعمل بنجاح!' : '⚠️ استجابة HTTP ' + r.status, r.ok ? 'ok' : 'err');
+          } catch (e) { showToast('❌ تعذّر الاتصال بـ Firebase', 'err'); }
+        };
+        body.querySelector('#ntSend').onclick = async () => {
+          const payload = { id: 'n_' + Date.now(), enabled: true, title: body.querySelector('#ntTitle').value.trim(), message: body.querySelector('#ntBody').value.trim(), linkUrl: body.querySelector('#ntLink').value.trim(), updatedAt: Date.now() };
+          if (!payload.title && !payload.message) return showToast('❌ اكتب نص الإعلان', 'err');
+          const aq = state.fbAuthToken ? ('?auth=' + encodeURIComponent(state.fbAuthToken)) : '';
+          const r = await fetch(getFbUrl() + '/shared_sources/__a2g_popup_notice__.json' + aq, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          showToast(r.ok ? '✅ تم نشر الإعلان المنبثق للجميع!' : '❌ فشل النشر (HTTP ' + r.status + ')', r.ok ? 'ok' : 'err');
+        };
+        body.querySelector('#ntClear').onclick = async () => {
+          const aq = state.fbAuthToken ? ('?auth=' + encodeURIComponent(state.fbAuthToken)) : '';
+          const r = await fetch(getFbUrl() + '/shared_sources/__a2g_popup_notice__.json' + aq, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ enabled: false, updatedAt: Date.now() }) });
+          showToast(r.ok ? '✅ تم إيقاف الإعلان' : '❌ فشل', r.ok ? 'ok' : 'err');
+        };
         return;
       }
 
-      if (page === 'pdf') {
-        title.textContent = '📄 تصدير قائمة القنوات (PDF)';
+      if (page === 'maint') {
+        title.textContent = '⚡ فحص الروابط وتصدير PDF';
         body.innerHTML =
-          '<div class="card-box"><h4>📄 تصدير القنوات النشطة (' + state.allChannels.length + ' قناة)</h4>' +
-          '<p style="font-size:12px;color:var(--muted);margin-bottom:10px;">يفتح صفحة طباعة منسّقة جاهزة للحفظ بصيغة PDF (تم حذف تصدير Excel وTXT لتخفيف التطبيق).</p>' +
-          '<button type="button" class="btn btn-primary" id="doPdfExportBtn">🖨️ فتح وحفظ PDF الآن</button></div>';
+          '<div class="card-box"><h4>⚡ فحص سريع لقنوات القسم الحالي وحذف المتوقف</h4>' +
+            '<p style="font-size:12px;color:var(--muted);margin-bottom:8px;">يفحص حتى 60 قناة من القسم المفتوح حالياً (بالتوازي) ويسمح لك بحذف المتوقف منها.</p>' +
+            '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-ok" id="doHealthChkBtn">⚡ بدء الفحص السريع</button>' +
+              '<button type="button" class="btn btn-danger" id="doPurgeDeadBtn">🗑️ حذف المتوقف من الواجهة</button>' +
+            '</div>' +
+            '<div id="maintLog" class="log-box" style="display:none;"></div>' +
+          '</div>' +
+          '<div class="card-box"><h4>📄 تصدير قائمة القنوات (PDF فقط)</h4>' +
+            '<button type="button" class="btn btn-primary" id="doPdfExportBtn">🖨️ فتح وحفظ PDF (' + state.allChannels.length + ' قناة)</button></div>';
+
+        const mLog = body.querySelector('#maintLog');
+        body.querySelector('#doHealthChkBtn').onclick = async () => {
+          const btn = body.querySelector('#doHealthChkBtn');
+          btn.disabled = true; mLog.style.display = 'block';
+          const list = (state.activeCat === 'all' ? state.allChannels : (state.catMap.get(state.activeCat) || state.allChannels)).slice(0, 60);
+          let okC = 0, deadC = 0;
+          mLog.textContent = '⏳ جاري فحص ' + list.length + ' قناة...';
+          const probe = async (u) => {
+            const c = new AbortController(); const tm = setTimeout(() => c.abort(), 3800);
+            try { const r = await fetch(u, { signal: c.signal }); clearTimeout(tm); return r.ok; }
+            catch (e) { clearTimeout(tm); if (e.name === 'AbortError') return false; try { const c2 = new AbortController(); const t2 = setTimeout(() => c2.abort(), 2500); await fetch(u, { mode: 'no-cors', signal: c2.signal }); clearTimeout(t2); return true; } catch (e2) { return false; } }
+          };
+          for (let i = 0; i < list.length; i += 8) {
+            await Promise.all(list.slice(i, i + 8).map(async ch => {
+              let anyOk = false;
+              for (const s of ch.sources) {
+                const alive = s.playerType === 'iframe' ? true : await probe(s.url);
+                s.status = alive ? 'online' : 'offline';
+                if (alive) { anyOk = true; break; }
+              }
+              if (anyOk) okC++; else deadC++;
+            }));
+            mLog.textContent = '⏳ التقدم: ' + Math.min(i + 8, list.length) + '/' + list.length + ' | 🟢 شغّال: ' + okC + ' | 🔴 متوقف: ' + deadC;
+          }
+          renderChannelsList();
+          btn.disabled = false;
+          showToast('✅ اكتمل الفحص: 🟢 ' + okC + ' | 🔴 ' + deadC, 'ok');
+        };
+        body.querySelector('#doPurgeDeadBtn').onclick = () => {
+          const dead = state.allChannels.filter(c => getChannelStatus(c) === 'offline');
+          if (!dead.length) return showToast('✅ لا توجد قنوات متوقفة مكتشفة حالياً');
+          dead.forEach(c => { state.localDeletedKeys[c.id] = 1; state.localDeletedKeys[c.fp] = 1; });
+          lsSet('del_keys', state.localDeletedKeys);
+          rebuildCatalogIndex(); renderTabs(); renderChannelsList();
+          showToast('🗑️ تم حذف ' + dead.length + ' قناة متوقفة', 'ok');
+        };
         body.querySelector('#doPdfExportBtn').onclick = () => {
           const rows = state.allChannels.map((c, i) => '<tr><td>' + (i+1) + '</td><td>' + esc(c.name) + '</td><td>' + esc(c.category) + '</td><td style="direction:ltr;text-align:left;font-size:9px;word-break:break-all;">' + c.sources.map(s => esc(s.url)).join('<br>') + '</td></tr>').join('');
           const doc = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>A2G TV PDF</title><style>body{font-family:Tahoma;padding:12px}table{width:100%;border-collapse:collapse;font-size:10px}th,td{border:1px solid #999;padding:4px;text-align:center}th{background:#0f172a;color:#fff}@media print{.np{display:none}}</style></head><body><div class="np" style="text-align:center;margin-bottom:10px"><button onclick="window.print()" style="padding:8px 18px;background:#f59e0b;border:none;border-radius:8px;font-weight:700">🖨️ حفظ PDF (' + state.allChannels.length + ')</button></div><h3 style="text-align:center">A2G Store Live TV — Ahmed Salah Mezaal</h3><table><thead><tr><th>#</th><th>القناة</th><th>القسم</th><th>المصادر (حد أقصى 3)</th></tr></thead><tbody>' + rows + '</tbody></table></body></html>';
@@ -3406,39 +3815,23 @@
         return;
       }
 
-      if (page === 'notice') {
-        title.textContent = '📢 الإعلان المنبثق (Firebase الخفيف)';
-        body.innerHTML =
-          '<div class="card-box"><h4>📢 نشر إعلان منبثق لكل المستخدمين</h4>' +
-            '<div class="form-grid"><input type="text" id="ntTitle" class="input" placeholder="عنوان الإعلان"><input type="url" id="ntLink" class="input ltr" placeholder="رابط اختياري (https://...)"></div>' +
-            '<textarea id="ntBody" class="input" style="min-height:85px;margin-bottom:8px;" placeholder="نص الإعلان..."></textarea>' +
-            '<div style="display:flex;gap:7px;flex-wrap:wrap;"><button type="button" class="btn btn-primary" id="ntSend">🚀 نشر الآن</button><button type="button" class="btn btn-danger" id="ntClear">⛔ إيقاف الإعلان</button></div></div>';
-        body.querySelector('#ntSend').onclick = async () => {
-          const payload = { id: 'n_' + Date.now(), enabled: true, title: body.querySelector('#ntTitle').value.trim(), message: body.querySelector('#ntBody').value.trim(), linkUrl: body.querySelector('#ntLink').value.trim(), updatedAt: Date.now() };
-          if (!payload.title && !payload.message) return showToast('❌ اكتب نص الإعلان', 'err');
-          const r = await fetch(FB_URL + '/shared_sources/__a2g_popup_notice__.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-          showToast(r.ok ? '✅ تم النشر!' : '❌ فشل النشر (تحقق من صلاحيات Firebase)', r.ok ? 'ok' : 'err');
-        };
-        body.querySelector('#ntClear').onclick = async () => {
-          const r = await fetch(FB_URL + '/shared_sources/__a2g_popup_notice__.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ enabled: false, updatedAt: Date.now() }) });
-          showToast(r.ok ? '✅ تم إيقاف الإعلان' : '❌ فشل', r.ok ? 'ok' : 'err');
-        };
-        return;
-      }
-
       if (page === 'updater') {
         title.textContent = '🚀 التحديثات والنسخ الاحتياطي (Rollback)';
         const meta = readMetaFromDoc();
         body.innerHTML =
           '<div class="card-box"><h4>⚡ مُطبّق الباتشات الداخلي (من الهاتف أو الكمبيوتر) — الحالي: v' + esc(meta.currentVersion) + '</h4>' +
-            '<textarea id="patJsonIn" class="code-area" placeholder=\'{"appId":"a2g-tv-live","patchId":"p001","version":"3.1.0","ops":[...]}\'></textarea>' +
+            '<textarea id="patJsonIn" class="code-area" placeholder=\'{"appId":"a2g-tv-live","patchId":"p001","version":"3.2.0","ops":[...]}\'></textarea>' +
             '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">' +
               '<button type="button" class="btn btn-info btn-sm" id="patPickFile">📂 اختيار ملف JSON</button><input type="file" id="patFileIn" accept=".json" style="display:none;">' +
-              '<button type="button" class="btn btn-primary btn-sm" id="patApplyDl">💾 تطبيق وتنزيل النسخة المحدّثة</button>' +
-              '<button type="button" class="btn btn-ok btn-sm" id="patSaveSnap">📌 حفظ نسخة أمان الآن</button>' +
+              '<button type="button" class="btn btn-primary btn-sm" id="patApplyLive">⚡ تطبيق وتشغيل فوراً على الهاتف</button>' +
+              '<button type="button" class="btn btn-ok btn-sm" id="patApplyDl">💾 تطبيق وتنزيل HTML</button>' +
+              '<button type="button" class="btn btn-sm" id="patSaveSnap">📌 حفظ نسخة أمان الآن</button>' +
             '</div>' +
             '<div id="patLog" class="log-box" style="display:none;"></div></div>' +
-          '<div class="card-box"><h4>↩️ النسخ الاحتياطية المحلية والتراجع (أو استخدم ?rollback=1)</h4><div id="bkListBox" class="dnd-list">⏳ ...</div></div>';
+          '<div class="card-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+            '<h4 style="margin:0;">↩️ النسخ الاحتياطية المحلية والتراجع (?rollback=1)</h4>' +
+            '<button type="button" class="btn btn-danger btn-sm" id="resetLiveOtaBtn">↩️ العودة لملف الأساس الأصلي</button>' +
+          '</div><div id="bkListBox" class="dnd-list">⏳ ...</div></div>';
 
         const logEl = body.querySelector('#patLog');
         body.querySelector('#patPickFile').onclick = () => body.querySelector('#patFileIn').click();
@@ -3453,7 +3846,12 @@
           showToast(t('savedOk'), 'ok');
           openAdminPage('updater');
         };
-        body.querySelector('#patApplyDl').onclick = async () => {
+        body.querySelector('#resetLiveOtaBtn').onclick = async () => {
+          await idbPut('live_html_override', null);
+          showToast('↩️ جاري العودة لملف الأساس...', 'ok');
+          setTimeout(() => location.reload(), 400);
+        };
+        const runPatch = async (mode) => {
           try {
             const pobj = JSON.parse(body.querySelector('#patJsonIn').value.trim());
             await saveLocalVersionBackup('قبل باتش ' + (pobj.patchId || ''));
@@ -3461,15 +3859,23 @@
             const res = applyJsonPatch(curHtml, pobj);
             logEl.style.display = 'block';
             logEl.textContent = res.logs.join('\n');
-            const outName = 'A2G_TV_v' + (pobj.version || '3.0.1') + '.html';
-            downloadTextFile(outName, res.code);
-            showToast('✅ تم تطبيق الباتش وتنزيل ' + outName, 'ok');
+            if (mode === 'live') {
+              await idbPut('live_html_override', res.code);
+              showToast('⚡ تم التحديث — جاري إعادة التشغيل...', 'ok');
+              setTimeout(() => location.reload(), 500);
+            } else {
+              const outName = 'A2G_TV_v' + (pobj.version || '3.1.1') + '.html';
+              downloadTextFile(outName, res.code);
+              showToast('✅ تم تطبيق الباتش وتنزيل ' + outName, 'ok');
+            }
           } catch (e) {
             logEl.style.display = 'block';
             logEl.textContent = '❌ ' + e.message;
             showToast('❌ ' + e.message, 'err');
           }
         };
+        body.querySelector('#patApplyLive').onclick = () => runPatch('live');
+        body.querySelector('#patApplyDl').onclick = () => runPatch('dl');
 
         idbGet('version_backups', []).then(bks => {
           const box = body.querySelector('#bkListBox');
@@ -3478,8 +3884,13 @@
           bks.forEach(bk => {
             const r = document.createElement('div');
             r.className = 'dnd-row';
-            r.innerHTML = '<div class="dnd-info"><span class="dnd-title">' + esc(bk.label) + '</span><span class="dnd-tag ltr">' + esc(bk.time) + '</span></div><div class="dnd-acts"><button type="button" class="btn btn-ok btn-sm">💾 تنزيل</button></div>';
-            r.querySelector('button').onclick = () => downloadTextFile('A2G_TV_Backup_v' + bk.version + '.html', bk.html);
+            r.innerHTML = '<div class="dnd-info"><span class="dnd-title">' + esc(bk.label) + '</span><span class="dnd-tag ltr">' + esc(bk.time) + '</span></div><div class="dnd-acts"><button type="button" class="btn btn-primary btn-sm" data-rest>↩️ استعادة وتشغيل</button><button type="button" class="btn btn-ok btn-sm" data-dl>💾</button></div>';
+            r.querySelector('[data-rest]').onclick = async () => {
+              await idbPut('live_html_override', bk.html);
+              showToast('↩️ جاري استعادة ' + bk.label, 'ok');
+              setTimeout(() => location.reload(), 450);
+            };
+            r.querySelector('[data-dl]').onclick = () => downloadTextFile('A2G_TV_Backup_v' + bk.version + '.html', bk.html);
             box.appendChild(r);
           });
         });
@@ -3487,13 +3898,13 @@
       }
 
       if (page === 'adult') {
-        title.textContent = '🔒 خزنة +18 المخفية';
+        title.textContent = '🔒 خزنة +18 المخفية (مشغّل داخلي معزول)';
         if (!state.adultUnlocked) {
           body.innerHTML =
             '<div class="card-box" style="max-width:360px;margin:0 auto;text-align:center;"><h4>🔒 أدخل الرمز السري لخزنة +18</h4>' +
             '<input type="password" id="avPinIn" class="input ltr" style="text-align:center;font-size:18px;letter-spacing:6px;margin-bottom:10px;" placeholder="••••">' +
             '<button type="button" class="btn btn-danger" style="width:100%;" id="avUnlockBtn">🔓 فتح الخزنة</button></div>';
-          body.querySelector('#avUnlockBtn').onclick = async () => {
+          const unlockFn = async () => {
             if (body.querySelector('#avPinIn').value.trim() !== String(state.adultPin)) return showToast(t('wrongPin'), 'err');
             state.adultUnlocked = true;
             const av = await fetchGhJson('/data/adult_vault.json');
@@ -3506,30 +3917,110 @@
             }
             openAdminPage('adult');
           };
+          body.querySelector('#avUnlockBtn').onclick = unlockFn;
+          body.querySelector('#avPinIn').addEventListener('keydown', e => { if (e.key === 'Enter') unlockFn(); });
         } else {
-          const allAv = [].concat(state.adultVault.channels, state.adultVault.movies);
           body.innerHTML =
-            '<div class="card-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
-              '<strong>🔞 المحتوى المحمي (' + allAv.length + ')</strong>' +
-              '<div style="display:flex;gap:6px;"><input type="text" id="avNewPin" class="input ltr" style="width:100px;" value="' + esc(state.adultPin) + '"><button type="button" class="btn btn-sm" id="avSavePin">💾 PIN</button><button type="button" class="btn btn-danger btn-sm" id="avLockNow">🔒 قفل</button></div>' +
-            '</div><div class="dnd-list" id="avList"></div></div>';
+            '<div class="vault-player-box" id="vaultPlayerBox">' +
+              '<div class="vault-player-bar">' +
+                '<strong id="vaultPlayerTitle" style="color:#fca5a5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">▶</strong>' +
+                '<div style="display:flex;gap:5px;align-items:center;" id="vaultPlayerCtrl">' +
+                  '<div id="vaultSrcsRow" style="display:flex;gap:4px;"></div>' +
+                  '<button type="button" class="btn btn-sm" id="vaultFsBtn">⛶</button>' +
+                  '<button type="button" class="btn btn-danger btn-sm" id="vaultStopBtn">✕ إغلاق المشغّل</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="vault-video-wrap" id="vaultVideoWrap"><video id="vaultVideo" controls playsinline webkit-playsinline></video><iframe id="vaultIframe" allowfullscreen allow="autoplay; fullscreen; encrypted-media" referrerpolicy="no-referrer"></iframe></div>' +
+            '</div>' +
+            '<div class="card-box">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px;">' +
+                '<div style="display:flex;gap:5px;flex-wrap:wrap;" id="avSubTabs">' +
+                  '<button type="button" class="btn btn-sm" data-at="channels">📺 القنوات (' + state.adultVault.channels.length + ')</button>' +
+                  '<button type="button" class="btn btn-sm" data-at="movies">🎬 الأفلام (' + state.adultVault.movies.length + ')</button>' +
+                  '<button type="button" class="btn btn-sm" data-at="series">🎞️ المسلسلات (' + state.adultVault.series.length + ')</button>' +
+                '</div>' +
+                '<div style="display:flex;gap:5px;"><input type="text" id="avNewPin" class="input ltr" style="width:88px;min-height:30px;" value="' + esc(state.adultPin) + '"><button type="button" class="btn btn-sm" id="avSavePin">💾 PIN</button><button type="button" class="btn btn-danger btn-sm" id="avLockNow">🔒 قفل</button></div>' +
+              '</div>' +
+              '<input type="search" id="avSrchIn" class="input" placeholder="بحث داخل الخزنة..." style="margin-bottom:8px;">' +
+              '<div id="avSerBox" class="series-box" style="display:none;"></div>' +
+              '<div class="dnd-list" id="avList"></div>' +
+            '</div>';
+
+          body.querySelector('#vaultStopBtn').onclick = closeVaultInternalPlayer;
+          body.querySelector('#vaultFsBtn').onclick = () => {
+            const vw = body.querySelector('#vaultVideoWrap');
+            const vv = body.querySelector('#vaultVideo');
+            if (vv && vv.style.display !== 'none' && typeof vv.webkitEnterFullscreen === 'function') { try { vv.webkitEnterFullscreen(); return; } catch (e) {} }
+            const fn = vw && (vw.requestFullscreen || vw.webkitRequestFullscreen);
+            if (fn) try { fn.call(vw).catch && fn.call(vw).catch(() => {}); } catch (e) {}
+          };
           body.querySelector('#avSavePin').onclick = () => {
             const p = body.querySelector('#avNewPin').value.trim();
             if (p.length >= 4) { state.adultPin = p; lsSet('adult_pin', p); showToast(t('savedOk'), 'ok'); }
           };
-          body.querySelector('#avLockNow').onclick = () => { state.adultUnlocked = false; renderAdminHome(); };
-          const list = body.querySelector('#avList');
-          if (!allAv.length) list.innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px;">لا توجد عناصر في الخزنة.</div>';
-          allAv.slice(0, 100).forEach(it => {
-            const r = document.createElement('div');
-            r.className = 'dnd-row';
-            r.innerHTML = '<div class="dnd-info"><span class="dnd-title">' + esc(it.name || it.title) + '</span></div><button type="button" class="btn btn-primary btn-sm">▶ تشغيل</button>';
-            r.querySelector('button').onclick = () => {
-              closeModal('adminModal');
-              playChannel({ id: it.id || it.url, name: it.name || it.title, category: '+18', logo: DEFAULT_LOGO, sources: normalizeSources(it) }, 0, null, true);
-            };
-            list.appendChild(r);
-          });
+          body.querySelector('#avLockNow').onclick = () => {
+            closeVaultInternalPlayer();
+            state.adultUnlocked = false;
+            state.adultOpenSeries = null;
+            renderAdminHome();
+          };
+
+          const drawVaultSeries = () => {
+            const sb = body.querySelector('#avSerBox');
+            if (!state.adultOpenSeries) { sb.style.display = 'none'; sb.innerHTML = ''; return; }
+            const ser = state.adultOpenSeries;
+            const seasons = Array.isArray(ser.seasons) ? ser.seasons : [];
+            if (!seasons.length) { sb.style.display = 'none'; return; }
+            const sObj = seasons.find(x => Number(x.season) === Number(state.adultOpenSeason)) || seasons[0];
+            state.adultOpenSeason = Number(sObj.season || 1);
+            sb.style.display = 'block';
+            sb.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#fca5a5;">🎞️ ' + esc(ser.title) + '</strong><button type="button" class="btn btn-sm" id="avClsSer">✕</button></div><div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;" id="avSeaRow"></div><div class="ep-grid" id="avEpGrid"></div>';
+            sb.querySelector('#avClsSer').onclick = () => { state.adultOpenSeries = null; drawVaultSeries(); };
+            seasons.forEach(s => {
+              const b = document.createElement('button');
+              b.type = 'button'; b.className = 'btn btn-sm' + (Number(s.season) === state.adultOpenSeason ? ' btn-danger' : '');
+              b.textContent = 'S' + s.season;
+              b.onclick = () => { state.adultOpenSeason = Number(s.season); drawVaultSeries(); };
+              sb.querySelector('#avSeaRow').appendChild(b);
+            });
+            (sObj.episodes || []).forEach(ep => {
+              const b = document.createElement('button');
+              b.type = 'button'; b.className = 'btn btn-sm';
+              b.textContent = '▶ ' + (ep.title || ('E' + ep.ep));
+              b.onclick = () => playInsideVaultPlayer(ser.title + ' — S' + state.adultOpenSeason + ' E' + ep.ep, normalizeSources(ep));
+              sb.querySelector('#avEpGrid').appendChild(b);
+            });
+          };
+
+          const drawVaultList = () => {
+            body.querySelectorAll('#avSubTabs button').forEach(b => b.className = 'btn btn-sm' + (b.dataset.at === state.adultSubTab ? ' btn-danger' : ''));
+            const q = normPlain(body.querySelector('#avSrchIn').value || '');
+            const arr = (state.adultVault[state.adultSubTab] || []).filter(it => !q || normPlain((it.name || it.title || '')).includes(q));
+            const list = body.querySelector('#avList');
+            list.innerHTML = '';
+            if (!arr.length) { list.innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px;">لا توجد عناصر في هذا التبويب.</div>'; return; }
+            arr.slice(0, 120).forEach(it => {
+              const r = document.createElement('div');
+              r.className = 'dnd-row';
+              const nm = it.name || it.title || 'Item';
+              r.innerHTML = '<div class="dnd-info"><span class="dnd-title">' + esc(nm) + '</span></div><button type="button" class="btn btn-primary btn-sm">' + (state.adultSubTab === 'series' ? '📂 الحلقات' : '▶ تشغيل بالداخل') + '</button>';
+              r.querySelector('button').onclick = () => {
+                if (state.adultSubTab === 'series') {
+                  state.adultOpenSeries = it;
+                  state.adultOpenSeason = (it.seasons && it.seasons[0] && it.seasons[0].season) || 1;
+                  drawVaultSeries();
+                } else {
+                  playInsideVaultPlayer(nm, normalizeSources(it));
+                }
+              };
+              list.appendChild(r);
+            });
+          };
+
+          body.querySelectorAll('#avSubTabs button').forEach(b => { b.onclick = () => { state.adultSubTab = b.dataset.at; state.adultOpenSeries = null; drawVaultSeries(); drawVaultList(); }; });
+          body.querySelector('#avSrchIn').oninput = drawVaultList;
+          drawVaultSeries();
+          drawVaultList();
         }
       }
     }
@@ -3708,18 +4199,463 @@
       });
     }
 
+
+    /* ==================== 19B. V3.1.0 COMPLETE FEATURE SUITE (MINI-PLAYER, AUTO-SUB, SPORTS BAR, TV PRO D-PAD & OSD, PWA) ==================== */
+    function isSportsCat(cat) {
+      return /(sport|رياض)/i.test(String(cat || ''));
+    }
+
+    const ALLOWED_SPORT_LANG_RE = /([\u0600-\u06FF]|bein|ssc|alkass|ad\s*sport|dubai\s*sport|mbc|shahid|sky\s*sport|dazn|sport\s*1|eurosport|ard|zdf|rtl|sat\.?1|prosieben|tnt\s*sport|espn|fox\s*sport|nbc|cbs|bt\s*sport|premier|bundesliga|fifa|uefa|iraq|arab|deutsch|german|english|uk|us)/i;
+    function isAllowedSportLang(ch) {
+      if (!ch || !ch.name) return true;
+      return ALLOWED_SPORT_LANG_RE.test(ch.name);
+    }
+
+    function updateSportsSubBarUI() {
+      const bar = document.getElementById('sportsSubBar');
+      if (!bar) return;
+      if (!isSportsCat(state.activeCat)) {
+        bar.classList.remove('visible');
+        return;
+      }
+      const spAll = state.catMap.get(state.activeCat) || [];
+      const pulledCnt = spAll.filter(c => c.isCloud).length;
+      bar.classList.add('visible');
+      bar.innerHTML =
+        '<button type="button" class="ssb-pill' + (state.sportsSubMode === 'all' ? ' active' : '') + '" data-sm="all">⚽ الكل (' + spAll.length + ')</button>' +
+        '<button type="button" class="ssb-pill' + (state.sportsSubMode === 'pulled' ? ' active' : '') + '" data-sm="pulled">⚡ المسحوبة (' + pulledCnt + ')</button>' +
+        '<button type="button" class="ssb-pill live-pill' + (state.sportsSubMode === 'today_live' ? ' active' : '') + '" data-sm="today_live">🔴 مباريات اليوم (' + state.liveEmbeds.length + ')</button>' +
+        '<button type="button" class="ssb-pill' + (state.sportsLangFilter ? ' lang-on' : '') + '" id="ssbLangToggle" style="margin-inline-start:auto;">' + (state.sportsLangFilter ? '🌐 عربي / EN / DE' : '🌐 كل اللغات') + '</button>';
+
+      bar.querySelectorAll('[data-sm]').forEach(b => {
+        b.onclick = () => {
+          state.sportsSubMode = b.dataset.sm;
+          if (state.sportsSubMode === 'today_live' && !state.liveEmbeds.length) loadMatches(false);
+          renderChannelsList();
+        };
+      });
+      const lt = bar.querySelector('#ssbLangToggle');
+      if (lt) lt.onclick = () => {
+        state.sportsLangFilter = !state.sportsLangFilter;
+        lsSet('sports_lang_flt', state.sportsLangFilter);
+        renderChannelsList();
+      };
+    }
+
+    function renderSportsTodayLiveInsideTab(box) {
+      if (!box) return;
+      box.classList.add('visible');
+      if (!state.liveEmbeds.length) {
+        box.innerHTML = '<div class="card-box" style="text-align:center;color:var(--muted);padding:24px;">🔴 لا توجد روابط بث مباشر مستخرجة للمباريات حالياً.<br><button type="button" class="btn btn-ok btn-sm" style="margin-top:8px;" id="ssbGoMatches">⚽ فتح جدول مباريات اليوم</button></div>';
+        const g = box.querySelector('#ssbGoMatches');
+        if (g) g.onclick = () => switchView('matches');
+        return;
+      }
+      box.innerHTML = '<div class="matches-grid" id="ssbLiveCards"></div>';
+      const grid = box.querySelector('#ssbLiveCards');
+      state.liveEmbeds.forEach(em => {
+        const srcs = normalizeSources(em);
+        if (!srcs.length) return;
+        const c = document.createElement('div');
+        c.className = 'match-card live';
+        c.innerHTML = '<div class="match-head"><span>🔴 بث مباشر الآن</span><span class="match-pill live">' + srcs.length + ' مصدر</span></div><strong style="font-size:13px;">' + esc(em.matchTitle) + '</strong><div style="display:flex;gap:6px;flex-wrap:wrap;" class="ssb-btns"></div>';
+        srcs.forEach((s, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'btn btn-ok btn-sm';
+          b.textContent = (s.playerType === 'hls' ? '⚡ ' : '🌐 ') + t('sourceLabel') + ' ' + (idx + 1);
+          b.onclick = () => playChannel({ id: 'emb_' + em.id, name: em.matchTitle, category: 'Live', logo: DEFAULT_LOGO, sources: srcs }, idx, null, true);
+          c.querySelector('.ssb-btns').appendChild(b);
+        });
+        grid.appendChild(c);
+      });
+    }
+
+    /* TV Fullscreen OSD & Full 4-Way D-Pad Remote Navigation */
+    let osdHideTm = null, autoPrevTm = null, tvCurFocus = null;
+    function isTvFsActive() { return document.body.classList.contains('tv-fs-active'); }
+
+    function updateTvOsdInfo() {
+      if (!state.activeCh) return;
+      const logo = document.getElementById('osdLogo');
+      const name = document.getElementById('osdName');
+      const meta = document.getElementById('osdMeta');
+      const cnt = document.getElementById('osdCounter');
+      const idx = chCurrentList.findIndex(c => c.id === state.activeCh.id);
+      if (logo) logo.src = state.activeCh.logo || DEFAULT_LOGO;
+      if (name) name.textContent = state.activeCh.name;
+      if (meta) meta.textContent = (state.activeCh.category || '') + ' • ' + t('sourceLabel') + ' ' + (state.activeSrcIdx + 1) + '/' + (state.activeCh.sources.length || 1);
+      if (cnt) cnt.textContent = idx >= 0 ? ('#' + (idx + 1) + ' / ' + chCurrentList.length) : '';
+    }
+
+    function showTvOsd() {
+      const osd = document.getElementById('a2gTvOsd');
+      if (!osd || !isTvFsActive()) return;
+      updateTvOsdInfo();
+      osd.classList.add('show');
+      clearTimeout(osdHideTm);
+      osdHideTm = setTimeout(() => osd.classList.remove('show'), 4500);
+    }
+
+    function enterTvFs() {
+      if (!document.body.classList.contains('tv-pro')) { toggleFullscreen(); return; }
+      document.body.classList.add('tv-fs-active');
+      showTvOsd();
+    }
+    function exitTvFs() {
+      document.body.classList.remove('tv-fs-active');
+      const osd = document.getElementById('a2gTvOsd');
+      if (osd) osd.classList.remove('show');
+    }
+
+    function initV310Suite() {
+      // 1. PWA Manifest & Apple Touch Icon
+      try {
+        const cv = document.createElement('canvas'); cv.width = 192; cv.height = 192;
+        const ctx = cv.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 192, 192);
+        g.addColorStop(0, '#070a10'); g.addColorStop(1, '#1e293b');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 192, 192);
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 8; ctx.strokeRect(10, 10, 172, 172);
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 58px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('A2G', 96, 86);
+        ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 42px sans-serif'; ctx.fillText('TV', 96, 142);
+        const png = cv.toDataURL('image/png');
+        const addL = (rel, href) => { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); };
+        addL('apple-touch-icon', png); addL('icon', png);
+        const mf = { name: 'A2G Store Live TV', short_name: 'A2G TV', start_url: location.href, display: 'standalone', background_color: '#070a10', theme_color: '#070a10', icons: [{ src: png, sizes: '192x192', type: 'image/png' }] };
+        addL('manifest', URL.createObjectURL(new Blob([JSON.stringify(mf)], { type: 'application/manifest+json' })));
+      } catch (e) {}
+
+      // 2. Sticky Mini-Player + Toggle + Return-to-Browse Pill
+      const pWrap = document.querySelector('.player-wrapper');
+      const sentinel = document.getElementById('a2gPlayerSentinel');
+      const hudPinBtn = document.getElementById('hudPinBtn');
+      const vodPinBtn = document.getElementById('vodPinBtn');
+      const fab = document.getElementById('a2gReturnScrollFab');
+      let savedScrollY = 0, lastCard = null;
+
+      function syncPinUI() {
+        document.body.classList.toggle('mini-pin-on', state.miniPin);
+        if (!state.miniPin && pWrap) pWrap.classList.remove('is-mini');
+        if (hudPinBtn) { hudPinBtn.classList.toggle('pin-active', state.miniPin); hudPinBtn.textContent = state.miniPin ? '📌' : '📍'; }
+        if (vodPinBtn) { vodPinBtn.classList.toggle('pin-active', state.miniPin); vodPinBtn.textContent = state.miniPin ? t('miniOn') : t('miniOff'); }
+        if (fab) fab.textContent = t('retBrowse');
+        const asb = document.getElementById('vodAutoSubBtn');
+        if (asb) asb.textContent = t('autoSub');
+      }
+      const flipPin = (ev) => {
+        if (ev) ev.stopPropagation();
+        state.miniPin = !state.miniPin;
+        lsSet('mini_pin', state.miniPin);
+        syncPinUI();
+        showToast(state.miniPin ? t('miniOn') : t('miniOff'), state.miniPin ? 'ok' : '');
+      };
+      if (hudPinBtn) hudPinBtn.onclick = flipPin;
+      if (vodPinBtn) vodPinBtn.onclick = flipPin;
+      syncPinUI();
+
+      if ('IntersectionObserver' in window && sentinel && pWrap) {
+        new IntersectionObserver(ents => {
+          const ent = ents[0]; if (!ent) return;
+          if (!state.miniPin || document.body.classList.contains('tv-pro') || isFsNow()) { pWrap.classList.remove('is-mini'); return; }
+          const playing = !!(state.activeCh || (videoEl && videoEl.src) || iframeEl.style.display === 'block');
+          pWrap.classList.toggle('is-mini', !ent.isIntersecting && playing);
+        }, { threshold: 0 }).observe(sentinel);
+      }
+
+      document.body.addEventListener('click', ev => {
+        const c = ev.target && ev.target.closest ? ev.target.closest('.vod-card, .ch-card') : null;
+        if (c) { savedScrollY = window.scrollY || 0; lastCard = c; }
+      }, true);
+
+      let scTm = null;
+      window.addEventListener('scroll', () => {
+        clearTimeout(scTm);
+        scTm = setTimeout(() => {
+          if (fab) fab.classList.toggle('show', !state.miniPin && savedScrollY > 260 && (window.scrollY || 0) < (savedScrollY - 180));
+        }, 120);
+      }, { passive: true });
+      if (fab) fab.onclick = () => {
+        if (lastCard && document.body.contains(lastCard)) lastCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        else window.scrollTo({ top: savedScrollY, behavior: 'smooth' });
+        fab.classList.remove('show');
+      };
+
+      // 3. Iframe Ad-Crop Bar Controls
+      const cropSteps = [
+        { s: 1, l: '✂️ قص الإعلانات' },
+        { s: 1.14, l: '✂️ قص 14%' },
+        { s: 1.26, l: '✂️ قص 26%' },
+        { s: 1.38, l: '✂️ قص 38%' }
+      ];
+      document.getElementById('iframeCropBtn').onclick = () => {
+        state.iframeCropIdx = (state.iframeCropIdx + 1) % cropSteps.length;
+        const st = cropSteps[state.iframeCropIdx];
+        iframeEl.style.setProperty('--iframe-crop', String(st.s));
+        document.getElementById('iframeCropBtn').textContent = st.l;
+      };
+      document.getElementById('iframeFsBtn').onclick = toggleFullscreen;
+      document.getElementById('iframeCloseBtn').onclick = () => { stopAllPlayback(); phEl.classList.remove('hidden'); };
+
+      // 4. Cinema Subtitles-Only Toggle + Auto-Subtitle Finder + Audio Track Selector
+      const subOnlyBtn = document.getElementById('vodSubOnlyBtn');
+      if (subOnlyBtn) subOnlyBtn.onclick = () => {
+        state.vodSubOnly = !state.vodSubOnly;
+        subOnlyBtn.classList.toggle('active', state.vodSubOnly);
+        renderCinema();
+      };
+
+      const audioSel = document.getElementById('vodAudioSel');
+      function syncAudioMenu() {
+        if (!audioSel) return;
+        const opts = [];
+        if (state.hls && Array.isArray(state.hls.audioTracks) && state.hls.audioTracks.length > 1) {
+          state.hls.audioTracks.forEach((tr, i) => opts.push({ v: 'h:' + i, l: '🔊 ' + (tr.name || tr.lang || ('Audio ' + (i+1))), a: state.hls.audioTrack === i }));
+        } else if (videoEl.audioTracks && videoEl.audioTracks.length > 1) {
+          for (let i = 0; i < videoEl.audioTracks.length; i++) {
+            const nt = videoEl.audioTracks[i];
+            opts.push({ v: 'n:' + i, l: '🔊 ' + (nt.label || nt.language || ('Audio ' + (i+1))), a: !!nt.enabled });
+          }
+        }
+        if (!opts.length) { audioSel.style.display = 'none'; return; }
+        audioSel.style.display = 'inline-block';
+        audioSel.innerHTML = opts.map(o => '<option value="' + esc(o.v) + '"' + (o.a ? ' selected' : '') + '>' + esc(o.l) + '</option>').join('');
+        audioSel.onchange = () => {
+          const v = audioSel.value;
+          if (v.startsWith('h:') && state.hls) state.hls.audioTrack = Number(v.slice(2));
+          else if (v.startsWith('n:') && videoEl.audioTracks) {
+            const idx = Number(v.slice(2));
+            for (let i = 0; i < videoEl.audioTracks.length; i++) videoEl.audioTracks[i].enabled = (i === idx);
+          }
+        };
+      }
+      videoEl.addEventListener('loadedmetadata', () => setTimeout(syncAudioMenu, 350));
+      videoEl.addEventListener('playing', () => setTimeout(syncAudioMenu, 350));
+
+      let autoSubBusy = false;
+      const autoSubBtn = document.getElementById('vodAutoSubBtn');
+      if (autoSubBtn) autoSubBtn.onclick = async () => {
+        if (autoSubBusy) return;
+        const rawT = (document.getElementById('vodNowTitle').textContent || '').replace(/^🎬\s*/, '').trim();
+        if (!rawT) return;
+        autoSubBusy = true; autoSubBtn.textContent = '⏳ ...';
+        try {
+          const cleanName = rawT.replace(/\s*—\s*S\d+.*$/i, '').replace(/\(?\d{4}\)?/g, '').replace(/\[.*?\]/g, '').trim();
+          const yearM = rawT.match(/\b(19|20)\d{2}\b/);
+          const isSer = !!(state.vodEpCtx && state.vodEpCtx.series);
+          const cm = await fetch('https://v3-cinemeta.strem.io/catalog/' + (isSer ? 'series' : 'movie') + '/top/search=' + encodeURIComponent(cleanName) + '.json').then(r => r.ok ? r.json() : null);
+          const metas = (cm && Array.isArray(cm.metas)) ? cm.metas : [];
+          let imdb = (yearM && (metas.find(m => m && String(m.releaseInfo || '').includes(yearM[0])) || {}).id) || (metas[0] && metas[0].id) || '';
+          if (!imdb) return showToast('❌ لم تتوفر ترجمة تلقائية', 'err');
+          const osUrl = isSer
+            ? ('https://opensubtitles-v3.strem.io/subtitles/series/' + encodeURIComponent(imdb) + ':' + state.vodEpCtx.seasonNum + ':' + state.vodEpCtx.ep.ep + '.json')
+            : ('https://opensubtitles-v3.strem.io/subtitles/movie/' + encodeURIComponent(imdb) + '.json');
+          const os = await fetch(osUrl).then(r => r.ok ? r.json() : null);
+          const subs = (os && Array.isArray(os.subtitles)) ? os.subtitles : [];
+          const picked = { ar: [], en: [], de: [] };
+          subs.forEach(s => {
+            if (!s || !s.url) return;
+            const lg = String(s.lang || '').toLowerCase();
+            if ((lg === 'ara' || lg === 'ar' || lg.startsWith('arab')) && picked.ar.length < 3) picked.ar.push({ lang: 'ar', label: '🇸🇦 عربي تلقائي ' + (picked.ar.length + 1), url: s.url });
+            else if ((lg === 'eng' || lg === 'en' || lg.startsWith('engl')) && picked.en.length < 2) picked.en.push({ lang: 'en', label: '🇬🇧 English ' + (picked.en.length + 1), url: s.url });
+            else if ((lg === 'ger' || lg === 'deu' || lg === 'de' || lg.startsWith('germ')) && picked.de.length < 2) picked.de.push({ lang: 'de', label: '🇩🇪 Deutsch ' + (picked.de.length + 1), url: s.url });
+          });
+          const found = picked.ar.concat(picked.en, picked.de);
+          if (!found.length) return showToast('❌ لم تتوفر ترجمة تلقائية', 'err');
+
+          const subSel = document.getElementById('vodSubSel');
+          found.forEach(it => {
+            const o = document.createElement('option');
+            o.value = 'auto:' + it.url; o.textContent = it.label;
+            subSel.appendChild(o);
+          });
+          const loadSub = async (u, lbl, lg) => {
+            const raw = await fetchTextFast(u, 6500);
+            if (!raw) return false;
+            const vtt = raw.trim().startsWith('WEBVTT') ? raw : srtToVtt(raw);
+            const tr = document.createElement('track');
+            tr.kind = 'subtitles'; tr.label = lbl; tr.srclang = lg || 'ar';
+            tr.src = URL.createObjectURL(new Blob([vtt], { type: 'text/vtt;charset=utf-8' }));
+            videoEl.appendChild(tr);
+            setTimeout(() => { for (let k = 0; k < videoEl.textTracks.length; k++) videoEl.textTracks[k].mode = (k === videoEl.textTracks.length - 1) ? 'showing' : 'disabled'; }, 120);
+            return true;
+          };
+          const prevChg = subSel.onchange;
+          subSel.onchange = async () => {
+            if (subSel.value.startsWith('auto:')) await loadSub(subSel.value.slice(5), subSel.options[subSel.selectedIndex].textContent, 'ar');
+            else if (prevChg) prevChg();
+          };
+          subSel.value = 'auto:' + found[0].url;
+          const ok = await loadSub(found[0].url, found[0].label, found[0].lang);
+          showToast(ok ? '✅ تم تشغيل الترجمة التلقائية!' : '❌ تعذّر تحميل ملف الترجمة', ok ? 'ok' : 'err');
+        } catch (e) { showToast('❌ تعذّر البحث عن الترجمة', 'err'); }
+        finally { autoSubBusy = false; autoSubBtn.textContent = t('autoSub'); }
+      };
+
+      // 5. PC Mouse Drag-to-Scroll on Horizontal #categoryTabs
+      const tabsEl = document.getElementById('categoryTabs');
+      if (tabsEl) {
+        let down = false, startX = 0, startSL = 0;
+        tabsEl.addEventListener('mousedown', e => { down = true; tabsEl.classList.add('dragging-tabs'); startX = e.pageX - tabsEl.offsetLeft; startSL = tabsEl.scrollLeft; });
+        window.addEventListener('mouseup', () => { down = false; tabsEl.classList.remove('dragging-tabs'); });
+        tabsEl.addEventListener('mousemove', e => { if (!down) return; e.preventDefault(); tabsEl.scrollLeft = startSL - (e.pageX - tabsEl.offsetLeft - startX) * 1.6; });
+      }
+
+      // 6. Publish Order from Reorder Modal to GitHub
+      const pubBtn = document.getElementById('dndPublishGhBtn');
+      if (pubBtn) pubBtn.onclick = publishOrderToGitHub;
+
+      // 7. TV Pro Mode Full D-Pad 3-Column Remote + OSD + Auto-Preview
+      const autoPrevBtn = document.getElementById('tvAutoPrevBtn');
+      const syncAutoPrevLbl = () => { if (autoPrevBtn) autoPrevBtn.textContent = state.autoPreview ? '⚡ معاينة: مفعلة' : '⚡ معاينة: متوقفة'; };
+      syncAutoPrevLbl();
+      if (autoPrevBtn) autoPrevBtn.onclick = () => { state.autoPreview = !state.autoPreview; lsSet('tv_auto_prev', state.autoPreview); syncAutoPrevLbl(); };
+
+      document.getElementById('tvFsBtn').onclick = enterTvFs;
+      document.getElementById('osdPrevBtn').onclick = () => { stepChannel(-1); showTvOsd(); };
+      document.getElementById('osdNextBtn').onclick = () => { stepChannel(1); showTvOsd(); };
+      document.getElementById('osdSrcBtn').onclick = () => {
+        if (!state.activeCh || state.activeCh.sources.length <= 1) return;
+        playChannel(state.activeCh, (state.activeSrcIdx + 1) % state.activeCh.sources.length, null, false);
+        showTvOsd();
+      };
+      document.getElementById('osdAspectBtn').onclick = () => { document.getElementById('tvAspectBtn').click(); document.getElementById('osdAspectBtn').textContent = document.getElementById('tvAspectBtn').textContent; showTvOsd(); };
+      document.getElementById('osdRotateBtn').onclick = () => { document.getElementById('tvRotateBtn').click(); document.getElementById('osdRotateBtn').textContent = document.getElementById('tvRotateBtn').textContent; showTvOsd(); };
+      document.getElementById('osdExitBtn').onclick = exitTvFs;
+
+      const setFocus = (el, allowPrev) => {
+        if (!el) return;
+        tvCurFocus = el;
+        try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} }
+        try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+        clearTimeout(autoPrevTm);
+        if (allowPrev && state.autoPreview && el.classList.contains('ch-card') && !el.classList.contains('active') && !isTvFsActive()) {
+          autoPrevTm = setTimeout(() => { if (tvCurFocus === el) el.click(); }, 800);
+        }
+      };
+
+      const vis = (sel) => Array.from(document.querySelectorAll(sel)).filter(e => e.offsetParent !== null);
+
+      document.addEventListener('keydown', e => {
+        if (!document.body.classList.contains('tv-pro') || document.querySelector('.modal-bg.open')) return;
+        const k = e.key;
+        const active = document.activeElement;
+        const isText = active && active.tagName === 'INPUT' && active.type !== 'checkbox';
+
+        if (isTvFsActive()) {
+          if (k === 'Escape' || e.keyCode === 10009 || e.keyCode === 461 || k === 'Backspace') { e.preventDefault(); exitTvFs(); return; }
+          if (k === 'ArrowUp') { e.preventDefault(); stepChannel(1); showTvOsd(); return; }
+          if (k === 'ArrowDown') { e.preventDefault(); stepChannel(-1); showTvOsd(); return; }
+          if (k === 'Enter' || e.keyCode === 13) {
+            const osd = document.getElementById('a2gTvOsd');
+            if (osd.classList.contains('show') && active && active.closest('#a2gTvOsd')) { active.click(); }
+            else showTvOsd();
+            e.preventDefault(); return;
+          }
+          if (k === 'ArrowLeft' || k === 'ArrowRight') {
+            e.preventDefault(); showTvOsd();
+            const btns = vis('#a2gTvOsd .osd-btns button');
+            const ci = btns.indexOf(active);
+            const rtl = document.documentElement.dir === 'rtl';
+            const step = k === 'ArrowRight' ? (rtl ? -1 : 1) : (rtl ? 1 : -1);
+            setFocus(btns[ci < 0 ? 0 : (ci + step + btns.length) % btns.length], false);
+          }
+          return;
+        }
+
+        if ((k === 'Enter' || e.keyCode === 13) && active && active.classList.contains('ch-card')) {
+          e.preventDefault(); active.click(); return;
+        }
+        if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(k)) return;
+        if (isText && (k === 'ArrowLeft' || k === 'ArrowRight')) return;
+        e.preventDefault();
+
+        const cur = (active && active !== document.body) ? active : tvCurFocus;
+        const colOf = (el) => {
+          if (!el) return 1;
+          if (el.closest('.top-bar')) return -1;
+          if (el.closest('#channelsControlsWrap')) return 0;
+          if (el.closest('#channelsGrid') || el.closest('#cinemaSection') || el.closest('#matchesSection')) return 1;
+          return 2;
+        };
+        const getCol = (c) => {
+          if (c === -1) return vis('.top-bar button');
+          if (c === 0) return vis('#categoryTabs .tab-btn, #searchInput');
+          if (c === 1) return vis('#channelsGrid .ch-card, #cinemaGrid .vod-card, #matchesGrid .match-card');
+          return vis('#tvToolsBar button, #sourcesBar button, #playerHud button');
+        };
+
+        const z = colOf(cur);
+        const rtl = document.documentElement.dir === 'rtl';
+        if (z === -1) {
+          const topB = getCol(-1);
+          if (k === 'ArrowDown') { const l = getCol(1); if (l.length) setFocus(l[0], true); return; }
+          if (k === 'ArrowLeft' || k === 'ArrowRight') {
+            const idx = topB.indexOf(cur);
+            const step = k === 'ArrowRight' ? (rtl ? -1 : 1) : (rtl ? 1 : -1);
+            setFocus(topB[Math.max(0, Math.min(topB.length - 1, (idx < 0 ? 0 : idx) + step))], false);
+          }
+          return;
+        }
+        if (k === 'ArrowUp' || k === 'ArrowDown') {
+          const list = getCol(z);
+          if (!list.length) return;
+          const idx = list.indexOf(cur);
+          if (k === 'ArrowUp' && idx <= 0) { const tb = getCol(-1); if (tb.length) setFocus(tb[0], false); return; }
+          const ni = idx < 0 ? 0 : Math.max(0, Math.min(list.length - 1, idx + (k === 'ArrowDown' ? 1 : -1)));
+          setFocus(list[ni], z === 1);
+        } else {
+          const step = k === 'ArrowLeft' ? (rtl ? 1 : -1) : (rtl ? -1 : 1);
+          const nextCol = Math.max(0, Math.min(2, z + step));
+          const list = getCol(nextCol);
+          if (list.length) setFocus(list.find(x => x.classList.contains('active')) || list[0], false);
+        }
+      }, true);
+
+      document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setTimeout(syncPinUI, 30)));
+    }
+
+    /* Remote Firebase Theme Check on Boot */
+    async function syncRemoteThemeFromFirebase() {
+      try {
+        const r = await fetch(getFbUrl() + '/shared_sources/__theme_settings__.json?t=' + Date.now());
+        if (!r.ok) return;
+        const d = await r.json();
+        const localTs = Number(lsGet('theme_ts', 0));
+        if (d && d.id && (!localTs || (d.updatedAt && d.updatedAt > localTs))) {
+          applyTheme(d.id, true);
+          lsSet('theme_ts', d.updatedAt || Date.now());
+        }
+      } catch (e) {}
+    }
+
     /* @ANCHOR:JS_FEATURES */
 
     /* ==================== 19. FAST CLEAN BOOT ==================== */
     (async function boot() {
-      // Support ?rollback=1 rescue mode
+      // Support ?rollback=1 rescue mode + Live OTA / Backup Override Boot
       if (location.search.includes('rollback=1')) {
         await idbPut('live_html_override', null);
-        showToast('↩️ Rollback mode active', 'ok');
+        showToast('↩️ تم تفعيل وضع الإنقاذ والعودة للأصل', 'ok');
+      } else if (!window.__A2G_OTA_BOOTED__) {
+        try {
+          const ov = await idbGet('live_html_override', null);
+          if (typeof ov === 'string' && ov.length > 5000) {
+            const curM = readMetaFromDoc();
+            const ovM = ov.match(/"currentVersion"\s*:\s*"([^"]+)"/);
+            const ovVer = ovM ? ovM[1] : '';
+            if (ovVer && ovVer !== curM.currentVersion) {
+              window.__A2G_OTA_BOOTED__ = true;
+              document.open();
+              document.write(ov);
+              document.close();
+              return;
+            }
+          }
+        } catch (e) {}
       }
 
       const meta = readMetaFromDoc();
-      const vTxt = 'v' + (meta.currentVersion || '3.0.0');
+      const vTxt = 'v' + (meta.currentVersion || '3.1.0');
       document.getElementById('a2gTopVer').textContent = vTxt;
       document.getElementById('a2gAppVer').textContent = vTxt;
 
@@ -3732,6 +4668,7 @@
       setGridCols(state.gridCols);
       if (lsGet('tv_pro', '') === 'on') toggleTvMode(true);
       bindEvents();
+      initV310Suite();
       applyLanguage(state.lang, false);
 
       // Instant skeleton while fetching GitHub JSON once
@@ -3742,6 +4679,7 @@
 
       await syncAllCloudData(false);
       await autoDetectUserCountryOnce();
+      setTimeout(syncRemoteThemeFromFirebase, 900);
       setTimeout(checkPopupNotice, 1400);
       setTimeout(checkOtaUpdate, 3500);
     })();
