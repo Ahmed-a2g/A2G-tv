@@ -6,10 +6,10 @@
   "mode": "OPEN",
   "trialHours": 24,
   "trialMaxQuests": 5,
-  "notice": "",
+  "notice": "مرحبا بكم بعالم A2G",
   "approvedDevices": [],
   "approvedHashes": [],
   "bannedDevices": [],
   "bannedHashes": [],
-  "updatedAt": 1796833692
+  "updatedAt": 1796833751
 }
