@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"3.1.0","currentVersion":"3.1.1","appliedPatches":["p001-fix-scroll-snap-back"]} -->
+  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"3.1.0","currentVersion":"3.1.2","appliedPatches":["p001-fix-scroll-snap-back","p002-clean-matches-and-web-player"]} -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1233,15 +1233,49 @@
     }
     #a2gReturnScrollFab.show { display: inline-flex; }
 
-    /* Clean Iframe Match Ad-Crop Bar */
-    #iframePlayer { transform: scale(var(--iframe-crop, 1)); transform-origin: center center; transition: transform 0.2s ease; }
+    /* Clean External Iframe Ad-Crop Toolbar + Zero-Overlay Stage (p002 v3.1.2) */
+    .video-stage.iframe-active #playerHud { display: none !important; }
+    #iframePlayer {
+      transform: translateY(var(--iframe-shift, 0%)) scale(var(--iframe-crop, 1));
+      transform-origin: center center;
+      transition: transform 0.2s ease;
+    }
     #iframeCropBar {
-      position: absolute; bottom: 8px; left: 8px; right: 8px; z-index: 22;
       display: none; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
-      padding: 5px 9px; border-radius: 10px; background: rgba(7, 10, 16, 0.86);
-      border: 1px solid var(--accent-border); font-size: 11px;
+      padding: 6px 10px; background: var(--bg-elev);
+      border-top: 1px solid var(--accent-border); font-size: 11px;
     }
     #iframeCropBar.visible { display: flex; }
+
+    /* Clean Collapsible Extra Live Streams Box (100% width, zero horizontal clipping!) */
+    .emb-drawer {
+      background: var(--surface); border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 13px; overflow: hidden; margin-bottom: 12px;
+    }
+    .emb-drawer-head {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; background: linear-gradient(90deg, rgba(239, 68, 68, 0.14), var(--surface));
+      border: 0; color: var(--text); cursor: pointer; text-align: start; font-size: 12.5px; font-weight: 800;
+    }
+    .emb-drawer-body {
+      display: none; flex-direction: column; gap: 6px; padding: 8px 10px 10px;
+      border-top: 1px solid var(--border); max-height: 290px; overflow-y: auto;
+    }
+    .emb-drawer.open .emb-drawer-body { display: flex; }
+    .emb-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; min-width: 0; padding: 7px 10px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border);
+    }
+    .emb-row-title {
+      flex: 1; min-width: 0; font-size: 12px; font-weight: 700; color: var(--text);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .emb-row-acts { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .btn-live-watch {
+      width: 100%; background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff;
+      border-color: #f87171; font-weight: 800;
+    }
 
     /* Latest Favorite Badge & PC Horizontal Drag Scroll */
     .latest-fav-tag {
@@ -1327,7 +1361,7 @@
     <div class="top-group">
       <div class="brand-mark">
         <span>A2G TV</span>
-        <span class="brand-ver ltr" id="a2gTopVer">v3.1.1</span>
+        <span class="brand-ver ltr" id="a2gTopVer">v3.1.2</span>
       </div>
       <button type="button" class="nav-btn active" id="navChannelsBtn">
         <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
@@ -1386,7 +1420,6 @@
       </div>
       <video id="videoPlayer" controls playsinline webkit-playsinline tabindex="-1"></video>
       <iframe id="iframePlayer" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="no-referrer"></iframe>
-      <div id="iframeCropBar"><span id="iframeCropTitle" style="color:var(--accent);font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">🌐 Web Player</span><div style="display:flex;gap:5px;flex-shrink:0;"><button type="button" class="hud-btn" id="iframeCropBtn">✂️ قص الإعلانات</button><button type="button" class="hud-btn" id="iframeFsBtn">⛶</button><button type="button" class="hud-btn" id="iframeCloseBtn" style="color:#fca5a5;">✕</button></div></div>
       <div class="player-hud" id="playerHud">
         <div class="hud-left">
           <span class="live-dot" id="hudDot"></span>
@@ -1401,6 +1434,8 @@
         </div>
       </div>
     </div>
+
+    <div id="iframeCropBar"><span id="iframeCropTitle" style="color:var(--accent);font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:90px;">🌐 Web Player</span><div style="display:flex;gap:4px;flex-shrink:0;align-items:center;"><button type="button" class="hud-btn" id="iframeShiftUpBtn" title="رفع الصورة">⬆️</button><button type="button" class="hud-btn" id="iframeShiftDnBtn" title="خفض الصورة">⬇️</button><button type="button" class="hud-btn" id="iframeCropBtn">✂️ قص الإعلانات</button><button type="button" class="hud-btn" id="iframeFsBtn">⛶</button><button type="button" class="hud-btn" id="iframeCloseBtn" style="color:#fca5a5;">✕</button></div></div>
 
     <div class="sources-bar" id="sourcesBar"></div>
 
@@ -1602,7 +1637,7 @@
   <!-- Brand Footer -->
   <footer class="app-footer">
     <div>
-      <strong>👑 © Ahmed Salah Mezaal | A2G Store <span class="brand-ver ltr" id="a2gAppVer">v3.1.1</span></strong>
+      <strong>👑 © Ahmed Salah Mezaal | A2G Store <span class="brand-ver ltr" id="a2gAppVer">v3.1.2</span></strong>
       <div data-i18n="footerSub">للدعم الفني وإضافة القنوات</div>
     </div>
     <a class="wa-btn ltr" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer">WhatsApp: 009647843490434</a>
@@ -1722,7 +1757,12 @@
       'liverpool':'ليفربول','manchester city':'مانشستر سيتي','man city':'مانشستر سيتي','manchester united':'مانشستر يونايتد','man utd':'مانشستر يونايتد',
       'arsenal':'أرسنال','chelsea':'تشيلسي','tottenham':'توتنهام','psg':'باريس سان جيرمان','paris':'باريس سان جيرمان',
       'juventus':'يوفنتوس','inter':'إنتر ميلان','milan':'ميلان','napoli':'نابولي','roma':'روما',
-      'al hilal':'الهلال','al nassr':'النصر','al ittihad':'الاتحاد','al ahli':'الأهلي','iraq':'العراق','germany':'ألمانيا'
+      'al hilal':'الهلال','al nassr':'النصر','al ittihad':'الاتحاد','al ahli':'الأهلي','iraq':'العراق','germany':'ألمانيا',
+      'porto':'بورتو','psv':'آيندهوفن','eindhoven':'آيندهوفن','betis':'ريال بيتيس','como':'كومو','lens':'لانس','bodo':'بودو جليمت',
+      'glimt':'بودو جليمت','shakhtar':'شاختار','slovan':'سلوفان','fenerbahce':'فنربخشة','lask':'لاسك','zamalek':'الزمالك','masry':'المصري',
+      'benfica':'بنفيكا','sporting':'سبورتينغ','ajax':'أياكس','sevilla':'إشبيلية','valencia':'فالنسيا','villarreal':'فياريال',
+      'newcastle':'نيوكاسل','aston villa':'أستون فيلا','atalanta':'أتالانتا','lazio':'لاتسيو','marseille':'مارسيليا','lyon':'ليون',
+      'monaco':'موناكو','leipzig':'لايبزيغ','frankfurt':'فرانكفورت','stuttgart':'شتوتغارت','galatasaray':'غلطة سراي','besiktas':'بشكتاش'
     };
 
     const BILINGUAL_MAP = [
@@ -2384,6 +2424,8 @@
       iframeEl.src = 'about:blank';
       iframeEl.style.display = 'none';
       iframeEl.style.setProperty('--iframe-crop', '1');
+      iframeEl.style.setProperty('--iframe-shift', '0%');
+      const vStg = document.getElementById('videoStage'); if (vStg) vStg.classList.remove('iframe-active');
       const cb = document.getElementById('iframeCropBar'); if (cb) cb.classList.remove('visible');
       videoEl.style.display = 'block';
     }
@@ -2453,16 +2495,21 @@
       const mySeq = state.playSeq;
 
       const cropBar = document.getElementById('iframeCropBar');
+      const vStageEl = document.getElementById('videoStage');
       if (cropBar) cropBar.classList.remove('visible');
+      if (vStageEl) vStageEl.classList.remove('iframe-active');
       state.iframeCropIdx = 0;
+      state.iframeShiftPct = 0;
       iframeEl.style.setProperty('--iframe-crop', '1');
+      iframeEl.style.setProperty('--iframe-shift', '0%');
 
-      // Iframe / Web player mode with Clean Ad-Cropper
+      // Iframe / Web player mode with Zero-Overlay Stage + External Precision Ad-Cropper
       if (sel.playerType === 'iframe' || !isDirectMedia(sel.url)) {
         videoEl.style.display = 'none';
         iframeEl.style.display = 'block';
         iframeEl.src = sel.url;
         phEl.classList.add('hidden');
+        if (vStageEl) vStageEl.classList.add('iframe-active');
         hudDot.className = 'live-dot online';
         hudStatus.textContent = t('webLive');
         sel.status = 'online';
@@ -2858,13 +2905,77 @@
       all.sort((a, b) => (a.isLive !== b.isLive ? (a.isLive ? -1 : 1) : (a.isPost !== b.isPost ? (a.isPost ? 1 : -1) : a.dateObj - b.dateObj)));
       state.matches = all;
 
-      const embs = [];
+      const rawEmbs = [];
       if (embRes && typeof embRes === 'object') {
         const ts = Date.now();
-        Object.values(embRes).forEach(x => { if (x && x.matchTitle && (!x.expiresAt || x.expiresAt > ts)) embs.push(x); });
+        Object.values(embRes).forEach(x => { if (x && x.matchTitle && (!x.expiresAt || x.expiresAt > ts)) rawEmbs.push(x); });
       }
-      state.liveEmbeds = embs;
+      state.liveEmbeds = cleanAndDedupLiveEmbeds(rawEmbs);
       renderMatches();
+    }
+
+    function cleanEmbedTitle(raw) {
+      let s = String(raw || '').trim();
+      s = s.replace(/\s*(?:شاهد\s+البث(?:\s+المباشر)?|بث\s+مباشر(?:\s+اليوم)?|مشاهدة\s+مباشرة|يلا\s+شوت|كورة\s+لايف|live\s+stream|watch\s+live).*$/i, '');
+      s = s.replace(/^(?:موعد\s+وتفاصيل\s+مباراة|موعد\s+مباراة|تفاصيل\s+مباراة|بث\s+مباشر\s+مباراة|مشاهدة\s+مباراة|تشكيلة\s+مباراة|ملخص\s+مباراة|مباراة)\s+/i, '');
+      s = s.replace(/\s+(?:في\s+(?:دوري|الدوري|كأس|بطولة|تصفيات|مباريات)[\s\S]*)$/i, '');
+      s = s.replace(/\s+\d{1,2}\s*[-–:]\s*\d{1,2}\s*(?:مباشر|لايف|live)?\s*(?:استراحة|الشوط\s*الأول|الشوط\s*الثاني|نهاية|HT|FT|\d{1,3}\s*['’+]*\d*)?\s*/gi, ' × ');
+      s = s.replace(/\s+(?:ضد|أمام|امام|vs\.?|v\.?|x)\s+/gi, ' × ');
+      s = s.replace(/\s*×\s*/g, ' × ').replace(/\s+/g, ' ').replace(/^[\s\-–|×]+|[\s\-–|×]+$/g, '');
+      return s || String(raw || '').trim();
+    }
+
+    function teamNormKey(name) {
+      let s = normPlain(name).replace(/(?:^|\s)(?:النادي|نادي|فريق|منتخب|fc|sc|cf|ac|fk|sk|sv)(?=\s|$)/gi, ' ');
+      return s.replace(/[^a-z0-9\u0600-\u06ff]+/g, '');
+    }
+
+    function cleanAndDedupLiveEmbeds(rawList) {
+      const map = new Map();
+      (rawList || []).forEach((em, idx) => {
+        const srcs = normalizeSources(em);
+        if (!srcs.length) return;
+        const cleanTitle = cleanEmbedTitle(em.matchTitle);
+        const parts = cleanTitle.split('×').map(p => p.trim()).filter(Boolean);
+        const tKeys = parts.length >= 2 ? [teamNormKey(parts[0]), teamNormKey(parts[1])].filter(Boolean) : [teamNormKey(cleanTitle)];
+        const pairKey = tKeys.length >= 2 ? tKeys.slice(0, 2).sort().join('|') : (tKeys[0] || ('e_' + idx));
+
+        if (map.has(pairKey)) {
+          const ex = map.get(pairKey);
+          const seen = {};
+          ex.sources.forEach(s => { seen[canonUrl(s.url)] = true; });
+          srcs.forEach(s => {
+            const cu = canonUrl(s.url);
+            if (cu && !seen[cu]) { seen[cu] = true; ex.sources.push(s); }
+          });
+          ex.sources.sort((a, b) => (a.playerType === 'hls' ? -1 : 1) - (b.playerType === 'hls' ? -1 : 1));
+          ex.sources = ex.sources.slice(0, MAX_SOURCES);
+          if (cleanTitle.length < ex.matchTitle.length && cleanTitle.includes('×')) ex.matchTitle = cleanTitle;
+        } else {
+          const sortedSrcs = srcs.slice().sort((a, b) => (a.playerType === 'hls' ? -1 : 1) - (b.playerType === 'hls' ? -1 : 1)).slice(0, MAX_SOURCES);
+          map.set(pairKey, {
+            id: em.id || ('emb_' + pairKey),
+            matchTitle: cleanTitle,
+            teamKeys: tKeys,
+            sources: sortedSrcs,
+            addedAt: Number(em.addedAt || 0)
+          });
+        }
+      });
+      return Array.from(map.values()).sort((a, b) => b.addedAt - a.addedAt);
+    }
+
+    function matchEmbedToOfficialMatch(m, embeds) {
+      const hKeys = [teamNormKey(m.home), teamNormKey(teamAr(m.home))].filter(x => x.length >= 3);
+      const aKeys = [teamNormKey(m.away), teamNormKey(teamAr(m.away))].filter(x => x.length >= 3);
+      for (let i = 0; i < embeds.length; i++) {
+        const em = embeds[i];
+        const emTxt = teamNormKey(em.matchTitle);
+        const hitH = hKeys.some(k => emTxt.includes(k) || (em.teamKeys || []).some(ek => ek && (ek.includes(k) || k.includes(ek))));
+        const hitA = aKeys.some(k => emTxt.includes(k) || (em.teamKeys || []).some(ek => ek && (ek.includes(k) || k.includes(ek))));
+        if (hitH && hitA) return em;
+      }
+      return null;
     }
 
     function findSportChannelsForGuide(guideStr) {
@@ -2881,46 +2992,76 @@
     }
 
     function renderMatches() {
-      const embBox = document.getElementById('liveEmbedsBox');
-      if (state.liveEmbeds.length) {
-        embBox.style.display = 'block';
-        embBox.innerHTML = '<div class="card-box"><h4>🔴 بث مباشر مستخرج الآن (' + state.liveEmbeds.length + ')</h4><div style="display:flex;gap:8px;flex-wrap:wrap;" id="embCards"></div></div>';
-        const ec = embBox.querySelector('#embCards');
-        state.liveEmbeds.forEach(em => {
-          const srcs = normalizeSources(em);
-          if (!srcs.length) return;
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'btn btn-ok btn-sm';
-          b.textContent = '▶ ' + em.matchTitle;
-          b.onclick = () => playChannel({ id: 'emb_' + em.id, name: em.matchTitle, category: 'Live', logo: DEFAULT_LOGO, sources: srcs }, 0, null, true);
-          ec.appendChild(b);
-        });
-      } else embBox.style.display = 'none';
-
-      const grid = document.getElementById('matchesGrid');
       const q = normPlain(document.getElementById('matchSearchInput').value || '');
       const list = state.matches.filter(m => !q || normPlain(m.home + ' ' + m.away + ' ' + teamAr(m.home) + ' ' + teamAr(m.away) + ' ' + m.league).includes(q));
+      const matchedEmbedIds = new Set();
 
+      const matchEmbedPairs = list.map(m => {
+        const foundEm = matchEmbedToOfficialMatch(m, state.liveEmbeds);
+        if (foundEm) matchedEmbedIds.add(foundEm.id);
+        return { m, emb: foundEm };
+      });
+
+      const extraEmbeds = state.liveEmbeds.filter(em => !matchedEmbedIds.has(em.id) && (!q || normPlain(em.matchTitle).includes(q)));
+      const embBox = document.getElementById('liveEmbedsBox');
+      if (extraEmbeds.length) {
+        embBox.style.display = 'block';
+        const autoOpen = list.length === 0;
+        embBox.innerHTML =
+          '<div class="emb-drawer' + (autoOpen ? ' open' : '') + '" id="a2gEmbDrawer">' +
+            '<button type="button" class="emb-drawer-head" id="a2gEmbToggle">' +
+              '<span>🔴 بث مباشر إضافي متاح الآن (' + extraEmbeds.length + ')</span>' +
+              '<span class="tab-count" id="a2gEmbArrow">' + (autoOpen ? 'إخفاء ▴' : 'عرض ▾') + '</span>' +
+            '</button>' +
+            '<div class="emb-drawer-body" id="embCards"></div>' +
+          '</div>';
+        const drw = embBox.querySelector('#a2gEmbDrawer');
+        const arrEl = embBox.querySelector('#a2gEmbArrow');
+        embBox.querySelector('#a2gEmbToggle').onclick = () => {
+          const isOpen = drw.classList.toggle('open');
+          if (arrEl) arrEl.textContent = isOpen ? 'إخفاء ▴' : 'عرض ▾';
+        };
+        const ec = embBox.querySelector('#embCards');
+        extraEmbeds.forEach(em => {
+          const row = document.createElement('div');
+          row.className = 'emb-row';
+          row.innerHTML =
+            '<span class="emb-row-title" title="' + esc(em.matchTitle) + '">⚽ ' + esc(em.matchTitle) + '</span>' +
+            '<div class="emb-row-acts">' +
+              (em.sources.length > 1 ? '<span class="src-badge ltr">' + em.sources.length + 'x</span>' : '') +
+              '<button type="button" class="btn btn-ok btn-sm">▶ تشغيل</button>' +
+            '</div>';
+          row.querySelector('button').onclick = () => playChannel({ id: 'emb_' + em.id, name: em.matchTitle, category: 'Live', logo: DEFAULT_LOGO, sources: em.sources }, 0, null, true);
+          ec.appendChild(row);
+        });
+      } else {
+        embBox.style.display = 'none';
+        embBox.innerHTML = '';
+      }
+
+      const grid = document.getElementById('matchesGrid');
       grid.innerHTML = '';
-      if (!list.length) {
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);">' + esc(t('noMatches')) + '</div>';
+      if (!matchEmbedPairs.length) {
+        if (!extraEmbeds.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);">' + esc(t('noMatches')) + '</div>';
+        }
         return;
       }
       const frag = document.createDocumentFragment();
-      list.forEach(m => {
+      matchEmbedPairs.forEach(({ m, emb }) => {
         const deT = fmtTimeTz(m.dateObj, 'Europe/Berlin', 1);
         const iqT = fmtTimeTz(m.dateObj, 'Asia/Baghdad', 3);
         const appChs = findSportChannelsForGuide(m.arabTv + ' ' + m.euroTv);
         const card = document.createElement('div');
-        card.className = 'match-card' + (m.isLive ? ' live' : '');
+        card.className = 'match-card' + ((m.isLive || emb) ? ' live' : '');
         card.innerHTML =
-          '<div class="match-head"><span>🏆 ' + esc(m.league) + '</span><span class="match-pill' + (m.isLive ? ' live' : '') + '">' + (m.isLive ? ('🔴 ' + esc(m.clock || 'LIVE')) : (m.isPost ? 'FT' : '⏰ ' + iqT)) + '</span></div>' +
+          '<div class="match-head"><span>🏆 ' + esc(m.league) + '</span><span class="match-pill' + ((m.isLive || emb) ? ' live' : '') + '">' + (m.isLive ? ('🔴 ' + esc(m.clock || 'LIVE')) : (emb ? '🔴 بث جاهز' : (m.isPost ? 'FT' : '⏰ ' + iqT))) + '</span></div>' +
           '<div class="match-teams">' +
             '<div class="team-col"><img loading="lazy" src="' + esc(m.homeLogo) + '"><span>' + esc(state.lang === 'ar' ? teamAr(m.home) : m.home) + '</span></div>' +
             '<div class="match-score">' + (m.isLive || m.isPost ? (esc(m.homeScore) + ' - ' + esc(m.awayScore)) : 'VS') + '</div>' +
             '<div class="team-col"><img loading="lazy" src="' + esc(m.awayLogo) + '"><span>' + esc(state.lang === 'ar' ? teamAr(m.away) : m.away) + '</span></div>' +
           '</div>' +
+          (emb ? '<button type="button" class="btn btn-sm btn-live-watch">🔴 شاهد البث الآن (' + emb.sources.length + ' ' + esc(t('sourceLabel')) + ')</button>' : '') +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
             '<div class="match-times"><span class="time-pill iq ltr">🇮🇶 ' + iqT + '</span><span class="time-pill de ltr">🇩🇪 ' + deT + '</span></div>' +
             '<button type="button" class="match-details-btn">' + esc(t('detailsToggle')) + '</button>' +
@@ -2931,6 +3072,10 @@
             (m.ways ? '<div><b>📺 طرق المشاهدة:</b> ' + esc(m.ways) + '</div>' : '') +
             '<div class="match-ch-row"></div>' +
           '</div>';
+        const watchBtn = card.querySelector('.btn-live-watch');
+        if (watchBtn && emb) {
+          watchBtn.onclick = () => playChannel({ id: 'emb_' + emb.id, name: (state.lang === 'ar' ? (teamAr(m.home) + ' × ' + teamAr(m.away)) : (m.home + ' × ' + m.away)), category: m.league, logo: m.homeLogo, sources: emb.sources }, 0, null, true);
+        }
         const dBtn = card.querySelector('.match-details-btn');
         const dBox = card.querySelector('.match-details-box');
         dBtn.onclick = () => {
@@ -4426,18 +4571,35 @@
         fab.classList.remove('show');
       };
 
-      // 3. Iframe Ad-Crop Bar Controls
+      // 3. External Iframe Ad-Crop + Vertical Shift Controls (p002 v3.1.2)
       const cropSteps = [
-        { s: 1, l: '✂️ قص الإعلانات' },
-        { s: 1.14, l: '✂️ قص 14%' },
-        { s: 1.26, l: '✂️ قص 26%' },
-        { s: 1.38, l: '✂️ قص 38%' }
+        { s: 1, y: 0, l: '✂️ قص الإعلانات' },
+        { s: 1.32, y: -10, l: '✂️ قص 1 (ملعب)' },
+        { s: 1.55, y: -16, l: '✂️ قص 2 (عميق)' },
+        { s: 1.85, y: -22, l: '✂️ قص 3 (أقصى)' }
       ];
-      document.getElementById('iframeCropBtn').onclick = () => {
-        state.iframeCropIdx = (state.iframeCropIdx + 1) % cropSteps.length;
-        const st = cropSteps[state.iframeCropIdx];
+      function applyIframeTransform() {
+        const st = cropSteps[state.iframeCropIdx || 0];
         iframeEl.style.setProperty('--iframe-crop', String(st.s));
+        iframeEl.style.setProperty('--iframe-shift', (state.iframeShiftPct || 0) + '%');
+      }
+      document.getElementById('iframeCropBtn').onclick = () => {
+        state.iframeCropIdx = ((state.iframeCropIdx || 0) + 1) % cropSteps.length;
+        const st = cropSteps[state.iframeCropIdx];
+        state.iframeShiftPct = st.y;
+        applyIframeTransform();
         document.getElementById('iframeCropBtn').textContent = st.l;
+      };
+      const upBtn = document.getElementById('iframeShiftUpBtn');
+      const dnBtn = document.getElementById('iframeShiftDnBtn');
+      if (upBtn) upBtn.onclick = () => {
+        if (!state.iframeCropIdx) { state.iframeCropIdx = 1; document.getElementById('iframeCropBtn').textContent = cropSteps[1].l; }
+        state.iframeShiftPct = Math.max(-42, (state.iframeShiftPct || 0) - 4);
+        applyIframeTransform();
+      };
+      if (dnBtn) dnBtn.onclick = () => {
+        state.iframeShiftPct = Math.min(28, (state.iframeShiftPct || 0) + 4);
+        applyIframeTransform();
       };
       document.getElementById('iframeFsBtn').onclick = toggleFullscreen;
       document.getElementById('iframeCloseBtn').onclick = () => { stopAllPlayback(); phEl.classList.remove('hidden'); };
@@ -4701,7 +4863,7 @@
       }
 
       const meta = readMetaFromDoc();
-      const vTxt = 'v' + (meta.currentVersion || '3.1.1');
+      const vTxt = 'v' + (meta.currentVersion || '3.1.2');
       document.getElementById('a2gTopVer').textContent = vTxt;
       document.getElementById('a2gAppVer').textContent = vTxt;
 
