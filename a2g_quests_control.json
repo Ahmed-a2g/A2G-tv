@@ -1,11 +1,11 @@
 {
   "app": "A2G Discord Quests All-in-One",
   "version": "5.0.0",
-  "mode": "OPEN",
+  "mode": "TRIAL",
   "trialHours": 24,
   "trialMaxQuests": 5,
   "notice": "",
   "approvedDevices": [],
   "bannedDevices": [],
-  "updatedAt": 1796827101
+  "updatedAt": 1796827114
 }
