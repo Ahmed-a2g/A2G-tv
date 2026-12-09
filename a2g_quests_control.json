@@ -1,7 +1,8 @@
 {
   "app": "A2G Discord Quests All-in-One",
-  "version": "6.0.0",
-  "latestVersion": "6.0.0",
+  "version": "6.2.0",
+  "latestVersion": "6.2.0",
+  "globalQuestsPath": "a2g_global_quests.json",
   "downloadUrl": "https://a2g.website/app",
   "mode": "OPEN",
   "trialHours": 24,
@@ -11,5 +12,5 @@
   "approvedHashes": [],
   "bannedDevices": [],
   "bannedHashes": [],
-  "updatedAt": 1796833771
+  "updatedAt": 1796835642
 }
