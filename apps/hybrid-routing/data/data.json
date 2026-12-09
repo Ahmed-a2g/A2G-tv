@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "appId": "hybrid-routing",
-  "updatedAt": "2026-12-08T18:24:29Z",
-  "source": "a2g-plugin-local",
+  "updatedAt": "2026-12-09T01:10:05Z",
+  "source": "github-actions",
   "hardware": {
     "os": "Windows 10 (AMD64)",
     "cpu": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
@@ -72,7 +72,7 @@
       "latestVersion": "v0.1.931-beta",
       "publishedAt": "2026-12-08T13:39:45Z",
       "releaseUrl": "https://github.com/unslothai/unsloth/releases/tag/v0.1.931-beta",
-      "stars": 82456,
+      "stars": 82547,
       "summary": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more."
     },
     {
@@ -83,7 +83,7 @@
       "latestVersion": "v0.40.21",
       "publishedAt": "2026-12-04T03:20:31Z",
       "releaseUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
-      "stars": 189615,
+      "stars": 189646,
       "summary": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models."
     },
     {
@@ -91,10 +91,10 @@
       "name": "FreeLLMAPI",
       "repo": "tashfeenahmed/freellmapi",
       "category": "free-gateway",
-      "latestVersion": "v0.16.69",
-      "publishedAt": "2026-12-08T09:31:33Z",
-      "releaseUrl": "https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.69",
-      "stars": 63557,
+      "latestVersion": "v0.16.70",
+      "publishedAt": "2026-12-08T21:08:10Z",
+      "releaseUrl": "https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.70",
+      "stars": 63659,
       "summary": "10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. All behind one /v1 endpoint, plus any custom OpenAI-compatible endpoint. Smart routing, automatic failover, encrypted keys. Personal exper"
     },
     {
@@ -105,7 +105,7 @@
       "latestVersion": "v1.1.1",
       "publishedAt": "2026-12-04T08:21:49Z",
       "releaseUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
-      "stars": 138231,
+      "stars": 138305,
       "summary": "LLM inference in C/C++"
     },
     {
@@ -113,10 +113,10 @@
       "name": "LiteLLM",
       "repo": "BerriAI/litellm",
       "category": "router-proxy",
-      "latestVersion": "v1.112.3",
-      "publishedAt": "2026-12-07T21:03:44Z",
-      "releaseUrl": "https://github.com/BerriAI/litellm/releases/tag/v1.112.3",
-      "stars": 64750,
+      "latestVersion": "v1.113.0",
+      "publishedAt": "2026-12-08T22:15:58Z",
+      "releaseUrl": "https://github.com/BerriAI/litellm/releases/tag/v1.113.0",
+      "stars": 64767,
       "summary": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI,"
     }
   ],
@@ -162,7 +162,7 @@
       "estimatedParamsB": 27.0,
       "minVramGb": 17.6,
       "downloads": 4560841,
-      "likes": 2706,
+      "likes": 2719,
       "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF"
     },
     {
@@ -195,7 +195,7 @@
       "estimatedParamsB": 1.0,
       "minVramGb": 0.7,
       "downloads": 585098,
-      "likes": 67,
+      "likes": 68,
       "url": "https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF"
     },
     {
@@ -217,7 +217,7 @@
       "estimatedParamsB": 7.0,
       "minVramGb": 4.5,
       "downloads": 557658,
-      "likes": 686,
+      "likes": 687,
       "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF"
     },
     {
@@ -272,7 +272,7 @@
       "estimatedParamsB": 1.5,
       "minVramGb": 1.0,
       "downloads": 182689,
-      "likes": 174,
+      "likes": 175,
       "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF"
     },
     {
