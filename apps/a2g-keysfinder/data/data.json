@@ -1,17 +1,17 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-09T16:33:37Z",
+  "updatedAt": "2026-12-09T18:50:55Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 17,
+  "frontierQueueSize": 10,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 58,
-  "totalCodes": 2470,
+  "totalItems": 60,
+  "totalCodes": 2624,
   "programs": [
     "Aida64 Extreme Product",
     "Desandro Classie",
@@ -25,7 +25,8 @@
     "System Utilities",
     "VMware",
     "WinRAR",
-    "Windows"
+    "Windows",
+    "Windows Server 2025 2022"
   ],
   "items": [
     {
@@ -6436,6 +6437,794 @@
       "checkedAt": "2026-12-06T12:45:58Z"
     },
     {
+      "id": "kf_6d6e2c768888",
+      "program": "Windows Server 2025 2022",
+      "aliases": [
+        "windows server 2025 2022"
+      ],
+      "category": "script",
+      "title": "netnr/kms / README.md",
+      "extractedCodes": [
+        "TVRH6-WHNXV-R9WG3-9XRFY-MY832",
+        "TVRH6-WHNXV-R9WG3-9XRFY",
+        "D764K-2NDRG-47T6Q-P8T8W-YP6DF",
+        "D764K-2NDRG-47T6Q-P8T8W",
+        "XGN3F-F394H-FD2MY-PP6FD-8MCRC",
+        "XGN3F-F394H-FD2MY-PP6FD",
+        "VDYBN-27WPP-V4HQT-9VMD4-VMK7H",
+        "VDYBN-27WPP-V4HQT-9VMD4",
+        "WX4NM-KYWYW-QJJR4-XV3QB-6VM33",
+        "WX4NM-KYWYW-QJJR4-XV3QB",
+        "NTBV8-9K7Q8-V27C6-M2BTV-KHMXV",
+        "NTBV8-9K7Q8-V27C6-M2BTV",
+        "N69G4-B89J2-4G8F4-WWYCC-J464C",
+        "N69G4-B89J2-4G8F4-WWYCC",
+        "WMDGN-G9PQG-XVVXX-R3X43-63DFG",
+        "WMDGN-G9PQG-XVVXX-R3X43",
+        "WVDHN-86M7X-466P6-VHXV7-YY726",
+        "WVDHN-86M7X-466P6-VHXV7",
+        "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY",
+        "WC2BQ-8NRM3-FDDYY-2BFGV",
+        "CB7KF-BWN84-R7R2Y-793K2-8XDDG",
+        "CB7KF-BWN84-R7R2Y-793K2",
+        "JCKRF-N37P4-C2D82-9YXRT-4M63B",
+        "JCKRF-N37P4-C2D82-9YXRT",
+        "N2KJX-J94YW-TQVFB-DG9YT-724CC",
+        "N2KJX-J94YW-TQVFB-DG9YT",
+        "6NMRW-2C8FM-D24W7-TQWMY-CWH2D",
+        "6NMRW-2C8FM-D24W7-TQWMY",
+        "W269N-WFGWX-YVC9B-4J6C9-T83GX",
+        "W269N-WFGWX-YVC9B-4J6C9",
+        "MH37W-N47XK-V7XM9-C7227-GCQG9",
+        "MH37W-N47XK-V7XM9-C7227",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF",
+        "9FNHH-K3HBT-3W4TD-6383H-6XYWF",
+        "9FNHH-K3HBT-3W4TD-6383H",
+        "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y",
+        "6TP4R-GNPTD-KYYHQ-7B7DP",
+        "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC",
+        "YVWGF-BXNMC-HTQYQ-CPQ99",
+        "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2",
+        "NW6C2-QMPVW-D7KKK-3GKT6",
+        "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ",
+        "2WH4N-8QGBV-H22JP-CT43Q",
+        "NPPR9-FWDCX-D2C8J-H872K-2YT43",
+        "NPPR9-FWDCX-D2C8J-H872K",
+        "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4",
+        "DPH2V-TTNVB-4X9Q3-TJR4H",
+        "YYVX9-NTFWV-6MDM3-9PT4T-4M68B",
+        "YYVX9-NTFWV-6MDM3-9PT4T",
+        "44RPN-FTY23-9VTTB-MP9BX-T84FV",
+        "44RPN-FTY23-9VTTB-MP9BX",
+        "M7XTQ-FN8P6-TTKYV-9D4CC-J462D",
+        "M7XTQ-FN8P6-TTKYV-9D4CC",
+        "92NFX-8DJQP-P6BBQ-THF9C-7CG2H",
+        "92NFX-8DJQP-P6BBQ-THF9C",
+        "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ",
+        "DCPHK-NFMTC-H88MJ-PFHPY",
+        "QFFDN-GRT3P-VKWWX-X7T3R-8B639",
+        "QFFDN-GRT3P-VKWWX-X7T3R",
+        "WNMTR-4C88C-JK8YV-HQ7T2-76DF9",
+        "WNMTR-4C88C-JK8YV-HQ7T2",
+        "2F77B-TNFGY-69QQF-B8YKP-D69TJ",
+        "2F77B-TNFGY-69QQF-B8YKP",
+        "PTXN8-JFHJM-4WC78-MPCBR-9W4KR",
+        "PTXN8-JFHJM-4WC78-MPCBR",
+        "2HXDN-KRXHB-GPYC7-YCKFJ-7FVDG",
+        "2HXDN-KRXHB-GPYC7-YCKFJ",
+        "DPCNP-XQFKJ-BJF7R-FRC8D-GF6G4",
+        "DPCNP-XQFKJ-BJF7R-FRC8D",
+        "6Y6KB-N82V8-D8CQV-23MJW-BWTG6",
+        "6Y6KB-N82V8-D8CQV-23MJW",
+        "D2N9P-3P6X9-2R39C-7RTCD-MDVJX",
+        "D2N9P-3P6X9-2R39C-7RTCD",
+        "W3GGN-FT8W3-Y4M27-J84CP-Q3VJ9",
+        "W3GGN-FT8W3-Y4M27-J84CP",
+        "KNC87-3J2TX-XB4WP-VCPJV-M4FWM",
+        "KNC87-3J2TX-XB4WP-VCPJV",
+        "BN3D2-R7TKB-3YPBD-8DRP2-27GG4",
+        "BN3D2-R7TKB-3YPBD-8DRP2",
+        "8N2M2-HWPGY-7PGT9-HGDD8-GVGGY",
+        "8N2M2-HWPGY-7PGT9-HGDD8",
+        "2WN2H-YGCQR-KFX6K-CD6TF-84YXQ",
+        "2WN2H-YGCQR-KFX6K-CD6TF",
+        "4K36P-JN4VD-GDC6V-KDT89-DYFKP",
+        "4K36P-JN4VD-GDC6V-KDT89",
+        "XC9B7-NBPP2-83J2H-RHMBY-92BT4",
+        "XC9B7-NBPP2-83J2H-RHMBY",
+        "HM7DN-YVMH3-46JC3-XYTG7-CYQJJ",
+        "HM7DN-YVMH3-46JC3-XYTG7",
+        "XNH6W-2V9GX-RGJ4K-Y8X6F-QGJ2G",
+        "XNH6W-2V9GX-RGJ4K-Y8X6F",
+        "48HP8-DN98B-MYWDG-T2DCC-8W83P",
+        "48HP8-DN98B-MYWDG-T2DCC",
+        "6TPJF-RBVHG-WBW2R-86QPH-6RTM4",
+        "6TPJF-RBVHG-WBW2R-86QPH",
+        "TT8MH-CG224-D3D7Q-498W2-9QCTX",
+        "TT8MH-CG224-D3D7Q-498W2",
+        "YC6KT-GKW9T-YTKYR-T4X34-R7VHC",
+        "YC6KT-GKW9T-YTKYR-T4X34",
+        "489J6-VHDMP-X63PK-3K798-CPX3Y",
+        "489J6-VHDMP-X63PK-3K798",
+        "74YFP-3QFB3-KQT8W-PMXWJ-7M648",
+        "74YFP-3QFB3-KQT8W-PMXWJ",
+        "GT63C-RJFQ3-4GMB6-BRFB9-CB83V",
+        "GT63C-RJFQ3-4GMB6-BRFB9",
+        "WYR28-R7TFJ-3X2YQ-YCY4H-M249D",
+        "WYR28-R7TFJ-3X2YQ-YCY4H",
+        "TM24T-X9RMF-VWXK6-X8JC9-BFGM2",
+        "TM24T-X9RMF-VWXK6-X8JC9",
+        "W7VD6-7JFBR-RX26B-YKQ3Y-6FFFJ",
+        "W7VD6-7JFBR-RX26B-YKQ3Y",
+        "YQGMW-MPWTJ-34KDK-48M3W-X4Q6V",
+        "YQGMW-MPWTJ-34KDK-48M3W",
+        "39BXF-X8Q23-P2WWT-38T2F-G3FPG",
+        "39BXF-X8Q23-P2WWT-38T2F",
+        "RCTX3-KWVHP-BR6TB-RB6DM-6X7HP",
+        "RCTX3-KWVHP-BR6TB-RB6DM",
+        "7M67G-PC374-GR742-YH8V4-TCBY3",
+        "7M67G-PC374-GR742-YH8V4",
+        "22XQ2-VRXRG-P8D42-K34TD-G3QQC",
+        "22XQ2-VRXRG-P8D42-K34TD",
+        "4DWFP-JF3DJ-B7DTH-78FJB-PDRHK",
+        "4DWFP-JF3DJ-B7DTH-78FJB",
+        "GCRJD-8NW9H-F2CDX-CCM8D-9D6T9",
+        "GCRJD-8NW9H-F2CDX-CCM8D",
+        "HMCNV-VVBFX-7HMBH-CTY9B-B4FXY",
+        "HMCNV-VVBFX-7HMBH-CTY9B",
+        "MHF9N-XY6XB-WVXMC-BTDCT-MKKG7",
+        "MHF9N-XY6XB-WVXMC-BTDCT",
+        "TT4HM-HN7YT-62K67-RGRQJ-JFFXW",
+        "TT4HM-HN7YT-62K67-RGRQJ",
+        "NG4HW-VH26C-733KW-K6F98-J8CK4",
+        "NG4HW-VH26C-733KW-K6F98",
+        "XCVCF-2NXM9-723PB-MHCB7-2RYQQ",
+        "XCVCF-2NXM9-723PB-MHCB7",
+        "32JNW-9KQ84-P47T8-D8GGY-CWCK7",
+        "32JNW-9KQ84-P47T8-D8GGY",
+        "JMNMF-RHW7P-DMY6X-RF3DR-X2BQT",
+        "JMNMF-RHW7P-DMY6X-RF3DR",
+        "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4",
+        "FJ82H-XT6CR-J8D7P-XQJJ2",
+        "MRPKT-YTG23-K7D7T-X2JMM-QY7MG",
+        "MRPKT-YTG23-K7D7T-X2JMM",
+        "W82YF-2Q76Y-63HXB-FGJG9-GF7QX",
+        "W82YF-2Q76Y-63HXB-FGJG9",
+        "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH",
+        "33PXH-7Y6KF-2VJC9-XBBR8",
+        "YDRBP-3D83W-TY26F-D46B2-XCKRJ",
+        "YDRBP-3D83W-TY26F-D46B2",
+        "C29WB-22CC8-VJ326-GHFJW-H9DH4",
+        "C29WB-22CC8-VJ326-GHFJW",
+        "cscript ospp.vbs /sethst:skms.netnr.eu.org`",
+        "cscript ospp.vbs /act`"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Windows Server 2025 Standard",
+          "code": "TVRH6-WHNXV-R9WG3-9XRFY-MY832"
+        },
+        {
+          "label": "Windows Server 2025 Standard | -MY832",
+          "code": "TVRH6-WHNXV-R9WG3-9XRFY"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter",
+          "code": "D764K-2NDRG-47T6Q-P8T8W-YP6DF"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter | -YP6DF",
+          "code": "D764K-2NDRG-47T6Q-P8T8W"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter: Azure Edition",
+          "code": "XGN3F-F394H-FD2MY-PP6FD-8MCRC"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter: Azure Edition | -8MCRC",
+          "code": "XGN3F-F394H-FD2MY-PP6FD"
+        },
+        {
+          "label": "Windows Server 2022 Standard",
+          "code": "VDYBN-27WPP-V4HQT-9VMD4-VMK7H"
+        },
+        {
+          "label": "Windows Server 2022 Standard | -VMK7H",
+          "code": "VDYBN-27WPP-V4HQT-9VMD4"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter",
+          "code": "WX4NM-KYWYW-QJJR4-XV3QB-6VM33"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter | -6VM33",
+          "code": "WX4NM-KYWYW-QJJR4-XV3QB"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter: Azure Edition",
+          "code": "NTBV8-9K7Q8-V27C6-M2BTV-KHMXV"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter: Azure Edition | -KHMXV",
+          "code": "NTBV8-9K7Q8-V27C6-M2BTV"
+        },
+        {
+          "label": "Windows Server 2019 Standard",
+          "code": "N69G4-B89J2-4G8F4-WWYCC-J464C"
+        },
+        {
+          "label": "Windows Server 2019 Standard | -J464C",
+          "code": "N69G4-B89J2-4G8F4-WWYCC"
+        },
+        {
+          "label": "Windows Server 2019 Datacenter",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43-63DFG"
+        },
+        {
+          "label": "Windows Server 2019 Datacenter | -63DFG",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43"
+        },
+        {
+          "label": "Windows Server 2019 Essentials",
+          "code": "WVDHN-86M7X-466P6-VHXV7-YY726"
+        },
+        {
+          "label": "Windows Server 2019 Essentials | -YY726",
+          "code": "WVDHN-86M7X-466P6-VHXV7"
+        },
+        {
+          "label": "Windows Server 2016 Standard",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY"
+        },
+        {
+          "label": "Windows Server 2016 Standard | -KHKQY",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV"
+        },
+        {
+          "label": "Windows Server 2016 Datacenter",
+          "code": "CB7KF-BWN84-R7R2Y-793K2-8XDDG"
+        },
+        {
+          "label": "Windows Server 2016 Datacenter | -8XDDG",
+          "code": "CB7KF-BWN84-R7R2Y-793K2"
+        },
+        {
+          "label": "Windows Server 2016 Essentials",
+          "code": "JCKRF-N37P4-C2D82-9YXRT-4M63B"
+        },
+        {
+          "label": "Windows Server 2016 Essentials | -4M63B",
+          "code": "JCKRF-N37P4-C2D82-9YXRT"
+        },
+        {
+          "label": "Windows Server Standard",
+          "code": "N2KJX-J94YW-TQVFB-DG9YT-724CC"
+        },
+        {
+          "label": "Windows Server Standard | -724CC",
+          "code": "N2KJX-J94YW-TQVFB-DG9YT"
+        },
+        {
+          "label": "Windows Server Datacenter",
+          "code": "6NMRW-2C8FM-D24W7-TQWMY-CWH2D"
+        },
+        {
+          "label": "Windows Server Datacenter | -CWH2D",
+          "code": "6NMRW-2C8FM-D24W7-TQWMY"
+        },
+        {
+          "label": "Windows 10/11 专业版",
+          "code": "W269N-WFGWX-YVC9B-4J6C9-T83GX"
+        },
+        {
+          "label": "Windows 10/11 专业版 | -T83GX",
+          "code": "W269N-WFGWX-YVC9B-4J6C9"
+        },
+        {
+          "label": "Windows 10/11 专业版 N",
+          "code": "MH37W-N47XK-V7XM9-C7227-GCQG9"
+        },
+        {
+          "label": "Windows 10/11 专业版 N | -GCQG9",
+          "code": "MH37W-N47XK-V7XM9-C7227"
+        },
+        {
+          "label": "Windows 10/11 专业工作站",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J"
+        },
+        {
+          "label": "Windows 10/11 专业工作站 | -6Q84J",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF"
+        },
+        {
+          "label": "Windows 10/11 专业工作站 N",
+          "code": "9FNHH-K3HBT-3W4TD-6383H-6XYWF"
+        },
+        {
+          "label": "Windows 10/11 专业工作站 N | -6XYWF",
+          "code": "9FNHH-K3HBT-3W4TD-6383H"
+        },
+        {
+          "label": "Windows 10/11 专业教育版",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y"
+        },
+        {
+          "label": "Windows 10/11 专业教育版 | -J447Y",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP"
+        },
+        {
+          "label": "Windows 10/11 专业教育版 N",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC"
+        },
+        {
+          "label": "Windows 10/11 专业教育版 N | -66QFC",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99"
+        },
+        {
+          "label": "Windows 10/11 教育版",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2"
+        },
+        {
+          "label": "Windows 10/11 教育版 | -VCFB2",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6"
+        },
+        {
+          "label": "Windows 10/11 教育版 N",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ"
+        },
+        {
+          "label": "Windows 10/11 教育版 N | -MDWWJ",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q"
+        },
+        {
+          "label": "Windows 10/11 企业版",
+          "code": "NPPR9-FWDCX-D2C8J-H872K-2YT43"
+        },
+        {
+          "label": "Windows 10/11 企业版 | -2YT43",
+          "code": "NPPR9-FWDCX-D2C8J-H872K"
+        },
+        {
+          "label": "Windows 10/11 企业版 N",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4"
+        },
+        {
+          "label": "Windows 10/11 企业版 N | -KHJW4",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H"
+        },
+        {
+          "label": "Windows 10/11 企业版 G",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T-4M68B"
+        },
+        {
+          "label": "Windows 10/11 企业版 G | -4M68B",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T"
+        },
+        {
+          "label": "Windows 10/11 企业版 G N",
+          "code": "44RPN-FTY23-9VTTB-MP9BX-T84FV"
+        },
+        {
+          "label": "Windows 10/11 企业版 G N | -T84FV",
+          "code": "44RPN-FTY23-9VTTB-MP9BX"
+        },
+        {
+          "label": "Windows 10 企业版 LTSC 2019",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC-J462D"
+        },
+        {
+          "label": "Windows 10 企业版 LTSC 2019 | -J462D",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC"
+        },
+        {
+          "label": "Windows 10 企业版 N LTSC 2019",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C-7CG2H"
+        },
+        {
+          "label": "Windows 10 企业版 N LTSC 2019 | -7CG2H",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C"
+        },
+        {
+          "label": "Windows 10 企业版 LTSB 2016",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ"
+        },
+        {
+          "label": "Windows 10 企业版 LTSB 2016 | -QJ4BJ",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY"
+        },
+        {
+          "label": "Windows 10 企业版 N LTSB 2016",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R-8B639"
+        },
+        {
+          "label": "Windows 10 企业版 N LTSB 2016 | -8B639",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R"
+        },
+        {
+          "label": "Windows 10 企业版 2015 LTSB",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2-76DF9"
+        },
+        {
+          "label": "Windows 10 企业版 2015 LTSB | -76DF9",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2"
+        },
+        {
+          "label": "Windows 10 企业版 2015 LTSB N",
+          "code": "2F77B-TNFGY-69QQF-B8YKP-D69TJ"
+        },
+        {
+          "label": "Windows 10 企业版 2015 LTSB N | -D69TJ",
+          "code": "2F77B-TNFGY-69QQF-B8YKP"
+        },
+        {
+          "label": "Windows Server Standard",
+          "code": "PTXN8-JFHJM-4WC78-MPCBR-9W4KR"
+        },
+        {
+          "label": "Windows Server Standard | -9W4KR",
+          "code": "PTXN8-JFHJM-4WC78-MPCBR"
+        },
+        {
+          "label": "Windows Server Datacenter",
+          "code": "2HXDN-KRXHB-GPYC7-YCKFJ-7FVDG"
+        },
+        {
+          "label": "Windows Server Datacenter | -7FVDG",
+          "code": "2HXDN-KRXHB-GPYC7-YCKFJ"
+        },
+        {
+          "label": "Windows Server Standard",
+          "code": "DPCNP-XQFKJ-BJF7R-FRC8D-GF6G4"
+        },
+        {
+          "label": "Windows Server Standard | -GF6G4",
+          "code": "DPCNP-XQFKJ-BJF7R-FRC8D"
+        },
+        {
+          "label": "Windows Server Datacenter",
+          "code": "6Y6KB-N82V8-D8CQV-23MJW-BWTG6"
+        },
+        {
+          "label": "Windows Server Datacenter | -BWTG6",
+          "code": "6Y6KB-N82V8-D8CQV-23MJW"
+        },
+        {
+          "label": "Windows Server 2012 R2 Standard",
+          "code": "D2N9P-3P6X9-2R39C-7RTCD-MDVJX"
+        },
+        {
+          "label": "Windows Server 2012 R2 Standard | -MDVJX",
+          "code": "D2N9P-3P6X9-2R39C-7RTCD"
+        },
+        {
+          "label": "Windows Server 2012 R2 Datacenter",
+          "code": "W3GGN-FT8W3-Y4M27-J84CP-Q3VJ9"
+        },
+        {
+          "label": "Windows Server 2012 R2 Datacenter | -Q3VJ9",
+          "code": "W3GGN-FT8W3-Y4M27-J84CP"
+        },
+        {
+          "label": "Windows Server 2012 R2 Essentials",
+          "code": "KNC87-3J2TX-XB4WP-VCPJV-M4FWM"
+        },
+        {
+          "label": "Windows Server 2012 R2 Essentials | -M4FWM",
+          "code": "KNC87-3J2TX-XB4WP-VCPJV"
+        },
+        {
+          "label": "Windows Server 2012",
+          "code": "BN3D2-R7TKB-3YPBD-8DRP2-27GG4"
+        },
+        {
+          "label": "Windows Server 2012 | -27GG4",
+          "code": "BN3D2-R7TKB-3YPBD-8DRP2"
+        },
+        {
+          "label": "Windows Server 2012 N",
+          "code": "8N2M2-HWPGY-7PGT9-HGDD8-GVGGY"
+        },
+        {
+          "label": "Windows Server 2012 N | -GVGGY",
+          "code": "8N2M2-HWPGY-7PGT9-HGDD8"
+        },
+        {
+          "label": "Windows Server 2012 单语言版",
+          "code": "2WN2H-YGCQR-KFX6K-CD6TF-84YXQ"
+        },
+        {
+          "label": "Windows Server 2012 单语言版 | -84YXQ",
+          "code": "2WN2H-YGCQR-KFX6K-CD6TF"
+        },
+        {
+          "label": "Windows Server 2012 特定国家/地区版",
+          "code": "4K36P-JN4VD-GDC6V-KDT89-DYFKP"
+        },
+        {
+          "label": "Windows Server 2012 特定国家/地区版 | -DYFKP",
+          "code": "4K36P-JN4VD-GDC6V-KDT89"
+        },
+        {
+          "label": "Windows Server 2012 Server Standard",
+          "code": "XC9B7-NBPP2-83J2H-RHMBY-92BT4"
+        },
+        {
+          "label": "Windows Server 2012 Server Standard | -92BT4",
+          "code": "XC9B7-NBPP2-83J2H-RHMBY"
+        },
+        {
+          "label": "Windows Server 2012 MultiPoint Standard",
+          "code": "HM7DN-YVMH3-46JC3-XYTG7-CYQJJ"
+        },
+        {
+          "label": "Windows Server 2012 MultiPoint Standard | -CYQJJ",
+          "code": "HM7DN-YVMH3-46JC3-XYTG7"
+        },
+        {
+          "label": "Windows Server 2012 MultiPoint Premium",
+          "code": "XNH6W-2V9GX-RGJ4K-Y8X6F-QGJ2G"
+        },
+        {
+          "label": "Windows Server 2012 MultiPoint Premium | -QGJ2G",
+          "code": "XNH6W-2V9GX-RGJ4K-Y8X6F"
+        },
+        {
+          "label": "Windows Server 2012 Datacenter",
+          "code": "48HP8-DN98B-MYWDG-T2DCC-8W83P"
+        },
+        {
+          "label": "Windows Server 2012 Datacenter | -8W83P",
+          "code": "48HP8-DN98B-MYWDG-T2DCC"
+        },
+        {
+          "label": "Windows Server 2008 R2 Web 版",
+          "code": "6TPJF-RBVHG-WBW2R-86QPH-6RTM4"
+        },
+        {
+          "label": "Windows Server 2008 R2 Web 版 | -6RTM4",
+          "code": "6TPJF-RBVHG-WBW2R-86QPH"
+        },
+        {
+          "label": "Windows Server 2008 R2 HPC 版",
+          "code": "TT8MH-CG224-D3D7Q-498W2-9QCTX"
+        },
+        {
+          "label": "Windows Server 2008 R2 HPC 版 | -9QCTX",
+          "code": "TT8MH-CG224-D3D7Q-498W2"
+        },
+        {
+          "label": "WindowsServer 2008 R2 Standard",
+          "code": "YC6KT-GKW9T-YTKYR-T4X34-R7VHC"
+        },
+        {
+          "label": "WindowsServer 2008 R2 Standard | -R7VHC",
+          "code": "YC6KT-GKW9T-YTKYR-T4X34"
+        },
+        {
+          "label": "WindowsServer 2008 R2 企业版",
+          "code": "489J6-VHDMP-X63PK-3K798-CPX3Y"
+        },
+        {
+          "label": "WindowsServer 2008 R2 企业版 | -CPX3Y",
+          "code": "489J6-VHDMP-X63PK-3K798"
+        },
+        {
+          "label": "WindowsServer 2008 R2 Datacenter",
+          "code": "74YFP-3QFB3-KQT8W-PMXWJ-7M648"
+        },
+        {
+          "label": "WindowsServer 2008 R2 Datacenter | -7M648",
+          "code": "74YFP-3QFB3-KQT8W-PMXWJ"
+        },
+        {
+          "label": "面向基于 Itanium 系统的 Windows Server 2008 R2",
+          "code": "GT63C-RJFQ3-4GMB6-BRFB9-CB83V"
+        },
+        {
+          "label": "面向基于 Itanium 系统的 Windows Server 2008 R2 | -CB83V",
+          "code": "GT63C-RJFQ3-4GMB6-BRFB9"
+        },
+        {
+          "label": "Windows Web Server 2008",
+          "code": "WYR28-R7TFJ-3X2YQ-YCY4H-M249D"
+        },
+        {
+          "label": "Windows Web Server 2008 | -M249D",
+          "code": "WYR28-R7TFJ-3X2YQ-YCY4H"
+        },
+        {
+          "label": "Windows Server 2008 Standard",
+          "code": "TM24T-X9RMF-VWXK6-X8JC9-BFGM2"
+        },
+        {
+          "label": "Windows Server 2008 Standard | -BFGM2",
+          "code": "TM24T-X9RMF-VWXK6-X8JC9"
+        },
+        {
+          "label": "不带 Hyper-V 的 Windows Server 2008 Standard",
+          "code": "W7VD6-7JFBR-RX26B-YKQ3Y-6FFFJ"
+        },
+        {
+          "label": "不带 Hyper-V 的 Windows Server 2008 Standard | -6FFFJ",
+          "code": "W7VD6-7JFBR-RX26B-YKQ3Y"
+        },
+        {
+          "label": "Windows Server 2008 企业版",
+          "code": "YQGMW-MPWTJ-34KDK-48M3W-X4Q6V"
+        },
+        {
+          "label": "Windows Server 2008 企业版 | -X4Q6V",
+          "code": "YQGMW-MPWTJ-34KDK-48M3W"
+        },
+        {
+          "label": "不带 Hyper-V 的 Windows Server 2008 企业版",
+          "code": "39BXF-X8Q23-P2WWT-38T2F-G3FPG"
+        },
+        {
+          "label": "不带 Hyper-V 的 Windows Server 2008 企业版 | -G3FPG",
+          "code": "39BXF-X8Q23-P2WWT-38T2F"
+        },
+        {
+          "label": "Windows Server 2008 HPC",
+          "code": "RCTX3-KWVHP-BR6TB-RB6DM-6X7HP"
+        },
+        {
+          "label": "Windows Server 2008 HPC | -6X7HP",
+          "code": "RCTX3-KWVHP-BR6TB-RB6DM"
+        },
+        {
+          "label": "Windows Server 2008 Datacenter",
+          "code": "7M67G-PC374-GR742-YH8V4-TCBY3"
+        },
+        {
+          "label": "Windows Server 2008 Datacenter | -TCBY3",
+          "code": "7M67G-PC374-GR742-YH8V4"
+        },
+        {
+          "label": "不带 Hyper-V 的 Windows Server 2008 Datacenter",
+          "code": "22XQ2-VRXRG-P8D42-K34TD-G3QQC"
+        },
+        {
+          "label": "不带 Hyper-V 的 Windows Server 2008 Datacenter | -G3QQC",
+          "code": "22XQ2-VRXRG-P8D42-K34TD"
+        },
+        {
+          "label": "面向基于 Itanium 系统的 Windows Server 2008",
+          "code": "4DWFP-JF3DJ-B7DTH-78FJB-PDRHK"
+        },
+        {
+          "label": "面向基于 Itanium 系统的 Windows Server 2008 | -PDRHK",
+          "code": "4DWFP-JF3DJ-B7DTH-78FJB"
+        },
+        {
+          "label": "Windows 8.1 专业版",
+          "code": "GCRJD-8NW9H-F2CDX-CCM8D-9D6T9"
+        },
+        {
+          "label": "Windows 8.1 专业版 | -9D6T9",
+          "code": "GCRJD-8NW9H-F2CDX-CCM8D"
+        },
+        {
+          "label": "Windows 8.1 专业版 N",
+          "code": "HMCNV-VVBFX-7HMBH-CTY9B-B4FXY"
+        },
+        {
+          "label": "Windows 8.1 专业版 N | -B4FXY",
+          "code": "HMCNV-VVBFX-7HMBH-CTY9B"
+        },
+        {
+          "label": "Windows 8.1 企业版",
+          "code": "MHF9N-XY6XB-WVXMC-BTDCT-MKKG7"
+        },
+        {
+          "label": "Windows 8.1 企业版 | -MKKG7",
+          "code": "MHF9N-XY6XB-WVXMC-BTDCT"
+        },
+        {
+          "label": "Windows 8.1 企业版 N",
+          "code": "TT4HM-HN7YT-62K67-RGRQJ-JFFXW"
+        },
+        {
+          "label": "Windows 8.1 企业版 N | -JFFXW",
+          "code": "TT4HM-HN7YT-62K67-RGRQJ"
+        },
+        {
+          "label": "Windows 8 专业版",
+          "code": "NG4HW-VH26C-733KW-K6F98-J8CK4"
+        },
+        {
+          "label": "Windows 8 专业版 | -J8CK4",
+          "code": "NG4HW-VH26C-733KW-K6F98"
+        },
+        {
+          "label": "Windows 8 专业版 N",
+          "code": "XCVCF-2NXM9-723PB-MHCB7-2RYQQ"
+        },
+        {
+          "label": "Windows 8 专业版 N | -2RYQQ",
+          "code": "XCVCF-2NXM9-723PB-MHCB7"
+        },
+        {
+          "label": "Windows 8 企业版",
+          "code": "32JNW-9KQ84-P47T8-D8GGY-CWCK7"
+        },
+        {
+          "label": "Windows 8 企业版 | -CWCK7",
+          "code": "32JNW-9KQ84-P47T8-D8GGY"
+        },
+        {
+          "label": "Windows 8 企业版 N",
+          "code": "JMNMF-RHW7P-DMY6X-RF3DR-X2BQT"
+        },
+        {
+          "label": "Windows 8 企业版 N | -X2BQT",
+          "code": "JMNMF-RHW7P-DMY6X-RF3DR"
+        },
+        {
+          "label": "Windows 7 专业版",
+          "code": "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4"
+        },
+        {
+          "label": "Windows 7 专业版 | -GPDD4",
+          "code": "FJ82H-XT6CR-J8D7P-XQJJ2"
+        },
+        {
+          "label": "Windows 7 专业版 N",
+          "code": "MRPKT-YTG23-K7D7T-X2JMM-QY7MG"
+        },
+        {
+          "label": "Windows 7 专业版 N | -QY7MG",
+          "code": "MRPKT-YTG23-K7D7T-X2JMM"
+        },
+        {
+          "label": "Windows 7 专业版 E",
+          "code": "W82YF-2Q76Y-63HXB-FGJG9-GF7QX"
+        },
+        {
+          "label": "Windows 7 专业版 E | -GF7QX",
+          "code": "W82YF-2Q76Y-63HXB-FGJG9"
+        },
+        {
+          "label": "Windows7 企业版",
+          "code": "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH"
+        },
+        {
+          "label": "Windows7 企业版 | -HVTHH",
+          "code": "33PXH-7Y6KF-2VJC9-XBBR8"
+        },
+        {
+          "label": "Windows 7 企业版 N",
+          "code": "YDRBP-3D83W-TY26F-D46B2-XCKRJ"
+        },
+        {
+          "label": "Windows 7 企业版 N | -XCKRJ",
+          "code": "YDRBP-3D83W-TY26F-D46B2"
+        },
+        {
+          "label": "Windows 7 企业版 E",
+          "code": "C29WB-22CC8-VJ326-GHFJW-H9DH4"
+        },
+        {
+          "label": "Windows 7 企业版 E | -H9DH4",
+          "code": "C29WB-22CC8-VJ326-GHFJW"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /sethst:skms.netnr.eu.org`"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /act`"
+        }
+      ],
+      "snippet": "Extracted 154 labeled keys/commands directly from README.md.",
+      "source": "GitHub (Code File)",
+      "url": "https://github.com/netnr/kms/blob/7e2b9ce46c6b089f1565bf79cbdfb2cfe84f0b7c/README.md",
+      "stars": 654,
+      "checkedAt": "2026-12-09T18:50:49Z"
+    },
+    {
       "id": "kf_88e355558f1a",
       "program": "Microsoft Office",
       "aliases": [
@@ -9924,7 +10713,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-09T16:32:41Z"
+      "checkedAt": "2026-12-09T18:50:33Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -11343,7 +12132,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-09T16:32:41Z"
+      "checkedAt": "2026-12-09T18:50:33Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -13585,6 +14374,32 @@
       "url": "https://github.com/klonnet23/helloy-word",
       "stars": 96,
       "checkedAt": "2026-12-05T18:40:07Z"
+    },
+    {
+      "id": "kf_6c6e2e8c38f5",
+      "program": "System Utilities",
+      "aliases": [
+        "ccleaner",
+        "iobit",
+        "driver booster",
+        "aida64",
+        "easeus",
+        "minitool",
+        "poweriso",
+        "ultraiso",
+        "beyond compare",
+        "sublime",
+        "navicat"
+      ],
+      "category": "script",
+      "title": "Big-Iron-Cheems/sublime-patcher",
+      "extractedCodes": [],
+      "labeledCodes": [],
+      "snippet": "A multi-platform Sublime Text / Sublime Merge license patcher",
+      "source": "GitHub (README)",
+      "url": "https://github.com/Big-Iron-Cheems/sublime-patcher",
+      "stars": 32,
+      "checkedAt": "2026-12-09T18:50:54Z"
     },
     {
       "id": "kf_ef70447af4f8",
