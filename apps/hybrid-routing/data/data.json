@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "appId": "hybrid-routing",
-  "updatedAt": "2026-12-09T13:25:09Z",
+  "updatedAt": "2026-12-09T18:54:45Z",
   "source": "github-actions",
   "hardware": {
     "os": "Windows 10 (AMD64)",
@@ -72,7 +72,7 @@
       "latestVersion": "v0.1.931-beta",
       "publishedAt": "2026-12-08T13:39:45Z",
       "releaseUrl": "https://github.com/unslothai/unsloth/releases/tag/v0.1.931-beta",
-      "stars": 82706,
+      "stars": 82792,
       "summary": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more."
     },
     {
@@ -83,7 +83,7 @@
       "latestVersion": "v0.40.21",
       "publishedAt": "2026-12-04T03:20:31Z",
       "releaseUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
-      "stars": 189711,
+      "stars": 189735,
       "summary": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models."
     },
     {
@@ -94,7 +94,7 @@
       "latestVersion": "v0.16.70",
       "publishedAt": "2026-12-08T21:08:10Z",
       "releaseUrl": "https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.70",
-      "stars": 63829,
+      "stars": 63919,
       "summary": "10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. All behind one /v1 endpoint, plus any custom OpenAI-compatible endpoint. Smart routing, automatic failover, encrypted keys. Personal exper"
     },
     {
@@ -105,7 +105,7 @@
       "latestVersion": "v1.1.1",
       "publishedAt": "2026-12-04T08:21:49Z",
       "releaseUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
-      "stars": 138430,
+      "stars": 138396,
       "summary": "LLM inference in C/C++"
     },
     {
@@ -116,7 +116,7 @@
       "latestVersion": "v1.113.0",
       "publishedAt": "2026-12-08T22:15:58Z",
       "releaseUrl": "https://github.com/BerriAI/litellm/releases/tag/v1.113.0",
-      "stars": 64813,
+      "stars": 64842,
       "summary": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI,"
     }
   ],
@@ -140,7 +140,7 @@
       "estimatedParamsB": 0.0,
       "minVramGb": 0.0,
       "downloads": 8243357,
-      "likes": 1251,
+      "likes": 1253,
       "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
     },
     {
@@ -162,7 +162,7 @@
       "estimatedParamsB": 27.0,
       "minVramGb": 17.6,
       "downloads": 4601973,
-      "likes": 2729,
+      "likes": 2736,
       "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF"
     },
     {
@@ -184,7 +184,7 @@
       "estimatedParamsB": 0.0,
       "minVramGb": 0.0,
       "downloads": 3510295,
-      "likes": 1067,
+      "likes": 1069,
       "url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF"
     },
     {
@@ -228,7 +228,7 @@
       "estimatedParamsB": 31.0,
       "minVramGb": 20.2,
       "downloads": 334683,
-      "likes": 271,
+      "likes": 272,
       "url": "https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF"
     },
     {
@@ -272,7 +272,7 @@
       "estimatedParamsB": 1.5,
       "minVramGb": 1.0,
       "downloads": 185880,
-      "likes": 175,
+      "likes": 176,
       "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF"
     },
     {
@@ -294,7 +294,7 @@
       "estimatedParamsB": 1.5,
       "minVramGb": 1.0,
       "downloads": 155507,
-      "likes": 179,
+      "likes": 180,
       "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF"
     },
     {
@@ -349,7 +349,7 @@
       "estimatedParamsB": 3.0,
       "minVramGb": 2.0,
       "downloads": 101142,
-      "likes": 198,
+      "likes": 199,
       "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF"
     },
     {
@@ -371,7 +371,7 @@
       "estimatedParamsB": 7.0,
       "minVramGb": 4.5,
       "downloads": 86347,
-      "likes": 130,
+      "likes": 131,
       "url": "https://huggingface.co/bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF"
     }
   ],
