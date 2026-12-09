@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"3.1.0","currentVersion":"3.1.0","appliedPatches":[]} -->
+  <!-- A2G-META: {"appId":"a2g-tv-live","appName":"A2G Store Live TV","baseVersion":"3.1.0","currentVersion":"3.1.1","appliedPatches":["p001-fix-scroll-snap-back"]} -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -44,7 +44,8 @@
 
     html, body {
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
+      overflow-anchor: none;
       background: var(--bg);
       color: var(--text);
       font-family: 'Cairo', 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
@@ -1202,17 +1203,24 @@
       .app-footer { margin: 20px 22px 18px; }
     }
 
-    /* ===== Sticky Mini-Player on Scroll (Zero-Freeze IntersectionObserver) ===== */
-    #a2gPlayerSentinel { width: 100%; height: 1px; pointer-events: none; }
-    body.mini-pin-on:not(.tv-pro) .player-wrapper { position: sticky; top: 49px; z-index: 220; }
-    body.mini-pin-on:not(.tv-pro) .player-wrapper.is-mini .video-stage { max-height: 24vh; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.78); }
+    /* ===== Zero-Jump Fixed Mini-Player with Exact Flow Spacer (p001 v3.1.1) ===== */
+    #a2gPlayerSentinel { width: 100%; height: 0; pointer-events: none; }
+    body.mini-pin-on:not(.tv-pro) .player-wrapper.is-mini {
+      position: fixed;
+      top: var(--topbar-h, 49px);
+      left: 0;
+      right: 0;
+      z-index: 220;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.82);
+    }
+    body.mini-pin-on:not(.tv-pro) .player-wrapper.is-mini .video-stage { max-height: 24vh; }
     body.mini-pin-on:not(.tv-pro) .player-wrapper.is-mini .sources-bar { padding: 4px 10px; }
     body.mini-pin-on:not(.tv-pro) .player-wrapper.is-mini #vodControlsBar.visible { padding: 5px 10px; }
     @media (min-width: 900px) {
-      body.mini-pin-on:not(.tv-pro) .player-wrapper { top: 52px; }
       body.mini-pin-on:not(.tv-pro) .player-wrapper.is-mini .video-stage { max-height: 225px; }
     }
-    html.a2g-fs-lock .player-wrapper, html.a2g-rotating .player-wrapper { position: static !important; top: auto !important; }
+    html.a2g-fs-lock .player-wrapper, html.a2g-rotating .player-wrapper { position: relative !important; top: auto !important; left: auto !important; right: auto !important; }
+    html.a2g-fs-lock #a2gPlayerSentinel, html.a2g-rotating #a2gPlayerSentinel { height: 0 !important; }
     html.a2g-fs-lock .player-wrapper.is-mini .video-stage, html.a2g-rotating .player-wrapper.is-mini .video-stage { max-height: none !important; }
     .hud-btn.pin-active, .btn.pin-active { background: var(--accent-soft) !important; border-color: var(--accent) !important; color: var(--accent) !important; }
 
@@ -1319,7 +1327,7 @@
     <div class="top-group">
       <div class="brand-mark">
         <span>A2G TV</span>
-        <span class="brand-ver ltr" id="a2gTopVer">v3.1.0</span>
+        <span class="brand-ver ltr" id="a2gTopVer">v3.1.1</span>
       </div>
       <button type="button" class="nav-btn active" id="navChannelsBtn">
         <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
@@ -1594,7 +1602,7 @@
   <!-- Brand Footer -->
   <footer class="app-footer">
     <div>
-      <strong>👑 © Ahmed Salah Mezaal | A2G Store <span class="brand-ver ltr" id="a2gAppVer">v3.1.0</span></strong>
+      <strong>👑 © Ahmed Salah Mezaal | A2G Store <span class="brand-ver ltr" id="a2gAppVer">v3.1.1</span></strong>
       <div data-i18n="footerSub">للدعم الفني وإضافة القنوات</div>
     </div>
     <a class="wa-btn ltr" href="https://wa.me/9647843490434" target="_blank" rel="noopener noreferrer">WhatsApp: 009647843490434</a>
@@ -4333,9 +4341,49 @@
       const fab = document.getElementById('a2gReturnScrollFab');
       let savedScrollY = 0, lastCard = null;
 
+      let isMiniNow = false;
+      let miniRafPending = false;
+      const topBarEl = document.querySelector('.top-bar');
+
+      function setMiniState(enable) {
+        if (!pWrap || !sentinel) return;
+        const want = !!enable;
+        if (want === isMiniNow) return;
+        if (want) {
+          const tbH = topBarEl ? Math.round(topBarEl.getBoundingClientRect().height) : 49;
+          document.documentElement.style.setProperty('--topbar-h', tbH + 'px');
+          const exactH = Math.round(pWrap.getBoundingClientRect().height);
+          sentinel.style.height = (exactH > 0 ? exactH : 260) + 'px';
+          pWrap.classList.add('is-mini');
+          isMiniNow = true;
+        } else {
+          pWrap.classList.remove('is-mini');
+          sentinel.style.height = '0px';
+          isMiniNow = false;
+        }
+      }
+
+      function evaluateMiniOnScroll() {
+        miniRafPending = false;
+        if (!state.miniPin || document.body.classList.contains('tv-pro') || isFsNow() || document.documentElement.classList.contains('a2g-rotating')) {
+          setMiniState(false);
+          return;
+        }
+        const playing = !!(state.activeCh || (videoEl && videoEl.src) || iframeEl.style.display === 'block');
+        if (!playing) {
+          setMiniState(false);
+          return;
+        }
+        const y = window.scrollY || document.documentElement.scrollTop || 0;
+        /* Hysteresis dead-zone (enter > 200px, exit < 60px) + exact spacer height = 0px layout shift & zero snap-back! */
+        if (!isMiniNow && y > 200) setMiniState(true);
+        else if (isMiniNow && y < 60) setMiniState(false);
+      }
+
       function syncPinUI() {
         document.body.classList.toggle('mini-pin-on', state.miniPin);
-        if (!state.miniPin && pWrap) pWrap.classList.remove('is-mini');
+        if (!state.miniPin) setMiniState(false);
+        else evaluateMiniOnScroll();
         if (hudPinBtn) { hudPinBtn.classList.toggle('pin-active', state.miniPin); hudPinBtn.textContent = state.miniPin ? '📌' : '📍'; }
         if (vodPinBtn) { vodPinBtn.classList.toggle('pin-active', state.miniPin); vodPinBtn.textContent = state.miniPin ? t('miniOn') : t('miniOff'); }
         if (fab) fab.textContent = t('retBrowse');
@@ -4353,14 +4401,12 @@
       if (vodPinBtn) vodPinBtn.onclick = flipPin;
       syncPinUI();
 
-      if ('IntersectionObserver' in window && sentinel && pWrap) {
-        new IntersectionObserver(ents => {
-          const ent = ents[0]; if (!ent) return;
-          if (!state.miniPin || document.body.classList.contains('tv-pro') || isFsNow()) { pWrap.classList.remove('is-mini'); return; }
-          const playing = !!(state.activeCh || (videoEl && videoEl.src) || iframeEl.style.display === 'block');
-          pWrap.classList.toggle('is-mini', !ent.isIntersecting && playing);
-        }, { threshold: 0 }).observe(sentinel);
-      }
+      window.addEventListener('scroll', () => {
+        if (!miniRafPending) {
+          miniRafPending = true;
+          requestAnimationFrame(evaluateMiniOnScroll);
+        }
+      }, { passive: true });
 
       document.body.addEventListener('click', ev => {
         const c = ev.target && ev.target.closest ? ev.target.closest('.vod-card, .ch-card') : null;
@@ -4655,7 +4701,7 @@
       }
 
       const meta = readMetaFromDoc();
-      const vTxt = 'v' + (meta.currentVersion || '3.1.0');
+      const vTxt = 'v' + (meta.currentVersion || '3.1.1');
       document.getElementById('a2gTopVer').textContent = vTxt;
       document.getElementById('a2gAppVer').textContent = vTxt;
 
