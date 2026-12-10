@@ -1,17 +1,17 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-10T19:04:42Z",
+  "updatedAt": "2026-12-10T22:08:12Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 0,
+  "frontierQueueSize": 19,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 63,
-  "totalCodes": 2712,
+  "totalItems": 64,
+  "totalCodes": 2796,
   "programs": [
     "Aida64 Extreme Product",
     "Desandro Classie",
@@ -10712,7 +10712,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-10T19:04:23Z"
+      "checkedAt": "2026-12-10T22:07:16Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -11158,7 +11158,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 284,
-      "checkedAt": "2026-12-10T16:30:43Z"
+      "checkedAt": "2026-12-10T22:07:52Z"
     },
     {
       "id": "kf_45c8d4549556",
@@ -11605,6 +11605,452 @@
       "url": "https://learn.microsoft.com/ko-kr/windows-server/get-started/kms-client-activation-keys",
       "stars": 284,
       "checkedAt": "2026-12-10T10:39:06Z"
+    },
+    {
+      "id": "kf_69e396b1bdb0",
+      "program": "Windows",
+      "aliases": [
+        "windows 11",
+        "windows 10",
+        "windows server",
+        "windows",
+        "win11",
+        "win10",
+        "ويندوز",
+        "slmgr",
+        "ltsc"
+      ],
+      "category": "script",
+      "title": "キー管理サービス (KMS) クライアントのライセンス認証とプロダクト キー | Microsoft Learn",
+      "extractedCodes": [
+        "W269N-WFGWX-YVC9B-4J6C9-T83GX",
+        "MH37W-N47XK-V7XM9-C7227-GCQG9",
+        "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J",
+        "9FNHH-K3HBT-3W4TD-6383H-6XYWF",
+        "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y",
+        "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC",
+        "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2",
+        "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ",
+        "NPPR9-FWDCX-D2C8J-H872K-2YT43",
+        "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4",
+        "YYVX9-NTFWV-6MDM3-9PT4T-4M68B",
+        "44RPN-FTY23-9VTTB-MP9BX-T84FV",
+        "M7XTQ-FN8P6-TTKYV-9D4CC-J462D",
+        "92NFX-8DJQP-P6BBQ-THF9C-7CG2H",
+        "KBN8V-HFGQ4-MGXVD-347P6-PDQGT",
+        "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ",
+        "QFFDN-GRT3P-VKWWX-X7T3R-8B639",
+        "WNMTR-4C88C-JK8YV-HQ7T2-76DF9",
+        "2F77B-TNFGY-69QQF-B8YKP-D69TJ",
+        "GCRJD-8NW9H-F2CDX-CCM8D-9D6T9",
+        "HMCNV-VVBFX-7HMBH-CTY9B-B4FXY",
+        "MHF9N-XY6XB-WVXMC-BTDCT-MKKG7",
+        "TT4HM-HN7YT-62K67-RGRQJ-JFFXW",
+        "NG4HW-VH26C-733KW-K6F98-J8CK4",
+        "XCVCF-2NXM9-723PB-MHCB7-2RYQQ",
+        "32JNW-9KQ84-P47T8-D8GGY-CWCK7",
+        "JMNMF-RHW7P-DMY6X-RF3DR-X2BQT",
+        "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4",
+        "MRPKT-YTG23-K7D7T-X2JMM-QY7MG",
+        "W82YF-2Q76Y-63HXB-FGJG9-GF7QX",
+        "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH",
+        "YDRBP-3D83W-TY26F-D46B2-XCKRJ",
+        "C29WB-22CC8-VJ326-GHFJW-H9DH4",
+        "YFKBB-PQJJV-G996G-VWGXY-2V3X8",
+        "HMBQG-8H2RH-C77VX-27R82-VMQBT",
+        "VKK3X-68KWM-X2YGT-QR4M6-4BWMV",
+        "VTC42-BM838-43QHV-84HX6-XJXKV",
+        "TVRH6-WHNXV-R9WG3-9XRFY-MY832",
+        "D764K-2NDRG-47T6Q-P8T8W-YP6DF",
+        "XGN3F-F394H-FD2MY-PP6FD-8MCRC",
+        "VDYBN-27WPP-V4HQT-9VMD4-VMK7H",
+        "WX4NM-KYWYW-QJJR4-XV3QB-6VM33",
+        "NTBV8-9K7Q8-V27C6-M2BTV-KHMXV",
+        "N69G4-B89J2-4G8F4-WWYCC-J464C",
+        "WMDGN-G9PQG-XVVXX-R3X43-63DFG",
+        "WVDHN-86M7X-466P6-VHXV7-YY726",
+        "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY",
+        "CB7KF-BWN84-R7R2Y-793K2-8XDDG",
+        "JCKRF-N37P4-C2D82-9YXRT-4M63B",
+        "N2KJX-J94YW-TQVFB-DG9YT-724CC",
+        "6NMRW-2C8FM-D24W7-TQWMY-CWH2D",
+        "PTXN8-JFHJM-4WC78-MPCBR-9W4KR",
+        "2HXDN-KRXHB-GPYC7-YCKFJ-7FVDG",
+        "DPCNP-XQFKJ-BJF7R-FRC8D-GF6G4",
+        "6Y6KB-N82V8-D8CQV-23MJW-BWTG6",
+        "D2N9P-3P6X9-2R39C-7RTCD-MDVJX",
+        "W3GGN-FT8W3-Y4M27-J84CP-Q3VJ9",
+        "KNC87-3J2TX-XB4WP-VCPJV-M4FWM",
+        "BN3D2-R7TKB-3YPBD-8DRP2-27GG4",
+        "8N2M2-HWPGY-7PGT9-HGDD8-GVGGY",
+        "2WN2H-YGCQR-KFX6K-CD6TF-84YXQ",
+        "4K36P-JN4VD-GDC6V-KDT89-DYFKP",
+        "XC9B7-NBPP2-83J2H-RHMBY-92BT4",
+        "HM7DN-YVMH3-46JC3-XYTG7-CYQJJ",
+        "XNH6W-2V9GX-RGJ4K-Y8X6F-QGJ2G",
+        "48HP8-DN98B-MYWDG-T2DCC-8W83P",
+        "HTDQM-NBMMG-KGYDT-2DTKT-J2MPV",
+        "6TPJF-RBVHG-WBW2R-86QPH-6RTM4",
+        "TT8MH-CG224-D3D7Q-498W2-9QCTX",
+        "YC6KT-GKW9T-YTKYR-T4X34-R7VHC",
+        "489J6-VHDMP-X63PK-3K798-CPX3Y",
+        "74YFP-3QFB3-KQT8W-PMXWJ-7M648",
+        "GT63C-RJFQ3-4GMB6-BRFB9-CB83V",
+        "WYR28-R7TFJ-3X2YQ-YCY4H-M249D",
+        "TM24T-X9RMF-VWXK6-X8JC9-BFGM2",
+        "W7VD6-7JFBR-RX26B-YKQ3Y-6FFFJ",
+        "YQGMW-MPWTJ-34KDK-48M3W-X4Q6V",
+        "39BXF-X8Q23-P2WWT-38T2F-G3FPG",
+        "RCTX3-KWVHP-BR6TB-RB6DM-6X7HP",
+        "7M67G-PC374-GR742-YH8V4-TCBY3",
+        "22XQ2-VRXRG-P8D42-K34TD-G3QQC",
+        "4DWFP-JF3DJ-B7DTH-78FJB-PDRHK",
+        "slmgr /ipk &lt",
+        "slmgr /ipk WX4NM-KYWYW-QJJR4-XV3QB-6VM33"
+      ],
+      "labeledCodes": [
+        {
+          "label": "Windows 11 Pro Windows 10 Pro",
+          "code": "W269N-WFGWX-YVC9B-4J6C9-T83GX"
+        },
+        {
+          "label": "Windows 11 Pro N Windows 10 Pro N",
+          "code": "MH37W-N47XK-V7XM9-C7227-GCQG9"
+        },
+        {
+          "label": "Windows 11 Pro ワークステーション向け Windows 10 Pro for Workstations (ワークステーション用)",
+          "code": "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J"
+        },
+        {
+          "label": "Windows 11 Pro for Workstations N Windows 10 Pro for Workstations N",
+          "code": "9FNHH-K3HBT-3W4TD-6383H-6XYWF"
+        },
+        {
+          "label": "Windows 11 Pro Education Windows 10 Pro Education",
+          "code": "6TP4R-GNPTD-KYYHQ-7B7DP-J447Y"
+        },
+        {
+          "label": "Windows 11 Pro Education N Windows 10 Pro Education N",
+          "code": "YVWGF-BXNMC-HTQYQ-CPQ99-66QFC"
+        },
+        {
+          "label": "Windows 11 Education Windows 10 Education",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2"
+        },
+        {
+          "label": "Windows 11 Education N Windows 10 Education N",
+          "code": "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ"
+        },
+        {
+          "label": "Windows 11 Enterprise Windows 10 Enterprise",
+          "code": "NPPR9-FWDCX-D2C8J-H872K-2YT43"
+        },
+        {
+          "label": "Windows 11 Enterprise N Windows 10 Enterprise N",
+          "code": "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4"
+        },
+        {
+          "label": "Windows 11 Enterprise G Windows 10 Enterprise G",
+          "code": "YYVX9-NTFWV-6MDM3-9PT4T-4M68B"
+        },
+        {
+          "label": "Windows 11 Enterprise G N Windows 10 Enterprise G N",
+          "code": "44RPN-FTY23-9VTTB-MP9BX-T84FV"
+        },
+        {
+          "label": "Windows 11 Enterprise LTSC 2024 Windows 10 Enterprise LTSC 2021 Windows 10 Enterprise LTSC",
+          "code": "M7XTQ-FN8P6-TTKYV-9D4CC-J462D"
+        },
+        {
+          "label": "Windows 11 Enterprise N LTSC 2024 Windows 10 Enterprise N LTSC 2021 Windows 10 Enterprise",
+          "code": "92NFX-8DJQP-P6BBQ-THF9C-7CG2H"
+        },
+        {
+          "label": "Windows IoT Enterprise LTSC 2024 Windows IoT Enterprise LTSC 2021",
+          "code": "KBN8V-HFGQ4-MGXVD-347P6-PDQGT"
+        },
+        {
+          "label": "Windows 10 Enterprise LTSB 2016",
+          "code": "DCPHK-NFMTC-H88MJ-PFHPY-QJ4BJ"
+        },
+        {
+          "label": "Windows 10 Enterprise N LTSB 2016",
+          "code": "QFFDN-GRT3P-VKWWX-X7T3R-8B639"
+        },
+        {
+          "label": "Windows 10 Enterprise LTSB 2015",
+          "code": "WNMTR-4C88C-JK8YV-HQ7T2-76DF9"
+        },
+        {
+          "label": "Windows 10 Enterprise N LTSB 2015",
+          "code": "2F77B-TNFGY-69QQF-B8YKP-D69TJ"
+        },
+        {
+          "label": "Windows 8.1 Pro",
+          "code": "GCRJD-8NW9H-F2CDX-CCM8D-9D6T9"
+        },
+        {
+          "label": "Windows 8.1 Pro N",
+          "code": "HMCNV-VVBFX-7HMBH-CTY9B-B4FXY"
+        },
+        {
+          "label": "Windows 8.1 エンタープライズ",
+          "code": "MHF9N-XY6XB-WVXMC-BTDCT-MKKG7"
+        },
+        {
+          "label": "Windows 8.1 Enterprise N",
+          "code": "TT4HM-HN7YT-62K67-RGRQJ-JFFXW"
+        },
+        {
+          "label": "Windows 8 Pro",
+          "code": "NG4HW-VH26C-733KW-K6F98-J8CK4"
+        },
+        {
+          "label": "Windows 8 Pro N",
+          "code": "XCVCF-2NXM9-723PB-MHCB7-2RYQQ"
+        },
+        {
+          "label": "Windows 8 Enterprise",
+          "code": "32JNW-9KQ84-P47T8-D8GGY-CWCK7"
+        },
+        {
+          "label": "Windows 8 Enterprise N",
+          "code": "JMNMF-RHW7P-DMY6X-RF3DR-X2BQT"
+        },
+        {
+          "label": "Windows 7 Professional",
+          "code": "FJ82H-XT6CR-J8D7P-XQJJ2-GPDD4"
+        },
+        {
+          "label": "Windows 7 Professional N",
+          "code": "MRPKT-YTG23-K7D7T-X2JMM-QY7MG"
+        },
+        {
+          "label": "Windows 7 Professional E",
+          "code": "W82YF-2Q76Y-63HXB-FGJG9-GF7QX"
+        },
+        {
+          "label": "Windows 7 Enterprise",
+          "code": "33PXH-7Y6KF-2VJC9-XBBR8-HVTHH"
+        },
+        {
+          "label": "Windows 7 Enterprise N",
+          "code": "YDRBP-3D83W-TY26F-D46B2-XCKRJ"
+        },
+        {
+          "label": "Windows 7 Enterprise E",
+          "code": "C29WB-22CC8-VJ326-GHFJW-H9DH4"
+        },
+        {
+          "label": "Windows Vista Business",
+          "code": "YFKBB-PQJJV-G996G-VWGXY-2V3X8"
+        },
+        {
+          "label": "Windows Vista Business N",
+          "code": "HMBQG-8H2RH-C77VX-27R82-VMQBT"
+        },
+        {
+          "label": "Windows Vista Enterprise",
+          "code": "VKK3X-68KWM-X2YGT-QR4M6-4BWMV"
+        },
+        {
+          "label": "Windows Vista Enterprise N",
+          "code": "VTC42-BM838-43QHV-84HX6-XJXKV"
+        },
+        {
+          "label": "Windows Server 2025 Standard",
+          "code": "TVRH6-WHNXV-R9WG3-9XRFY-MY832"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter",
+          "code": "D764K-2NDRG-47T6Q-P8T8W-YP6DF"
+        },
+        {
+          "label": "Windows Server 2025 Datacenter: Azure Edition",
+          "code": "XGN3F-F394H-FD2MY-PP6FD-8MCRC"
+        },
+        {
+          "label": "Windows Server 2022 Standard",
+          "code": "VDYBN-27WPP-V4HQT-9VMD4-VMK7H"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter",
+          "code": "WX4NM-KYWYW-QJJR4-XV3QB-6VM33"
+        },
+        {
+          "label": "Windows Server 2022 Datacenter: Azure Edition",
+          "code": "NTBV8-9K7Q8-V27C6-M2BTV-KHMXV"
+        },
+        {
+          "label": "Windows Server 2019 Standard",
+          "code": "N69G4-B89J2-4G8F4-WWYCC-J464C"
+        },
+        {
+          "label": "Windows Server 2019 Datacenter",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43-63DFG"
+        },
+        {
+          "label": "Windows Server 2019 Essentials",
+          "code": "WVDHN-86M7X-466P6-VHXV7-YY726"
+        },
+        {
+          "label": "Windows Server 2016 Standard",
+          "code": "WC2BQ-8NRM3-FDDYY-2BFGV-KHKQY"
+        },
+        {
+          "label": "Windows Server 2016 Datacenter",
+          "code": "CB7KF-BWN84-R7R2Y-793K2-8XDDG"
+        },
+        {
+          "label": "Windows Server 2016 Essentials",
+          "code": "JCKRF-N37P4-C2D82-9YXRT-4M63B"
+        },
+        {
+          "label": "Windows Server Standard",
+          "code": "N2KJX-J94YW-TQVFB-DG9YT-724CC"
+        },
+        {
+          "label": "Windows Server Datacenter",
+          "code": "6NMRW-2C8FM-D24W7-TQWMY-CWH2D"
+        },
+        {
+          "label": "Windows Server Standard",
+          "code": "PTXN8-JFHJM-4WC78-MPCBR-9W4KR"
+        },
+        {
+          "label": "Windows Server Datacenter",
+          "code": "2HXDN-KRXHB-GPYC7-YCKFJ-7FVDG"
+        },
+        {
+          "label": "Windows Server Standard",
+          "code": "DPCNP-XQFKJ-BJF7R-FRC8D-GF6G4"
+        },
+        {
+          "label": "Windows Server Datacenter",
+          "code": "6Y6KB-N82V8-D8CQV-23MJW-BWTG6"
+        },
+        {
+          "label": "Windows Server 2012 R2 Standard",
+          "code": "D2N9P-3P6X9-2R39C-7RTCD-MDVJX"
+        },
+        {
+          "label": "Windows Server 2012 R2 Datacenter",
+          "code": "W3GGN-FT8W3-Y4M27-J84CP-Q3VJ9"
+        },
+        {
+          "label": "Windows Server 2012 R2 エッセンシャル",
+          "code": "KNC87-3J2TX-XB4WP-VCPJV-M4FWM"
+        },
+        {
+          "label": "Windows Server 2012",
+          "code": "BN3D2-R7TKB-3YPBD-8DRP2-27GG4"
+        },
+        {
+          "label": "Windows Server 2012 N",
+          "code": "8N2M2-HWPGY-7PGT9-HGDD8-GVGGY"
+        },
+        {
+          "label": "Windows Server 2012 単一言語",
+          "code": "2WN2H-YGCQR-KFX6K-CD6TF-84YXQ"
+        },
+        {
+          "label": "Windows Server 2012 の国固有",
+          "code": "4K36P-JN4VD-GDC6V-KDT89-DYFKP"
+        },
+        {
+          "label": "Windows Server 2012 Standard",
+          "code": "XC9B7-NBPP2-83J2H-RHMBY-92BT4"
+        },
+        {
+          "label": "Windows Server 2012 MultiPoint Standard",
+          "code": "HM7DN-YVMH3-46JC3-XYTG7-CYQJJ"
+        },
+        {
+          "label": "Windows Server 2012 MultiPoint Premium",
+          "code": "XNH6W-2V9GX-RGJ4K-Y8X6F-QGJ2G"
+        },
+        {
+          "label": "Windows Server 2012 Datacenter",
+          "code": "48HP8-DN98B-MYWDG-T2DCC-8W83P"
+        },
+        {
+          "label": "Windows Server 2012 エッセンシャル",
+          "code": "HTDQM-NBMMG-KGYDT-2DTKT-J2MPV"
+        },
+        {
+          "label": "Windows Server 2008 R2 Web",
+          "code": "6TPJF-RBVHG-WBW2R-86QPH-6RTM4"
+        },
+        {
+          "label": "Windows Server 2008 R2 HPC Edition",
+          "code": "TT8MH-CG224-D3D7Q-498W2-9QCTX"
+        },
+        {
+          "label": "Windows Server 2008 R2 Standard",
+          "code": "YC6KT-GKW9T-YTKYR-T4X34-R7VHC"
+        },
+        {
+          "label": "Windows Server 2008 R2 Enterprise",
+          "code": "489J6-VHDMP-X63PK-3K798-CPX3Y"
+        },
+        {
+          "label": "Windows Server 2008 R2 Datacenter",
+          "code": "74YFP-3QFB3-KQT8W-PMXWJ-7M648"
+        },
+        {
+          "label": "Itaniumベースのシステム用Windows Server 2008 R2",
+          "code": "GT63C-RJFQ3-4GMB6-BRFB9-CB83V"
+        },
+        {
+          "label": "Windows Web Server 2008",
+          "code": "WYR28-R7TFJ-3X2YQ-YCY4H-M249D"
+        },
+        {
+          "label": "Windows Server 2008 Standard",
+          "code": "TM24T-X9RMF-VWXK6-X8JC9-BFGM2"
+        },
+        {
+          "label": "Windows Server 2008 Standard (Hyper-V なし)",
+          "code": "W7VD6-7JFBR-RX26B-YKQ3Y-6FFFJ"
+        },
+        {
+          "label": "Windows Server 2008 Enterprise",
+          "code": "YQGMW-MPWTJ-34KDK-48M3W-X4Q6V"
+        },
+        {
+          "label": "windows Server 2008 Enterprise (Hyper-V なし)",
+          "code": "39BXF-X8Q23-P2WWT-38T2F-G3FPG"
+        },
+        {
+          "label": "Windows Server 2008 HPC",
+          "code": "RCTX3-KWVHP-BR6TB-RB6DM-6X7HP"
+        },
+        {
+          "label": "Windows Server 2008 Datacenter",
+          "code": "7M67G-PC374-GR742-YH8V4-TCBY3"
+        },
+        {
+          "label": "Windows Server 2008 データセンター (Hyper-V なし)",
+          "code": "22XQ2-VRXRG-P8D42-K34TD-G3QQC"
+        },
+        {
+          "label": "Windows Server 2008 Itaniumベースシステム用",
+          "code": "4DWFP-JF3DJ-B7DTH-78FJB-PDRHK"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk &lt"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk WX4NM-KYWYW-QJJR4-XV3QB-6VM33"
+        }
+      ],
+      "snippet": "Crawled 84 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/kms-client-activation-keys",
+      "stars": 284,
+      "checkedAt": "2026-12-10T22:07:52Z"
     },
     {
       "id": "kf_f018b3c78fdc",
@@ -12577,7 +13023,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-10T19:04:23Z"
+      "checkedAt": "2026-12-10T22:07:16Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -13175,7 +13621,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/noxkeys/windows-server-2025-2022-2019-product-keys",
       "stars": 3,
-      "checkedAt": "2026-12-10T16:31:25Z"
+      "checkedAt": "2026-12-10T22:07:50Z"
     },
     {
       "id": "kf_210457aeb6e1",
@@ -14043,7 +14489,7 @@
       "source": "GitHub (Deep +4)",
       "url": "https://github.com/kkkgo/KMS_VL_ALL",
       "stars": 3040,
-      "checkedAt": "2026-12-10T10:38:56Z"
+      "checkedAt": "2026-12-10T22:07:41Z"
     },
     {
       "id": "kf_8145a1fd3d32",
@@ -14859,7 +15305,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/klonnet23/helloy-word",
       "stars": 96,
-      "checkedAt": "2026-12-10T10:38:38Z"
+      "checkedAt": "2026-12-10T22:07:18Z"
     },
     {
       "id": "kf_6c6e2e8c38f5",
@@ -14944,7 +15390,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/gaoljhy/KMS_VL_ALL_AIO",
       "stars": 5,
-      "checkedAt": "2026-12-10T10:38:57Z"
+      "checkedAt": "2026-12-10T22:07:42Z"
     },
     {
       "id": "kf_78d8281990e6",
@@ -14968,7 +15414,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/mdsajalcse/KMS_VL_ALL_AIO-Smart-Activation-Script",
       "stars": 0,
-      "checkedAt": "2026-12-10T10:38:57Z"
+      "checkedAt": "2026-12-10T22:07:43Z"
     },
     {
       "id": "kf_d016191fbab9",
