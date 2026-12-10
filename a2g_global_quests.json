@@ -1,7 +1,7 @@
 {
   "app": "A2G Global Quests Feed",
   "version": "6.2.0",
-  "updatedAt": 1796854517,
+  "updatedAt": 1796907271,
   "quests": {
     "1575505398306185350": {
       "id": "1575505398306185350",
@@ -359,11 +359,11 @@
       "name": "Pengujian TTK",
       "appName": "Roblox",
       "orbs": 700,
-      "rewardName": "",
+      "rewardName": "700 Orbs",
       "taskName": "PLAY_ON_DESKTOP",
       "target": 900,
       "expiresAt": "2026-12-18T01:00:00+00:00",
-      "bannerUrl": "",
+      "bannerUrl": "https://cdn.discordapp.com/quests/1570871831999807669/quests/1570871831999807669/1578129766324641903.jpg",
       "rewardUrl": "",
       "countries": [
         "ID"
