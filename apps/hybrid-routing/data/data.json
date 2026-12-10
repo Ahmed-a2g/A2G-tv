@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "appId": "hybrid-routing",
-  "updatedAt": "2026-12-10T07:46:19Z",
+  "updatedAt": "2026-12-10T13:35:53Z",
   "source": "github-actions",
   "hardware": {
     "os": "Windows 10 (AMD64)",
@@ -72,7 +72,7 @@
       "latestVersion": "v0.1.931-beta",
       "publishedAt": "2026-12-08T13:39:45Z",
       "releaseUrl": "https://github.com/unslothai/unsloth/releases/tag/v0.1.931-beta",
-      "stars": 83003,
+      "stars": 83108,
       "summary": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more."
     },
     {
@@ -83,7 +83,7 @@
       "latestVersion": "v0.40.21",
       "publishedAt": "2026-12-04T03:20:31Z",
       "releaseUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
-      "stars": 189795,
+      "stars": 189829,
       "summary": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models."
     },
     {
@@ -94,7 +94,7 @@
       "latestVersion": "v0.16.70",
       "publishedAt": "2026-12-08T21:08:10Z",
       "releaseUrl": "https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.70",
-      "stars": 64072,
+      "stars": 64154,
       "summary": "10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. All behind one /v1 endpoint, plus any custom OpenAI-compatible endpoint. Smart routing, automatic failover, encrypted keys. Personal exper"
     },
     {
@@ -105,7 +105,7 @@
       "latestVersion": "v1.1.1",
       "publishedAt": "2026-12-04T08:21:49Z",
       "releaseUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
-      "stars": 138503,
+      "stars": 138558,
       "summary": "LLM inference in C/C++"
     },
     {
@@ -116,7 +116,7 @@
       "latestVersion": "v1.113.1",
       "publishedAt": "2026-12-09T23:03:18Z",
       "releaseUrl": "https://github.com/BerriAI/litellm/releases/tag/v1.113.1",
-      "stars": 64880,
+      "stars": 64895,
       "summary": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI,"
     }
   ],
@@ -128,8 +128,8 @@
       "category": "reasoning",
       "estimatedParamsB": 27.0,
       "minVramGb": 17.6,
-      "downloads": 9115874,
-      "likes": 6195,
+      "downloads": 9149366,
+      "likes": 6199,
       "url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF"
     },
     {
@@ -139,7 +139,7 @@
       "category": "reasoning",
       "estimatedParamsB": 0.0,
       "minVramGb": 0.0,
-      "downloads": 8243357,
+      "downloads": 8155398,
       "likes": 1255,
       "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
     },
@@ -150,8 +150,8 @@
       "category": "reasoning",
       "estimatedParamsB": 0.0,
       "minVramGb": 0.0,
-      "downloads": 7181753,
-      "likes": 1856,
+      "downloads": 7326856,
+      "likes": 1857,
       "url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF"
     },
     {
@@ -161,8 +161,8 @@
       "category": "reasoning",
       "estimatedParamsB": 27.0,
       "minVramGb": 17.6,
-      "downloads": 4601973,
-      "likes": 2758,
+      "downloads": 4684289,
+      "likes": 2765,
       "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF"
     },
     {
@@ -172,7 +172,7 @@
       "category": "reasoning",
       "estimatedParamsB": 1.7,
       "minVramGb": 1.1,
-      "downloads": 3937015,
+      "downloads": 3923647,
       "likes": 11,
       "url": "https://huggingface.co/handy-computer/Qwen3-ASR-1.7B-gguf"
     },
@@ -183,7 +183,7 @@
       "category": "reasoning",
       "estimatedParamsB": 0.0,
       "minVramGb": 0.0,
-      "downloads": 3510295,
+      "downloads": 3460511,
       "likes": 1070,
       "url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF"
     },
@@ -194,7 +194,7 @@
       "category": "general",
       "estimatedParamsB": 31.0,
       "minVramGb": 20.2,
-      "downloads": 602383,
+      "downloads": 627449,
       "likes": 700,
       "url": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
     },
@@ -205,7 +205,7 @@
       "category": "general",
       "estimatedParamsB": 1.0,
       "minVramGb": 0.7,
-      "downloads": 597208,
+      "downloads": 603986,
       "likes": 68,
       "url": "https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF"
     },
@@ -216,7 +216,7 @@
       "category": "coding",
       "estimatedParamsB": 7.0,
       "minVramGb": 4.5,
-      "downloads": 561094,
+      "downloads": 568599,
       "likes": 687,
       "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF"
     },
@@ -227,7 +227,7 @@
       "category": "general",
       "estimatedParamsB": 31.0,
       "minVramGb": 20.2,
-      "downloads": 334683,
+      "downloads": 289154,
       "likes": 272,
       "url": "https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF"
     },
@@ -238,9 +238,20 @@
       "category": "general",
       "estimatedParamsB": 1.0,
       "minVramGb": 0.7,
-      "downloads": 238121,
+      "downloads": 233793,
       "likes": 13,
       "url": "https://huggingface.co/lmstudio-community/gemma-3-1b-it-GGUF"
+    },
+    {
+      "id": "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
+      "name": "DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
+      "author": "unsloth",
+      "category": "reasoning",
+      "estimatedParamsB": 1.5,
+      "minVramGb": 1.0,
+      "downloads": 194250,
+      "likes": 176,
+      "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF"
     },
     {
       "id": "unsloth/gemma-3-4b-it-GGUF",
@@ -249,7 +260,7 @@
       "category": "general",
       "estimatedParamsB": 4.0,
       "minVramGb": 2.6,
-      "downloads": 192865,
+      "downloads": 192091,
       "likes": 222,
       "url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF"
     },
@@ -260,31 +271,9 @@
       "category": "reasoning",
       "estimatedParamsB": 0.0,
       "minVramGb": 0.0,
-      "downloads": 187226,
+      "downloads": 187482,
       "likes": 16,
       "url": "https://huggingface.co/unsloth/DeepSeek-R1-GGUF-UD"
-    },
-    {
-      "id": "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
-      "name": "DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
-      "author": "unsloth",
-      "category": "reasoning",
-      "estimatedParamsB": 1.5,
-      "minVramGb": 1.0,
-      "downloads": 185880,
-      "likes": 176,
-      "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF"
-    },
-    {
-      "id": "Qwen/Qwen2.5-Coder-14B-Instruct-GGUF",
-      "name": "Qwen2.5-Coder-14B-Instruct-GGUF",
-      "author": "Qwen",
-      "category": "coding",
-      "estimatedParamsB": 14.0,
-      "minVramGb": 9.1,
-      "downloads": 168187,
-      "likes": 288,
-      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF"
     },
     {
       "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
@@ -293,9 +282,20 @@
       "category": "coding",
       "estimatedParamsB": 1.5,
       "minVramGb": 1.0,
-      "downloads": 155507,
-      "likes": 181,
+      "downloads": 159457,
+      "likes": 182,
       "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF"
+    },
+    {
+      "id": "Qwen/Qwen2.5-Coder-14B-Instruct-GGUF",
+      "name": "Qwen2.5-Coder-14B-Instruct-GGUF",
+      "author": "Qwen",
+      "category": "coding",
+      "estimatedParamsB": 14.0,
+      "minVramGb": 9.1,
+      "downloads": 154238,
+      "likes": 288,
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF"
     },
     {
       "id": "unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF",
@@ -304,31 +304,9 @@
       "category": "reasoning",
       "estimatedParamsB": 7.0,
       "minVramGb": 4.5,
-      "downloads": 131592,
+      "downloads": 138258,
       "likes": 117,
       "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF"
-    },
-    {
-      "id": "unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF",
-      "name": "DeepSeek-R1-0528-Qwen3-8B-GGUF",
-      "author": "unsloth",
-      "category": "reasoning",
-      "estimatedParamsB": 8.0,
-      "minVramGb": 5.2,
-      "downloads": 106083,
-      "likes": 489,
-      "url": "https://huggingface.co/unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF"
-    },
-    {
-      "id": "unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF",
-      "name": "DeepSeek-R1-Distill-Qwen-14B-GGUF",
-      "author": "unsloth",
-      "category": "reasoning",
-      "estimatedParamsB": 14.0,
-      "minVramGb": 9.1,
-      "downloads": 105823,
-      "likes": 153,
-      "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF"
     },
     {
       "id": "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF",
@@ -337,20 +315,31 @@
       "category": "reasoning",
       "estimatedParamsB": 7.0,
       "minVramGb": 4.5,
-      "downloads": 104474,
+      "downloads": 113599,
       "likes": 151,
       "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF"
     },
     {
-      "id": "Qwen/Qwen2.5-Coder-3B-Instruct-GGUF",
-      "name": "Qwen2.5-Coder-3B-Instruct-GGUF",
-      "author": "Qwen",
-      "category": "coding",
-      "estimatedParamsB": 3.0,
-      "minVramGb": 2.0,
-      "downloads": 101142,
-      "likes": 199,
-      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF"
+      "id": "unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+      "name": "DeepSeek-R1-Distill-Qwen-14B-GGUF",
+      "author": "unsloth",
+      "category": "reasoning",
+      "estimatedParamsB": 14.0,
+      "minVramGb": 9.1,
+      "downloads": 109329,
+      "likes": 153,
+      "url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF"
+    },
+    {
+      "id": "unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF",
+      "name": "DeepSeek-R1-0528-Qwen3-8B-GGUF",
+      "author": "unsloth",
+      "category": "reasoning",
+      "estimatedParamsB": 8.0,
+      "minVramGb": 5.2,
+      "downloads": 105209,
+      "likes": 489,
+      "url": "https://huggingface.co/unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF"
     },
     {
       "id": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF",
@@ -359,9 +348,20 @@
       "category": "coding",
       "estimatedParamsB": 7.0,
       "minVramGb": 4.5,
-      "downloads": 98739,
+      "downloads": 104842,
       "likes": 81,
       "url": "https://huggingface.co/bartowski/Qwen2.5-Coder-7B-Instruct-GGUF"
+    },
+    {
+      "id": "Qwen/Qwen2.5-Coder-3B-Instruct-GGUF",
+      "name": "Qwen2.5-Coder-3B-Instruct-GGUF",
+      "author": "Qwen",
+      "category": "coding",
+      "estimatedParamsB": 3.0,
+      "minVramGb": 2.0,
+      "downloads": 104700,
+      "likes": 199,
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF"
     },
     {
       "id": "bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF",
@@ -370,7 +370,7 @@
       "category": "coding",
       "estimatedParamsB": 7.0,
       "minVramGb": 4.5,
-      "downloads": 86347,
+      "downloads": 86765,
       "likes": 132,
       "url": "https://huggingface.co/bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF"
     }
