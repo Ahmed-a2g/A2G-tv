@@ -1,9 +1,9 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-10T13:27:15Z",
+  "updatedAt": "2026-12-10T16:31:28Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 2,
+  "frontierQueueSize": 22,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
@@ -5582,7 +5582,7 @@
       "source": "GitHub (Deep +1)",
       "url": "https://github.com/alvolalex/ms_office_gvlk",
       "stars": 103,
-      "checkedAt": "2026-12-10T04:36:03Z"
+      "checkedAt": "2026-12-10T16:30:45Z"
     },
     {
       "id": "kf_b0b43e3f965a",
@@ -9815,7 +9815,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/noxkeys/microsoft-office-2024-2021-2019-product-keys",
       "stars": 4,
-      "checkedAt": "2026-12-10T04:36:04Z"
+      "checkedAt": "2026-12-10T16:30:46Z"
     },
     {
       "id": "kf_995e6599f52c",
@@ -10266,7 +10266,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/noxkeys/windows-11-10-product-keys",
       "stars": 6,
-      "checkedAt": "2026-12-10T04:35:58Z"
+      "checkedAt": "2026-12-10T16:30:38Z"
     },
     {
       "id": "kf_eeb224594cde",
@@ -10712,7 +10712,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-10T13:26:15Z"
+      "checkedAt": "2026-12-10T16:30:35Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -11158,7 +11158,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 284,
-      "checkedAt": "2026-12-10T10:39:06Z"
+      "checkedAt": "2026-12-10T16:30:43Z"
     },
     {
       "id": "kf_45c8d4549556",
@@ -12577,7 +12577,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-10T13:26:15Z"
+      "checkedAt": "2026-12-10T16:30:35Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -13175,7 +13175,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/noxkeys/windows-server-2025-2022-2019-product-keys",
       "stars": 3,
-      "checkedAt": "2026-12-10T10:39:05Z"
+      "checkedAt": "2026-12-10T16:31:25Z"
     },
     {
       "id": "kf_210457aeb6e1",
@@ -14412,7 +14412,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/office/volume-license-activation/activate-office-by-using-kms",
       "stars": 202,
-      "checkedAt": "2026-12-10T04:36:05Z"
+      "checkedAt": "2026-12-10T16:30:48Z"
     },
     {
       "id": "kf_8653fcdf5f60",
@@ -14479,7 +14479,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/noxkeys/upgrade-windows-11-home-to-pro",
       "stars": 0,
-      "checkedAt": "2026-12-10T04:36:37Z"
+      "checkedAt": "2026-12-10T16:31:27Z"
     },
     {
       "id": "kf_59e4aad6876b",
@@ -14589,7 +14589,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/answers/questions/5682809/windows-10-enterprise-ltsc-activation-key",
       "stars": 201,
-      "checkedAt": "2026-12-10T04:36:02Z"
+      "checkedAt": "2026-12-10T16:30:43Z"
     },
     {
       "id": "kf_62879427b8ea",
@@ -14612,7 +14612,7 @@
       "source": "Web Crawl",
       "url": "https://massgrave.dev/",
       "stars": 201,
-      "checkedAt": "2026-12-10T04:36:18Z"
+      "checkedAt": "2026-12-10T16:31:01Z"
     },
     {
       "id": "kf_436afe6f5e01",
@@ -14637,7 +14637,7 @@
       "source": "Web Crawl",
       "url": "https://toxic-trr.github.io/IDM-Activator/",
       "stars": 201,
-      "checkedAt": "2026-12-10T04:36:26Z"
+      "checkedAt": "2026-12-10T16:31:13Z"
     },
     {
       "id": "kf_e3364e2b7055",
@@ -14748,7 +14748,7 @@
       "source": "Web Crawl",
       "url": "https://gist.github.com/adarsh-chakraborty/99e67dffc30003a477228e6144c5b0ff",
       "stars": 201,
-      "checkedAt": "2026-12-10T04:36:21Z"
+      "checkedAt": "2026-12-10T16:31:06Z"
     },
     {
       "id": "kf_e63de00981d5",
@@ -14779,7 +14779,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/Sam-ebanezar/idm-activation-tool",
       "stars": 4,
-      "checkedAt": "2026-12-10T04:36:25Z"
+      "checkedAt": "2026-12-10T16:31:11Z"
     },
     {
       "id": "kf_abe27431b811",
@@ -14908,8 +14908,8 @@
       "snippet": "Simplified-Chinese Windows Batch & PowerShell script for Internet Download Manager (IDM): freeze 30-day trial, reset activation, toggle update prompts, silent CLI mode, and auto registry backup. GPL-3.0.",
       "source": "GitHub (Deep +1)",
       "url": "https://github.com/qilaidev/IDM-Activation-Script-Chinese",
-      "stars": 19,
-      "checkedAt": "2026-12-10T04:36:25Z"
+      "stars": 20,
+      "checkedAt": "2026-12-10T16:31:10Z"
     },
     {
       "id": "kf_336c5ba59725",
@@ -14928,7 +14928,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/ospreyember/winrar-7-corporate-unlocker",
       "stars": 14,
-      "checkedAt": "2026-12-10T04:36:20Z"
+      "checkedAt": "2026-12-10T16:31:04Z"
     },
     {
       "id": "kf_ab6ca8d94c7e",
