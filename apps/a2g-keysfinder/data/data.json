@@ -1,17 +1,17 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-10T01:13:21Z",
+  "updatedAt": "2026-12-10T04:36:37Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 2,
+  "frontierQueueSize": 22,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 60,
-  "totalCodes": 2624,
+  "totalItems": 62,
+  "totalCodes": 2628,
   "programs": [
     "Aida64 Extreme Product",
     "Desandro Classie",
@@ -5582,8 +5582,8 @@
       "snippet": "Microsoft Office 2010, 2013, 2016, 2019, 2021, 2024, LTSC GVLK keys for activation via KMS server",
       "source": "GitHub (Deep +1)",
       "url": "https://github.com/alvolalex/ms_office_gvlk",
-      "stars": 102,
-      "checkedAt": "2026-12-05T16:28:33Z"
+      "stars": 103,
+      "checkedAt": "2026-12-10T04:36:03Z"
     },
     {
       "id": "kf_b0b43e3f965a",
@@ -9816,7 +9816,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/noxkeys/microsoft-office-2024-2021-2019-product-keys",
       "stars": 4,
-      "checkedAt": "2026-12-05T16:28:33Z"
+      "checkedAt": "2026-12-10T04:36:04Z"
     },
     {
       "id": "kf_995e6599f52c",
@@ -10267,7 +10267,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/noxkeys/windows-11-10-product-keys",
       "stars": 6,
-      "checkedAt": "2026-12-05T16:28:28Z"
+      "checkedAt": "2026-12-10T04:35:58Z"
     },
     {
       "id": "kf_eeb224594cde",
@@ -10713,7 +10713,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-10T01:12:31Z"
+      "checkedAt": "2026-12-10T04:35:56Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -11159,7 +11159,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 284,
-      "checkedAt": "2026-12-09T16:32:46Z"
+      "checkedAt": "2026-12-10T04:36:02Z"
     },
     {
       "id": "kf_f018b3c78fdc",
@@ -12132,7 +12132,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-10T01:12:31Z"
+      "checkedAt": "2026-12-10T04:35:56Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -12730,7 +12730,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/noxkeys/windows-server-2025-2022-2019-product-keys",
       "stars": 3,
-      "checkedAt": "2026-12-05T18:40:37Z"
+      "checkedAt": "2026-12-10T04:36:35Z"
     },
     {
       "id": "kf_210457aeb6e1",
@@ -13844,7 +13844,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/answers/questions/2238195/windows-11-pro-activation-via-kms-client-side-requ",
       "stars": 204,
-      "checkedAt": "2026-12-09T16:32:43Z"
+      "checkedAt": "2026-12-10T04:35:59Z"
     },
     {
       "id": "kf_68205390b4d8",
@@ -13893,6 +13893,47 @@
       "checkedAt": "2026-12-07T12:55:57Z"
     },
     {
+      "id": "kf_9c8b12c95790",
+      "program": "WinRAR",
+      "aliases": [
+        "winrar",
+        "rarreg",
+        "وينرار",
+        "ونرار"
+      ],
+      "category": "script",
+      "title": "永久授权Winrar专用激活KEY方法 (rarreg.key) - SOLA_VBS - 博客园",
+      "extractedCodes": [
+        "RAR registration data Admin Unlimited Company License UID=1d7426b0b166c91c21ab 641221225021abd0925f7c70456ecd71f724a7f5a00b0a0f7d19ee 45c5e20951d\" />    \n    <meta property=\"og:description\" content=\"注册码1 RAR registration data Admin Unlimited Company License UID=1d7426b0b166c91c21ab 641221225021abd0925f7c70456ecd71f724a7f5a00b0a0f7d19ee 45c5e20951d\" />\n    <me",
+        "RAR registration data Admin Unlimited Company License UID=1d7426b0b166c91c21ab 641221225021abd0925f7c70456ecd71f724a7f5a00b0a0f7d19ee 45c5e20951d\",\n      \"image\": [\n        \n      ],\n      \"author\": {\n        \"@type\": \"Person\",\n        \"@id\": \"https://www.cnblogs.com/Gantz/\",\n        \"name\": \"SOLA_VBS\",\n        \"url\": \"https://www.cnblogs.com/Gantz/\"\n      },",
+        "RAR registration data<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">Admin<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">Unlimited Company License<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">UID=1d7426b0b166c91c21ab<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">641221225021abd0925f7c70456ecd71f724a7f5a00b0a0f7d19ee<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">45",
+        "RAR registration data<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">Federal Agency for Education<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">1000000 PC usage license<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">UID=b621cca9a84bc5deffbf<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">6412612250ffbf533df6db2dfe8ccc3aae5362c06d54762105357d<br>\n<span style=\"color: r"
+      ],
+      "labeledCodes": [
+        {
+          "label": "WinRAR License (rarreg.key)",
+          "code": "RAR registration data Admin Unlimited Company License UID=1d7426b0b166c91c21ab 641221225021abd0925f7c70456ecd71f724a7f5a00b0a0f7d19ee 45c5e20951d\" />    \n    <meta property=\"og:description\" content=\"注册码1 RAR registration data Admin Unlimited Company License UID=1d7426b0b166c91c21ab 641221225021abd0925f7c70456ecd71f724a7f5a00b0a0f7d19ee 45c5e20951d\" />\n    <me"
+        },
+        {
+          "label": "WinRAR License (rarreg.key)",
+          "code": "RAR registration data Admin Unlimited Company License UID=1d7426b0b166c91c21ab 641221225021abd0925f7c70456ecd71f724a7f5a00b0a0f7d19ee 45c5e20951d\",\n      \"image\": [\n        \n      ],\n      \"author\": {\n        \"@type\": \"Person\",\n        \"@id\": \"https://www.cnblogs.com/Gantz/\",\n        \"name\": \"SOLA_VBS\",\n        \"url\": \"https://www.cnblogs.com/Gantz/\"\n      },"
+        },
+        {
+          "label": "WinRAR License (rarreg.key)",
+          "code": "RAR registration data<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">Admin<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">Unlimited Company License<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">UID=1d7426b0b166c91c21ab<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">641221225021abd0925f7c70456ecd71f724a7f5a00b0a0f7d19ee<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">45"
+        },
+        {
+          "label": "WinRAR License (rarreg.key)",
+          "code": "RAR registration data<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">Federal Agency for Education<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">1000000 PC usage license<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">UID=b621cca9a84bc5deffbf<br>\n<span style=\"color: rgba(51, 51, 51, 1)\">6412612250ffbf533df6db2dfe8ccc3aae5362c06d54762105357d<br>\n<span style=\"color: r"
+        }
+      ],
+      "snippet": "Crawled 4 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://www.cnblogs.com/Gantz/p/17692420.html",
+      "stars": 204,
+      "checkedAt": "2026-12-10T04:36:21Z"
+    },
+    {
       "id": "kf_6e21195d71a4",
       "program": "Windows",
       "aliases": [
@@ -13926,7 +13967,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/office/volume-license-activation/activate-office-by-using-kms",
       "stars": 202,
-      "checkedAt": "2026-12-09T16:32:48Z"
+      "checkedAt": "2026-12-10T04:36:05Z"
     },
     {
       "id": "kf_8653fcdf5f60",
@@ -13993,7 +14034,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/noxkeys/upgrade-windows-11-home-to-pro",
       "stars": 0,
-      "checkedAt": "2026-12-05T16:28:58Z"
+      "checkedAt": "2026-12-10T04:36:37Z"
     },
     {
       "id": "kf_59e4aad6876b",
@@ -14103,7 +14144,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/answers/questions/5682809/windows-10-enterprise-ltsc-activation-key",
       "stars": 201,
-      "checkedAt": "2026-12-09T04:14:33Z"
+      "checkedAt": "2026-12-10T04:36:02Z"
     },
     {
       "id": "kf_62879427b8ea",
@@ -14126,7 +14167,7 @@
       "source": "Web Crawl",
       "url": "https://massgrave.dev/",
       "stars": 201,
-      "checkedAt": "2026-12-09T16:33:08Z"
+      "checkedAt": "2026-12-10T04:36:18Z"
     },
     {
       "id": "kf_436afe6f5e01",
@@ -14151,7 +14192,7 @@
       "source": "Web Crawl",
       "url": "https://toxic-trr.github.io/IDM-Activator/",
       "stars": 201,
-      "checkedAt": "2026-12-09T16:33:24Z"
+      "checkedAt": "2026-12-10T04:36:26Z"
     },
     {
       "id": "kf_e3364e2b7055",
@@ -14262,7 +14303,7 @@
       "source": "Web Crawl",
       "url": "https://gist.github.com/adarsh-chakraborty/99e67dffc30003a477228e6144c5b0ff",
       "stars": 201,
-      "checkedAt": "2026-12-09T16:33:11Z"
+      "checkedAt": "2026-12-10T04:36:21Z"
     },
     {
       "id": "kf_e63de00981d5",
@@ -14293,7 +14334,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/Sam-ebanezar/idm-activation-tool",
       "stars": 4,
-      "checkedAt": "2026-12-05T16:28:51Z"
+      "checkedAt": "2026-12-10T04:36:25Z"
     },
     {
       "id": "kf_abe27431b811",
@@ -14422,8 +14463,27 @@
       "snippet": "Simplified-Chinese Windows Batch & PowerShell script for Internet Download Manager (IDM): freeze 30-day trial, reset activation, toggle update prompts, silent CLI mode, and auto registry backup. GPL-3.0.",
       "source": "GitHub (Deep +1)",
       "url": "https://github.com/qilaidev/IDM-Activation-Script-Chinese",
-      "stars": 16,
-      "checkedAt": "2026-12-05T16:28:51Z"
+      "stars": 19,
+      "checkedAt": "2026-12-10T04:36:25Z"
+    },
+    {
+      "id": "kf_336c5ba59725",
+      "program": "WinRAR",
+      "aliases": [
+        "winrar",
+        "rarreg",
+        "وينرار",
+        "ونرار"
+      ],
+      "category": "script",
+      "title": "ospreyember/winrar-7-corporate-unlocker",
+      "extractedCodes": [],
+      "labeledCodes": [],
+      "snippet": "WinRAR Crack — WinRAR 7.10 Crack, Keygen & rarreg.key License Installer",
+      "source": "GitHub (README)",
+      "url": "https://github.com/ospreyember/winrar-7-corporate-unlocker",
+      "stars": 14,
+      "checkedAt": "2026-12-10T04:36:20Z"
     },
     {
       "id": "kf_ab6ca8d94c7e",
