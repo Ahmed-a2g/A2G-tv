@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "appId": "hybrid-routing",
-  "updatedAt": "2026-12-10T19:13:52Z",
+  "updatedAt": "2026-12-11T01:20:28Z",
   "source": "github-actions",
   "hardware": {
     "os": "Windows 10 (AMD64)",
@@ -72,7 +72,7 @@
       "latestVersion": "v0.1.932-beta",
       "publishedAt": "2026-12-10T14:00:56Z",
       "releaseUrl": "https://github.com/unslothai/unsloth/releases/tag/v0.1.932-beta",
-      "stars": 83154,
+      "stars": 83197,
       "summary": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more."
     },
     {
@@ -83,7 +83,7 @@
       "latestVersion": "v0.40.21",
       "publishedAt": "2026-12-04T03:20:31Z",
       "releaseUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
-      "stars": 189853,
+      "stars": 189868,
       "summary": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models."
     },
     {
@@ -94,7 +94,7 @@
       "latestVersion": "v0.16.70",
       "publishedAt": "2026-12-08T21:08:10Z",
       "releaseUrl": "https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.70",
-      "stars": 64251,
+      "stars": 64308,
       "summary": "10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. All behind one /v1 endpoint, plus any custom OpenAI-compatible endpoint. Smart routing, automatic failover, encrypted keys. Personal exper"
     },
     {
@@ -105,7 +105,7 @@
       "latestVersion": "v1.1.1",
       "publishedAt": "2026-12-04T08:21:49Z",
       "releaseUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
-      "stars": 138609,
+      "stars": 138645,
       "summary": "LLM inference in C/C++"
     },
     {
@@ -113,10 +113,10 @@
       "name": "LiteLLM",
       "repo": "BerriAI/litellm",
       "category": "router-proxy",
-      "latestVersion": "v1.113.1",
-      "publishedAt": "2026-12-09T23:03:18Z",
-      "releaseUrl": "https://github.com/BerriAI/litellm/releases/tag/v1.113.1",
-      "stars": 64909,
+      "latestVersion": "v1.113.2",
+      "publishedAt": "2026-12-11T00:01:52Z",
+      "releaseUrl": "https://github.com/BerriAI/litellm/releases/tag/v1.113.2",
+      "stars": 64923,
       "summary": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI,"
     }
   ],
@@ -129,7 +129,7 @@
       "estimatedParamsB": 27.0,
       "minVramGb": 17.6,
       "downloads": 9149366,
-      "likes": 6201,
+      "likes": 6205,
       "url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF"
     },
     {
@@ -140,7 +140,7 @@
       "estimatedParamsB": 0.0,
       "minVramGb": 0.0,
       "downloads": 8155398,
-      "likes": 1257,
+      "likes": 1258,
       "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
     },
     {
@@ -151,7 +151,7 @@
       "estimatedParamsB": 0.0,
       "minVramGb": 0.0,
       "downloads": 7326856,
-      "likes": 1857,
+      "likes": 1858,
       "url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF"
     },
     {
@@ -162,7 +162,7 @@
       "estimatedParamsB": 27.0,
       "minVramGb": 17.6,
       "downloads": 4684289,
-      "likes": 2774,
+      "likes": 2779,
       "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF"
     },
     {
@@ -184,7 +184,7 @@
       "estimatedParamsB": 0.0,
       "minVramGb": 0.0,
       "downloads": 3460511,
-      "likes": 1072,
+      "likes": 1075,
       "url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF"
     },
     {
@@ -206,7 +206,7 @@
       "estimatedParamsB": 1.0,
       "minVramGb": 0.7,
       "downloads": 603986,
-      "likes": 68,
+      "likes": 69,
       "url": "https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF"
     },
     {
@@ -283,7 +283,7 @@
       "estimatedParamsB": 1.5,
       "minVramGb": 1.0,
       "downloads": 159457,
-      "likes": 182,
+      "likes": 183,
       "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF"
     },
     {
@@ -371,7 +371,7 @@
       "estimatedParamsB": 7.0,
       "minVramGb": 4.5,
       "downloads": 86765,
-      "likes": 132,
+      "likes": 133,
       "url": "https://huggingface.co/bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF"
     }
   ],
