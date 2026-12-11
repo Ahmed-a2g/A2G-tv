@@ -1,17 +1,17 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-10T22:08:12Z",
+  "updatedAt": "2026-12-11T04:30:15Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 19,
+  "frontierQueueSize": 16,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 64,
-  "totalCodes": 2796,
+  "totalItems": 65,
+  "totalCodes": 2827,
   "programs": [
     "Aida64 Extreme Product",
     "Desandro Classie",
@@ -10712,7 +10712,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-10T22:07:16Z"
+      "checkedAt": "2026-12-11T04:29:31Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -11158,7 +11158,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 284,
-      "checkedAt": "2026-12-10T22:07:52Z"
+      "checkedAt": "2026-12-11T04:29:39Z"
     },
     {
       "id": "kf_45c8d4549556",
@@ -13023,7 +13023,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-10T22:07:16Z"
+      "checkedAt": "2026-12-11T04:29:31Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -13466,6 +13466,187 @@
       "url": "https://github.com/M4rdom/VMware-Workstation-Pro-17-License-Keys",
       "stars": 0,
       "checkedAt": "2026-12-08T21:44:18Z"
+    },
+    {
+      "id": "kf_cc82843255df",
+      "program": "Microsoft Office",
+      "aliases": [
+        "office",
+        "اوفيس",
+        "أوفيس",
+        "word",
+        "excel",
+        "visio",
+        "project",
+        "ospp",
+        "gvlk"
+      ],
+      "category": "key",
+      "title": "Reginleif86/reginleif_lab / docs/Project-12-KMS-Key-Management-Service.md",
+      "extractedCodes": [
+        "WX4NM-KYWYW-QJJR4-XV3QB-6VM33",
+        "WX4NM-KYWYW-QJJR4-XV3QB",
+        "VDYBN-27WPP-V4HQT-9VMD4-VMK7H",
+        "VDYBN-27WPP-V4HQT-9VMD4",
+        "WMDGN-G9PQG-XVVXX-R3X43-63DFG",
+        "WMDGN-G9PQG-XVVXX-R3X43",
+        "N69G4-B89J2-4G8F4-WWYCC-J464C",
+        "N69G4-B89J2-4G8F4-WWYCC",
+        "W269N-WFGWX-YVC9B-4J6C9-T83GX",
+        "W269N-WFGWX-YVC9B-4J6C9",
+        "NPPR9-FWDCX-D2C8J-H872K-2YT43",
+        "NPPR9-FWDCX-D2C8J-H872K",
+        "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2",
+        "NW6C2-QMPVW-D7KKK-3GKT6",
+        "XJ2XN-FW8RK-P4HMP-DKDBV-GCVGB",
+        "XJ2XN-FW8RK-P4HMP-DKDBV",
+        "V28N4-JG22K-W66P8-VTMGK-H6HGR",
+        "V28N4-JG22K-W66P8-VTMGK",
+        "slmgr /ato # Verify KMS host status",
+        "slmgr /ato # Verify - should show \"Windows(R), ServerStandard edition\" for Server",
+        "slmgr /ipk WX4NM-KYWYW-QJJR4-XV3QB-6VM33 # Server 2022 Datacenter",
+        "slmgr /ato # Verify activation - should show \"VOLUME_KMSCLIENT channel\"",
+        "slmgr /skms P-WIN-SRV2.reginleif.io",
+        "slmgr /ato # Verify - should show KMS machine name",
+        "slmgr /ato # Check activation status",
+        "cscript ospp.vbs /inpkey:",
+        "cscript ospp.vbs /act",
+        "cscript ospp.vbs /dstatus",
+        "cscript ospp.vbs /sethst:P-WIN-SRV2.reginleif.io",
+        "cscript ospp.vbs /setprt:1688",
+        "cscript ospp.vbs /dstatus` shows Licensed)"
+      ],
+      "labeledCodes": [
+        {
+          "label": "DISM /online /Set-Edition:ServerDatacenter /ProductKey: /AcceptEula",
+          "code": "WX4NM-KYWYW-QJJR4-XV3QB-6VM33"
+        },
+        {
+          "label": "DISM /online /Set-Edition:ServerDatacenter /ProductKey: -6VM33 /AcceptEula",
+          "code": "WX4NM-KYWYW-QJJR4-XV3QB"
+        },
+        {
+          "label": "Standard |",
+          "code": "VDYBN-27WPP-V4HQT-9VMD4-VMK7H"
+        },
+        {
+          "label": "Standard | -VMK7H",
+          "code": "VDYBN-27WPP-V4HQT-9VMD4"
+        },
+        {
+          "label": "Datacenter |",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43-63DFG"
+        },
+        {
+          "label": "Datacenter | -63DFG",
+          "code": "WMDGN-G9PQG-XVVXX-R3X43"
+        },
+        {
+          "label": "Standard |",
+          "code": "N69G4-B89J2-4G8F4-WWYCC-J464C"
+        },
+        {
+          "label": "Standard | -J464C",
+          "code": "N69G4-B89J2-4G8F4-WWYCC"
+        },
+        {
+          "label": "Pro |",
+          "code": "W269N-WFGWX-YVC9B-4J6C9-T83GX"
+        },
+        {
+          "label": "Pro | -T83GX",
+          "code": "W269N-WFGWX-YVC9B-4J6C9"
+        },
+        {
+          "label": "Enterprise |",
+          "code": "NPPR9-FWDCX-D2C8J-H872K-2YT43"
+        },
+        {
+          "label": "Enterprise | -2YT43",
+          "code": "NPPR9-FWDCX-D2C8J-H872K"
+        },
+        {
+          "label": "Education |",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2"
+        },
+        {
+          "label": "Education | -VCFB2",
+          "code": "NW6C2-QMPVW-D7KKK-3GKT6"
+        },
+        {
+          "label": "Professional Plus |",
+          "code": "XJ2XN-FW8RK-P4HMP-DKDBV-GCVGB"
+        },
+        {
+          "label": "Professional Plus | -GCVGB",
+          "code": "XJ2XN-FW8RK-P4HMP-DKDBV"
+        },
+        {
+          "label": "Standard |",
+          "code": "V28N4-JG22K-W66P8-VTMGK-H6HGR"
+        },
+        {
+          "label": "Standard | -H6HGR",
+          "code": "V28N4-JG22K-W66P8-VTMGK"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ato # Verify KMS host status"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ato # Verify - should show \"Windows(R), ServerStandard edition\" for Server"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ipk WX4NM-KYWYW-QJJR4-XV3QB-6VM33 # Server 2022 Datacenter"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ato # Verify activation - should show \"VOLUME_KMSCLIENT channel\""
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /skms P-WIN-SRV2.reginleif.io"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ato # Verify - should show KMS machine name"
+        },
+        {
+          "label": "Windows KMS Command (slmgr)",
+          "code": "slmgr /ato # Check activation status"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /inpkey:"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /act"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /dstatus"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /sethst:P-WIN-SRV2.reginleif.io"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /setprt:1688"
+        },
+        {
+          "label": "Office KMS Command (ospp.vbs)",
+          "code": "cscript ospp.vbs /dstatus` shows Licensed)"
+        }
+      ],
+      "snippet": "Extracted 31 labeled keys/commands directly from docs/Project-12-KMS-Key-Management-Service.md.",
+      "source": "GitHub (Code File)",
+      "url": "https://github.com/Reginleif86/reginleif_lab/blob/8743a328fdd2d3964181b5ab2a1ee416dcc045be/docs/Project-12-KMS-Key-Management-Service.md",
+      "stars": 531,
+      "checkedAt": "2026-12-11T04:29:34Z"
     },
     {
       "id": "kf_5f8264e14e1c",
@@ -14858,7 +15039,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/office/volume-license-activation/activate-office-by-using-kms",
       "stars": 202,
-      "checkedAt": "2026-12-10T16:30:48Z"
+      "checkedAt": "2026-12-11T04:29:42Z"
     },
     {
       "id": "kf_8653fcdf5f60",
@@ -15035,7 +15216,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/answers/questions/5682809/windows-10-enterprise-ltsc-activation-key",
       "stars": 201,
-      "checkedAt": "2026-12-10T16:30:43Z"
+      "checkedAt": "2026-12-11T04:29:39Z"
     },
     {
       "id": "kf_62879427b8ea",
@@ -15058,7 +15239,7 @@
       "source": "Web Crawl",
       "url": "https://massgrave.dev/",
       "stars": 201,
-      "checkedAt": "2026-12-10T16:31:01Z"
+      "checkedAt": "2026-12-11T04:29:54Z"
     },
     {
       "id": "kf_436afe6f5e01",
@@ -15083,7 +15264,7 @@
       "source": "Web Crawl",
       "url": "https://toxic-trr.github.io/IDM-Activator/",
       "stars": 201,
-      "checkedAt": "2026-12-10T16:31:13Z"
+      "checkedAt": "2026-12-11T04:30:01Z"
     },
     {
       "id": "kf_e3364e2b7055",
@@ -15194,7 +15375,7 @@
       "source": "Web Crawl",
       "url": "https://gist.github.com/adarsh-chakraborty/99e67dffc30003a477228e6144c5b0ff",
       "stars": 201,
-      "checkedAt": "2026-12-10T16:31:06Z"
+      "checkedAt": "2026-12-11T04:29:58Z"
     },
     {
       "id": "kf_e63de00981d5",
@@ -15248,8 +15429,8 @@
       "snippet": "Public content repository for Windows Server content.",
       "source": "GitHub (README)",
       "url": "https://github.com/MicrosoftDocs/windowsserverdocs",
-      "stars": 1645,
-      "checkedAt": "2026-12-09T16:33:36Z"
+      "stars": 1643,
+      "checkedAt": "2026-12-11T04:30:14Z"
     },
     {
       "id": "kf_16201e98ebeb",
