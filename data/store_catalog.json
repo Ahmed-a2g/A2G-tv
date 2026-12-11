@@ -5,8 +5,8 @@
   "repo": "Ahmed-a2g/A2G-tv",
   "telegram_url": "https://t.me/a2gwebsite",
   "promo_image_url": "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/data/a2g_store_card.jpg",
-  "updatedAt": 1797002991500,
-  "updated_str": "2026-12-11 07:29:51",
+  "updatedAt": 1797003647957,
+  "updated_str": "2026-12-11 07:40:47",
   "count": 9,
   "items": [
     {
@@ -32,7 +32,7 @@
       "id": "a2g-flights-radar",
       "name": "🔌 flights Radar — رادار الرحلات",
       "type": "generic",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "بطاقة مشروع تلقائية للإضافة المعزولة (flights-radar) — افتحها مباشرة للعمل على أدواتها.",
       "desc_ar": "بطاقة مشروع تلقائية للإضافة المعزولة (flights-radar) — افتحها مباشرة للعمل على أدواتها.",
       "desc_en": "",
