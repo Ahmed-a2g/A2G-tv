@@ -1,9 +1,9 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-11T13:14:06Z",
+  "updatedAt": "2026-12-11T16:24:25Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 3,
+  "frontierQueueSize": 18,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
@@ -5584,7 +5584,7 @@
       "source": "Web Crawl",
       "url": "https://py-kms.readthedocs.io/en/latest/Keys.html",
       "stars": 380,
-      "checkedAt": "2026-12-09T16:32:46Z"
+      "checkedAt": "2026-12-11T16:23:48Z"
     },
     {
       "id": "kf_b819f71de97c",
@@ -11640,7 +11640,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-11T13:13:11Z"
+      "checkedAt": "2026-12-11T16:23:43Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -12086,7 +12086,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 284,
-      "checkedAt": "2026-12-11T10:32:55Z"
+      "checkedAt": "2026-12-11T16:23:50Z"
     },
     {
       "id": "kf_45c8d4549556",
@@ -15034,7 +15034,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-11T13:13:11Z"
+      "checkedAt": "2026-12-11T16:23:43Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -15657,7 +15657,7 @@
       "source": "GitHub (Code File)",
       "url": "https://github.com/Reginleif86/reginleif_lab/blob/8743a328fdd2d3964181b5ab2a1ee416dcc045be/docs/Project-12-KMS-Key-Management-Service.md",
       "stars": 531,
-      "checkedAt": "2026-12-11T04:29:34Z"
+      "checkedAt": "2026-12-11T16:23:46Z"
     },
     {
       "id": "kf_5f8264e14e1c",
@@ -17014,7 +17014,7 @@
       "source": "Web Crawl",
       "url": "https://www.cnblogs.com/Gantz/p/17692420.html",
       "stars": 204,
-      "checkedAt": "2026-12-10T04:36:21Z"
+      "checkedAt": "2026-12-11T16:24:09Z"
     },
     {
       "id": "kf_b1ff59fe668c",
@@ -17078,7 +17078,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/office/volume-license-activation/activate-office-by-using-kms",
       "stars": 202,
-      "checkedAt": "2026-12-11T04:29:42Z"
+      "checkedAt": "2026-12-11T16:23:53Z"
     },
     {
       "id": "kf_8653fcdf5f60",
@@ -17286,7 +17286,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/answers/questions/5682809/windows-10-enterprise-ltsc-activation-key",
       "stars": 201,
-      "checkedAt": "2026-12-11T04:29:39Z"
+      "checkedAt": "2026-12-11T16:23:50Z"
     },
     {
       "id": "kf_62879427b8ea",
@@ -17309,7 +17309,7 @@
       "source": "Web Crawl",
       "url": "https://massgrave.dev/",
       "stars": 201,
-      "checkedAt": "2026-12-11T04:29:54Z"
+      "checkedAt": "2026-12-11T16:24:06Z"
     },
     {
       "id": "kf_436afe6f5e01",
@@ -17500,7 +17500,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/MicrosoftDocs/windowsserverdocs",
       "stars": 1643,
-      "checkedAt": "2026-12-11T04:30:14Z"
+      "checkedAt": "2026-12-11T16:24:25Z"
     },
     {
       "id": "kf_16201e98ebeb",
