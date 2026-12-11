@@ -5,9 +5,9 @@
   "repo": "Ahmed-a2g/A2G-tv",
   "telegram_url": "https://t.me/a2gwebsite",
   "promo_image_url": "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/data/a2g_store_card.jpg",
-  "updatedAt": 1796849000608,
-  "updated_str": "2026-12-09 12:43:20",
-  "count": 8,
+  "updatedAt": 1797002991500,
+  "updated_str": "2026-12-11 07:29:51",
+  "count": 9,
   "items": [
     {
       "id": "a2g-chrome-hub",
@@ -26,6 +26,25 @@
       "custom_site_url": "",
       "primary_url": "https://htmlpreview.github.io/?https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/a2g-chrome-hub/data/download.html",
       "download_url": "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/a2g-chrome-hub/data/releases/LATEST.zip",
+      "github_url": "https://github.com/Ahmed-a2g/A2G-tv"
+    },
+    {
+      "id": "a2g-flights-radar",
+      "name": "🔌 flights Radar — رادار الرحلات",
+      "type": "generic",
+      "version": "1.0.0",
+      "description": "بطاقة مشروع تلقائية للإضافة المعزولة (flights-radar) — افتحها مباشرة للعمل على أدواتها.",
+      "desc_ar": "بطاقة مشروع تلقائية للإضافة المعزولة (flights-radar) — افتحها مباشرة للعمل على أدواتها.",
+      "desc_en": "",
+      "desc_de": "",
+      "extra_links": [],
+      "updated_at": "2026-12-11",
+      "repo": "Ahmed-a2g/A2G-tv",
+      "app_path": "apps/a2g-flights-radar/app/index.html",
+      "meta_path": "apps/a2g-flights-radar/app/meta.json",
+      "custom_site_url": "",
+      "primary_url": "https://a2g.website/my-github?id=a2g-flights-radar",
+      "download_url": "https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/a2g-flights-radar/app/index.html",
       "github_url": "https://github.com/Ahmed-a2g/A2G-tv"
     },
     {
