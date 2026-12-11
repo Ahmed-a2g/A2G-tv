@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>CrocodileVault — Local Course Study Archive</title>
+  <!-- A2G-META: {"appId":"crocodilevault","appName":"CrocodileVault","currentVersion":"1.0.0","appliedPatches":[]} -->
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0f172a;
+      --surface-2: #162138;
+      --surface-3: #1e293b;
+      --border: #26354f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #0ea5e9;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --purple: #a78bfa;
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    [dir="rtl"] * {
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+    }
+
+    .ltr {
+      direction: ltr !important;
+      unicode-bidi: isolate;
+      text-align: left;
+    }
+
+    /* Toast at top */
+    #toastBox {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(460px, calc(100vw - 24px));
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      word-break: normal;
+      overflow-wrap: break-word;
+      animation: cvFadeIn 0.2s ease;
+    }
+
+    .toast.ok { border-color: var(--ok); }
+    .toast.warn { border-color: var(--warn); }
+    .toast.err { border-color: var(--danger); }
+
+    @keyframes cvFadeIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 18, 32, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0284c7, #0f766e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    }
+
+    .brand-text {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ver-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      white-space: nowrap;
+    }
+
+    .local-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-width: 100%;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent-2);
+      color: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      max-width: 100%;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-3);
+      border-color: var(--accent);
+    }
+
+    .btn.primary {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      background: #0284c7;
+    }
+
+    .btn.success {
+      background: #15803d;
+      border-color: #16a34a;
+      color: #fff;
+    }
+
+    .btn.warn {
+      background: #b45309;
+      border-color: #d97706;
+      color: #fff;
+    }
+
+    .btn.danger {
+      background: #991b1b;
+      border-color: #dc2626;
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Dropzone / Loader Banner */
+    .loader-bar {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .loader-bar.dragover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .loader-info {
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+
+    .loader-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0 0 4px 0;
+      color: var(--text);
+    }
+
+    .loader-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .loader-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-val.accent { color: var(--accent); }
+    .stat-val.ok { color: var(--ok); }
+    .stat-val.purple { color: var(--purple); }
+    .stat-val.warn { color: var(--warn); }
+
+    /* Filters Bar */
+    .filters-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 150px;
+      line-height: 1.65;
+    }
+
+    /* Lessons Grid */
+    .section-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 200px;
+    }
+
+    .sec-num {
+      flex: 0 0 auto;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      min-width: 0;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .sec-meta {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .lessons-grid {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 10px;
+    }
+
+    .lesson-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .lesson-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .lesson-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .lesson-idx {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex: 0 0 auto;
+    }
+
+    .lesson-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 0;
+      flex: 1;
+      word-break: normal;
+      overflow-wrap: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .lesson-snippet {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      word-break: normal;
+      overflow-wrap: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 34px;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: auto;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill.has-pdf { color: #93c5fd; border-color: #1d4ed8; background: rgba(37, 99, 235, 0.14); }
+    .pill.has-sum { color: #c4b5fd; border-color: #6d28d9; background: rgba(139, 92, 246, 0.14); }
+    .pill.has-aud { color: #fde68a; border-color: #b45309; background: rgba(245, 158, 11, 0.14); }
+    .pill.st-completed, .pill.st-exam_ready { color: #86efac; border-color: #15803d; background: rgba(34, 197, 94, 0.14); }
+    .pill.st-studying { color: #fde68a; border-color: #a16207; background: rgba(234, 179, 8, 0.14); }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      font-size: 38px;
+    }
+
+    .empty-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .empty-desc {
+      margin: 0;
+      max-width: 540px;
+      font-size: 13px;
+      color: var(--muted);
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    /* Modals — Top-aligned (Zero-Scroll Ergonomics) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-start !important;
+      justify-content: center;
+      overflow-y: auto !important;
+      padding: 16px 12px 40px 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(860px, 100%);
+      max-width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      word-break: normal;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .modal-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: #fff;
+    }
+
+    .content-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      line-height: 1.75;
+      word-break: normal;
+      overflow-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .summary-render {
+      white-space: normal;
+    }
+
+    .summary-render h3, .summary-render h4 {
+      margin: 12px 0 6px 0;
+      color: var(--accent);
+    }
+
+    .summary-render ul {
+      margin: 6px 0;
+      padding-inline-start: 20px;
+    }
+
+    .summary-render li {
+      margin-bottom: 4px;
+    }
+
+    .file-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .file-name {
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 0;
+      flex: 1 1 180px;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .footer {
+      max-width: 1280px;
+      margin: 12px auto 24px auto;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 820px) {
+      .filters-card {
+        grid-template-columns: 1fr;
+      }
+      .topbar-inner {
+        align-items: flex-start;
+      }
+      .lessons-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* @ANCHOR:CSS */
+  </style>
+</head>
+<body>
+  <div id="toastBox" aria-live="polite"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🐊</div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1 class="brand-title" id="uiAppTitle">CrocodileVault</h1>
+            <span class="ver-badge ltr" id="a2gTopVer">v1.0.0</span>
+            <span class="local-badge" id="uiLocalBadge"></span>
+          </div>
+          <div class="brand-sub" id="uiCourseSubtitle"></div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="ar">AR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="de">DE</button>
+        </div>
+        <button type="button" class="btn" id="btnLocalConnect"></button>
+        <button type="button" class="btn" id="btnAdminPanel"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="appMain">
+    <section class="loader-bar" id="dropZone">
+      <div class="loader-info">
+        <h2 class="loader-title" id="uiLoaderTitle"></h2>
+        <p class="loader-desc" id="uiLoaderDesc"></p>
+      </div>
+      <div class="loader-controls">
+        <input type="file" id="jsonFileInput" accept=".json" hidden />
+        <input type="file" id="folderInput" webkitdirectory directory multiple hidden />
+        <button type="button" class="btn primary" id="btnLoadJson"></button>
+        <button type="button" class="btn success" id="btnLoadFolder"></button>
+      </div>
+    </section>
+
+    <section class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-label" id="lblStatSections"></div>
+        <div class="stat-val accent" id="valStatSections">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" id="lblStatLessons"></div>
+        <div class="stat-val" id="valStatLessons">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" id="lblStatPdfs"></div>
+        <div class="stat-val accent" id="valStatPdfs">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" id="lblStatSummaries"></div>
+        <div class="stat-val purple" id="valStatSummaries">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" id="lblStatAudio"></div>
+        <div class="stat-val warn" id="valStatAudio">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" id="lblStatProgress"></div>
+        <div class="stat-val ok" id="valStatProgress">0%</div>
+      </div>
+    </section>
+
+    <section class="filters-card">
+      <input type="search" class="input" id="searchInput" />
+      <select class="select" id="sectionFilter"></select>
+      <select class="select" id="statusFilter"></select>
+      <button type="button" class="btn" id="btnOnlySummaries"></button>
+    </section>
+
+    <section id="sectionsContainer"></section>
+
+    <!-- @ANCHOR:HTML_MAIN -->
+  </main>
+
+  <footer class="footer">
+    <div>👑 © Ahmed Salah Mezaal | A2G Store</div>
+    <div class="ltr" id="a2gAppVer">CrocodileVault v1.0.0</div>
+  </footer>
+
+  <!-- Lesson Detail Modal -->
+  <div class="modal-backdrop" id="lessonModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div style="min-width:0;flex:1;">
+          <h2 class="modal-title" id="mdlLessonTitle"></h2>
+          <div class="modal-sub" id="mdlLessonMeta"></div>
+        </div>
+        <button type="button" class="btn" id="btnCloseLessonModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <label for="mdlStatusSelect" id="lblMdlStatus" style="font-size:12.5px;font-weight:700;"></label>
+            <select id="mdlStatusSelect" class="select" style="width:auto;min-width:150px;padding:6px 10px;"></select>
+          </div>
+          <div class="ltr" id="mdlRelPath" style="font-size:11.5px;color:var(--muted);"></div>
+        </div>
+
+        <div class="tabs-bar" id="mdlTabsBar">
+          <button type="button" class="tab-btn active" data-tab="summary" id="tabBtnSummary"></button>
+          <button type="button" class="tab-btn" data-tab="description" id="tabBtnDesc"></button>
+          <button type="button" class="tab-btn" data-tab="pdfs" id="tabBtnPdfs"></button>
+          <button type="button" class="tab-btn" data-tab="transcript" id="tabBtnTranscript"></button>
+        </div>
+
+        <div id="mdlTabContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Plugin Connection Modal -->
+  <div class="modal-backdrop" id="localApiModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="width:min(540px,100%);">
+      <div class="modal-head">
+        <h2 class="modal-title" id="mdlLocalTitle"></h2>
+        <button type="button" class="btn" id="btnCloseLocalModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="loader-desc" id="mdlLocalHint"></p>
+        <input type="url" class="input ltr" id="localApiUrlInput" placeholder="http://127.0.0.1:8765" />
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn primary" id="btnSyncLocalApi"></button>
+          <button type="button" class="btn" id="btnRescanLocalApi"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Super Admin / Export Guard Modal -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="width:min(520px,100%);">
+      <div class="modal-head">
+        <h2 class="modal-title" id="mdlAdminTitle"></h2>
+        <button type="button" class="btn" id="btnCloseAdminModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="loader-desc" id="mdlAdminDesc"></p>
+        <div id="adminLockBox" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <input type="password" class="input ltr" id="adminPinInput" style="flex:1;min-width:160px;" />
+          <button type="button" class="btn warn" id="btnUnlockAdmin"></button>
+        </div>
+        <div id="adminToolsBox" style="display:none;flex-direction:column;gap:10px;">
+          <button type="button" class="btn success" id="btnExportDataJson"></button>
+          <button type="button" class="btn danger" id="btnClearLocalVault"></button>
+          <button type="button" class="btn" id="btnLockAdmin"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- @ANCHOR:HTML_MODALS -->
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. A2G-META READER & VERSION SYNC
+         ===================================================================== */
+      function readA2GMeta() {
+        const fallback = { appId: "crocodilevault", appName: "CrocodileVault", currentVersion: "1.0.0", appliedPatches: [] };
+        try {
+          const iter = document.createNodeIterator(document.head || document, NodeFilter.SHOW_COMMENT);
+          let node;
+          while ((node = iter.nextNode())) {
+            const val = (node.nodeValue || "").trim();
+            if (val.startsWith("A2G-META:")) {
+              const jsonPart = val.slice("A2G-META:".length).trim();
+              const parsed = JSON.parse(jsonPart);
+              if (parsed && parsed.appId) return parsed;
+            }
+          }
+        } catch (_) {}
+        return fallback;
+      }
+
+      const META = readA2GMeta();
+      const APP_ID = META.appId || "crocodilevault";
+      const PREFIX = APP_ID + "_";
+
+      /* =====================================================================
+         2. TRIPLE VAULT STORAGE (localStorage + IndexedDB + Cookie)
+         ===================================================================== */
+      function cleanStoredStr(v) {
+        if (v === null || v === undefined) return "";
+        return String(v).replace(/\u0000/g, "").trim();
+      }
+
+      function saveCleanString(key, value) {
+        const fullKey = PREFIX + key;
+        const clean = cleanStoredStr(value);
+        try { localStorage.setItem(fullKey, clean); } catch (_) {}
+        try {
+          if (clean.length < 3000) {
+            document.cookie = encodeURIComponent(fullKey) + "=" + encodeURIComponent(clean) + "; path=/; max-age=31536000; SameSite=Lax";
+          }
+        } catch (_) {}
+        idbSet(fullKey, clean);
+      }
+
+      function readCleanString(key) {
+        const fullKey = PREFIX + key;
+        try {
+          const ls = localStorage.getItem(fullKey);
+          if (ls !== null) return cleanStoredStr(ls);
+        } catch (_) {}
+        try {
+          const match = document.cookie.split(";").map(s => s.trim()).find(s => s.startsWith(encodeURIComponent(fullKey) + "="));
+          if (match) return cleanStoredStr(decodeURIComponent(match.split("=").slice(1).join("=")));
+        } catch (_) {}
+        return "";
+      }
+
+      const IDB_NAME = PREFIX + "vault_db";
+      const IDB_STORE = PREFIX + "kv";
+
+      function openIDB() {
+        return new Promise((resolve, reject) => {
+          try {
+            if (!window.indexedDB) return reject(new Error("no_idb"));
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          } catch (e) {
+            reject(e);
+          }
+        });
+      }
+
+      function idbSet(key, val) {
+        openIDB().then(db => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(val, key);
+        }).catch(() => {});
+      }
+
+      function idbGet(key) {
+        return openIDB().then(db => new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        })).catch(() => null);
+      }
+
+      function idbClear() {
+        return openIDB().then(db => new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        })).catch(() => {});
+      }
+
+      /* =====================================================================
+         3. STRICT 100% I18N (AR / EN / DE)
+         ===================================================================== */
+      const I18N = {
+        ar: {
+          dir: "rtl",
+          localBadge: "محلي 100%",
+          noCourseYet: "لا يوجد كورس محمّل محلياً بعد",
+          connectLocal: "ربط محلي",
+          adminBtn: "الإدارة والتصدير",
+          loaderTitle: "تحميل أرشيف الكورس المحلي (بدون أي اتصال سحابي)",
+          loaderDesc: "اسحب ملف data.json أو CrocodileVault_Manifest هنا، أو اختر مجلد الكورس مباشرة من جهازك لقراءة ملفات PDF والأوصاف والملخصات.",
+          btnLoadJson: "فتح ملف JSON",
+          btnLoadFolder: "فتح مجلد الكورس",
+          statSections: "الأقسام",
+          statLessons: "الدروس",
+          statPdfs: "ملفات PDF",
+          statSummaries: "الملخصات الجاهزة",
+          statAudio: "الصوتيات",
+          statProgress: "نسبة الإنجاز",
+          searchPlaceholder: "ابحث في العناوين، الملخصات، الأوصاف، التفريغ، أو ملفات PDF...",
+          allSections: "جميع الأقسام",
+          allStatuses: "جميع الحالات",
+          onlySummaries: "الملخصات فقط",
+          onlySummariesActive: "الملخصات فقط ✓",
+          stPending: "لم يبدأ",
+          stStudying: "قيد الدراسة",
+          stCompleted: "مكتمل",
+          stExamReady: "جاهز للامتحان",
+          emptyTitle: "الأرشيف المحلي فارغ حالياً",
+          emptyDesc: "اضغط على (فتح ملف JSON) لتحميل ملف data.json أو Manifest، أو اضغط (فتح مجلد الكورس) لقراءة مجلدات الدروس المحلية مباشرة.",
+          lessonCountUnit: "درس",
+          pdfUnit: "PDF",
+          summaryBadge: "ملخص",
+          audioBadge: "صوت",
+          transcriptBadge: "تفريغ",
+          noDescription: "لا يوجد وصف مسجّل لهذا الدرس.",
+          noSummary: "لم يُضف ملخص لهذا الدرس بعد. يمكنك كتابة أو لصق ملخص الدرس هنا وحفظه محلياً.",
+          noTranscript: "لم يُضف تفريغ صوتي (Whisper) لهذا الدرس بعد.",
+          noPdfs: "لا توجد ملفات PDF مرفقة بهذا الدرس.",
+          noAudio: "لا توجد ملفات صوتية داخل مجلد هذا الدرس بعد.",
+          tabSummary: "ملخص الدرس",
+          tabDesc: "الوصف",
+          tabPdfs: "ملفات PDF",
+          tabTranscript: "التفريغ والصوت",
+          lblStatus: "حالة الدراسة:",
+          btnEditSummary: "تعديل الملخص",
+          btnSaveSummary: "حفظ الملخص محلياً",
+          btnCancel: "إلغاء",
+          btnEditTranscript: "تعديل التفريغ النصي",
+          btnSaveTranscript: "حفظ التفريغ محلياً",
+          btnOpenPdf: "فتح الملف",
+          btnCopyPath: "نسخ المسار",
+          summaryPlaceholder: "اكتب ملخص الدرس هنا (يدعم العناوين بـ # والنقاط بـ - والتنسيق البسيط)...",
+          transcriptPlaceholder: "الصق التفريغ النصي للمحاضرة (Whisper) هنا...",
+          mdlLocalTitle: "الاتصال بإضافة البايثون المحلية (A2G Control Center)",
+          mdlLocalHint: "يُستخدم هذا الخيار فقط إذا كنت تشغّل مركز التحكم محلياً على جهازك (مثل 127.0.0.1). لا يتم استخدام أي رابط سحابي.",
+          btnSyncLocal: "جلب data.json محلياً",
+          btnRescanLocal: "فحص مجلدات الجهاز",
+          mdlAdminTitle: "بوابة المشرف العام — التصدير والنسخ الاحتياطي",
+          mdlAdminDesc: "التصدير ومسح الذاكرة مقفلان افتراضياً لحماية بياناتك. أدخل رمز المشرف المحلي (الافتراضي لأول مرة: 1234) لفتح أدوات التصدير.",
+          pinPlaceholder: "رمز المشرف",
+          btnUnlock: "فتح الأدوات",
+          btnLock: "إقفال",
+          btnExportJson: "تصدير data.json المحدّث (مع الملخصات)",
+          btnClearVault: "مسح الأرشيف من ذاكرة المتصفح",
+          toastLoadedJson: "تم تحميل الأرشيف المحلي بنجاح.",
+          toastLoadedFolder: "تمت قراءة مجلد الكورس المحلي بنجاح.",
+          toastInvalidJson: "تعذر قراءة الملف: صيغة JSON غير صالحة.",
+          toastSavedSummary: "تم حفظ ملخص الدرس محلياً.",
+          toastSavedTranscript: "تم حفظ التفريغ النصي محلياً.",
+          toastSavedStatus: "تم تحديث حالة الدرس.",
+          toastCopied: "تم النسخ إلى الحافظة.",
+          toastLocalSyncOk: "تمت المزامنة مع إضافة البايثون المحلية.",
+          toastLocalSyncErr: "تعذر الاتصال بالخادم المحلي. تأكد من تشغيل مركز التحكم محلياً.",
+          toastAdminUnlocked: "تم فتح أدوات المشرف العام.",
+          toastAdminWrongPin: "رمز المشرف غير صحيح.",
+          toastExported: "تم تصدير ملف CrocodileVault_Data_v1.0.0.json بنجاح.",
+          toastCleared: "تم مسح البيانات المحلية من المتصفح.",
+          toastOnlyLocalUrl: "مسموح فقط بعناوين محلية (localhost أو 127.0.0.1).",
+          confirmClear: "هل تريد مسح نسخة الأرشيف المحفوظة في المتصفح؟ (ملفات جهازك الأصلية لن تتأثر)"
+        },
+        en: {
+          dir: "ltr",
+          localBadge: "100% Local",
+          noCourseYet: "No local course loaded yet",
+          connectLocal: "Local Sync",
+          adminBtn: "Admin & Export",
+          loaderTitle: "Load Local Course Vault (Zero Cloud)",
+          loaderDesc: "Drop data.json or CrocodileVault_Manifest here, or pick your local course folder directly to browse PDFs, descriptions, and summaries.",
+          btnLoadJson: "Open JSON File",
+          btnLoadFolder: "Open Course Folder",
+          statSections: "Sections",
+          statLessons: "Lessons",
+          statPdfs: "PDF Files",
+          statSummaries: "Summaries Ready",
+          statAudio: "Audio Files",
+          statProgress: "Completion",
+          searchPlaceholder: "Search titles, summaries, descriptions, transcripts, or PDFs...",
+          allSections: "All Sections",
+          allStatuses: "All Statuses",
+          onlySummaries: "Summaries Only",
+          onlySummariesActive: "Summaries Only ✓",
+          stPending: "Not Started",
+          stStudying: "Studying",
+          stCompleted: "Completed",
+          stExamReady: "Exam Ready",
+          emptyTitle: "Local Vault Is Empty",
+          emptyDesc: "Click (Open JSON File) to load your local data.json or Manifest, or click (Open Course Folder) to read your local lesson folders directly.",
+          lessonCountUnit: "lessons",
+          pdfUnit: "PDF",
+          summaryBadge: "Summary",
+          audioBadge: "Audio",
+          transcriptBadge: "Transcript",
+          noDescription: "No description recorded for this lesson.",
+          noSummary: "No summary added for this lesson yet. Write or paste your lesson summary here and save locally.",
+          noTranscript: "No Whisper transcript added for this lesson yet.",
+          noPdfs: "No PDF materials attached to this lesson.",
+          noAudio: "No local audio files found in this lesson folder yet.",
+          tabSummary: "Lesson Summary",
+          tabDesc: "Description",
+          tabPdfs: "PDF Materials",
+          tabTranscript: "Transcript & Audio",
+          lblStatus: "Study Status:",
+          btnEditSummary: "Edit Summary",
+          btnSaveSummary: "Save Summary Locally",
+          btnCancel: "Cancel",
+          btnEditTranscript: "Edit Transcript",
+          btnSaveTranscript: "Save Transcript Locally",
+          btnOpenPdf: "Open File",
+          btnCopyPath: "Copy Path",
+          summaryPlaceholder: "Write lesson summary here (supports # headings and - bullet points)...",
+          transcriptPlaceholder: "Paste lecture transcript (Whisper) here...",
+          mdlLocalTitle: "Connect to Local Python Plugin (A2G Control Center)",
+          mdlLocalHint: "Use only when running A2G Control Center locally on your machine (e.g. 127.0.0.1). No cloud URLs are allowed.",
+          btnSyncLocal: "Fetch Local data.json",
+          btnRescanLocal: "Rescan Local Folders",
+          mdlAdminTitle: "Super Admin Gate — Export & Backup",
+          mdlAdminDesc: "Exports and vault clearing are locked by default. Enter local admin PIN (initial default: 1234) to unlock.",
+          pinPlaceholder: "Admin PIN",
+          btnUnlock: "Unlock Tools",
+          btnLock: "Lock",
+          btnExportJson: "Export Updated data.json (With Summaries)",
+          btnClearVault: "Clear Browser Cache",
+          toastLoadedJson: "Local archive loaded successfully.",
+          toastLoadedFolder: "Local course folder parsed successfully.",
+          toastInvalidJson: "Could not read file: invalid JSON format.",
+          toastSavedSummary: "Lesson summary saved locally.",
+          toastSavedTranscript: "Transcript saved locally.",
+          toastSavedStatus: "Lesson status updated.",
+          toastCopied: "Copied to clipboard.",
+          toastLocalSyncOk: "Synced with local Python plugin.",
+          toastLocalSyncErr: "Could not reach local server. Ensure A2G Control Center is running locally.",
+          toastAdminUnlocked: "Super Admin tools unlocked.",
+          toastAdminWrongPin: "Invalid Admin PIN.",
+          toastExported: "Exported CrocodileVault_Data_v1.0.0.json.",
+          toastCleared: "Browser local archive cleared.",
+          toastOnlyLocalUrl: "Only local addresses (localhost or 127.0.0.1) are permitted.",
+          confirmClear: "Clear cached archive from browser? (Your files on disk will not be deleted)"
+        },
+        de: {
+          dir: "ltr",
+          localBadge: "100% Lokal",
+          noCourseYet: "Noch kein lokaler Kurs geladen",
+          connectLocal: "Lokal verbinden",
+          adminBtn: "Admin & Export",
+          loaderTitle: "Lokales Kursarchiv laden (Ohne Cloud)",
+          loaderDesc: "Ziehe data.json oder CrocodileVault_Manifest hierher oder wähle deinen lokalen Kursordner direkt aus, um PDFs, Beschreibungen und Zusammenfassungen anzuzeigen.",
+          btnLoadJson: "JSON-Datei öffnen",
+          btnLoadFolder: "Kursordner öffnen",
+          statSections: "Abschnitte",
+          statLessons: "Lektionen",
+          statPdfs: "PDF-Dateien",
+          statSummaries: "Zusammenfassungen",
+          statAudio: "Audiodateien",
+          statProgress: "Fortschritt",
+          searchPlaceholder: "Suche in Titeln, Zusammenfassungen, Beschreibungen, Transkripten oder PDFs...",
+          allSections: "Alle Abschnitte",
+          allStatuses: "Alle Status",
+          onlySummaries: "Nur Zusammenfassungen",
+          onlySummariesActive: "Nur Zusammenfassungen ✓",
+          stPending: "Offen",
+          stStudying: "In Arbeit",
+          stCompleted: "Abgeschlossen",
+          stExamReady: "Prüfungsbereit",
+          emptyTitle: "Lokales Archiv ist leer",
+          emptyDesc: "Klicke auf (JSON-Datei öffnen), um data.json oder Manifest zu laden, oder auf (Kursordner öffnen), um lokale Lektionsordner direkt einzulesen.",
+          lessonCountUnit: "Lektionen",
+          pdfUnit: "PDF",
+          summaryBadge: "Zusammenfassung",
+          audioBadge: "Audio",
+          transcriptBadge: "Transkript",
+          noDescription: "Keine Beschreibung für diese Lektion vorhanden.",
+          noSummary: "Noch keine Zusammenfassung für diese Lektion hinterlegt. Du kannst sie hier direkt erstellen und lokal speichern.",
+          noTranscript: "Noch kein Whisper-Transkript für diese Lektion vorhanden.",
+          noPdfs: "Keine PDF-Materialien in dieser Lektion hinterlegt.",
+          noAudio: "Noch keine lokalen Audiodateien in diesem Lektionsordner.",
+          tabSummary: "Zusammenfassung",
+          tabDesc: "Beschreibung",
+          tabPdfs: "Materialien (PDF)",
+          tabTranscript: "Transkript & Audio",
+          lblStatus: "Lernstatus:",
+          btnEditSummary: "Zusammenfassung bearbeiten",
+          btnSaveSummary: "Lokal speichern",
+          btnCancel: "Abbrechen",
+          btnEditTranscript: "Transkript bearbeiten",
+          btnSaveTranscript: "Transkript lokal speichern",
+          btnOpenPdf: "Datei öffnen",
+          btnCopyPath: "Pfad kopieren",
+          summaryPlaceholder: "Zusammenfassung hier eingeben (unterstützt # Überschriften und - Aufzählungen)...",
+          transcriptPlaceholder: "Whisper-Transkript hier einfügen...",
+          mdlLocalTitle: "Mit lokalem Python-Plugin verbinden (A2G Control Center)",
+          mdlLocalHint: "Nur verwenden, wenn A2G Control Center lokal auf deinem Computer läuft (z. B. 127.0.0.1). Keine Cloud-URLs.",
+          btnSyncLocal: "Lokale data.json laden",
+          btnRescanLocal: "Lokale Ordner neu scannen",
+          mdlAdminTitle: "Super-Admin-Zugang — Export & Sicherung",
+          mdlAdminDesc: "Export und Löschen sind standardmäßig gesperrt. Gib die lokale Admin-PIN ein (Standard: 1234), um sie freizuschalten.",
+          pinPlaceholder: "Admin-PIN",
+          btnUnlock: "Freischalten",
+          btnLock: "Sperren",
+          btnExportJson: "Aktualisierte data.json exportieren",
+          btnClearVault: "Browser-Zwischenspeicher leeren",
+          toastLoadedJson: "Lokales Archiv erfolgreich geladen.",
+          toastLoadedFolder: "Lokaler Kursordner erfolgreich eingelesen.",
+          toastInvalidJson: "Datei konnte nicht gelesen werden: ungültiges JSON.",
+          toastSavedSummary: "Zusammenfassung lokal gespeichert.",
+          toastSavedTranscript: "Transkript lokal gespeichert.",
+          toastSavedStatus: "Lernstatus aktualisiert.",
+          toastCopied: "In die Zwischenablage kopiert.",
+          toastLocalSyncOk: "Mit lokalem Python-Plugin synchronisiert.",
+          toastLocalSyncErr: "Lokaler Server nicht erreichbar. Prüfe, ob A2G Control Center lokal läuft.",
+          toastAdminUnlocked: "Super-Admin-Werkzeuge freigeschaltet.",
+          toastAdminWrongPin: "Falsche Admin-PIN.",
+          toastExported: "CrocodileVault_Data_v1.0.0.json exportiert.",
+          toastCleared: "Lokaler Browser-Speicher geleert.",
+          toastOnlyLocalUrl: "Es sind nur lokale Adressen (localhost oder 127.0.0.1) erlaubt.",
+          confirmClear: "Zwischengespeichertes Archiv im Browser löschen? (Deine lokalen Dateien bleiben unberührt)"
+        }
+      };
+
+      /* =====================================================================
+         4. APPLICATION STATE
+         ===================================================================== */
+      const STATE = {
+        lang: readCleanString("lang") || "ar",
+        vaultData: null,
+        localFileBlobs: Object.create(null), // relPath -> objectURL (session local files)
+        localApiBase: readCleanString("local_api") || "",
+        searchQuery: "",
+        sectionFilter: "all",
+        statusFilter: "all",
+        onlySummaries: false,
+        collapsedSections: Object.create(null),
+        activeLessonId: null,
+        activeTab: "summary",
+        editingSummary: false,
+        editingTranscript: false,
+        adminUnlocked: false
+      };
+
+      /* @ANCHOR:JS_STATE */
+
+      const $ = (id) => document.getElementById(id);
+
+      function t(key) {
+        const dict = I18N[STATE.lang] || I18N.ar;
+        return dict[key] !== undefined ? dict[key] : key;
+      }
+
+      function toast(keyOrMsg, type = "ok", isRaw = false) {
+        const box = $("toastBox");
+        if (!box) return;
+        const el = document.createElement("div");
+        el.className = "toast " + type;
+        el.textContent = isRaw ? String(keyOrMsg) : t(keyOrMsg);
+        box.appendChild(el);
+        setTimeout(() => {
+          el.remove();
+        }, 3200);
+      }
+
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function renderMarkdownLite(mdText) {
+        const lines = String(mdText || "").split(/\r?\n/);
+        let html = "";
+        let inList = false;
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) {
+            if (inList) { html += "</ul>"; inList = false; }
+            continue;
+          }
+          if (line.startsWith("### ")) {
+            if (inList) { html += "</ul>"; inList = false; }
+            html += "<h4>" + formatInline(line.slice(4)) + "</h4>";
+          } else if (line.startsWith("## ") || line.startsWith("# ")) {
+            if (inList) { html += "</ul>"; inList = false; }
+            html += "<h3>" + formatInline(line.replace(/^#+\s+/, "")) + "</h3>";
+          } else if (line.startsWith("- ") || line.startsWith("* ")) {
+            if (!inList) { html += "<ul>"; inList = true; }
+            html += "<li>" + formatInline(line.slice(2)) + "</li>";
+          } else {
+            if (inList) { html += "</ul>"; inList = false; }
+            html += "<p style='margin:6px 0;'>" + formatInline(line) + "</p>";
+          }
+        }
+        if (inList) html += "</ul>";
+        return html;
+      }
+
+      function formatInline(text) {
+        const esc = escapeHtml(text);
+        return esc
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/`([^`]+)`/g, "<code class='ltr' style='background:#1e293b;padding:1px 5px;border-radius:4px;'>$1</code>");
+      }
+
+      function openExternalSafe(url) {
+        if (!url) return;
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      function normalizeVaultData(raw) {
+        if (!raw || typeof raw !== "object" || !Array.isArray(raw.sections)) return null;
+        const out = {
+          schemaVersion: raw.schemaVersion || "1.0.0",
+          appId: APP_ID,
+          generatedAt: raw.generatedAt || new Date().toISOString(),
+          storageMode: "local-only",
+          course: Object.assign({
+            id: "course",
+            title: raw.courseTitle || "Crocodile Course",
+            sourceUrl: "",
+            totalSections: 0,
+            totalLessons: 0,
+            totalPdfs: 0,
+            totalAudio: 0,
+            totalTranscripts: 0,
+            totalSummaries: 0
+          }, raw.course || {}),
+          sections: []
+        };
+
+        let totalLessons = 0, totalPdfs = 0, totalAudio = 0, totalTranscripts = 0, totalSummaries = 0;
+
+        raw.sections.forEach((sec, sIdx) => {
+          const lessons = [];
+          (sec.lessons || []).forEach((les, lIdx) => {
+            totalLessons++;
+            const pdfs = Array.isArray(les.pdfs) ? les.pdfs : [];
+            const audioFiles = Array.isArray(les.audioFiles) ? les.audioFiles : [];
+            const summary = String(les.summary || "");
+            const transcript = String(les.transcript || "");
+            totalPdfs += pdfs.length;
+            totalAudio += audioFiles.length;
+            if (summary.trim()) totalSummaries++;
+            if (transcript.trim()) totalTranscripts++;
+
+            lessons.push({
+              id: les.id || `s${String(sIdx + 1).padStart(2, "0")}_l${String(lIdx + 1).padStart(2, "0")}`,
+              sectionIndex: sec.index || (sIdx + 1),
+              lessonIndex: les.lessonIndex || (lIdx + 1),
+              folderName: les.folderName || "",
+              relativePath: les.relativePath || "",
+              title: String(les.title || `Lesson ${lIdx + 1}`),
+              url: String(les.url || ""),
+              description: String(les.description || ""),
+              summary,
+              transcript,
+              audioFiles,
+              pdfs,
+              status: ["pending", "studying", "completed", "exam_ready"].includes(les.status) ? les.status : "pending",
+              updatedAt: les.updatedAt || ""
+            });
+          });
+          out.sections.push({
+            index: sec.index || (sIdx + 1),
+            folderName: sec.folderName || "",
+            title: String(sec.title || `Section ${sIdx + 1}`),
+            lessons
+          });
+        });
+
+        out.course.totalSections = out.sections.length;
+        out.course.totalLessons = totalLessons;
+        out.course.totalPdfs = totalPdfs;
+        out.course.totalAudio = totalAudio;
+        out.course.totalTranscripts = totalTranscripts;
+        out.course.totalSummaries = totalSummaries;
+        return out;
+      }
+
+      async function persistVaultToLocal() {
+        if (!STATE.vaultData) return;
+        const jsonStr = JSON.stringify(STATE.vaultData);
+        await idbSet(PREFIX + "vault_data", jsonStr);
+        if (jsonStr.length < 2500000) {
+          try { localStorage.setItem(PREFIX + "vault_data", jsonStr); } catch (_) {}
+        }
+      }
+
+      async function restoreVaultFromLocal() {
+        let rawStr = await idbGet(PREFIX + "vault_data");
+        if (!rawStr) {
+          try { rawStr = localStorage.getItem(PREFIX + "vault_data"); } catch (_) {}
+        }
+        if (rawStr) {
+          try {
+            const parsed = JSON.parse(rawStr);
+            STATE.vaultData = normalizeVaultData(parsed);
+          } catch (_) {}
+        }
+      }
+
+      function findLessonById(id) {
+        if (!STATE.vaultData) return null;
+        for (const sec of STATE.vaultData.sections) {
+          for (const les of sec.lessons) {
+            if (les.id === id) return { section: sec, lesson: les };
+          }
+        }
+        return null;
+      }
+
+      /* =====================================================================
+         5. FOLDER PARSER (100% LOCAL FILE READING IN BROWSER)
+         ===================================================================== */
+      async function loadFromFileList(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+
+        // Revoke old blobs
+        Object.values(STATE.localFileBlobs).forEach((u) => { try { URL.revokeObjectURL(u); } catch (_) {} });
+        STATE.localFileBlobs = Object.create(null);
+
+        // Register all PDF and Audio blobs by normalized relative path
+        let dataJsonFile = null;
+        const tree = new Map(); // secFolder -> Map(lesFolder -> files[])
+        let rootCourseName = "Crocodile_Course";
+
+        for (const f of files) {
+          const rel = (f.webkitRelativePath || f.name).replace(/\\/g, "/");
+          const parts = rel.split("/").filter(Boolean);
+          if (parts.length > 0 && rootCourseName === "Crocodile_Course") {
+            rootCourseName = parts[0];
+          }
+          const lower = f.name.toLowerCase();
+          if (lower === "data.json" && parts.length <= 2) {
+            dataJsonFile = f;
+          }
+          if (lower.endsWith(".pdf") || /\.(mp3|m4a|wav|ogg|opus|aac|flac)$/.test(lower)) {
+            const blobUrl = URL.createObjectURL(f);
+            STATE.localFileBlobs[rel] = blobUrl;
+            if (parts.length >= 2) {
+              STATE.localFileBlobs[parts.slice(1).join("/")] = blobUrl;
+            }
+            STATE.localFileBlobs[f.name] = blobUrl;
+          }
+          if (parts.length >= 4) {
+            const secName = parts[1];
+            const lesName = parts[2];
+            if (!tree.has(secName)) tree.set(secName, new Map());
+            const lesMap = tree.get(secName);
+            if (!lesMap.has(lesName)) lesMap.set(lesName, []);
+            lesMap.get(lesName).push({ file: f, rel });
+          } else if (parts.length === 3) {
+            const secName = parts[0];
+            const lesName = parts[1];
+            if (!tree.has(secName)) tree.set(secName, new Map());
+            const lesMap = tree.get(secName);
+            if (!lesMap.has(lesName)) lesMap.set(lesName, []);
+            lesMap.get(lesName).push({ file: f, rel });
+          }
+        }
+
+        if (dataJsonFile) {
+          try {
+            const txt = await dataJsonFile.text();
+            const parsed = normalizeVaultData(JSON.parse(txt));
+            if (parsed) {
+              STATE.vaultData = parsed;
+              await persistVaultToLocal();
+              renderAll();
+              toast("toastLoadedFolder", "ok");
+              return;
+            }
+          } catch (_) {}
+        }
+
+        // Build structure directly from local folders if no data.json exists
+        const sections = [];
+        const sortedSecs = Array.from(tree.keys()).sort();
+        let sIdx = 0;
+        for (const secFolder of sortedSecs) {
+          sIdx++;
+          const lesMap = tree.get(secFolder);
+          const sortedLes = Array.from(lesMap.keys()).sort();
+          const lessons = [];
+          let lIdx = 0;
+          for (const lesFolder of sortedLes) {
+            lIdx++;
+            const entries = lesMap.get(lesFolder);
+            let description = "";
+            let summary = "";
+            let transcript = "";
+            const pdfs = [];
+            const audioFiles = [];
+            let pIdx = 0;
+
+            for (const entry of entries) {
+              const nm = entry.file.name.toLowerCase();
+              if (nm === "beschreibung.txt") {
+                description = (await entry.file.text()).trim();
+              } else if (nm === "summary.md" || nm === "summary.txt") {
+                summary = (await entry.file.text()).trim();
+              } else if (nm === "transcript.txt") {
+                transcript = (await entry.file.text()).trim();
+              } else if (nm.endsWith(".pdf")) {
+                pIdx++;
+                pdfs.push({
+                  index: pIdx,
+                  name: entry.file.name,
+                  localFile: entry.file.name,
+                  relativePath: entry.rel,
+                  url: "",
+                  downloaded: true,
+                  sizeBytes: entry.file.size
+                });
+              } else if (/\.(mp3|m4a|wav|ogg|opus|aac|flac)$/.test(nm)) {
+                audioFiles.push({
+                  name: entry.file.name,
+                  relativePath: entry.rel,
+                  sizeBytes: entry.file.size
+                });
+              }
+            }
+
+            lessons.push({
+              id: `s${String(sIdx).padStart(2, "0")}_l${String(lIdx).padStart(2, "0")}`,
+              sectionIndex: sIdx,
+              lessonIndex: lIdx,
+              folderName: lesFolder,
+              relativePath: `${rootCourseName}/${secFolder}/${lesFolder}`,
+              title: lesFolder.replace(/^\d+_/, "").replace(/_/g, " ").trim() || lesFolder,
+              url: "",
+              description,
+              summary,
+              transcript,
+              audioFiles,
+              pdfs,
+              status: "pending",
+              updatedAt: new Date().toISOString()
+            });
+          }
+          sections.push({
+            index: sIdx,
+            folderName: secFolder,
+            title: secFolder.replace(/^\d+_/, "").replace(/_/g, " ").trim() || secFolder,
+            lessons
+          });
+        }
+
+        const built = normalizeVaultData({
+          course: { title: rootCourseName.replace(/_/g, " ") },
+          sections
+        });
+        if (built && built.sections.length) {
+          STATE.vaultData = built;
+          await persistVaultToLocal();
+          renderAll();
+          toast("toastLoadedFolder", "ok");
+        } else {
+          toast("toastInvalidJson", "err");
+        }
+      }
+
+      /* =====================================================================
+         6. UI RENDERING
+         ===================================================================== */
+      function applyLanguage() {
+        const dict = I18N[STATE.lang] || I18N.ar;
+        document.documentElement.lang = STATE.lang;
+        document.documentElement.dir = dict.dir;
+
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.lang === STATE.lang);
+        });
+
+        $("a2gTopVer").textContent = "v" + META.currentVersion;
+        $("a2gAppVer").textContent = `${META.appName || "CrocodileVault"} v${META.currentVersion}`;
+        $("uiLocalBadge").textContent = t("localBadge");
+        $("btnLocalConnect").textContent = t("connectLocal");
+        $("btnAdminPanel").textContent = t("adminBtn");
+        $("uiLoaderTitle").textContent = t("loaderTitle");
+        $("uiLoaderDesc").textContent = t("loaderDesc");
+        $("btnLoadJson").textContent = t("btnLoadJson");
+        $("btnLoadFolder").textContent = t("btnLoadFolder");
+
+        $("lblStatSections").textContent = t("statSections");
+        $("lblStatLessons").textContent = t("statLessons");
+        $("lblStatPdfs").textContent = t("statPdfs");
+        $("lblStatSummaries").textContent = t("statSummaries");
+        $("lblStatAudio").textContent = t("statAudio");
+        $("lblStatProgress").textContent = t("statProgress");
+
+        $("searchInput").placeholder = t("searchPlaceholder");
+        $("btnOnlySummaries").textContent = STATE.onlySummaries ? t("onlySummariesActive") : t("onlySummaries");
+        $("btnOnlySummaries").classList.toggle("primary", STATE.onlySummaries);
+
+        $("lblMdlStatus").textContent = t("lblStatus");
+        $("tabBtnSummary").textContent = t("tabSummary");
+        $("tabBtnDesc").textContent = t("tabDesc");
+        $("tabBtnPdfs").textContent = t("tabPdfs");
+        $("tabBtnTranscript").textContent = t("tabTranscript");
+
+        $("mdlLocalTitle").textContent = t("mdlLocalTitle");
+        $("mdlLocalHint").textContent = t("mdlLocalHint");
+        $("btnSyncLocalApi").textContent = t("btnSyncLocal");
+        $("btnRescanLocalApi").textContent = t("btnRescanLocal");
+
+        $("mdlAdminTitle").textContent = t("mdlAdminTitle");
+        $("mdlAdminDesc").textContent = t("mdlAdminDesc");
+        $("adminPinInput").placeholder = t("pinPlaceholder");
+        $("btnUnlockAdmin").textContent = t("btnUnlock");
+        $("btnLockAdmin").textContent = t("btnLock");
+        $("btnExportDataJson").textContent = t("btnExportJson");
+        $("btnClearLocalVault").textContent = t("btnClearVault");
+
+        populateStatusSelects();
+        renderAll();
+      }
+
+      function populateStatusSelects() {
+        const opts = [
+          ["all", t("allStatuses")],
+          ["pending", t("stPending")],
+          ["studying", t("stStudying")],
+          ["completed", t("stCompleted")],
+          ["exam_ready", t("stExamReady")]
+        ];
+        const sf = $("statusFilter");
+        const prev = STATE.statusFilter;
+        sf.innerHTML = "";
+        for (const [val, lbl] of opts) {
+          const o = document.createElement("option");
+          o.value = val;
+          o.textContent = lbl;
+          sf.appendChild(o);
+        }
+        sf.value = prev;
+
+        const ms = $("mdlStatusSelect");
+        ms.innerHTML = "";
+        for (const [val, lbl] of opts.slice(1)) {
+          const o = document.createElement("option");
+          o.value = val;
+          o.textContent = lbl;
+          ms.appendChild(o);
+        }
+      }
+
+      function statusLabel(st) {
+        if (st === "studying") return t("stStudying");
+        if (st === "completed") return t("stCompleted");
+        if (st === "exam_ready") return t("stExamReady");
+        return t("stPending");
+      }
+
+      function populateSectionFilter() {
+        const sel = $("sectionFilter");
+        const prev = STATE.sectionFilter;
+        sel.innerHTML = "";
+        const optAll = document.createElement("option");
+        optAll.value = "all";
+        optAll.textContent = t("allSections");
+        sel.appendChild(optAll);
+
+        if (STATE.vaultData) {
+          for (const sec of STATE.vaultData.sections) {
+            const o = document.createElement("option");
+            o.value = String(sec.index);
+            o.textContent = `${String(sec.index).padStart(2, "0")}. ${sec.title}`;
+            sel.appendChild(o);
+          }
+        }
+        sel.value = Array.from(sel.options).some(o => o.value === prev) ? prev : "all";
+        STATE.sectionFilter = sel.value;
+      }
+
+      function updateStatsUI() {
+        if (!STATE.vaultData) {
+          $("uiCourseSubtitle").textContent = t("noCourseYet");
+          $("valStatSections").textContent = "0";
+          $("valStatLessons").textContent = "0";
+          $("valStatPdfs").textContent = "0";
+          $("valStatSummaries").textContent = "0";
+          $("valStatAudio").textContent = "0";
+          $("valStatProgress").textContent = "0%";
+          return;
+        }
+        let sections = STATE.vaultData.sections.length;
+        let lessons = 0, pdfs = 0, summaries = 0, audio = 0, done = 0;
+        for (const sec of STATE.vaultData.sections) {
+          for (const les of sec.lessons) {
+            lessons++;
+            pdfs += (les.pdfs || []).length;
+            audio += (les.audioFiles || []).length;
+            if ((les.summary || "").trim()) summaries++;
+            if (les.status === "completed" || les.status === "exam_ready") done++;
+          }
+        }
+        const pct = lessons > 0 ? Math.round((done / lessons) * 100) : 0;
+        $("uiCourseSubtitle").textContent = STATE.vaultData.course.title || t("noCourseYet");
+        $("valStatSections").textContent = String(sections);
+        $("valStatLessons").textContent = String(lessons);
+        $("valStatPdfs").textContent = String(pdfs);
+        $("valStatSummaries").textContent = String(summaries);
+        $("valStatAudio").textContent = String(audio);
+        $("valStatProgress").textContent = pct + "%";
+      }
+
+      function renderSections() {
+        const container = $("sectionsContainer");
+        container.innerHTML = "";
+
+        if (!STATE.vaultData || !STATE.vaultData.sections.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.innerHTML = `
+            <div class="empty-icon" aria-hidden="true">📂</div>
+            <h3 class="empty-title">${escapeHtml(t("emptyTitle"))}</h3>
+            <p class="empty-desc">${escapeHtml(t("emptyDesc"))}</p>
+          `;
+          container.appendChild(empty);
+          return;
+        }
+
+        const q = STATE.searchQuery.toLowerCase().trim();
+        const frag = document.createDocumentFragment();
+        let anyVisible = false;
+
+        for (const sec of STATE.vaultData.sections) {
+          if (STATE.sectionFilter !== "all" && String(sec.index) !== STATE.sectionFilter) {
+            continue;
+          }
+
+          const filteredLessons = sec.lessons.filter((les) => {
+            if (STATE.statusFilter !== "all" && les.status !== STATE.statusFilter) return false;
+            if (STATE.onlySummaries && !(les.summary || "").trim()) return false;
+            if (!q) return true;
+            const hay = [
+              sec.title,
+              les.title,
+              les.description,
+              les.summary,
+              les.transcript,
+              (les.pdfs || []).map(p => p.name + " " + p.localFile).join(" ")
+            ].join(" ").toLowerCase();
+            return hay.includes(q);
+          });
+
+          if (!filteredLessons.length) continue;
+          anyVisible = true;
+
+          const block = document.createElement("div");
+          block.className = "section-block";
+
+          const head = document.createElement("div");
+          head.className = "section-head";
+          head.innerHTML = `
+            <div class="section-title-wrap">
+              <span class="sec-num ltr">${String(sec.index).padStart(2, "0")}</span>
+              <h3 class="sec-title">${escapeHtml(sec.title)}</h3>
+            </div>
+            <span class="sec-meta">${filteredLessons.length} ${escapeHtml(t("lessonCountUnit"))}</span>
+          `;
+
+          const grid = document.createElement("div");
+          grid.className = "lessons-grid";
+          if (STATE.collapsedSections[sec.index]) {
+            grid.style.display = "none";
+          }
+
+          head.addEventListener("click", () => {
+            STATE.collapsedSections[sec.index] = !STATE.collapsedSections[sec.index];
+            grid.style.display = STATE.collapsedSections[sec.index] ? "none" : "grid";
+          });
+
+          for (const les of filteredLessons) {
+            const card = document.createElement("article");
+            card.className = "lesson-card";
+            const snippet = (les.summary || les.description || t("noDescription")).replace(/\s+/g, " ").trim();
+            const pdfCount = (les.pdfs || []).length;
+            const hasSum = Boolean((les.summary || "").trim());
+            const hasAud = (les.audioFiles || []).length > 0;
+            const hasTr = Boolean((les.transcript || "").trim());
+
+            let pillsHtml = `<span class="pill st-${escapeHtml(les.status)}">${escapeHtml(statusLabel(les.status))}</span>`;
+            if (pdfCount > 0) pillsHtml += `<span class="pill has-pdf ltr">${pdfCount} ${escapeHtml(t("pdfUnit"))}</span>`;
+            if (hasSum) pillsHtml += `<span class="pill has-sum">${escapeHtml(t("summaryBadge"))}</span>`;
+            if (hasAud) pillsHtml += `<span class="pill has-aud">${escapeHtml(t("audioBadge"))}</span>`;
+            if (hasTr) pillsHtml += `<span class="pill has-sum">${escapeHtml(t("transcriptBadge"))}</span>`;
+
+            card.innerHTML = `
+              <div class="lesson-top">
+                <span class="lesson-idx ltr">${String(les.lessonIndex).padStart(2, "0")}</span>
+                <h4 class="lesson-title">${escapeHtml(les.title)}</h4>
+              </div>
+              <p class="lesson-snippet">${escapeHtml(snippet)}</p>
+              <div class="badges-row">${pillsHtml}</div>
+            `;
+            card.addEventListener("click", () => openLessonModal(les.id));
+            grid.appendChild(card);
+          }
+
+          block.appendChild(head);
+          block.appendChild(grid);
+          frag.appendChild(block);
+        }
+
+        if (!anyVisible) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.innerHTML = `<div class="empty-icon">🔍</div><h3 class="empty-title">0</h3>`;
+          frag.appendChild(empty);
+        }
+
+        container.appendChild(frag);
+      }
+
+      function renderAll() {
+        updateStatsUI();
+        populateSectionFilter();
+        renderSections();
+        if (STATE.activeLessonId && $("lessonModal").classList.contains("open")) {
+          renderLessonModalContent();
+        }
+      }
+
+      /* =====================================================================
+         7. MODALS & LESSON SUMMARY VIEWER / EDITOR
+         ===================================================================== */
+      function openModal(id) {
+        const el = $(id);
+        if (!el) return;
+        el.classList.add("open");
+        el.scrollTop = 0;
+        window.scrollTo({ top: 0, behavior: "instant" });
+        try { history.pushState({ modal: id }, ""); } catch (_) {}
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+        STATE.editingSummary = false;
+        STATE.editingTranscript = false;
+      }
+
+      function openLessonModal(lessonId) {
+        STATE.activeLessonId = lessonId;
+        STATE.activeTab = "summary";
+        STATE.editingSummary = false;
+        STATE.editingTranscript = false;
+        renderLessonModalContent();
+        openModal("lessonModal");
+      }
+
+      function resolveLocalFileUrl(relPath, localFile) {
+        if (relPath && STATE.localFileBlobs[relPath]) return STATE.localFileBlobs[relPath];
+        if (localFile && STATE.localFileBlobs[localFile]) return STATE.localFileBlobs[localFile];
+        if (STATE.localApiBase && relPath) {
+          return STATE.localApiBase.replace(/\/$/, "") + "/api/plugins/" + APP_ID + "/file?path=" + encodeURIComponent(relPath);
+        }
+        return "";
+      }
+
+      function renderLessonModalContent() {
+        const found = findLessonById(STATE.activeLessonId);
+        if (!found) return;
+        const { section, lesson } = found;
+
+        $("mdlLessonTitle").textContent = lesson.title;
+        $("mdlLessonMeta").textContent = `${String(section.index).padStart(2, "0")}. ${section.title} • #${String(lesson.lessonIndex).padStart(2, "0")}`;
+        $("mdlStatusSelect").value = lesson.status;
+        $("mdlRelPath").textContent = lesson.relativePath || "";
+
+        document.querySelectorAll("#mdlTabsBar .tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === STATE.activeTab);
+        });
+
+        const host = $("mdlTabContent");
+        host.innerHTML = "";
+
+        if (STATE.activeTab === "summary") {
+          if (STATE.editingSummary) {
+            const ta = document.createElement("textarea");
+            ta.className = "textarea";
+            ta.id = "summaryEditorTa";
+            ta.placeholder = t("summaryPlaceholder");
+            ta.value = lesson.summary || "";
+
+            const actions = document.createElement("div");
+            actions.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;";
+
+            const btnSave = document.createElement("button");
+            btnSave.type = "button";
+            btnSave.className = "btn success";
+            btnSave.textContent = t("btnSaveSummary");
+            btnSave.addEventListener("click", async () => {
+              lesson.summary = ta.value.trim();
+              lesson.updatedAt = new Date().toISOString();
+              STATE.editingSummary = false;
+              await persistVaultToLocal();
+              syncNotesToLocalPlugin(lesson);
+              renderAll();
+              toast("toastSavedSummary", "ok");
+            });
+
+            const btnCancel = document.createElement("button");
+            btnCancel.type = "button";
+            btnCancel.className = "btn";
+            btnCancel.textContent = t("btnCancel");
+            btnCancel.addEventListener("click", () => {
+              STATE.editingSummary = false;
+              renderLessonModalContent();
+            });
+
+            actions.appendChild(btnSave);
+            actions.appendChild(btnCancel);
+            host.appendChild(ta);
+            host.appendChild(actions);
+          } else {
+            const box = document.createElement("div");
+            box.className = "content-box summary-render";
+            if ((lesson.summary || "").trim()) {
+              box.innerHTML = renderMarkdownLite(lesson.summary);
+            } else {
+              box.innerHTML = `<span style="color:var(--muted);">${escapeHtml(t("noSummary"))}</span>`;
+            }
+
+            const bar = document.createElement("div");
+            bar.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;";
+            const btnEdit = document.createElement("button");
+            btnEdit.type = "button";
+            btnEdit.className = "btn primary";
+            btnEdit.textContent = t("btnEditSummary");
+            btnEdit.addEventListener("click", () => {
+              STATE.editingSummary = true;
+              renderLessonModalContent();
+            });
+            bar.appendChild(btnEdit);
+            host.appendChild(box);
+            host.appendChild(bar);
+          }
+          return;
+        }
+
+        if (STATE.activeTab === "description") {
+          const box = document.createElement("div");
+          box.className = "content-box";
+          box.textContent = (lesson.description || "").trim() || t("noDescription");
+          host.appendChild(box);
+          return;
+        }
+
+        if (STATE.activeTab === "pdfs") {
+          const pdfs = lesson.pdfs || [];
+          if (!pdfs.length) {
+            const box = document.createElement("div");
+            box.className = "content-box";
+            box.textContent = t("noPdfs");
+            host.appendChild(box);
+            return;
+          }
+          const list = document.createElement("div");
+          list.style.cssText = "display:flex;flex-direction:column;gap:8px;";
+          for (const pdf of pdfs) {
+            const row = document.createElement("div");
+            row.className = "file-row";
+            const fileUrl = resolveLocalFileUrl(pdf.relativePath, pdf.localFile);
+            const sizeKb = pdf.sizeBytes ? ` (${Math.max(1, Math.round(pdf.sizeBytes / 1024))} KB)` : "";
+            row.innerHTML = `<div class="file-name ltr">📄 ${escapeHtml(pdf.localFile || pdf.name)}${escapeHtml(sizeKb)}</div>`;
+
+            const btns = document.createElement("div");
+            btns.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;";
+            if (fileUrl) {
+              const btnOpen = document.createElement("button");
+              btnOpen.type = "button";
+              btnOpen.className = "btn primary";
+              btnOpen.textContent = t("btnOpenPdf");
+              btnOpen.addEventListener("click", () => openExternalSafe(fileUrl));
+              btns.appendChild(btnOpen);
+            }
+            const btnCopy = document.createElement("button");
+            btnCopy.type = "button";
+            btnCopy.className = "btn";
+            btnCopy.textContent = t("btnCopyPath");
+            btnCopy.addEventListener("click", () => {
+              navigator.clipboard?.writeText(pdf.relativePath || pdf.localFile || pdf.name).then(() => toast("toastCopied", "ok")).catch(() => {});
+            });
+            btns.appendChild(btnCopy);
+            row.appendChild(btns);
+            list.appendChild(row);
+          }
+          host.appendChild(list);
+          return;
+        }
+
+        if (STATE.activeTab === "transcript") {
+          // Local audio files (if present)
+          const audios = lesson.audioFiles || [];
+          if (audios.length) {
+            const audWrap = document.createElement("div");
+            audWrap.style.cssText = "display:flex;flex-direction:column;gap:8px;margin-bottom:12px;";
+            for (const aud of audios) {
+              const row = document.createElement("div");
+              row.className = "file-row";
+              const aUrl = resolveLocalFileUrl(aud.relativePath, aud.name);
+              row.innerHTML = `<div class="file-name ltr">🎧 ${escapeHtml(aud.name)}</div>`;
+              if (aUrl) {
+                const player = document.createElement("audio");
+                player.controls = true;
+                player.src = aUrl;
+                player.style.maxWidth = "100%";
+                row.appendChild(player);
+              }
+              audWrap.appendChild(row);
+            }
+            host.appendChild(audWrap);
+          }
+
+          if (STATE.editingTranscript) {
+            const ta = document.createElement("textarea");
+            ta.className = "textarea";
+            ta.placeholder = t("transcriptPlaceholder");
+            ta.value = lesson.transcript || "";
+            const actions = document.createElement("div");
+            actions.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;";
+
+            const btnSave = document.createElement("button");
+            btnSave.type = "button";
+            btnSave.className = "btn success";
+            btnSave.textContent = t("btnSaveTranscript");
+            btnSave.addEventListener("click", async () => {
+              lesson.transcript = ta.value.trim();
+              lesson.updatedAt = new Date().toISOString();
+              STATE.editingTranscript = false;
+              await persistVaultToLocal();
+              syncNotesToLocalPlugin(lesson);
+              renderAll();
+              toast("toastSavedTranscript", "ok");
+            });
+
+            const btnCancel = document.createElement("button");
+            btnCancel.type = "button";
+            btnCancel.className = "btn";
+            btnCancel.textContent = t("btnCancel");
+            btnCancel.addEventListener("click", () => {
+              STATE.editingTranscript = false;
+              renderLessonModalContent();
+            });
+
+            actions.appendChild(btnSave);
+            actions.appendChild(btnCancel);
+            host.appendChild(ta);
+            host.appendChild(actions);
+          } else {
+            const box = document.createElement("div");
+            box.className = "content-box";
+            box.textContent = (lesson.transcript || "").trim() || t("noTranscript");
+            const bar = document.createElement("div");
+            bar.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;";
+            const btnEdit = document.createElement("button");
+            btnEdit.type = "button";
+            btnEdit.className = "btn primary";
+            btnEdit.textContent = t("btnEditTranscript");
+            btnEdit.addEventListener("click", () => {
+              STATE.editingTranscript = true;
+              renderLessonModalContent();
+            });
+            bar.appendChild(btnEdit);
+            host.appendChild(box);
+            host.appendChild(bar);
+          }
+        }
+      }
+
+      /* =====================================================================
+         8. OPTIONAL LOCAL-ONLY PYTHON PLUGIN SYNC (127.0.0.1 / localhost ONLY)
+         ===================================================================== */
+      function isStrictLocalUrl(urlStr) {
+        try {
+          const u = new URL(urlStr);
+          return u.hostname === "127.0.0.1" || u.hostname === "localhost";
+        } catch (_) {
+          return false;
+        }
+      }
+
+      async function syncFromLocalPlugin(doRescan) {
+        const rawUrl = ($("localApiUrlInput").value || "").trim().replace(/\/$/, "");
+        if (!isStrictLocalUrl(rawUrl)) {
+          toast("toastOnlyLocalUrl", "warn");
+          return;
+        }
+        STATE.localApiBase = rawUrl;
+        saveCleanString("local_api", rawUrl);
+        try {
+          if (doRescan) {
+            await fetch(`${rawUrl}/api/plugins/${APP_ID}/rescan`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: "{}"
+            });
+          }
+          const resp = await fetch(`${rawUrl}/api/plugins/${APP_ID}/data.json`);
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const json = await resp.json();
+          const norm = normalizeVaultData(json);
+          if (norm) {
+            STATE.vaultData = norm;
+            await persistVaultToLocal();
+            renderAll();
+            closeAllModals();
+            toast("toastLocalSyncOk", "ok");
+          } else {
+            toast("toastInvalidJson", "err");
+          }
+        } catch (_) {
+          toast("toastLocalSyncErr", "err");
+        }
+      }
+
+      function syncNotesToLocalPlugin(lesson) {
+        if (!STATE.localApiBase || !isStrictLocalUrl(STATE.localApiBase)) return;
+        fetch(`${STATE.localApiBase}/api/plugins/${APP_ID}/save_notes`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            lessonId: lesson.id,
+            summary: lesson.summary,
+            transcript: lesson.transcript,
+            status: lesson.status
+          })
+        }).catch(() => {});
+      }
+
+      /* @ANCHOR:JS_FEATURES */
+
+      /* =====================================================================
+         9. EVENTS & BOOT
+         ===================================================================== */
+      function bindEvents() {
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            STATE.lang = b.dataset.lang;
+            saveCleanString("lang", STATE.lang);
+            applyLanguage();
+          });
+        });
+
+        $("btnLoadJson").addEventListener("click", () => $("jsonFileInput").click());
+        $("jsonFileInput").addEventListener("change", async (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          try {
+            const parsed = normalizeVaultData(JSON.parse(await f.text()));
+            if (!parsed) throw new Error("bad_schema");
+            STATE.vaultData = parsed;
+            await persistVaultToLocal();
+            renderAll();
+            toast("toastLoadedJson", "ok");
+          } catch (_) {
+            toast("toastInvalidJson", "err");
+          }
+          e.target.value = "";
+        });
+
+        $("btnLoadFolder").addEventListener("click", () => $("folderInput").click());
+        $("folderInput").addEventListener("change", async (e) => {
+          if (e.target.files && e.target.files.length) {
+            await loadFromFileList(e.target.files);
+          }
+          e.target.value = "";
+        });
+
+        // Drag & Drop local JSON
+        const dz = $("dropZone");
+        dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+        dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+        dz.addEventListener("drop", async (e) => {
+          e.preventDefault();
+          dz.classList.remove("dragover");
+          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (!f) return;
+          try {
+            const parsed = normalizeVaultData(JSON.parse(await f.text()));
+            if (!parsed) throw new Error("bad_schema");
+            STATE.vaultData = parsed;
+            await persistVaultToLocal();
+            renderAll();
+            toast("toastLoadedJson", "ok");
+          } catch (_) {
+            toast("toastInvalidJson", "err");
+          }
+        });
+
+        // Debounced search
+        let searchTimer = null;
+        $("searchInput").addEventListener("input", (e) => {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(() => {
+            STATE.searchQuery = e.target.value || "";
+            renderSections();
+          }, 150);
+        });
+
+        $("sectionFilter").addEventListener("change", (e) => {
+          STATE.sectionFilter = e.target.value;
+          renderSections();
+        });
+
+        $("statusFilter").addEventListener("change", (e) => {
+          STATE.statusFilter = e.target.value;
+          renderSections();
+        });
+
+        $("btnOnlySummaries").addEventListener("click", () => {
+          STATE.onlySummaries = !STATE.onlySummaries;
+          $("btnOnlySummaries").textContent = STATE.onlySummaries ? t("onlySummariesActive") : t("onlySummaries");
+          $("btnOnlySummaries").classList.toggle("primary", STATE.onlySummaries);
+          renderSections();
+        });
+
+        // Modal tabs & status
+        document.querySelectorAll("#mdlTabsBar .tab-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            STATE.activeTab = b.dataset.tab;
+            STATE.editingSummary = false;
+            STATE.editingTranscript = false;
+            renderLessonModalContent();
+          });
+        });
+
+        $("mdlStatusSelect").addEventListener("change", async (e) => {
+          const found = findLessonById(STATE.activeLessonId);
+          if (!found) return;
+          found.lesson.status = e.target.value;
+          found.lesson.updatedAt = new Date().toISOString();
+          await persistVaultToLocal();
+          syncNotesToLocalPlugin(found.lesson);
+          renderAll();
+          toast("toastSavedStatus", "ok");
+        });
+
+        $("btnCloseLessonModal").addEventListener("click", closeAllModals);
+        $("btnCloseLocalModal").addEventListener("click", closeAllModals);
+        $("btnCloseAdminModal").addEventListener("click", closeAllModals);
+
+        $("btnLocalConnect").addEventListener("click", () => {
+          $("localApiUrlInput").value = STATE.localApiBase || (location.hostname === "127.0.0.1" || location.hostname === "localhost" ? location.origin : "http://127.0.0.1:8765");
+          openModal("localApiModal");
+        });
+
+        $("btnSyncLocalApi").addEventListener("click", () => syncFromLocalPlugin(false));
+        $("btnRescanLocalApi").addEventListener("click", () => syncFromLocalPlugin(true));
+
+        // Super Admin Gate
+        $("btnAdminPanel").addEventListener("click", () => {
+          $("adminLockBox").style.display = STATE.adminUnlocked ? "none" : "flex";
+          $("adminToolsBox").style.display = STATE.adminUnlocked ? "flex" : "none";
+          $("adminPinInput").value = "";
+          openModal("adminModal");
+        });
+
+        $("btnUnlockAdmin").addEventListener("click", () => {
+          const savedPin = readCleanString("admin_pin") || "1234";
+          if (($("adminPinInput").value || "").trim() === savedPin) {
+            STATE.adminUnlocked = true;
+            $("adminLockBox").style.display = "none";
+            $("adminToolsBox").style.display = "flex";
+            toast("toastAdminUnlocked", "ok");
+          } else {
+            toast("toastAdminWrongPin", "err");
+          }
+        });
+
+        $("btnLockAdmin").addEventListener("click", () => {
+          STATE.adminUnlocked = false;
+          $("adminLockBox").style.display = "flex";
+          $("adminToolsBox").style.display = "none";
+        });
+
+        $("btnExportDataJson").addEventListener("click", () => {
+          if (!STATE.adminUnlocked || !STATE.vaultData) return;
+          const blob = new Blob([JSON.stringify(STATE.vaultData, null, 2)], { type: "application/json;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `CrocodileVault_Data_v${META.currentVersion}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          toast("toastExported", "ok");
+        });
+
+        $("btnClearLocalVault").addEventListener("click", async () => {
+          if (!STATE.adminUnlocked) return;
+          if (!confirm(t("confirmClear"))) return;
+          STATE.vaultData = null;
+          try { localStorage.removeItem(PREFIX + "vault_data"); } catch (_) {}
+          await idbClear();
+          closeAllModals();
+          renderAll();
+          toast("toastCleared", "warn");
+        });
+
+        // Close modal on backdrop click, ESC, or physical back button
+        document.querySelectorAll(".modal-backdrop").forEach((m) => {
+          m.addEventListener("click", (e) => {
+            if (e.target === m) closeAllModals();
+          });
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeAllModals();
+        });
+
+        window.addEventListener("popstate", () => {
+          if (document.querySelector(".modal-backdrop.open")) {
+            closeAllModals();
+          }
+        });
+      }
+
+      async function boot() {
+        await restoreVaultFromLocal();
+        bindEvents();
+        applyLanguage();
+        /* @ANCHOR:JS_AFTER_BOOT */
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
