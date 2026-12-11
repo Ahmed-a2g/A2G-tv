@@ -1,9 +1,9 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-11T10:33:23Z",
+  "updatedAt": "2026-12-11T13:14:06Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 14,
+  "frontierQueueSize": 3,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
@@ -11640,7 +11640,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-11T10:32:21Z"
+      "checkedAt": "2026-12-11T13:13:11Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -15034,7 +15034,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-11T10:32:21Z"
+      "checkedAt": "2026-12-11T13:13:11Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -16166,7 +16166,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/MasterCode112/VMware-Workstation-Pro-16-AND-17-full-license-keys",
       "stars": 1,
-      "checkedAt": "2026-12-06T21:37:40Z"
+      "checkedAt": "2026-12-11T13:13:16Z"
     },
     {
       "id": "kf_4dece4ec7083",
@@ -16446,7 +16446,7 @@
       "source": "GitHub (Deep +1)",
       "url": "https://github.com/frengkysorituamanurung/Free-VMware-Workstation-Pro-17-full-license-keys",
       "stars": 4,
-      "checkedAt": "2026-12-06T21:37:39Z"
+      "checkedAt": "2026-12-11T13:13:14Z"
     },
     {
       "id": "kf_30be23591290",
@@ -16828,7 +16828,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/0xf4r/License-Keys-Collection",
       "stars": 3,
-      "checkedAt": "2026-12-06T21:37:40Z"
+      "checkedAt": "2026-12-11T13:13:15Z"
     },
     {
       "id": "kf_47a4d9e60643",
@@ -17532,7 +17532,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/desandro/classie",
       "stars": 853,
-      "checkedAt": "2026-12-08T13:01:40Z"
+      "checkedAt": "2026-12-11T13:14:06Z"
     },
     {
       "id": "kf_512ae215b0a5",
