@@ -3,30 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#070d19" />
+  <meta name="theme-color" content="#050a14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <!-- A2G-META: {"appId":"flights-radar","appName":"flights Radar","currentVersion":"1.0.0","appliedPatches":[]} -->
+  <!-- A2G-META: {"appId":"flights-radar","appName":"flights Radar","currentVersion":"1.1.0","appliedPatches":[]} -->
   <title>flights Radar — رادار رحلات الطيران الذكي | A2G</title>
+
+  <!-- Modern Typography: Cairo (Arabic) + Plus Jakarta Sans (Latin) + JetBrains Mono (IATA/Prices) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- External Visual & Motion Libraries (Graceful offline fallback built-in) -->
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+
   <style>
     :root {
-      --bg: #070d19;
-      --bg-card: #0f172a;
-      --bg-card-2: #162036;
-      --border: #22304a;
-      --text: #f1f5f9;
+      --bg: #050a14;
+      --bg-surface: rgba(13, 21, 38, 0.84);
+      --bg-surface-2: rgba(20, 32, 56, 0.9);
+      --bg-input: #080f1e;
+      --border: rgba(56, 189, 248, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #0284c7;
+      --indigo: #818cf8;
       --green: #10b981;
       --amber: #f59e0b;
       --red: #ef4444;
-      --purple: #a855f7;
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+      --font-sans: "Cairo", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     html, body {
@@ -34,10 +53,13 @@
       padding: 0;
       max-width: 100%;
       overflow-x: hidden;
-      background: radial-gradient(circle at top right, #0f203d 0%, var(--bg) 55%);
+      background:
+        radial-gradient(ellipse at 85% 0%, rgba(14, 165, 233, 0.16) 0%, transparent 50%),
+        radial-gradient(ellipse at 10% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 45%),
+        var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
-      line-height: 1.5;
+      font-family: var(--font-sans);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -50,6 +72,7 @@
       direction: ltr !important;
       unicode-bidi: isolate !important;
       display: inline-block;
+      font-family: var(--font-mono);
     }
 
     a {
@@ -63,10 +86,19 @@
       color: var(--text);
     }
 
-    /* Toast Notification pinned strictly at top */
+    /* Lucide SVG Icon sizing */
+    svg.lucide {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2.1;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    /* Top Toast Notification */
     #toastBox {
       position: fixed;
-      top: 12px;
+      top: 14px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 9999;
@@ -77,111 +109,138 @@
       pointer-events: none;
     }
     .toast-item {
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(11, 19, 36, 0.96);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--accent);
       color: var(--text);
-      padding: 10px 14px;
-      border-radius: 12px;
+      padding: 11px 15px;
+      border-radius: 13px;
       box-shadow: var(--shadow);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       text-align: center;
       pointer-events: auto;
       word-break: normal;
       overflow-wrap: break-word;
-      animation: fadeSlideDown 0.22s ease;
+      animation: toastIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .toast-item.ok { border-color: var(--green); }
     .toast-item.warn { border-color: var(--amber); }
     .toast-item.err { border-color: var(--red); }
 
-    @keyframes fadeSlideDown {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Layout Container */
+    /* Main Shell */
     .app-shell {
       width: 100%;
-      max-width: 1220px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 12px 14px 48px;
+      padding: 12px 14px 86px;
       min-width: 0;
     }
 
-    /* Header */
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(15, 23, 42, 0.9);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
+    /* Animated Radar Hero Header */
+    .hero-header {
+      position: relative;
+      background: linear-gradient(145deg, rgba(13, 24, 46, 0.94), rgba(8, 15, 30, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 14px 16px;
       margin-bottom: 14px;
+      box-shadow: 0 16px 42px rgba(2, 132, 199, 0.16);
       max-width: 100%;
       min-width: 0;
       overflow: hidden;
     }
 
+    #radarCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.48;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
-      flex: 1 1 220px;
+      flex: 1 1 240px;
     }
 
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      flex: 0 0 42px;
-      border-radius: 12px;
+    .radar-orb {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 15px;
       background: linear-gradient(135deg, #0284c7, #38bdf8);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
-      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+      color: #fff;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+      position: relative;
+    }
+    .radar-orb::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      animation: orbPulse 2.4s infinite ease-out;
+    }
+    @keyframes orbPulse {
+      0% { transform: scale(0.96); opacity: 0.85; }
+      100% { transform: scale(1.22); opacity: 0; }
     }
 
     .brand-text {
       min-width: 0;
       overflow: hidden;
     }
-
     .brand-title-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
-
     .brand-title {
       margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      color: #fff;
+      font-size: clamp(18px, 2.6vw, 23px);
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffffff, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       word-break: normal;
       overflow-wrap: break-word;
     }
-
     .ver-badge {
       background: rgba(56, 189, 248, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.45);
       color: var(--accent);
       font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
+      font-weight: 800;
+      padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
-
     .brand-sub {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
       margin-top: 2px;
       display: -webkit-box;
@@ -196,34 +255,39 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       min-width: 0;
     }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 12px;
-      min-height: 38px;
-      border-radius: 10px;
+      padding: 9px 13px;
+      min-height: 40px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--bg-card-2);
+      background: var(--bg-surface-2);
       color: var(--text);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 13px;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
       white-space: nowrap;
       max-width: 100%;
     }
-    .btn:hover { border-color: var(--accent); }
-    .btn:active { transform: scale(0.98); }
+    .btn:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.18);
+    }
+    .btn:active { transform: scale(0.97); }
     .btn-primary {
       background: linear-gradient(135deg, #0284c7, #0ea5e9);
       border-color: #38bdf8;
       color: #fff;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.32);
     }
     .btn-green {
       background: rgba(16, 185, 129, 0.16);
@@ -231,38 +295,40 @@
       color: #6ee7b7;
     }
     .btn-amber {
-      background: rgba(245, 158, 11, 0.14);
+      background: rgba(245, 158, 11, 0.15);
       border-color: rgba(245, 158, 11, 0.55);
       color: #fcd34d;
     }
     .btn-sm {
       padding: 6px 10px;
-      min-height: 34px;
+      min-height: 36px;
       font-size: 12px;
+      border-radius: 10px;
     }
 
     .lang-select, .curr-select {
-      background: var(--bg-card-2);
+      background: var(--bg-surface-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 7px 9px;
-      min-height: 38px;
-      font-weight: 700;
+      min-height: 40px;
+      font-weight: 800;
       font-size: 12px;
       cursor: pointer;
     }
 
-    /* Status & Data Sync Bar */
+    /* Live Telemetry Strip */
     .sync-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(15, 23, 42, 0.72);
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
+      border-radius: 14px;
+      padding: 9px 13px;
       margin-bottom: 14px;
       font-size: 12px;
       color: var(--muted);
@@ -281,11 +347,12 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: var(--bg-card-2);
+      background: rgba(15, 25, 46, 0.9);
       border: 1px solid var(--border);
       font-size: 11.5px;
+      font-weight: 700;
       color: var(--text);
       max-width: 100%;
       overflow: hidden;
@@ -294,14 +361,15 @@
     }
     .pill.live { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
     .pill.info { border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
-    .pill.warn { border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
 
-    /* Cards & Panels */
+    /* Glass Panels */
     .panel {
-      background: var(--bg-card);
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 15px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
       max-width: 100%;
@@ -319,39 +387,51 @@
     }
     .panel-title {
       margin: 0;
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #fff;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       min-width: 0;
       word-break: normal;
       overflow-wrap: break-word;
     }
+    .panel-title svg.lucide {
+      color: var(--accent);
+      width: 18px;
+      height: 18px;
+    }
 
-    /* Nearest Airports Strip */
+    /* Nearest Operational Airports Strip */
     .nearest-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: 9px;
     }
     .near-card {
-      background: var(--bg-card-2);
+      background: var(--bg-surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
+      border-radius: 13px;
+      padding: 10px 11px;
       display: flex;
       flex-direction: column;
       gap: 5px;
       cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.12s ease;
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
       max-width: 100%;
       min-width: 0;
       overflow: hidden;
     }
-    .near-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .near-card.active { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+    .near-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.22);
+    }
+    .near-card.active {
+      border-color: var(--green);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.15), rgba(20, 32, 56, 0.92));
+    }
     .near-top {
       display: flex;
       align-items: center;
@@ -360,21 +440,24 @@
     }
     .iata-tag {
       background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       color: var(--accent);
       font-weight: 800;
       font-size: 13px;
-      padding: 2px 7px;
-      border-radius: 7px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
     }
     .dist-tag {
       color: #6ee7b7;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
+      font-family: var(--font-mono);
     }
     .near-name {
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: #e2e8f0;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -384,17 +467,49 @@
       overflow-wrap: break-word;
     }
     .near-meta {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    /* Search Form Grid */
+    /* Quick Country Corridor Chips */
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 13px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      min-height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover, .chip.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Origin / Destination Grid */
     .search-grid {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       gap: 10px;
       align-items: end;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .field-group {
       display: flex;
@@ -404,98 +519,173 @@
     }
     .field-label {
       font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
+      font-weight: 800;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
     .input, .select {
       width: 100%;
       max-width: 100%;
-      min-height: 42px;
+      min-height: 44px;
       padding: 9px 11px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      background: #0b1222;
+      background: var(--bg-input);
       color: var(--text);
       outline: none;
+      transition: border-color 0.15s ease;
     }
     .input:focus, .select:focus {
       border-color: var(--accent);
     }
 
     .swap-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--bg-card-2);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
       color: var(--accent);
-      font-size: 18px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: transform 0.2s ease, border-color 0.15s ease;
     }
-    .swap-btn:hover { border-color: var(--accent); }
+    .swap-btn:hover {
+      border-color: var(--accent);
+      transform: rotate(180deg);
+    }
 
-    .sub-search-grid {
+    /* UNAMBIGUOUS 3-PART SMART DATE PICKER (Zero US/EU Confusion!) */
+    .dates-wrapper {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
     }
-
-    /* Quick Country Corridor Chips */
-    .quick-chips {
+    .date-box {
+      background: rgba(8, 15, 30, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+    .date-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+    .date-readable-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .date-tri-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.35fr 0.95fr;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .date-mini-lbl {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+      font-weight: 700;
+    }
+    .date-sel {
+      width: 100%;
+      min-height: 38px;
+      padding: 6px 7px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #0d172a;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .date-presets {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 5px;
     }
-    .chip {
-      padding: 6px 10px;
-      border-radius: 999px;
+    .date-preset-btn {
+      padding: 3px 8px;
+      border-radius: 7px;
       border: 1px solid var(--border);
-      background: #0b1222;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
+      background: rgba(20, 32, 56, 0.75);
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.14s ease;
     }
-    .chip:hover, .chip.active {
+    .date-preset-btn:hover {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.14);
-      color: #fff;
+      background: rgba(56, 189, 248, 0.16);
     }
 
-    /* Baggage & Sort Toolbar */
-    .baggage-bar {
+    /* Secondary Filters Grid */
+    .sub-search-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    /* Smart Baggage Tier Cards */
+    .baggage-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
     .bag-opt {
-      background: #0b1222;
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 11px;
+      border-radius: 12px;
+      padding: 10px 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 9px;
-      transition: all 0.15s ease;
+      gap: 10px;
+      transition: all 0.16s ease;
       min-width: 0;
       overflow: hidden;
     }
+    .bag-opt:hover { border-color: var(--accent); }
     .bag-opt.active {
       border-color: var(--green);
-      background: rgba(16, 185, 129, 0.12);
+      background: rgba(16, 185, 129, 0.13);
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.15);
     }
-    .bag-icon { font-size: 20px; flex-shrink: 0; }
+    .bag-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bag-opt.active .bag-icon-box {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
     .bag-txt { min-width: 0; }
-    .bag-title { font-size: 12.5px; font-weight: 700; color: #fff; }
+    .bag-title { font-size: 12.5px; font-weight: 800; color: #fff; }
     .bag-sub { font-size: 11px; color: var(--muted); }
 
     .filter-row {
@@ -504,7 +694,7 @@
       gap: 8px;
       align-items: center;
       justify-content: space-between;
-      padding-top: 10px;
+      padding-top: 11px;
       border-top: 1px solid var(--border);
     }
     .sort-tabs {
@@ -513,12 +703,12 @@
       gap: 6px;
     }
 
-    /* Zero-API Smart Assistant Card */
+    /* Zero-API Smart Assistant */
     .smart-box {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(168, 85, 247, 0.10));
-      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(129, 140, 248, 0.10));
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius);
-      padding: 13px 14px;
+      padding: 14px;
       margin-bottom: 14px;
       max-width: 100%;
       min-width: 0;
@@ -526,136 +716,277 @@
     }
     .smart-points {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
       gap: 9px;
       margin-top: 10px;
     }
     .smart-item {
-      background: rgba(7, 13, 25, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 10px;
-      padding: 10px;
+      background: rgba(5, 10, 20, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 12px;
+      padding: 10px 12px;
       font-size: 12.5px;
-      line-height: 1.55;
+      line-height: 1.6;
       word-break: normal;
       overflow-wrap: break-word;
       min-width: 0;
     }
-    .smart-item strong { color: #7dd3fc; display: block; margin-bottom: 3px; }
+    .smart-item strong {
+      color: #7dd3fc;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
 
-    /* Results Tabs & Cards */
+    /* View Tabs */
     .view-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
     }
-    .results-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 12px;
+
+    /* CLEAN TWO-TIER COLLAPSIBLE FLIGHT CARDS (Compact Summary + Expandable Arrow Drawer) */
+    .results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
     }
 
     .flight-card {
-      background: var(--bg-card);
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      border-radius: 16px;
+      padding: 13px 15px;
       box-shadow: var(--shadow);
       max-width: 100%;
       min-width: 0;
       overflow: hidden;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .flight-card:hover { border-color: var(--accent); }
-    .flight-card.best-deal { border-color: var(--green); }
+    .flight-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.22);
+    }
+    .flight-card.best-deal {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.08), rgba(13, 21, 38, 0.92));
+    }
 
-    .fc-head {
+    /* Compact Summary Row */
+    .fc-compact {
       display: flex;
-      align-items: flex-start;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       min-width: 0;
     }
-    .fc-route {
+
+    .fc-route-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 160px;
+      flex: 1 1 210px;
+    }
+    .fc-route-line {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
       font-size: 16px;
-      font-weight: 800;
-      color: #fff;
-      min-width: 0;
-    }
-    .fc-price-box {
-      text-align: end;
-      flex-shrink: 0;
-    }
-    .fc-total-price {
-      font-size: 19px;
       font-weight: 900;
-      color: #6ee7b7;
-      line-height: 1.1;
+      color: #fff;
     }
-    .fc-base-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .fc-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-      background: #0b1222;
-      border-radius: 10px;
-      padding: 8px 10px;
+    .fc-cities-sub {
       font-size: 12px;
-    }
-    .fc-meta-item {
-      min-width: 0;
-      overflow: hidden;
+      color: var(--muted);
+      font-weight: 600;
       word-break: normal;
       overflow-wrap: break-word;
     }
-    .fc-meta-lbl { color: var(--muted); font-size: 11px; display: block; }
-    .fc-meta-val { color: #e2e8f0; font-weight: 700; }
 
-    .fc-badges {
+    /* Compact Pills: Duration + Weight + Price */
+    .fc-pills-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-    }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-card-2);
-      color: #cbd5e1;
-      max-width: 100%;
-    }
-    .badge.ok { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
-    .badge.warn { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; background: rgba(245, 158, 11, 0.12); }
-    .badge.sky { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; background: rgba(56, 189, 248, 0.12); }
-
-    .fc-actions {
-      display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
-      margin-top: auto;
-      padding-top: 6px;
-      border-top: 1px solid rgba(34, 48, 74, 0.7);
+      flex: 1 1 240px;
     }
-    .fc-actions a.btn, .fc-actions button.btn {
-      flex: 1 1 auto;
-      min-width: 90px;
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 9px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .mini-pill.ok {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.11);
+    }
+    .mini-pill.warn {
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.11);
+    }
+    .mini-pill.sky {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.11);
     }
 
-    /* Baggage Reference Table */
+    /* Right/End Price & Expand Arrow Controls */
+    .fc-end-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .fc-price-tag {
+      text-align: end;
+      min-width: 82px;
+    }
+    .fc-price-main {
+      font-size: 19px;
+      font-weight: 900;
+      color: #6ee7b7;
+      font-family: var(--font-mono);
+      line-height: 1.1;
+    }
+    .fc-price-provider {
+      font-size: 10.5px;
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    .arrow-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      min-height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .arrow-toggle-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      color: #fff;
+    }
+    .arrow-toggle-btn .chev-icon {
+      transition: transform 0.24s ease;
+    }
+    .flight-card.expanded .arrow-toggle-btn .chev-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Collapsible Details Drawer (Hidden by default until user clicks arrow!) */
+    .fc-drawer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      animation: drawerReveal 0.24s ease;
+    }
+    .flight-card.expanded .fc-drawer {
+      display: block;
+    }
+    @keyframes drawerReveal {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .drawer-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Multi-Distributor Comparison Grid inside Drawer */
+    .distributors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 7px;
+      margin-bottom: 11px;
+    }
+    .dist-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease;
+    }
+    .dist-card:hover { border-color: var(--accent); }
+    .dist-card.cheapest {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.11);
+    }
+    .dist-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .dist-price {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #6ee7b7;
+      font-family: var(--font-mono);
+    }
+    .dist-check-lbl {
+      font-size: 11.5px;
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    .drawer-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 7px;
+      background: rgba(8, 15, 30, 0.75);
+      border-radius: 11px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .spec-lbl { color: var(--muted); font-size: 11px; display: block; }
+    .spec-val { color: #f1f5f9; font-weight: 700; }
+
+    .drawer-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: flex-end;
+    }
+
+    /* Baggage Matrix Table */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -674,36 +1005,35 @@
       text-align: start;
     }
     .bag-table th {
-      background: #0b1222;
+      background: var(--bg-input);
       color: var(--accent);
       font-weight: 800;
       white-space: nowrap;
     }
-    .bag-table tr:hover td { background: rgba(56, 189, 248, 0.05); }
 
-    /* Modals — Strictly Top-Aligned Zero-Scroll Ergonomics */
+    /* Top-Aligned Modals (Zero-Scroll Ergonomics) */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.8);
-      backdrop-filter: blur(6px);
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(8px);
       z-index: 9000;
       display: none;
       justify-content: center;
       align-items: flex-start !important;
       overflow-y: auto !important;
-      padding: 16px 12px 48px;
+      padding: 16px 12px 64px;
     }
     .modal-overlay.open {
       display: flex;
     }
     .modal-card {
       width: min(100%, 660px);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      background: #0d1629;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
       padding: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
       max-width: 100%;
       min-width: 0;
       overflow: hidden;
@@ -722,13 +1052,16 @@
       font-size: 16px;
       font-weight: 800;
       color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
     .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--bg-card-2);
+      background: var(--bg-surface-2);
       color: var(--text);
       font-size: 16px;
       cursor: pointer;
@@ -744,7 +1077,7 @@
     .toggle-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin: 10px 0;
       font-size: 12.5px;
     }
@@ -753,7 +1086,7 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      background: #0b1222;
+      background: var(--bg-input);
       border: 1px solid var(--border);
       padding: 6px 10px;
       border-radius: 9px;
@@ -761,9 +1094,9 @@
     .share-preview {
       width: 100%;
       min-height: 135px;
-      background: #0b1222;
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 10px;
       color: #e2e8f0;
       font-size: 12.5px;
@@ -772,8 +1105,13 @@
     }
     .social-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 8px;
+    }
+
+    /* Mobile Bottom Quick-Navigation Dock */
+    .mobile-dock {
+      display: none;
     }
 
     /* Footer */
@@ -790,28 +1128,80 @@
       color: var(--muted);
     }
 
-    /* Mobile Zero-Overlap Breakpoints */
+    /* Responsive Mobile Optimization */
     @media (max-width: 768px) {
-      .app-shell { padding: 10px 10px 40px; }
+      .app-shell {
+        padding: 10px 10px 92px;
+      }
       .search-grid {
         grid-template-columns: 1fr;
       }
       .swap-btn {
         width: 100%;
-        height: 36px;
+        height: 38px;
       }
-      .results-grid {
-        grid-template-columns: 1fr;
+      .fc-compact {
+        flex-direction: column;
+        align-items: stretch;
       }
-      .top-bar { padding: 10px 12px; }
-      .brand-title { font-size: 16px; }
+      .fc-end-controls {
+        justify-content: space-between;
+        padding-top: 8px;
+        border-top: 1px solid rgba(56, 189, 248, 0.14);
+      }
+      .fc-price-tag {
+        text-align: start;
+      }
+      .mobile-dock {
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        z-index: 8500;
+        background: rgba(11, 19, 36, 0.94);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--border-strong);
+        border-radius: 16px;
+        padding: 6px;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      }
+      .dock-btn {
+        background: transparent;
+        border: none;
+        color: #cbd5e1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 6px 2px;
+        border-radius: 10px;
+        font-size: 10.5px;
+        font-weight: 700;
+        cursor: pointer;
+        min-width: 0;
+      }
+      .dock-btn:active, .dock-btn:hover {
+        background: rgba(56, 189, 248, 0.16);
+        color: #fff;
+      }
     }
 
     @media (max-width: 480px) {
       .nearest-grid { grid-template-columns: 1fr 1fr; }
       .baggage-bar { grid-template-columns: 1fr; }
-      .fc-meta-grid { grid-template-columns: 1fr; }
-      .top-actions { width: 100%; justify-content: flex-start; }
+      .date-tri-grid { grid-template-columns: 0.8fr 1.3fr 0.9fr; gap: 4px; }
+      .distributors-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
 
     /* @ANCHOR:CSS */
@@ -821,108 +1211,162 @@
   <div id="toastBox" aria-live="polite"></div>
 
   <div class="app-shell">
-    <!-- Top Header -->
-    <header class="top-bar">
-      <div class="brand-group">
-        <div class="brand-logo" aria-hidden="true">✈️</div>
-        <div class="brand-text">
-          <div class="brand-title-row">
-            <h1 class="brand-title">flights Radar</h1>
-            <span id="a2gTopVer" class="ver-badge ltr-code">v1.0.0</span>
+    <!-- Animated Radar Hero Header -->
+    <header class="hero-header">
+      <canvas id="radarCanvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="brand-group">
+          <div class="radar-orb" aria-hidden="true">
+            <i data-lucide="radar" style="width:24px;height:24px;"></i>
           </div>
-          <div class="brand-sub" data-i18n="appSubtitle">رادار مقارنة رحلات الطيران والمطارات الأقرب وحاسبة الحقائب الحقيقية</div>
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <h1 class="brand-title">flights Radar</h1>
+              <span id="a2gTopVer" class="ver-badge ltr-code">v1.1.0</span>
+            </div>
+            <div class="brand-sub" data-i18n="appSubtitle">رادار مقارنة رحلات الطيران والمطارات الأقرب وحاسبة الحقائب الحقيقية</div>
+          </div>
         </div>
-      </div>
-      <div class="top-actions">
-        <button id="btnLocate" class="btn btn-green btn-sm" type="button">📍 <span data-i18n="detectNearest">أقرب مطار لي</span></button>
-        <button id="btnRefreshData" class="btn btn-sm" type="button">🔄 <span data-i18n="syncNow">تحديث</span></button>
-        <button id="btnOpenShareSummary" class="btn btn-sm" type="button">📤 <span data-i18n="share">مشاركة</span></button>
-        <button id="btnOpenSettings" class="btn btn-sm" type="button">⚙️ <span data-i18n="settings">الإعدادات</span></button>
-        <select id="currSelect" class="curr-select ltr-code" aria-label="Currency">
-          <option value="EUR">EUR €</option>
-          <option value="USD">USD $</option>
-        </select>
-        <select id="langSelect" class="lang-select ltr-code" aria-label="Language">
-          <option value="ar">AR</option>
-          <option value="en">EN</option>
-          <option value="de">DE</option>
-        </select>
+        <div class="top-actions">
+          <button id="btnLocate" class="btn btn-green btn-sm" type="button"><i data-lucide="navigation"></i> <span data-i18n="detectNearest">أقرب مطار لي</span></button>
+          <button id="btnRefreshData" class="btn btn-sm" type="button"><i data-lucide="refresh-cw"></i> <span data-i18n="syncNow">تحديث</span></button>
+          <button id="btnOpenShareSummary" class="btn btn-sm" type="button"><i data-lucide="share-2"></i> <span data-i18n="share">مشاركة</span></button>
+          <button id="btnOpenSettings" class="btn btn-sm" type="button"><i data-lucide="sliders-horizontal"></i> <span data-i18n="settings">الإعدادات</span></button>
+          <select id="currSelect" class="curr-select ltr-code" aria-label="Currency">
+            <option value="EUR">EUR €</option>
+            <option value="USD">USD $</option>
+          </select>
+          <select id="langSelect" class="lang-select ltr-code" aria-label="Language">
+            <option value="ar">AR</option>
+            <option value="en">EN</option>
+            <option value="de">DE</option>
+          </select>
+        </div>
       </div>
     </header>
 
-    <!-- Live Data & Location Status Strip -->
+    <!-- Live Status Strip -->
     <div class="sync-strip">
       <div class="sync-pills">
-        <span id="pillDataMode" class="pill info">🛰️ ...</span>
-        <span id="pillAirports" class="pill">🛫 0</span>
-        <span id="pillOffers" class="pill">🏷️ 0</span>
-        <span id="pillLocation" class="pill live">📍 ...</span>
+        <span id="pillDataMode" class="pill info"><i data-lucide="radio"></i> ...</span>
+        <span id="pillAirports" class="pill"><i data-lucide="plane"></i> 0</span>
+        <span id="pillOffers" class="pill"><i data-lucide="tag"></i> 0</span>
+        <span id="pillLocation" class="pill live"><i data-lucide="map-pin"></i> ...</span>
       </div>
       <span id="lblLastSync" class="ltr-code">—</span>
     </div>
 
     <!-- @ANCHOR:HTML_MAIN -->
 
-    <!-- Nearest Active Operational Airports Strip -->
-    <section class="panel" aria-label="Nearest Airports">
+    <!-- Section 1: Nearest Active Operational Airports -->
+    <section id="secNearest" class="panel" aria-label="Nearest Airports">
       <div class="panel-head">
-        <h2 class="panel-title">📡 <span data-i18n="nearestAirportsTitle">أقرب المطارات الشغّالة إليك تلقائياً</span></h2>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <select id="manualCitySelect" class="select" style="min-height:34px;padding:5px 9px;width:auto;font-size:12px;">
-            <option value="" data-i18n="manualLocPlaceholder">اختر موقعاً يدوياً...</option>
-            <option value="49.0134,12.1016">Regensburg (DE)</option>
-            <option value="48.1351,11.5820">Munich (DE)</option>
-            <option value="49.4521,11.0767">Nuremberg (DE)</option>
-            <option value="50.1109,8.6821">Frankfurt (DE)</option>
-            <option value="52.5200,13.4050">Berlin (DE)</option>
-            <option value="33.3152,44.3661">Baghdad (IQ)</option>
-            <option value="36.1911,44.0092">Erbil (IQ)</option>
-            <option value="33.5138,36.2765">Damascus (SY)</option>
-            <option value="33.8938,35.5018">Beirut (LB)</option>
-            <option value="30.0444,31.2357">Cairo (EG)</option>
-            <option value="31.9539,35.9106">Amman (JO)</option>
-            <option value="25.2048,55.2708">Dubai (AE)</option>
-            <option value="41.0082,28.9784">Istanbul (TR)</option>
-          </select>
-        </div>
+        <h2 class="panel-title"><i data-lucide="locate-fixed"></i> <span data-i18n="nearestAirportsTitle">أقرب المطارات الشغّالة إليك تلقائياً</span></h2>
+        <select id="manualCitySelect" class="select" style="min-height:36px;padding:5px 9px;width:auto;font-size:12px;">
+          <option value="" data-i18n="manualLocPlaceholder">اختر موقعاً يدوياً...</option>
+          <option value="49.0134,12.1016">Regensburg (DE)</option>
+          <option value="48.1351,11.5820">Munich (DE)</option>
+          <option value="49.4521,11.0767">Nuremberg (DE)</option>
+          <option value="50.1109,8.6821">Frankfurt (DE)</option>
+          <option value="52.5200,13.4050">Berlin (DE)</option>
+          <option value="33.3152,44.3661">Baghdad (IQ)</option>
+          <option value="36.1911,44.0092">Erbil (IQ)</option>
+          <option value="33.5138,36.2765">Damascus (SY)</option>
+          <option value="33.8938,35.5018">Beirut (LB)</option>
+          <option value="30.0444,31.2357">Cairo (EG)</option>
+          <option value="31.9539,35.9106">Amman (JO)</option>
+          <option value="25.2048,55.2708">Dubai (AE)</option>
+          <option value="41.0082,28.9784">Istanbul (TR)</option>
+        </select>
       </div>
       <div id="nearestAirportsGrid" class="nearest-grid"></div>
     </section>
 
-    <!-- Main Search & Country/Airport Radar Controls -->
-    <section class="panel" aria-label="Radar Search">
+    <!-- Section 2: Search & Unambiguous Date Picker -->
+    <section id="secSearch" class="panel" aria-label="Radar Search">
       <div class="panel-head">
-        <h2 class="panel-title">🔍 <span data-i18n="searchPanelTitle">رادار البحث والمقارنة (مطار محدد أو دولة كاملة)</span></h2>
+        <h2 class="panel-title"><i data-lucide="search"></i> <span data-i18n="searchPanelTitle">رادار البحث والمقارنة (مطار محدد أو دولة كاملة)</span></h2>
       </div>
 
-      <!-- Quick Corridors -->
+      <!-- Quick Country Corridors -->
       <div id="quickCorridors" class="quick-chips"></div>
 
       <!-- Origin / Swap / Destination -->
       <div class="search-grid">
         <div class="field-group">
-          <label class="field-label" for="originSelect" data-i18n="originLabel">مكان الإقلاع (مطار أو دولة كاملة)</label>
+          <label class="field-label" for="originSelect"><i data-lucide="plane-takeoff"></i> <span data-i18n="originLabel">مكان الإقلاع (مطار أو دولة كاملة)</span></label>
           <select id="originSelect" class="select"></select>
         </div>
-        <button id="btnSwap" class="swap-btn" type="button" title="Swap">⇄</button>
+        <button id="btnSwap" class="swap-btn" type="button" title="Swap"><i data-lucide="arrow-left-right"></i></button>
         <div class="field-group">
-          <label class="field-label" for="destSelect" data-i18n="destLabel">مكان الهبوط (مطار أو دولة كاملة)</label>
+          <label class="field-label" for="destSelect"><i data-lucide="plane-landing"></i> <span data-i18n="destLabel">مكان الهبوط (مطار أو دولة كاملة)</span></label>
           <select id="destSelect" class="select"></select>
         </div>
       </div>
 
-      <!-- Dates, Passengers, Stops, Max Distance -->
+      <!-- Unambiguous Day / Month / Year Date Pickers -->
+      <div class="dates-wrapper">
+        <!-- Depart Date Box -->
+        <div class="date-box">
+          <div class="date-box-head">
+            <span class="field-label"><i data-lucide="calendar"></i> <span data-i18n="departDate">تاريخ الذهاب</span></span>
+            <span id="departReadablePill" class="date-readable-pill">—</span>
+          </div>
+          <div class="date-tri-grid">
+            <div>
+              <span class="date-mini-lbl" data-i18n="lblDay">اليوم</span>
+              <select id="depDay" class="date-sel ltr-code" aria-label="Departure Day"></select>
+            </div>
+            <div>
+              <span class="date-mini-lbl" data-i18n="lblMonth">الشهر</span>
+              <select id="depMonth" class="date-sel" aria-label="Departure Month"></select>
+            </div>
+            <div>
+              <span class="date-mini-lbl" data-i18n="lblYear">السنة</span>
+              <select id="depYear" class="date-sel ltr-code" aria-label="Departure Year"></select>
+            </div>
+          </div>
+          <div class="date-presets" id="depPresets">
+            <button type="button" class="date-preset-btn" data-days="7">+7 <span data-i18n="unitDays">أيام</span></button>
+            <button type="button" class="date-preset-btn" data-days="14">+14 <span data-i18n="unitDays">يوم</span></button>
+            <button type="button" class="date-preset-btn" data-days="21">+21 <span data-i18n="unitDays">يوم</span></button>
+            <button type="button" class="date-preset-btn" data-days="30">+30 <span data-i18n="unitDays">يوم</span></button>
+          </div>
+        </div>
+
+        <!-- Return Date Box -->
+        <div class="date-box">
+          <div class="date-box-head">
+            <span class="field-label"><i data-lucide="calendar-check"></i> <span data-i18n="returnDate">تاريخ العودة (اختياري)</span></span>
+            <span id="returnReadablePill" class="date-readable-pill" data-i18n="oneWayLabel">ذهاب فقط</span>
+          </div>
+          <div class="date-tri-grid">
+            <div>
+              <span class="date-mini-lbl" data-i18n="lblDay">اليوم</span>
+              <select id="retDay" class="date-sel ltr-code" aria-label="Return Day"></select>
+            </div>
+            <div>
+              <span class="date-mini-lbl" data-i18n="lblMonth">الشهر</span>
+              <select id="retMonth" class="date-sel" aria-label="Return Month"></select>
+            </div>
+            <div>
+              <span class="date-mini-lbl" data-i18n="lblYear">السنة</span>
+              <select id="retYear" class="date-sel ltr-code" aria-label="Return Year"></select>
+            </div>
+          </div>
+          <div class="date-presets" id="retPresets">
+            <button type="button" class="date-preset-btn" data-ret-offset="0" data-i18n="oneWayLabel">ذهاب فقط</button>
+            <button type="button" class="date-preset-btn" data-ret-offset="7">+7 <span data-i18n="unitDays">أيام</span></button>
+            <button type="button" class="date-preset-btn" data-ret-offset="14">+14 <span data-i18n="unitDays">يوم</span></button>
+            <button type="button" class="date-preset-btn" data-ret-offset="21">+21 <span data-i18n="unitDays">يوم</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stops, Max Distance, Airline -->
       <div class="sub-search-grid">
         <div class="field-group">
-          <label class="field-label" for="departDate" data-i18n="departDate">تاريخ الذهاب</label>
-          <input id="departDate" type="date" class="input ltr-code" />
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="returnDate" data-i18n="returnDate">تاريخ العودة (اختياري)</label>
-          <input id="returnDate" type="date" class="input ltr-code" />
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="stopsFilter" data-i18n="stopsLabel">التوقفات (الترانزيت)</label>
+          <label class="field-label" for="stopsFilter"><i data-lucide="git-branch"></i> <span data-i18n="stopsLabel">التوقفات (الترانزيت)</span></label>
           <select id="stopsFilter" class="select">
             <option value="all" data-i18n="stopsAny">الكل (مباشر + ترانزيت)</option>
             <option value="0" data-i18n="stopsDirect">مباشر فقط (0 توقف)</option>
@@ -930,34 +1374,34 @@
           </select>
         </div>
         <div class="field-group">
-          <label class="field-label" for="maxDistFilter"><span data-i18n="maxDistLabel">أقصى بُعد للمطار</span> (<span id="maxDistVal" class="ltr-code">600</span> <span data-i18n="unitKm">كم</span>)</label>
-          <input id="maxDistFilter" type="range" min="50" max="2500" step="50" value="600" style="width:100%;accent-color:#38bdf8;min-height:42px;" />
+          <label class="field-label" for="maxDistFilter"><i data-lucide="compass"></i> <span data-i18n="maxDistLabel">أقصى بُعد للمطار</span> (<span id="maxDistVal" class="ltr-code">600</span> <span data-i18n="unitKm">كم</span>)</label>
+          <input id="maxDistFilter" type="range" min="50" max="2500" step="50" value="600" style="width:100%;accent-color:#38bdf8;min-height:44px;" />
         </div>
         <div class="field-group">
-          <label class="field-label" for="airlineFilter" data-i18n="airlineLabel">شركة الطيران</label>
+          <label class="field-label" for="airlineFilter"><i data-lucide="plane"></i> <span data-i18n="airlineLabel">شركة الطيران</span></label>
           <select id="airlineFilter" class="select"></select>
         </div>
       </div>
 
-      <!-- Smart Baggage Selector -->
-      <div class="field-label" style="margin-bottom:6px;" data-i18n="baggageTierTitle">🧳 فلتر الحقائب واحتساب السعر الإجمالي الحقيقي:</div>
+      <!-- Smart Baggage Tier Selector -->
+      <div class="field-label" style="margin-bottom:7px;"><i data-lucide="luggage"></i> <span data-i18n="baggageTierTitle">فلتر الحقائب واحتساب السعر الإجمالي الحقيقي:</span></div>
       <div id="baggageBar" class="baggage-bar">
         <div class="bag-opt" data-bag="personal" role="button" tabindex="0">
-          <div class="bag-icon">🎒</div>
+          <div class="bag-icon-box"><i data-lucide="backpack"></i></div>
           <div class="bag-txt">
             <div class="bag-title" data-i18n="bagPersonal">حقيبة ظهر مجانية فقط</div>
             <div class="bag-sub" data-i18n="bagPersonalSub">مشمولة مجاناً لدى جميع الشركات</div>
           </div>
         </div>
         <div class="bag-opt" data-bag="cabin" role="button" tabindex="0">
-          <div class="bag-icon">🧳</div>
+          <div class="bag-icon-box"><i data-lucide="briefcase"></i></div>
           <div class="bag-txt">
             <div class="bag-title" data-i18n="bagCabin">حقيبة مقصورة (8–10 كغ)</div>
             <div class="bag-sub" data-i18n="bagCabinSub">تظهر الرسوم الإضافية إن لم تكن مشمولة</div>
           </div>
         </div>
         <div class="bag-opt active" data-bag="checked" role="button" tabindex="0">
-          <div class="bag-icon">🛄</div>
+          <div class="bag-icon-box"><i data-lucide="luggage"></i></div>
           <div class="bag-txt">
             <div class="bag-title" data-i18n="bagChecked">حقيبة شحن (20–30 كغ)</div>
             <div class="bag-sub" data-i18n="bagCheckedSub">تُظهر السعر الحقيقي بعد إضافة الشحن</div>
@@ -965,48 +1409,46 @@
         </div>
       </div>
 
-      <!-- Sort & Run -->
+      <!-- Sort & Scan Action -->
       <div class="filter-row">
         <div id="sortTabs" class="sort-tabs">
-          <button class="chip active" data-sort="smart" type="button">🧠 <span data-i18n="sortSmart">الأذكى (توازن)</span></button>
-          <button class="chip" data-sort="cheapest" type="button">💰 <span data-i18n="sortCheapest">الأرخص إجمالياً</span></button>
-          <button class="chip" data-sort="nearest" type="button">📍 <span data-i18n="sortNearest">الأقرب لمكاني</span></button>
-          <button class="chip" data-sort="fastest" type="button">⚡ <span data-i18n="sortFastest">الأسرع</span></button>
+          <button class="chip active" data-sort="smart" type="button"><i data-lucide="sparkles"></i> <span data-i18n="sortSmart">الأذكى (توازن)</span></button>
+          <button class="chip" data-sort="cheapest" type="button"><i data-lucide="coins"></i> <span data-i18n="sortCheapest">الأرخص إجمالياً</span></button>
+          <button class="chip" data-sort="nearest" type="button"><i data-lucide="map-pin"></i> <span data-i18n="sortNearest">الأقرب لمكاني</span></button>
+          <button class="chip" data-sort="fastest" type="button"><i data-lucide="zap"></i> <span data-i18n="sortFastest">الأسرع</span></button>
         </div>
-        <button id="btnScanRadar" class="btn btn-primary" type="button">🛰️ <span data-i18n="scanNow">فحص ومقارنة الآن</span></button>
+        <button id="btnScanRadar" class="btn btn-primary" type="button"><i data-lucide="radar"></i> <span data-i18n="scanNow">فحص ومقارنة الآن</span></button>
       </div>
     </section>
 
-    <!-- Zero-API Automatic Smart Assistant -->
-    <section id="smartAssistantBox" class="smart-box" aria-label="Smart Assistant">
+    <!-- Section 3: Automatic Smart Assistant (Zero API) -->
+    <section id="secSmart" class="smart-box" aria-label="Smart Assistant">
       <div class="panel-head" style="margin-bottom:4px;">
-        <h2 class="panel-title">🧠 <span data-i18n="smartTitle">المساعد الذكي التلقائي (بدون API — تحليل فوري)</span></h2>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button id="btnRunAiOptional" class="btn btn-sm" type="button" style="display:none;">✨ <span data-i18n="askCustomAi">تحليل عميق عبر AI API</span></button>
-        </div>
+        <h2 class="panel-title"><i data-lucide="brain-circuit"></i> <span data-i18n="smartTitle">المساعد الذكي التلقائي (بدون API — تحليل فوري)</span></h2>
+        <button id="btnRunAiOptional" class="btn btn-sm" type="button" style="display:none;"><i data-lucide="sparkles"></i> <span data-i18n="askCustomAi">تحليل عميق عبر AI API</span></button>
       </div>
       <div id="smartSubtitle" style="font-size:12px;color:var(--muted);"></div>
       <div id="smartPointsGrid" class="smart-points"></div>
-      <div id="customAiOutput" style="display:none;margin-top:10px;background:rgba(7,13,25,0.8);border:1px solid var(--purple);border-radius:10px;padding:10px;font-size:12.5px;white-space:pre-wrap;"></div>
+      <div id="customAiOutput" style="display:none;margin-top:10px;background:rgba(5,10,20,0.85);border:1px solid var(--indigo);border-radius:11px;padding:10px;font-size:12.5px;white-space:pre-wrap;"></div>
     </section>
 
-    <!-- View Mode Switcher -->
-    <div class="view-tabs">
-      <button id="tabOffers" class="btn btn-primary btn-sm" type="button">✈️ <span data-i18n="tabRadarResults">نتائج الرادار والمسارات</span> (<span id="countResults" class="ltr-code">0</span>)</button>
-      <button id="tabBaggageMatrix" class="btn btn-sm" type="button">🧳 <span data-i18n="tabBaggageMatrix">مقارنة سياسات الحقائب للشركات</span></button>
+    <!-- View Switcher -->
+    <div id="secResults" class="view-tabs">
+      <button id="tabOffers" class="btn btn-primary btn-sm" type="button"><i data-lucide="plane"></i> <span data-i18n="tabRadarResults">نتائج الرادار والمسارات</span> (<span id="countResults" class="ltr-code">0</span>)</button>
+      <button id="tabBaggageMatrix" class="btn btn-sm" type="button"><i data-lucide="luggage"></i> <span data-i18n="tabBaggageMatrix">مقارنة سياسات الحقائب للشركات</span></button>
     </div>
 
-    <!-- Main Radar Results Grid -->
+    <!-- Collapsible Flight Cards List -->
     <section id="resultsSection">
       <div id="resultsNotice" style="display:none;margin-bottom:10px;" class="sync-strip"></div>
-      <div id="resultsGrid" class="results-grid"></div>
+      <div id="resultsGrid" class="results-list"></div>
       <div id="loadMoreSentinel" style="height:24px;margin-top:10px;text-align:center;font-size:12px;color:var(--muted);"></div>
     </section>
 
-    <!-- Baggage Comparison Matrix View -->
+    <!-- Baggage Policy Matrix -->
     <section id="baggageSection" class="panel" style="display:none;">
       <div class="panel-head">
-        <h2 class="panel-title">🧳 <span data-i18n="bagMatrixTitle">جدول سياسات وأسعار الحقائب الحقيقي لشركات الطيران</span></h2>
+        <h2 class="panel-title"><i data-lucide="luggage"></i> <span data-i18n="bagMatrixTitle">جدول سياسات وأسعار الحقائب الحقيقي لشركات الطيران</span></h2>
       </div>
       <div class="table-wrap">
         <table class="bag-table">
@@ -1027,17 +1469,26 @@
     <!-- Footer -->
     <footer class="app-footer">
       <div>👑 © Ahmed Salah Mezaal | A2G Store</div>
-      <div class="ltr-code">flights Radar • <span id="a2gAppVer">v1.0.0</span> • appId: flights-radar</div>
+      <div class="ltr-code">flights Radar • <span id="a2gAppVer">v1.1.0</span> • appId: flights-radar</div>
     </footer>
   </div>
 
+  <!-- Mobile Bottom Quick-Navigation Dock -->
+  <nav class="mobile-dock" aria-label="Quick Navigation">
+    <button type="button" class="dock-btn" data-scroll-target="secNearest"><i data-lucide="locate-fixed"></i><span data-i18n="dockNearest">المطارات</span></button>
+    <button type="button" class="dock-btn" data-scroll-target="secSearch"><i data-lucide="search"></i><span data-i18n="dockSearch">البحث</span></button>
+    <button type="button" class="dock-btn" data-scroll-target="secSmart"><i data-lucide="sparkles"></i><span data-i18n="dockSmart">الذكي</span></button>
+    <button type="button" class="dock-btn" data-scroll-target="secResults"><i data-lucide="plane"></i><span data-i18n="dockResults">الرحلات</span></button>
+    <button type="button" class="dock-btn" id="dockShareBtn"><i data-lucide="share-2"></i><span data-i18n="dockShare">مشاركة</span></button>
+  </nav>
+
   <!-- @ANCHOR:HTML_MODALS -->
 
-  <!-- Share Modal (Top-Aligned) -->
+  <!-- Share Modal -->
   <div id="shareModal" class="modal-overlay" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 class="modal-title">📤 <span data-i18n="shareModalTitle">مشاركة النتائج (تيليغرام / ديسكورد / مواقع التواصل)</span></h3>
+        <h3 class="modal-title"><i data-lucide="share-2"></i> <span data-i18n="shareModalTitle">مشاركة النتائج (تيليغرام / ديسكورد / مواقع التواصل)</span></h3>
         <button class="close-btn" data-close-modal="shareModal" type="button">✕</button>
       </div>
       <div class="toggle-list" id="shareFieldToggles">
@@ -1049,8 +1500,8 @@
       </div>
       <textarea id="sharePreviewText" class="share-preview"></textarea>
       <div class="social-grid">
-        <button id="btnShareCopy" class="btn btn-sm" type="button">📋 <span data-i18n="btnCopy">نسخ النص</span></button>
-        <button id="btnShareNative" class="btn btn-sm" type="button">📱 <span data-i18n="btnNativeShare">مشاركة الجهاز</span></button>
+        <button id="btnShareCopy" class="btn btn-sm" type="button"><i data-lucide="copy"></i> <span data-i18n="btnCopy">نسخ النص</span></button>
+        <button id="btnShareNative" class="btn btn-sm" type="button"><i data-lucide="smartphone"></i> <span data-i18n="btnNativeShare">مشاركة الجهاز</span></button>
         <a id="lnkShareTelegram" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
         <a id="lnkShareWhatsApp" class="btn btn-green btn-sm" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
         <a id="lnkShareX" class="btn btn-sm" href="#" target="_blank" rel="noopener noreferrer">𝕏 Twitter/X</a>
@@ -1062,11 +1513,11 @@
     </div>
   </div>
 
-  <!-- Settings & Flexible Sharing Control Panel Modal (Top-Aligned) -->
+  <!-- Settings Modal -->
   <div id="settingsModal" class="modal-overlay" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 class="modal-title">⚙️ <span data-i18n="settingsModalTitle">لوحة التحكم وإعدادات المشاركة والـ API</span></h3>
+        <h3 class="modal-title"><i data-lucide="sliders-horizontal"></i> <span data-i18n="settingsModalTitle">لوحة التحكم وإعدادات المشاركة والـ API</span></h3>
         <button class="close-btn" data-close-modal="settingsModal" type="button">✕</button>
       </div>
 
@@ -1096,12 +1547,12 @@
 
       <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
 
-      <h4 style="margin:0 0 8px;font-size:13.5px;color:#a855f7;" data-i18n="secAiOptional">✨ ربط ذكاء اصطناعي اختياري (تعرّف تلقائي + FreeLLMAPI)</h4>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;" data-i18n="aiOptionalDesc">المساعد الذكي يعمل تلقائياً بدون أي API. هذا القسم اختياري فقط إذا أردت تفعيل تحليل لغوي إضافي (يدعم التعرف التلقائي على FreeLLMAPI وGemini وOpenAI وDeepSeek وOpenRouter).</div>
+      <h4 style="margin:0 0 8px;font-size:13.5px;color:#818cf8;" data-i18n="secAiOptional">✨ ربط ذكاء اصطناعي اختياري (تعرّف تلقائي + FreeLLMAPI)</h4>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;" data-i18n="aiOptionalDesc">المساعد الذكي يعمل تلقائياً بدون أي API. هذا القسم اختياري فقط لتفعيل تحليل لغوي إضافي (يدعم التعرف التلقائي على FreeLLMAPI وGemini وOpenAI وDeepSeek وOpenRouter).</div>
       <div class="form-grid">
         <div class="field-group">
           <label class="field-label">API Endpoint / Provider URL</label>
-          <input id="cfgAiUrl" class="input ltr-code" type="text" placeholder="Auto (e.g. freellmapi / openai / gemini / deepseek)" />
+          <input id="cfgAiUrl" class="input ltr-code" type="text" placeholder="Auto (freellmapi / openai / gemini / deepseek)" />
         </div>
         <div class="field-group">
           <label class="field-label">API Key</label>
@@ -1112,7 +1563,7 @@
           <input id="cfgAiModel" class="input ltr-code" type="text" placeholder="Auto-detect" />
         </div>
         <div class="field-group" style="justify-content:flex-end;">
-          <button id="btnDetectAi" class="btn btn-sm" type="button">🔎 <span data-i18n="btnDetectAi">فحص وتعرّف تلقائي</span></button>
+          <button id="btnDetectAi" class="btn btn-sm" type="button"><i data-lucide="scan-search"></i> <span data-i18n="btnDetectAi">فحص وتعرّف تلقائي</span></button>
         </div>
       </div>
 
@@ -1121,13 +1572,13 @@
       <h4 style="margin:0 0 8px;font-size:13.5px;color:#f59e0b;" data-i18n="secAdminVault">🔐 صلاحية الأدمن الأعلى (التصدير والنسخ الاحتياطي)</h4>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
         <input id="cfgAdminPin" class="input ltr-code" type="password" placeholder="PIN" style="width:140px;" />
-        <button id="btnUnlockAdmin" class="btn btn-amber btn-sm" type="button">🔓 <span data-i18n="btnUnlockAdmin">فتح / تعيين رمز الأدمن</span></button>
-        <button id="btnExportConfig" class="btn btn-sm" type="button" disabled>💾 <span data-i18n="btnExportData">تصدير الإعدادات JSON</span></button>
-        <button id="btnResetVault" class="btn btn-sm" type="button" disabled>🗑️ <span data-i18n="btnResetApp">تصفير البيانات المحلية</span></button>
+        <button id="btnUnlockAdmin" class="btn btn-amber btn-sm" type="button"><i data-lucide="key-round"></i> <span data-i18n="btnUnlockAdmin">فتح / تعيين رمز الأدمن</span></button>
+        <button id="btnExportConfig" class="btn btn-sm" type="button" disabled><i data-lucide="download"></i> <span data-i18n="btnExportData">تصدير الإعدادات JSON</span></button>
+        <button id="btnResetVault" class="btn btn-sm" type="button" disabled><i data-lucide="trash-2"></i> <span data-i18n="btnResetApp">تصفير البيانات المحلية</span></button>
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
-        <button id="btnSaveSettings" class="btn btn-primary" type="button">💾 <span data-i18n="btnSaveAll">حفظ جميع الإعدادات</span></button>
+        <button id="btnSaveSettings" class="btn btn-primary" type="button"><i data-lucide="save"></i> <span data-i18n="btnSaveAll">حفظ جميع الإعدادات</span></button>
       </div>
     </div>
   </div>
@@ -1141,6 +1592,7 @@
       const STORAGE_PREFIX = APP_ID + '_';
       const GITHUB_DATA_URL = 'https://raw.githubusercontent.com/Ahmed-a2g/A2G-tv/main/apps/flights-radar/data/data.json';
       const FX_LIVE_URL = 'https://api.frankfurter.app/latest?from=EUR&to=USD,GBP,TRY,AED,SAR,EGP,CHF';
+      const RYANAIR_OPEN_URL = 'https://services-api.ryanair.com/farfnd/3/oneWayFares';
       const IP_GEO_URL = 'https://ipwho.is/';
 
       function readA2GMeta() {
@@ -1154,7 +1606,7 @@
             } catch (_) {}
           }
         }
-        return { appId: APP_ID, appName: 'flights Radar', currentVersion: '1.0.0', appliedPatches: [] };
+        return { appId: APP_ID, appName: 'flights Radar', currentVersion: '1.1.0', appliedPatches: [] };
       }
 
       const A2G_META = readA2GMeta();
@@ -1214,21 +1666,6 @@
         } catch (_) {}
       }
 
-      async function idbGet(key) {
-        const db = await idbOpen();
-        if (!db) return null;
-        return new Promise((resolve) => {
-          try {
-            const tx = db.transaction(IDB_STORE, 'readonly');
-            const req = tx.objectStore(IDB_STORE).get(STORAGE_PREFIX + key);
-            req.onsuccess = () => resolve(req.result ?? null);
-            req.onerror = () => resolve(null);
-          } catch (_) {
-            resolve(null);
-          }
-        });
-      }
-
       function saveCleanString(key, val) {
         const cleaned = cleanStoredStr(val);
         try { localStorage.setItem(STORAGE_PREFIX + key, cleaned); } catch (_) {}
@@ -1262,6 +1699,18 @@
       }
 
       /* ===================== STRICT 100% I18N DICTIONARY (AR / EN / DE) ===================== */
+      const MONTHS_I18N = {
+        ar: ['01 - يناير', '02 - فبراير', '03 - مارس', '04 - أبريل', '05 - مايو', '06 - يونيو', '07 - يوليو', '08 - أغسطس', '09 - سبتمبر', '10 - أكتوبر', '11 - نوفمبر', '12 - ديسمبر'],
+        en: ['01 - January', '02 - February', '03 - March', '04 - April', '05 - May', '06 - June', '07 - July', '08 - August', '09 - September', '10 - October', '11 - November', '12 - December'],
+        de: ['01 - Januar', '02 - Februar', '03 - März', '04 - April', '05 - Mai', '06 - Juni', '07 - Juli', '08 - August', '09 - September', '10 - Oktober', '11 - November', '12 - Dezember']
+      };
+
+      const WEEKDAYS_I18N = {
+        ar: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+        en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        de: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag']
+      };
+
       const I18N = {
         ar: {
           appSubtitle: 'رادار مقارنة رحلات الطيران والمطارات الأقرب وحاسبة الحقائب الحقيقية',
@@ -1276,6 +1725,13 @@
           destLabel: 'مكان الهبوط (مطار أو دولة كاملة)',
           departDate: 'تاريخ الذهاب',
           returnDate: 'تاريخ العودة (اختياري)',
+          lblDay: 'اليوم',
+          lblMonth: 'الشهر',
+          lblYear: 'السنة',
+          unitDays: 'يوم',
+          oneWayLabel: 'ذهاب فقط',
+          dayWord: 'يوم',
+          monthWord: 'شهر',
           stopsLabel: 'التوقفات (الترانزيت)',
           stopsAny: 'الكل (مباشر + ترانزيت)',
           stopsDirect: 'مباشر فقط (0 توقف)',
@@ -1286,7 +1742,7 @@
           unitMin: 'د',
           airlineLabel: 'شركة الطيران',
           allAirlines: 'جميع الشركات',
-          baggageTierTitle: '🧳 فلتر الحقائب واحتساب السعر الإجمالي الحقيقي:',
+          baggageTierTitle: 'فلتر الحقائب واحتساب السعر الإجمالي الحقيقي:',
           bagPersonal: 'حقيبة ظهر مجانية فقط',
           bagPersonalSub: 'مشمولة مجاناً لدى جميع الشركات',
           bagCabin: 'حقيبة مقصورة (8–10 كغ)',
@@ -1301,7 +1757,7 @@
           smartTitle: 'المساعد الذكي التلقائي (بدون API — تحليل فوري)',
           askCustomAi: 'تحليل عميق عبر AI API',
           tabRadarResults: 'نتائج الرادار والمسارات',
-          tabBaggageMatrix: 'مقارنة سياسات الحقائب للشركات',
+          tabBaggageMatrix: 'سياسات الحقائب للشركات',
           bagMatrixTitle: 'جدول سياسات وأسعار الحقائب الحقيقي لشركات الطيران',
           colAirline: 'شركة الطيران',
           colPersonal: 'حقيبة الظهر',
@@ -1332,37 +1788,41 @@
           btnResetApp: 'تصفير البيانات المحلية',
           btnSaveAll: 'حفظ جميع الإعدادات',
           allAirportsInCountry: '🌍 جميع مطارات',
-          modeLiveOffers: 'أسعار حية من API',
+          modeLiveOffers: 'أسعار حية تلقائية',
           modeAirportsLive: 'مطارات حقيقية + روابط فحص حي',
           airportsCount: 'مطار شغّال',
-          offersCount: 'عرض حي',
+          offersCount: 'عرض بسعر حي',
           locDetecting: 'جاري تحديد موقعك...',
           locDetected: 'تم تحديد موقعك بنجاح',
-          locManual: 'موقع يدوي',
-          driveEst: 'بالسيارة تقريباً',
-          flightEst: 'مدة الطيران التقديرية',
+          driveEst: 'بالسيارة',
+          flightEst: 'مدة الطيران',
           flightDist: 'المسافة الجوية',
           fromYourLoc: 'البُعد عن مكانك',
           directFlight: 'مباشر',
           stopsCount: 'توقف',
-          bagIncluded: 'مشمولة مجاناً',
+          bagIncluded: 'مشمولة',
           bagExtraFee: 'إضافية',
           baseFare: 'التذكرة الأساسية',
           trueTotal: 'الإجمالي مع الحقيبة',
-          livePriceCheck: 'فحص السعر الحي',
+          livePriceCheck: 'قارن الأسعار',
+          detailsBtn: 'التفاصيل',
+          distributorsTitle: 'مقارنة الموزعين والمنصات (اضغط للتحقق والحجز المباشر):',
+          cheapestTag: 'الأرخص',
+          checkOnPlatform: 'فحص السعر الحي',
+          fullSpecsTitle: 'تفاصيل الرحلة والحقائب والمسافة:',
           fullServiceCarrier: 'شاملة للحقائب غالباً',
           lowCostCarrier: 'اقتصادية (رسوم حقائب)',
           btnShareCard: 'مشاركة',
           noResults: 'لا توجد مطارات أو رحلات مطابقة للفلاتر الحالية. جرّب توسيع أقصى بُعد للمطار أو اختيار دولة كاملة.',
-          noticeNoApiOffers: 'ℹ️ وضع المطارات الحقيقية والروابط الحية مفعّل (بيانات حقيقية 100% بدون أسعار وهمية). عند إضافة مفتاح Amadeus أو Travelpayouts أو SerpApi في إضافة البايثون ستظهر الأسعار الرقمية الحية هنا تلقائياً.',
+          noticeNoApiOffers: 'ℹ️ اضغط على زر «التفاصيل» في أي بطاقة لعرض مقارنة الموزعين (Google Flights / Skyscanner / Kiwi / Kayak) وروابط الحجز المباشر لهذا المسار والتاريخ.',
           smartSubLive: 'تحليل رياضي حقيقي للأسعار الحية وتكلفة الحقيبة وبُعد المطار عن موقعك.',
           smartSubRadar: 'تحليل حقيقي لأقرب المطارات الشغّالة ومسارات الدول وفخاخ رسوم الحقائب بدون أي API.',
-          smartGatewayTitle: '📍 أفضل مطار إقلاع بالنسبة لموقعك',
-          smartBaggageTitle: '🧳 كاشف فخ الحقائب',
-          smartDoorTitle: '🚗 التكلفة الحقيقية من باب البيت للمطار',
-          smartBestOfferTitle: '🏆 التوصية الأذكى حالياً',
+          smartGatewayTitle: 'أفضل مطار إقلاع بالنسبة لموقعك',
+          smartBaggageTitle: 'كاشف فخ الحقائب',
+          smartDoorTitle: 'التكلفة الحقيقية من باب البيت للمطار',
+          smartBestOfferTitle: 'التوصية الأذكى حالياً',
           toastSynced: 'تم تحديث بيانات الرادار الحقيقية بنجاح',
-          toastOfflineFallback: 'تم تحميل قاعدة المطارات الموثّقة المحفوظة (GitHub غير متصل بعد)',
+          toastOfflineFallback: 'تم تحميل قاعدة المطارات الموثّقة المحفوظة',
           toastCopied: 'تم نسخ رسالة المشاركة إلى الحافظة',
           toastSaved: 'تم حفظ الإعدادات في الخزنة المعزولة',
           toastTgSent: 'تم النشر بنجاح إلى تيليغرام',
@@ -1375,9 +1835,14 @@
           toastAiDetected: 'تم التعرف التلقائي على مزوّد الذكاء الاصطناعي',
           loadMore: 'عرض المزيد...',
           shareHeader: '✈️ تقرير رادار الرحلات — flights Radar',
+          dockNearest: 'المطارات',
+          dockSearch: 'البحث',
+          dockSmart: 'الذكي',
+          dockResults: 'الرحلات',
+          dockShare: 'مشاركة',
         },
         en: {
-          appSubtitle: 'Smart flight radar, nearest operational airports & true baggage price calculator',
+          appSubtitle: 'Smart flight radar, nearest operational airports & true baggage calculator',
           detectNearest: 'Nearest Airport',
           syncNow: 'Sync',
           share: 'Share',
@@ -1389,6 +1854,13 @@
           destLabel: 'Destination (Airport or Entire Country)',
           departDate: 'Departure Date',
           returnDate: 'Return Date (Optional)',
+          lblDay: 'Day',
+          lblMonth: 'Month',
+          lblYear: 'Year',
+          unitDays: 'days',
+          oneWayLabel: 'One-way',
+          dayWord: 'Day',
+          monthWord: 'Month',
           stopsLabel: 'Stops / Layovers',
           stopsAny: 'Any (Direct + Stops)',
           stopsDirect: 'Direct Only (0 stops)',
@@ -1399,7 +1871,7 @@
           unitMin: 'm',
           airlineLabel: 'Airline',
           allAirlines: 'All Airlines',
-          baggageTierTitle: '🧳 Baggage Filter & True Total Price Calculation:',
+          baggageTierTitle: 'Baggage Filter & True Total Price Calculation:',
           bagPersonal: 'Free Personal Backpack Only',
           bagPersonalSub: 'Included free on all airlines',
           bagCabin: 'Cabin Carry-on (8–10 kg)',
@@ -1414,7 +1886,7 @@
           smartTitle: 'Automatic Smart Assistant (Zero-API — Instant Engine)',
           askCustomAi: 'Deep Analysis via AI API',
           tabRadarResults: 'Radar Results & Routes',
-          tabBaggageMatrix: 'Airline Baggage Policy Matrix',
+          tabBaggageMatrix: 'Airline Baggage Policies',
           bagMatrixTitle: 'Real Airline Baggage Allowance & Fee Matrix',
           colAirline: 'Airline',
           colPersonal: 'Personal Item',
@@ -1445,37 +1917,41 @@
           btnResetApp: 'Reset Local Vault',
           btnSaveAll: 'Save All Settings',
           allAirportsInCountry: '🌍 All Airports in',
-          modeLiveOffers: 'Live API Prices',
+          modeLiveOffers: 'Live Auto Prices',
           modeAirportsLive: 'Real Airports + Live Links',
           airportsCount: 'Active Airports',
-          offersCount: 'Live Offers',
+          offersCount: 'Live Priced',
           locDetecting: 'Detecting location...',
           locDetected: 'Location detected',
-          locManual: 'Manual location',
-          driveEst: 'Est. drive',
-          flightEst: 'Est. flight time',
+          driveEst: 'Drive',
+          flightEst: 'Flight time',
           flightDist: 'Air distance',
           fromYourLoc: 'Distance from you',
           directFlight: 'Direct',
           stopsCount: 'stop(s)',
-          bagIncluded: 'Included Free',
-          bagExtraFee: 'Extra Fee',
+          bagIncluded: 'Included',
+          bagExtraFee: 'Extra',
           baseFare: 'Base Fare',
-          trueTotal: 'True Total w/ Bag',
-          livePriceCheck: 'Check Live Price',
+          trueTotal: 'Total w/ Bag',
+          livePriceCheck: 'Compare Fares',
+          detailsBtn: 'Details',
+          distributorsTitle: 'Distributors & Booking Platforms Comparison:',
+          cheapestTag: 'Lowest',
+          checkOnPlatform: 'Check Live Fare',
+          fullSpecsTitle: 'Flight, Baggage & Distance Details:',
           fullServiceCarrier: 'Full-Service (Bag Incl.)',
           lowCostCarrier: 'Low-Cost (Bag Fees)',
           btnShareCard: 'Share',
           noResults: 'No airports or offers match your current filters. Try increasing Max Airport Distance or selecting an entire country.',
-          noticeNoApiOffers: 'ℹ️ Real Airports & Live Radar Mode active (100% real data — zero fabricated prices). Add an Amadeus, Travelpayouts, or SerpApi key in the Python plugin or GitHub Secrets to populate live numeric prices here automatically.',
+          noticeNoApiOffers: 'ℹ️ Click «Details» on any card to compare distributors (Google Flights / Skyscanner / Kiwi / Kayak) and open direct fare checks for your selected dates.',
           smartSubLive: 'Deterministic analysis of real live fares, baggage fees, and your distance to departure airports.',
           smartSubRadar: 'Deterministic analysis of nearest operational airports, country corridors, and airline baggage traps — zero API needed.',
-          smartGatewayTitle: '📍 Best Departure Airport For Your Location',
-          smartBaggageTitle: '🧳 Baggage Trap Detector',
-          smartDoorTitle: '🚗 True Door-to-Airport Cost Insight',
-          smartBestOfferTitle: '🏆 Smartest Pick Right Now',
+          smartGatewayTitle: 'Best Departure Airport For Your Location',
+          smartBaggageTitle: 'Baggage Trap Detector',
+          smartDoorTitle: 'True Door-to-Airport Cost Insight',
+          smartBestOfferTitle: 'Smartest Pick Right Now',
           toastSynced: 'Radar data synced successfully',
-          toastOfflineFallback: 'Loaded verified airport catalog (GitHub data.json not uploaded yet)',
+          toastOfflineFallback: 'Loaded verified airport catalog',
           toastCopied: 'Share message copied to clipboard',
           toastSaved: 'Settings saved to isolated vault',
           toastTgSent: 'Broadcast sent to Telegram successfully',
@@ -1488,6 +1964,11 @@
           toastAiDetected: 'AI provider auto-detected',
           loadMore: 'Load more...',
           shareHeader: '✈️ Flight Radar Report — flights Radar',
+          dockNearest: 'Airports',
+          dockSearch: 'Search',
+          dockSmart: 'Smart',
+          dockResults: 'Flights',
+          dockShare: 'Share',
         },
         de: {
           appSubtitle: 'Smarter Flug-Radar, nächste aktive Flughäfen & echter Gepäck-Preisrechner',
@@ -1502,6 +1983,13 @@
           destLabel: 'Ziel (Flughafen oder ganzes Land)',
           departDate: 'Hinflug',
           returnDate: 'Rückflug (Optional)',
+          lblDay: 'Tag',
+          lblMonth: 'Monat',
+          lblYear: 'Jahr',
+          unitDays: 'Tage',
+          oneWayLabel: 'Nur Hinflug',
+          dayWord: 'Tag',
+          monthWord: 'Monat',
           stopsLabel: 'Zwischenstopps',
           stopsAny: 'Alle (Direkt + Stopps)',
           stopsDirect: 'Nur Direktflüge (0 Stopps)',
@@ -1512,7 +2000,7 @@
           unitMin: 'Min',
           airlineLabel: 'Fluggesellschaft',
           allAirlines: 'Alle Fluggesellschaften',
-          baggageTierTitle: '🧳 Gepäck-Filter & echte Gesamtkosten:',
+          baggageTierTitle: 'Gepäck-Filter & echte Gesamtkosten:',
           bagPersonal: 'Nur kostenloser Rucksack',
           bagPersonalSub: 'Bei allen Airlines inklusive',
           bagCabin: 'Handgepäck (8–10 kg)',
@@ -1558,15 +2046,14 @@
           btnResetApp: 'Lokalen Speicher zurücksetzen',
           btnSaveAll: 'Alle Einstellungen speichern',
           allAirportsInCountry: '🌍 Alle Flughäfen in',
-          modeLiveOffers: 'Live API-Preise',
+          modeLiveOffers: 'Live Auto-Preise',
           modeAirportsLive: 'Echte Flughäfen + Live-Links',
           airportsCount: 'Aktive Flughäfen',
-          offersCount: 'Live-Angebote',
+          offersCount: 'Live-Preise',
           locDetecting: 'Standort wird ermittelt...',
           locDetected: 'Standort erkannt',
-          locManual: 'Manueller Standort',
-          driveEst: 'Fahrtzeit ca.',
-          flightEst: 'Geschätzte Flugzeit',
+          driveEst: 'Fahrt',
+          flightEst: 'Flugzeit',
           flightDist: 'Flugdistanz',
           fromYourLoc: 'Entfernung von dir',
           directFlight: 'Direkt',
@@ -1575,20 +2062,25 @@
           bagExtraFee: 'Aufpreis',
           baseFare: 'Basispreis',
           trueTotal: 'Gesamt inkl. Gepäck',
-          livePriceCheck: 'Live-Preis prüfen',
+          livePriceCheck: 'Preise vergleichen',
+          detailsBtn: 'Details',
+          distributorsTitle: 'Anbieter- & Plattform-Preisvergleich:',
+          cheapestTag: 'Günstigster',
+          checkOnPlatform: 'Live-Preis prüfen',
+          fullSpecsTitle: 'Flug-, Gepäck- & Entfernungsdetails:',
           fullServiceCarrier: 'Vollservice (Gepäck inkl.)',
           lowCostCarrier: 'Billigflieger (Gepäckgebühr)',
           btnShareCard: 'Teilen',
           noResults: 'Keine Flughäfen oder Angebote für diese Filter gefunden. Erhöhe die maximale Entfernung oder wähle ein ganzes Land.',
-          noticeNoApiOffers: 'ℹ️ Modus Echte Flughäfen & Live-Links aktiv (100% echte Daten, keine erfundenen Preise). Sobald im Python-Plugin oder GitHub Secrets ein Amadeus-, Travelpayouts- oder SerpApi-Key hinterlegt ist, erscheinen hier automatisch Live-Preise.',
+          noticeNoApiOffers: 'ℹ️ Klicke bei einer Karte auf «Details», um alle Anbieter (Google Flights / Skyscanner / Kiwi / Kayak) und direkte Buchungslinks zu vergleichen.',
           smartSubLive: 'Echte Berechnung aus Live-Preisen, Gepäckgebühren und deiner Anfahrt zum Flughafen.',
           smartSubRadar: 'Echte Analyse der nächsten aktiven Flughäfen, Länder-Korridore und Gepäck-Fallen — ganz ohne API.',
-          smartGatewayTitle: '📍 Bester Abflughafen für deinen Standort',
-          smartBaggageTitle: '🧳 Gepäck-Fallen-Detektor',
-          smartDoorTitle: '🚗 Echte Tür-zu-Flughafen-Kosten',
-          smartBestOfferTitle: '🏆 Beste Empfehlung aktuell',
+          smartGatewayTitle: 'Bester Abflughafen für deinen Standort',
+          smartBaggageTitle: 'Gepäck-Fallen-Detektor',
+          smartDoorTitle: 'Echte Tür-zu-Flughafen-Kosten',
+          smartBestOfferTitle: 'Beste Empfehlung aktuell',
           toastSynced: 'Radar-Daten erfolgreich aktualisiert',
-          toastOfflineFallback: 'Verifizierter Flughafenkatalog geladen (GitHub data.json noch nicht hochgeladen)',
+          toastOfflineFallback: 'Verifizierter Flughafenkatalog geladen',
           toastCopied: 'Nachricht in die Zwischenablage kopiert',
           toastSaved: 'Einstellungen sicher gespeichert',
           toastTgSent: 'Erfolgreich an Telegram gesendet',
@@ -1601,10 +2093,15 @@
           toastAiDetected: 'KI-Anbieter automatisch erkannt',
           loadMore: 'Mehr laden...',
           shareHeader: '✈️ Flug-Radar Bericht — flights Radar',
+          dockNearest: 'Flughäfen',
+          dockSearch: 'Suche',
+          dockSmart: 'Smart',
+          dockResults: 'Flüge',
+          dockShare: 'Teilen',
         }
       };
 
-      /* ===================== VERIFIED REAL CATALOG FALLBACK (100% REAL AIRPORTS) ===================== */
+      /* ===================== VERIFIED REAL CATALOG FALLBACK ===================== */
       const VERIFIED_COUNTRIES = [
         { code: 'DE', region: 'europe', name: { ar: 'ألمانيا', en: 'Germany', de: 'Deutschland' } },
         { code: 'IQ', region: 'arab', name: { ar: 'العراق', en: 'Iraq', de: 'Irak' } },
@@ -1690,6 +2187,7 @@
         { iata: 'LHR', icao: 'EGLL', name: 'London Heathrow Airport', city: 'London', country: 'GB', lat: 51.4706, lon: -0.4619, type: 'large_airport', scheduled: true, active: true },
         { iata: 'FCO', icao: 'LIRF', name: 'Rome Fiumicino Airport', city: 'Rome', country: 'IT', lat: 41.8003, lon: 12.2389, type: 'large_airport', scheduled: true, active: true },
         { iata: 'MAD', icao: 'LEMD', name: 'Madrid Barajas Airport', city: 'Madrid', country: 'ES', lat: 40.4719, lon: -3.5626, type: 'large_airport', scheduled: true, active: true },
+        { iata: 'BCN', icao: 'LEBL', name: 'Barcelona-El Prat Airport', city: 'Barcelona', country: 'ES', lat: 41.2971, lon: 2.0785, type: 'large_airport', scheduled: true, active: true },
         { iata: 'AMS', icao: 'EHAM', name: 'Amsterdam Schiphol Airport', city: 'Amsterdam', country: 'NL', lat: 52.3086, lon: 4.7639, type: 'large_airport', scheduled: true, active: true },
         { iata: 'ATH', icao: 'LGAV', name: 'Athens International Airport', city: 'Athens', country: 'GR', lat: 37.9364, lon: 23.9445, type: 'large_airport', scheduled: true, active: true }
       ];
@@ -1733,6 +2231,8 @@
         sortBy: loadCleanString('sortBy', 'smart'),
         origin: loadCleanString('origin', 'ALL:DE'),
         dest: loadCleanString('dest', 'ALL:IQ'),
+        departIso: '',
+        returnIso: '',
         stops: 'all',
         airline: 'all',
         maxDistKm: Number(loadCleanString('maxDistKm', '600')) || 600,
@@ -1742,11 +2242,12 @@
         countries: VERIFIED_COUNTRIES,
         baggagePolicies: DEFAULT_BAGGAGE_POLICIES,
         offers: [],
+        liveBrowserOffers: [],
         fxRates: { EUR: 1.0, USD: 1.08 },
         dataMode: 'airports_and_live_links',
         renderedItems: [],
         renderOffset: 0,
-        pageSize: 18,
+        pageSize: 16,
         activeSharePayload: null,
         adminUnlocked: false,
         settings: loadJSON('settings', {
@@ -1769,6 +2270,14 @@
         return pack[key] !== undefined ? pack[key] : (I18N.en[key] || key);
       }
 
+      function refreshIcons() {
+        try {
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+          }
+        } catch (_) {}
+      }
+
       function toast(msg, type = 'info') {
         const box = $('toastBox');
         if (!box) return;
@@ -1782,6 +2291,190 @@
         }, 3200);
       }
 
+      /* ===================== ANIMATED CANVAS RADAR HEADER ===================== */
+      function initRadarCanvas() {
+        const canvas = $('radarCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        let angle = 0;
+        let rafId = null;
+
+        function resize() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.max(100, Math.floor(rect.width * dpr));
+          canvas.height = Math.max(60, Math.floor(rect.height * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function draw() {
+          const w = canvas.parentElement.clientWidth || 600;
+          const h = canvas.parentElement.clientHeight || 90;
+          ctx.clearRect(0, 0, w, h);
+
+          const cx = document.documentElement.dir === 'rtl' ? w - 44 : 44;
+          const cy = h * 0.5;
+
+          // Concentric radar rings
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+          ctx.lineWidth = 1;
+          [38, 76, 120, 175].forEach((r) => {
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.stroke();
+          });
+
+          // Sweeping radar beam
+          const sweepLen = 180;
+          const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, sweepLen);
+          grad.addColorStop(0, 'rgba(56, 189, 248, 0.34)');
+          grad.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, sweepLen, angle, angle + 0.55);
+          ctx.closePath();
+          ctx.fill();
+
+          // Glowing flight arc across header
+          ctx.strokeStyle = 'rgba(129, 140, 248, 0.25)';
+          ctx.setLineDash([4, 6]);
+          ctx.beginPath();
+          ctx.moveTo(w * 0.15, h * 0.85);
+          ctx.quadraticCurveTo(w * 0.5, h * 0.05, w * 0.88, h * 0.75);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          angle += 0.018;
+          rafId = requestAnimationFrame(draw);
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+        draw();
+        window.addEventListener('beforeunload', () => { if (rafId) cancelAnimationFrame(rafId); });
+      }
+
+      /* ===================== UNAMBIGUOUS 3-PART SMART DATE ENGINE ===================== */
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function addDaysIso(days) {
+        const d = new Date(Date.now() + days * 86400000);
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      }
+
+      function formatHumanDate(isoStr) {
+        if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return t('oneWayLabel');
+        const [y, m, d] = isoStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const wday = (WEEKDAYS_I18N[STATE.lang] || WEEKDAYS_I18N.ar)[dt.getDay()];
+        const monthLbl = (MONTHS_I18N[STATE.lang] || MONTHS_I18N.ar)[m - 1];
+        return `${wday}، ${pad2(d)} (${monthLbl}) ${y}`;
+      }
+
+      function populateDateSelects() {
+        const nowYear = new Date().getFullYear();
+        const years = [nowYear, nowYear + 1];
+        const months = MONTHS_I18N[STATE.lang] || MONTHS_I18N.ar;
+
+        const fillTri = (dayEl, monthEl, yearEl, allowEmpty) => {
+          const prevD = dayEl.value;
+          const prevM = monthEl.value;
+          const prevY = yearEl.value;
+
+          dayEl.innerHTML = allowEmpty ? `<option value="">—</option>` : '';
+          for (let d = 1; d <= 31; d++) {
+            const opt = document.createElement('option');
+            opt.value = pad2(d);
+            opt.textContent = `${pad2(d)} (${t('dayWord')})`;
+            dayEl.appendChild(opt);
+          }
+
+          monthEl.innerHTML = allowEmpty ? `<option value="">—</option>` : '';
+          months.forEach((lbl, idx) => {
+            const opt = document.createElement('option');
+            opt.value = pad2(idx + 1);
+            opt.textContent = lbl;
+            monthEl.appendChild(opt);
+          });
+
+          yearEl.innerHTML = allowEmpty ? `<option value="">—</option>` : '';
+          years.forEach((yr) => {
+            const opt = document.createElement('option');
+            opt.value = String(yr);
+            opt.textContent = String(yr);
+            yearEl.appendChild(opt);
+          });
+
+          if (prevD) dayEl.value = prevD;
+          if (prevM) monthEl.value = prevM;
+          if (prevY) yearEl.value = prevY;
+        };
+
+        fillTri($('depDay'), $('depMonth'), $('depYear'), false);
+        fillTri($('retDay'), $('retMonth'), $('retYear'), true);
+      }
+
+      function setDepartIso(isoStr) {
+        const [y, m, d] = isoStr.split('-');
+        $('depYear').value = y;
+        $('depMonth').value = m;
+        $('depDay').value = d;
+        STATE.departIso = isoStr;
+        $('departReadablePill').textContent = formatHumanDate(isoStr);
+      }
+
+      function setReturnIso(isoStr) {
+        if (!isoStr) {
+          $('retYear').value = '';
+          $('retMonth').value = '';
+          $('retDay').value = '';
+          STATE.returnIso = '';
+          $('returnReadablePill').textContent = t('oneWayLabel');
+          return;
+        }
+        const [y, m, d] = isoStr.split('-');
+        $('retYear').value = y;
+        $('retMonth').value = m;
+        $('retDay').value = d;
+        STATE.returnIso = isoStr;
+        $('returnReadablePill').textContent = formatHumanDate(isoStr);
+      }
+
+      function syncDateFromTriSelects() {
+        const y = $('depYear').value;
+        const m = $('depMonth').value;
+        let d = Number($('depDay').value);
+        const maxDays = new Date(Number(y), Number(m), 0).getDate();
+        if (d > maxDays) {
+          d = maxDays;
+          $('depDay').value = pad2(d);
+        }
+        STATE.departIso = `${y}-${m}-${pad2(d)}`;
+        $('departReadablePill').textContent = formatHumanDate(STATE.departIso);
+
+        const ry = $('retYear').value;
+        const rm = $('retMonth').value;
+        let rd = $('retDay').value;
+        if (ry && rm && rd) {
+          const rMax = new Date(Number(ry), Number(rm), 0).getDate();
+          if (Number(rd) > rMax) {
+            rd = pad2(rMax);
+            $('retDay').value = rd;
+          }
+          STATE.returnIso = `${ry}-${rm}-${pad2(rd)}`;
+          $('returnReadablePill').textContent = formatHumanDate(STATE.returnIso);
+        } else {
+          STATE.returnIso = '';
+          $('returnReadablePill').textContent = t('oneWayLabel');
+        }
+      }
+
       /* ===================== MATH & GEO HELPERS ===================== */
       function haversineKm(lat1, lon1, lat2, lon2) {
         const R = 6371;
@@ -1792,8 +2485,7 @@
       }
 
       function estimateDriveMinutes(km) {
-        const roadKm = km * 1.22;
-        return Math.max(12, Math.round((roadKm / 85) * 60));
+        return Math.max(12, Math.round(((km * 1.22) / 85) * 60));
       }
 
       function estimateFlightMinutes(km) {
@@ -1823,18 +2515,50 @@
         return STATE.airports.find((a) => a.iata === iata) || null;
       }
 
-      function buildDeepLinks(origIata, destIata, departDate, returnDate) {
-        const d1 = departDate || new Date(Date.now() + 21 * 86400000).toISOString().slice(0, 10);
+      function buildDistributorList(origIata, destIata, departDate, returnDate, livePriceEur = null, liveDistributorName = '') {
+        const d1 = departDate || addDaysIso(21);
         const q = returnDate
           ? `Flights to ${destIata} from ${origIata} on ${d1} through ${returnDate}`
           : `Flights to ${destIata} from ${origIata} on ${d1}`;
-        const google = `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}&curr=${STATE.currency}`;
         const d1Sky = d1.replace(/-/g, '').slice(2);
         const d2Sky = returnDate ? '/' + returnDate.replace(/-/g, '').slice(2) : '';
-        const skyscanner = `https://www.skyscanner.net/transport/flights/${origIata.toLowerCase()}/${destIata.toLowerCase()}/${d1Sky}${d2Sky}/?currency=${STATE.currency}`;
-        const kayak = `https://www.kayak.com/flights/${origIata}-${destIata}/${d1}${returnDate ? '/' + returnDate : ''}?sort=bestflight_a`;
-        const kiwi = `https://www.kiwi.com/en/search/results/${origIata}/${destIata}/${d1}/${returnDate || 'no-return'}`;
-        return { google, skyscanner, kayak, kiwi };
+
+        const list = [
+          {
+            name: 'Google Flights',
+            priceEur: (liveDistributorName === 'Google Flights' || liveDistributorName === 'Ryanair Direct') ? livePriceEur : null,
+            url: `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}&curr=${STATE.currency}`
+          },
+          {
+            name: 'Skyscanner',
+            priceEur: liveDistributorName === 'Skyscanner' ? livePriceEur : null,
+            url: `https://www.skyscanner.net/transport/flights/${origIata.toLowerCase()}/${destIata.toLowerCase()}/${d1Sky}${d2Sky}/?currency=${STATE.currency}`
+          },
+          {
+            name: 'Kiwi.com',
+            priceEur: liveDistributorName === 'Kiwi.com' ? livePriceEur : null,
+            url: `https://www.kiwi.com/en/search/results/${origIata}/${destIata}/${d1}/${returnDate || 'no-return'}`
+          },
+          {
+            name: 'Kayak',
+            priceEur: liveDistributorName === 'Kayak' ? livePriceEur : null,
+            url: `https://www.kayak.com/flights/${origIata}-${destIata}/${d1}${returnDate ? '/' + returnDate : ''}?sort=bestflight_a`
+          },
+          {
+            name: 'Aviasales',
+            priceEur: liveDistributorName === 'Aviasales' ? livePriceEur : null,
+            url: `https://www.aviasales.com/search/${origIata}${d1.slice(8, 10)}${d1.slice(5, 7)}${destIata}1`
+          }
+        ];
+
+        if (liveDistributorName && !list.some((x) => x.name === liveDistributorName)) {
+          list.unshift({
+            name: liveDistributorName,
+            priceEur: livePriceEur,
+            url: list[0].url
+          });
+        }
+        return list;
       }
 
       /* ===================== I18N APPLICATION ===================== */
@@ -1848,14 +2572,18 @@
         });
         $('langSelect').value = STATE.lang;
         $('currSelect').value = STATE.currency;
+        populateDateSelects();
+        if (STATE.departIso) setDepartIso(STATE.departIso);
+        setReturnIso(STATE.returnIso);
         populateSelectors();
         renderQuickCorridors();
         renderNearestAirports();
         renderBaggageMatrix();
         runRadarFilterAndRender();
+        refreshIcons();
       }
 
-      /* ===================== DATA SYNC (GITHUB JSON + LIVE FX) ===================== */
+      /* ===================== AUTOMATIC KEYLESS LIVE DATA & BROWSER FARE PROBE ===================== */
       async function syncRemoteData(showToast = false) {
         try {
           const url = GITHUB_DATA_URL + '?t=' + Date.now();
@@ -1879,7 +2607,7 @@
           }
           if (showToast) toast(t('toastOfflineFallback'), 'warn');
         }
-        // Secondary live FX check
+        // Live FX check
         try {
           const fxRes = await fetch(FX_LIVE_URL);
           if (fxRes.ok) {
@@ -1892,6 +2620,76 @@
         } catch (_) {}
       }
 
+      // Automatic Keyless Browser Fare Probe (queries open Ryanair public endpoint for matching origin airports)
+      async function probeKeylessBrowserFares(origAps, destSet) {
+        const dFrom = STATE.departIso || addDaysIso(21);
+        const dToObj = new Date(dFrom);
+        dToObj.setDate(dToObj.getDate() + 6);
+        const dTo = dToObj.toISOString().slice(0, 10);
+
+        const candidateOrigins = origAps.slice(0, 3);
+        const foundOffers = [];
+
+        for (const oAp of candidateOrigins) {
+          try {
+            const qs = new URLSearchParams({
+              departureAirportIataCode: oAp.iata,
+              outboundDepartureDateFrom: dFrom,
+              outboundDepartureDateTo: dTo,
+              currency: 'EUR',
+              market: 'en-gb',
+              limit: '30'
+            });
+            const res = await fetch(`${RYANAIR_OPEN_URL}?${qs.toString()}`);
+            if (!res.ok) continue;
+            const data = await res.json();
+            (data.fares || []).forEach((f, idx) => {
+              const out = f.outbound || {};
+              const arrIata = ((out.arrivalAirport || {}).iataCode || '').toUpperCase();
+              const priceVal = Number((out.price || {}).value || 0);
+              if (!arrIata || priceVal <= 0 || !destSet.has(arrIata)) return;
+              const depAt = out.departureDate || dFrom;
+              const arrAt = out.arrivalDate || '';
+              let durMin = 0;
+              if (depAt && arrAt) {
+                durMin = Math.max(45, Math.round((new Date(arrAt) - new Date(depAt)) / 60000));
+              }
+              foundOffers.push({
+                id: `ry_live_${oAp.iata}_${arrIata}_${idx}`,
+                provider: 'ryanair_public',
+                distributorName: 'Ryanair Direct',
+                origin: oAp.iata,
+                originCountry: oAp.country,
+                destination: arrIata,
+                destCountry: (findAirport(arrIata) || {}).country || '',
+                airlineCode: 'FR',
+                airlineName: 'Ryanair',
+                flightNumber: out.flightNumber || 'FR',
+                departAt: depAt,
+                arriveAt: arrAt,
+                durationMin: durMin,
+                stops: 0,
+                stopAirports: [],
+                currency: 'EUR',
+                basePriceEur: Math.round(priceVal * 100) / 100,
+                baggage: {
+                  personal: { included: true, feeEur: 0, weightKg: 10 },
+                  cabin: { included: false, feeEur: 24, weightKg: 10 },
+                  checked: { included: false, feeEur: 42, weightKg: 20 }
+                },
+                deepLink: `https://www.ryanair.com/de/en/trip/flights/select?adults=1&dateOut=${depAt.slice(0, 10)}&originIata=${oAp.iata}&destinationIata=${arrIata}`
+              });
+            });
+          } catch (_) {}
+        }
+
+        if (foundOffers.length > 0) {
+          STATE.liveBrowserOffers = foundOffers;
+          updateStatusStrip();
+          runRadarFilterAndRender(true);
+        }
+      }
+
       function applyDataset(data) {
         STATE.dataset = data;
         if (Array.isArray(data.airports) && data.airports.length) STATE.airports = data.airports;
@@ -1899,7 +2697,6 @@
         if (data.airlineBaggagePolicies) STATE.baggagePolicies = data.airlineBaggagePolicies;
         if (Array.isArray(data.offers)) STATE.offers = data.offers;
         if (data.fxRates) STATE.fxRates = Object.assign({ EUR: 1.0 }, data.fxRates);
-        STATE.dataMode = data.offers && data.offers.length ? 'live_api_offers' : 'airports_and_live_links';
         updateStatusStrip();
         populateSelectors();
         renderNearestAirports();
@@ -1907,26 +2704,38 @@
         runRadarFilterAndRender();
       }
 
+      function allAvailableOffers() {
+        const map = new Map();
+        [...STATE.offers, ...STATE.liveBrowserOffers].forEach((o) => {
+          const k = `${o.origin}_${o.destination}_${o.airlineCode}_${Math.round(o.basePriceEur)}`;
+          if (!map.has(k)) map.set(k, o);
+        });
+        return Array.from(map.values());
+      }
+
       function updateStatusStrip() {
+        const totalOffers = allAvailableOffers().length;
         const modePill = $('pillDataMode');
-        if (STATE.dataMode === 'live_api_offers') {
+        if (totalOffers > 0) {
           modePill.className = 'pill live';
-          modePill.textContent = '🛰️ ' + t('modeLiveOffers');
+          modePill.innerHTML = `<i data-lucide="radio"></i> ${t('modeLiveOffers')}`;
         } else {
           modePill.className = 'pill info';
-          modePill.textContent = '🛰️ ' + t('modeAirportsLive');
+          modePill.innerHTML = `<i data-lucide="radio"></i> ${t('modeAirportsLive')}`;
         }
-        $('pillAirports').textContent = '🛫 ' + STATE.airports.length + ' ' + t('airportsCount');
-        $('pillOffers').textContent = '🏷️ ' + STATE.offers.length + ' ' + t('offersCount');
-        $('pillLocation').textContent = '📍 ' + STATE.userLoc.label;
+        $('pillAirports').innerHTML = `<i data-lucide="plane"></i> ${STATE.airports.length} ${t('airportsCount')}`;
+        $('pillOffers').innerHTML = `<i data-lucide="tag"></i> ${totalOffers} ${t('offersCount')}`;
+        $('pillLocation').innerHTML = `<i data-lucide="map-pin"></i> ${STATE.userLoc.label}`;
         $('lblLastSync').textContent = STATE.dataset && STATE.dataset.generatedAt
           ? 'Sync: ' + STATE.dataset.generatedAt.slice(0, 16).replace('T', ' ') + ' UTC'
-          : 'Catalog Ready';
+          : 'Radar Ready';
+        refreshIcons();
       }
 
       /* ===================== AUTO-DETECT NEAREST AIRPORTS ===================== */
       async function detectUserLocation(explicit = false) {
-        $('pillLocation').textContent = '📍 ' + t('locDetecting');
+        $('pillLocation').innerHTML = `<i data-lucide="map-pin"></i> ${t('locDetecting')}`;
+        refreshIcons();
         const onCoords = (lat, lon, label, src) => {
           STATE.userLoc = { lat: Number(lat), lon: Number(lon), label: label || `${lat.toFixed(2)}, ${lon.toFixed(2)}`, source: src };
           saveJSON('userLoc', STATE.userLoc);
@@ -1939,9 +2748,7 @@
         if (navigator.geolocation) {
           navigator.geolocation.getCurrentPosition(
             (pos) => onCoords(pos.coords.latitude, pos.coords.longitude, `GPS (${pos.coords.latitude.toFixed(2)}, ${pos.coords.longitude.toFixed(2)})`, 'gps'),
-            async () => {
-              await fallbackIpGeo(onCoords);
-            },
+            async () => { await fallbackIpGeo(onCoords); },
             { timeout: 6000, maximumAge: 300000 }
           );
         } else {
@@ -1988,7 +2795,7 @@
               <span class="dist-tag ltr-code">${ap.distKm} ${t('unitKm')}</span>
             </div>
             <div class="near-name">${ap.city} — ${ap.name}</div>
-            <div class="near-meta">🚗 ${t('driveEst')}: ${formatDuration(ap.driveMin)} • ${getCountryName(ap.country)}</div>
+            <div class="near-meta"><i data-lucide="car"></i> ${t('driveEst')}: ${formatDuration(ap.driveMin)} • ${getCountryName(ap.country)}</div>
           `;
           card.addEventListener('click', () => {
             STATE.origin = ap.iata;
@@ -2002,6 +2809,7 @@
         });
         grid.innerHTML = '';
         grid.appendChild(frag);
+        refreshIcons();
       }
 
       /* ===================== SELECTORS & QUICK CORRIDORS ===================== */
@@ -2042,7 +2850,6 @@
         buildOptions($('originSelect'), STATE.origin);
         buildOptions($('destSelect'), STATE.dest);
 
-        // Airline dropdown
         const airSel = $('airlineFilter');
         const currentAir = airSel.value || 'all';
         airSel.innerHTML = '';
@@ -2052,7 +2859,7 @@
         airSel.appendChild(optAll);
         const carriers = new Map();
         Object.entries(STATE.baggagePolicies).forEach(([code, info]) => carriers.set(code, info.name));
-        STATE.offers.forEach((o) => carriers.set(o.airlineCode, o.airlineName));
+        allAvailableOffers().forEach((o) => carriers.set(o.airlineCode, o.airlineName));
         Array.from(carriers.entries()).sort((a, b) => a[1].localeCompare(b[1])).forEach(([code, name]) => {
           const op = document.createElement('option');
           op.value = code;
@@ -2084,7 +2891,7 @@
         });
       }
 
-      /* ===================== RADAR ENGINE: OFFERS + COUNTRY MATRIX ===================== */
+      /* ===================== RADAR ENGINE: COLLAPSIBLE COMPACT + DETAILS DRAWER ===================== */
       function resolveSelectionAirports(val) {
         if (val.startsWith('ALL:')) {
           const cc = val.slice(4);
@@ -2103,16 +2910,20 @@
         return { included: !!selected.included, feeEur, weightKg: selected.weightKg || 0, totalEur };
       }
 
-      function runRadarFilterAndRender() {
+      function runRadarFilterAndRender(skipBrowserProbe = false) {
         const origAps = resolveSelectionAirports(STATE.origin);
         const destAps = resolveSelectionAirports(STATE.dest);
         const origSet = new Set(origAps.map((a) => a.iata));
         const destSet = new Set(destAps.map((a) => a.iata));
-        const depDate = $('departDate').value || new Date(Date.now() + 21 * 86400000).toISOString().slice(0, 10);
-        const retDate = $('returnDate').value || '';
+        const depDate = STATE.departIso || addDaysIso(21);
+        const retDate = STATE.returnIso || '';
 
-        // Filter real live offers first
-        let matchedOffers = STATE.offers.filter((o) => {
+        if (!skipBrowserProbe) {
+          probeKeylessBrowserFares(origAps, destSet);
+        }
+
+        const pool = allAvailableOffers();
+        let matchedOffers = pool.filter((o) => {
           if (!origSet.has(o.origin) || !destSet.has(o.destination)) return false;
           if (STATE.stops === '0' && o.stops > 0) return false;
           if (STATE.stops === '1' && o.stops > 1) return false;
@@ -2131,6 +2942,14 @@
           const bagCalc = computeOfferBaggage(o);
           const groundCostEstEur = Math.round(distFromUser * 0.25);
           const smartScore = bagCalc.totalEur + groundCostEstEur + (o.durationMin || 240) * 0.18 + o.stops * 35;
+          const distName = o.distributorName || 'Google Flights';
+          const distributors = Array.isArray(o.distributors) && o.distributors.length
+            ? o.distributors.map((d) => ({
+                name: d.name,
+                priceEur: d.priceEur !== null && d.priceEur !== undefined ? (Number(d.priceEur) + bagCalc.feeEur) : null,
+                url: d.url
+              }))
+            : buildDistributorList(o.origin, o.destination, depDate, retDate, bagCalc.totalEur, distName);
           return {
             kind: 'live_offer',
             offer: o,
@@ -2143,11 +2962,11 @@
             bagCalc,
             groundCostEstEur,
             smartScore,
-            links: buildDeepLinks(o.origin, o.destination, depDate, retDate)
+            cheapestDistributor: distName,
+            distributors
           };
         });
 
-        // Build real airport-to-airport radar pairs when no live numeric offers match this route
         let radarRoutes = [];
         if (matchedOffers.length === 0) {
           const filteredOrigins = origAps
@@ -2168,6 +2987,7 @@
               const driveMin = estimateDriveMinutes(distFromUser);
               const hubBonus = oAp.type === 'large_airport' ? -45 : 0;
               const smartScore = distFromUser * 1.15 + estFlight * 0.4 + hubBonus;
+              const distributors = buildDistributorList(oAp.iata, dAp.iata, depDate, retDate, null, '');
               radarRoutes.push({
                 kind: 'radar_route',
                 oAp,
@@ -2178,7 +2998,8 @@
                 durationMin: estFlight,
                 groundCostEstEur: Math.round(distFromUser * 0.25),
                 smartScore,
-                links: buildDeepLinks(oAp.iata, dAp.iata, depDate, retDate)
+                cheapestDistributor: 'Google Flights / Skyscanner',
+                distributors
               });
             });
           });
@@ -2212,13 +3033,19 @@
         runZeroApiSmartAssistant(combined, matchedOffers.length > 0);
       }
 
+      function getCompactWeightText() {
+        if (STATE.baggageTier === 'personal') return '7–10 kg ✓';
+        if (STATE.baggageTier === 'cabin') return '8–10 kg';
+        return '20–30 kg';
+      }
+
       function renderNextPage() {
         const grid = $('resultsGrid');
         const sentinel = $('loadMoreSentinel');
         const list = STATE.renderedItems;
 
         if (!list.length) {
-          grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">${t('noResults')}</div>`;
+          grid.innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);">${t('noResults')}</div>`;
           sentinel.textContent = '';
           return;
         }
@@ -2230,109 +3057,143 @@
         }
 
         const frag = document.createDocumentFragment();
+        const newCards = [];
+
         slice.forEach((item, idx) => {
           const isBest = STATE.renderOffset === 0 && idx === 0;
           const card = document.createElement('article');
           card.className = 'flight-card' + (isBest ? ' best-deal' : '');
 
+          const oCode = item.kind === 'live_offer' ? item.offer.origin : item.oAp.iata;
+          const dCode = item.kind === 'live_offer' ? item.offer.destination : item.dAp.iata;
+          const oCity = item.oAp ? item.oAp.city : oCode;
+          const dCity = item.dAp ? item.dAp.city : dCode;
+
+          const durTxt = formatDuration(item.durationMin);
+          let weightPillHtml = '';
+          let priceMainHtml = '';
+          let priceSubHtml = '';
+          let primaryUrl = item.distributors[0].url;
+          let extraSpecsHtml = '';
+
           if (item.kind === 'live_offer') {
             const o = item.offer;
-            const bagStatus = item.bagCalc.included
-              ? `<span class="badge ok">🧳 ${t('bagIncluded')} (${item.bagCalc.weightKg}kg)</span>`
-              : `<span class="badge warn">🧳 ${t('bagExtraFee')}: +${formatMoney(item.bagCalc.feeEur)}</span>`;
-            const stopsBadge = o.stops === 0
-              ? `<span class="badge ok">⚡ ${t('directFlight')}</span>`
-              : `<span class="badge sky">🔁 ${o.stops} ${t('stopsCount')} ${o.stopAirports && o.stopAirports.length ? '(' + o.stopAirports.join(',') + ')' : ''}</span>`;
-            card.innerHTML = `
-              <div class="fc-head">
-                <div class="fc-route">
-                  <span class="iata-tag ltr-code">${o.origin}</span>
-                  <span>➔</span>
-                  <span class="iata-tag ltr-code">${o.destination}</span>
-                </div>
-                <div class="fc-price-box">
-                  <div class="fc-total-price ltr-code">${formatMoney(item.bagCalc.totalEur)}</div>
-                  <div class="fc-base-sub">${t('baseFare')}: <span class="ltr-code">${formatMoney(o.basePriceEur)}</span></div>
-                </div>
-              </div>
-              <div class="fc-badges">
-                <span class="badge sky">✈️ ${o.airlineName} <span class="ltr-code">${o.flightNumber || ''}</span></span>
-                ${stopsBadge}
-                ${bagStatus}
-              </div>
-              <div class="fc-meta-grid">
-                <div class="fc-meta-item">
-                  <span class="fc-meta-lbl">📍 ${t('fromYourLoc')}</span>
-                  <span class="fc-meta-val ltr-code">${item.distFromUser} ${t('unitKm')} (~${formatDuration(item.driveMin)})</span>
-                </div>
-                <div class="fc-meta-item">
-                  <span class="fc-meta-lbl">⏱️ ${t('flightEst')}</span>
-                  <span class="fc-meta-val">${formatDuration(item.durationMin)}</span>
-                </div>
-                <div class="fc-meta-item">
-                  <span class="fc-meta-lbl">🛫 ${o.origin}</span>
-                  <span class="fc-meta-val">${item.oAp ? item.oAp.city : o.origin}</span>
-                </div>
-                <div class="fc-meta-item">
-                  <span class="fc-meta-lbl">🛬 ${o.destination}</span>
-                  <span class="fc-meta-val">${item.dAp ? item.dAp.city : o.destination}</span>
-                </div>
-              </div>
-              <div class="fc-actions">
-                <a class="btn btn-primary btn-sm" href="${o.deepLink || item.links.google}" target="_blank" rel="noopener noreferrer">🌐 Google Flights</a>
-                <a class="btn btn-sm" href="${item.links.skyscanner}" target="_blank" rel="noopener noreferrer">🔎 Skyscanner</a>
-                <button class="btn btn-green btn-sm btn-card-share" type="button">📤 ${t('btnShareCard')}</button>
-              </div>
+            weightPillHtml = item.bagCalc.included
+              ? `<span class="mini-pill ok"><i data-lucide="luggage"></i> ${item.bagCalc.weightKg}kg ✓</span>`
+              : `<span class="mini-pill warn"><i data-lucide="luggage"></i> ${item.bagCalc.weightKg}kg (+${formatMoney(item.bagCalc.feeEur)})</span>`;
+            priceMainHtml = `<div class="fc-price-main ltr-code">${formatMoney(item.bagCalc.totalEur)}</div>`;
+            priceSubHtml = `<div class="fc-price-provider">${item.cheapestDistributor}</div>`;
+            primaryUrl = o.deepLink || item.distributors[0].url;
+            extraSpecsHtml = `
+              <div><span class="spec-lbl">${t('colAirline')}</span><span class="spec-val">${o.airlineName} (${o.flightNumber || o.airlineCode})</span></div>
+              <div><span class="spec-lbl">${t('stopsLabel')}</span><span class="spec-val">${o.stops === 0 ? t('directFlight') : (o.stops + ' ' + t('stopsCount'))}</span></div>
+              <div><span class="spec-lbl">${t('baseFare')}</span><span class="spec-val ltr-code">${formatMoney(o.basePriceEur)}</span></div>
+              <div><span class="spec-lbl">${t('fromYourLoc')}</span><span class="spec-val ltr-code">${item.distFromUser} ${t('unitKm')} (~${formatDuration(item.driveMin)})</span></div>
             `;
           } else {
-            // Verified Real Airport Corridor Radar Card (Zero Fake Prices!)
-            const bagHint = STATE.baggageTier === 'checked'
-              ? `<span class="badge sky">🛄 ${t('bagChecked')}</span>`
-              : (STATE.baggageTier === 'cabin'
-                ? `<span class="badge sky">🧳 ${t('bagCabin')}</span>`
-                : `<span class="badge ok">🎒 ${t('bagPersonal')}</span>`);
-            card.innerHTML = `
-              <div class="fc-head">
-                <div class="fc-route">
-                  <span class="iata-tag ltr-code">${item.oAp.iata}</span>
-                  <span>➔</span>
-                  <span class="iata-tag ltr-code">${item.dAp.iata}</span>
-                </div>
-                <div class="fc-price-box">
-                  <span class="badge ok">🛰️ ${t('livePriceCheck')}</span>
-                </div>
-              </div>
-              <div class="fc-badges">
-                <span class="badge sky">📍 ${item.oAp.city} (${getCountryName(item.oAp.country)}) ➔ ${item.dAp.city} (${getCountryName(item.dAp.country)})</span>
-                ${bagHint}
-              </div>
-              <div class="fc-meta-grid">
-                <div class="fc-meta-item">
-                  <span class="fc-meta-lbl">🚗 ${t('fromYourLoc')} (${item.oAp.iata})</span>
-                  <span class="fc-meta-val">${item.distFromUser} ${t('unitKm')} (${formatDuration(item.driveMin)})</span>
-                </div>
-                <div class="fc-meta-item">
-                  <span class="fc-meta-lbl">✈️ ${t('flightDist')} / ${t('flightEst')}</span>
-                  <span class="fc-meta-val">${item.airDist} ${t('unitKm')} • ~${formatDuration(item.durationMin)}</span>
-                </div>
-              </div>
-              <div class="fc-actions">
-                <a class="btn btn-primary btn-sm" href="${item.links.google}" target="_blank" rel="noopener noreferrer">🌐 Google Flights</a>
-                <a class="btn btn-sm" href="${item.links.skyscanner}" target="_blank" rel="noopener noreferrer">Skyscanner</a>
-                <a class="btn btn-sm" href="${item.links.kayak}" target="_blank" rel="noopener noreferrer">Kayak</a>
-                <a class="btn btn-sm" href="${item.links.kiwi}" target="_blank" rel="noopener noreferrer">Kiwi</a>
-                <button class="btn btn-green btn-sm btn-card-share" type="button">📤 ${t('btnShareCard')}</button>
-              </div>
+            weightPillHtml = `<span class="mini-pill sky"><i data-lucide="luggage"></i> ${getCompactWeightText()}</span>`;
+            priceMainHtml = `<div class="fc-price-main" style="font-size:14px;color:#38bdf8;">${t('livePriceCheck')}</div>`;
+            priceSubHtml = `<div class="fc-price-provider">${item.cheapestDistributor}</div>`;
+            extraSpecsHtml = `
+              <div><span class="spec-lbl">${t('fromYourLoc')} (${oCode})</span><span class="spec-val ltr-code">${item.distFromUser} ${t('unitKm')} (~${formatDuration(item.driveMin)})</span></div>
+              <div><span class="spec-lbl">${t('flightDist')}</span><span class="spec-val ltr-code">${item.airDist} ${t('unitKm')}</span></div>
+              <div><span class="spec-lbl">${t('departDate')}</span><span class="spec-val">${formatHumanDate(STATE.departIso)}</span></div>
+              <div><span class="spec-lbl">${t('baggageTierTitle').replace(':', '')}</span><span class="spec-val">${getCompactWeightText()}</span></div>
             `;
           }
 
+          // Distributor cards inside collapsible drawer
+          const distCardsHtml = item.distributors.map((d, dIdx) => {
+            const hasPrice = d.priceEur !== null && d.priceEur !== undefined;
+            const isCheapest = hasPrice && dIdx === 0;
+            return `
+              <a class="dist-card ${isCheapest ? 'cheapest' : ''}" href="${d.url}" target="_blank" rel="noopener noreferrer">
+                <div class="dist-name">
+                  <span>${d.name}</span>
+                  ${isCheapest ? `<span class="mini-pill ok" style="padding:1px 6px;font-size:10px;">${t('cheapestTag')}</span>` : `<i data-lucide="external-link" style="width:13px;height:13px;color:var(--muted);"></i>`}
+                </div>
+                ${hasPrice
+                  ? `<div class="dist-price ltr-code">${formatMoney(d.priceEur)}</div>`
+                  : `<div class="dist-check-lbl">${t('checkOnPlatform')} ↗</div>`}
+              </a>
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <!-- Tier 1: Compact Scannable Summary Row -->
+            <div class="fc-compact">
+              <div class="fc-route-block">
+                <div class="fc-route-line">
+                  <span class="iata-tag ltr-code">${oCode}</span>
+                  <i data-lucide="arrow-left-right" style="width:14px;height:14px;color:var(--muted);"></i>
+                  <span class="iata-tag ltr-code">${dCode}</span>
+                </div>
+                <div class="fc-cities-sub">${oCity} (${getCountryName(item.oAp ? item.oAp.country : '')}) ➔ ${dCity} (${getCountryName(item.dAp ? item.dAp.country : '')})</div>
+              </div>
+
+              <div class="fc-pills-row">
+                <span class="mini-pill"><i data-lucide="clock"></i> ${durTxt}</span>
+                ${weightPillHtml}
+                <span class="mini-pill"><i data-lucide="map-pin"></i> <span class="ltr-code">${item.distFromUser} ${t('unitKm')}</span></span>
+              </div>
+
+              <div class="fc-end-controls">
+                <div class="fc-price-tag">
+                  ${priceMainHtml}
+                  ${priceSubHtml}
+                </div>
+                <button type="button" class="arrow-toggle-btn btn-expand-card" aria-expanded="false">
+                  <span>${t('detailsBtn')}</span>
+                  <i data-lucide="chevron-down" class="chev-icon"></i>
+                </button>
+                <a class="btn btn-primary btn-sm" href="${primaryUrl}" target="_blank" rel="noopener noreferrer">
+                  <i data-lucide="external-link"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Tier 2: Expandable Full Details & Distributors Drawer -->
+            <div class="fc-drawer">
+              <h4 class="drawer-section-title"><i data-lucide="store"></i> ${t('distributorsTitle')}</h4>
+              <div class="distributors-grid">
+                ${distCardsHtml}
+              </div>
+              <h4 class="drawer-section-title"><i data-lucide="info"></i> ${t('fullSpecsTitle')}</h4>
+              <div class="drawer-specs-grid">
+                ${extraSpecsHtml}
+              </div>
+              <div class="drawer-footer-actions">
+                <button type="button" class="btn btn-green btn-sm btn-card-share"><i data-lucide="share-2"></i> ${t('btnShareCard')}</button>
+              </div>
+            </div>
+          `;
+
+          const expandBtn = card.querySelector('.btn-expand-card');
+          expandBtn.addEventListener('click', () => {
+            const open = card.classList.toggle('expanded');
+            expandBtn.setAttribute('aria-expanded', String(open));
+          });
+
           card.querySelector('.btn-card-share').addEventListener('click', () => openShareModal(item));
           frag.appendChild(card);
+          newCards.push(card);
         });
 
         grid.appendChild(frag);
         STATE.renderOffset += slice.length;
         sentinel.textContent = STATE.renderOffset < list.length ? t('loadMore') : '';
+        refreshIcons();
+
+        // Subtle GSAP entrance & desktop-only VanillaTilt
+        try {
+          if (window.gsap && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            window.gsap.fromTo(newCards, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, stagger: 0.04, ease: 'power2.out' });
+          }
+          const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+          if (!isTouch && window.VanillaTilt) {
+            window.VanillaTilt.init(newCards, { max: 3, speed: 450, glare: true, 'max-glare': 0.08 });
+          }
+        } catch (_) {}
       }
 
       /* ===================== ZERO-API AUTOMATIC SMART ASSISTANT ===================== */
@@ -2374,61 +3235,59 @@
           }
         }
 
-        // Baggage Trap Detector
         if (STATE.baggageTier === 'checked') {
           if (STATE.lang === 'ar') {
             points.push({
               title: t('smartBaggageTitle'),
-              body: `اخترت حقيبة شحن (20–30 كغ): شركات الطيران الاقتصادي تضيف قرابة ${formatMoney(avgCheckedFee)} للحقيبة للاتجاه الواحد. قارن دائماً السعر الإجمالي مع شركات شاملة مثل: ${fullService.join('، ')}.`
+              body: `اخترت حقيبة شحن (20–30 كغ): شركات الطيران الاقتصادي تضيف قرابة ${formatMoney(avgCheckedFee)} للحقيبة. قارن الإجمالي مع شركات شاملة مثل: ${fullService.join('، ')}.`
             });
           } else if (STATE.lang === 'de') {
             points.push({
               title: t('smartBaggageTitle'),
-              body: `Aufgabegepäck gewählt: Billigflieger berechnen ca. +${formatMoney(avgCheckedFee)} pro Strecke. Vergleiche den Gesamtpreis mit Vollservice-Airlines wie: ${fullService.join(', ')}.`
+              body: `Aufgabegepäck gewählt: Billigflieger berechnen ca. +${formatMoney(avgCheckedFee)}. Vergleiche den Gesamtpreis mit: ${fullService.join(', ')}.`
             });
           } else {
             points.push({
               title: t('smartBaggageTitle'),
-              body: `Checked bag selected: Low-cost carriers add ~${formatMoney(avgCheckedFee)} one-way. Always compare true totals against bag-inclusive carriers: ${fullService.join(', ')}.`
+              body: `Checked bag selected: Low-cost carriers add ~${formatMoney(avgCheckedFee)}. Compare true totals with bag-inclusive airlines: ${fullService.join(', ')}.`
             });
           }
         } else if (STATE.baggageTier === 'cabin') {
           if (STATE.lang === 'ar') {
             points.push({
               title: t('smartBaggageTitle'),
-              body: `اخترت حقيبة مقصورة: انتبه أن شركات مثل Ryanair وWizz Air وPegasus تفرض رسوماً إضافية (~${formatMoney(24)}) على حقيبة المقصورة بعكس الخطوط النظامية.`
+              body: `اخترت حقيبة مقصورة: Ryanair وWizz Air وPegasus تفرض رسوماً إضافية (~${formatMoney(24)}) على حقيبة المقصورة بعكس الخطوط النظامية.`
             });
           } else if (STATE.lang === 'de') {
             points.push({
               title: t('smartBaggageTitle'),
-              body: `Handgepäck gewählt: Beachte, dass Ryanair, Wizz Air & Pegasus ca. +${formatMoney(24)} für Kabinengepäck berechnen.`
+              body: `Handgepäck gewählt: Ryanair, Wizz Air & Pegasus berechnen ca. +${formatMoney(24)} für Kabinengepäck.`
             });
           } else {
             points.push({
               title: t('smartBaggageTitle'),
-              body: `Cabin bag selected: Note that Ryanair, Wizz Air & Pegasus charge ~${formatMoney(24)} extra for overhead cabin bags unlike full-service airlines.`
+              body: `Cabin bag selected: Ryanair, Wizz Air & Pegasus charge ~${formatMoney(24)} extra for overhead cabin bags.`
             });
           }
         } else {
           if (STATE.lang === 'ar') {
             points.push({
               title: t('smartBaggageTitle'),
-              body: `وضع حقيبة الظهر فقط: هذا الخيار يمنحك أرخص سعر حقيقي بدون أي رسوم مخفية على شركات الطيران الاقتصادي.`
+              body: `وضع حقيبة الظهر فقط يمنحك أرخص سعر حقيقي بدون أي رسوم مخفية على شركات الطيران الاقتصادي.`
             });
           } else if (STATE.lang === 'de') {
             points.push({
               title: t('smartBaggageTitle'),
-              body: `Nur Rucksack gewählt: Ideal für echte Tiefstpreise ohne versteckte Gepäckzuschläge bei Billigfliegern.`
+              body: `Nur Rucksack gewählt: Ideal für echte Tiefstpreise ohne versteckte Gepäckzuschläge.`
             });
           } else {
             points.push({
               title: t('smartBaggageTitle'),
-              body: `Personal backpack only: Maximizes savings on low-cost airlines with zero hidden luggage add-ons.`
+              body: `Personal backpack only maximizes savings with zero hidden luggage fees.`
             });
           }
         }
 
-        // Best Pick / Door-to-Airport Math
         if (items.length > 0) {
           const best = items[0];
           if (hasLiveOffers && best.kind === 'live_offer') {
@@ -2437,17 +3296,17 @@
             if (STATE.lang === 'ar') {
               points.push({
                 title: t('smartBestOfferTitle'),
-                body: `أفضل توازن حالياً: ${best.offer.origin} ➔ ${best.offer.destination} عبر ${best.offer.airlineName} بإجمالي ${formatMoney(best.bagCalc.totalEur)} (مع بُعد ${best.distFromUser} كم ≈ تكلفة طريق ومطار ${doorCost}). أرخص تذكرة مع الحقيبة: ${formatMoney(cheapest.bagCalc.totalEur)} من ${cheapest.offer.origin}.`
+                body: `أفضل توازن: ${best.offer.origin} ➔ ${best.offer.destination} عبر ${best.offer.airlineName} بإجمالي ${formatMoney(best.bagCalc.totalEur)} (شامل الطريق للمطار ≈ ${doorCost}). الأرخص: ${formatMoney(cheapest.bagCalc.totalEur)} من ${cheapest.offer.origin}.`
               });
             } else if (STATE.lang === 'de') {
               points.push({
                 title: t('smartBestOfferTitle'),
-                body: `Beste Balance: ${best.offer.origin} ➔ ${best.offer.destination} mit ${best.offer.airlineName} für ${formatMoney(best.bagCalc.totalEur)} (${best.distFromUser} km Anfahrt ≈ Tür-zu-Flughafen ${doorCost}). Günstigster Gesamtpreis: ${formatMoney(cheapest.bagCalc.totalEur)} ab ${cheapest.offer.origin}.`
+                body: `Beste Balance: ${best.offer.origin} ➔ ${best.offer.destination} (${best.offer.airlineName}) für ${formatMoney(best.bagCalc.totalEur)} (inkl. Anfahrt ≈ ${doorCost}). Günstigster: ${formatMoney(cheapest.bagCalc.totalEur)}.`
               });
             } else {
               points.push({
                 title: t('smartBestOfferTitle'),
-                body: `Top smart balance: ${best.offer.origin} ➔ ${best.offer.destination} on ${best.offer.airlineName} at ${formatMoney(best.bagCalc.totalEur)} (${best.distFromUser} km drive ≈ door-to-airport ${doorCost}). Lowest total w/ bag: ${formatMoney(cheapest.bagCalc.totalEur)} from ${cheapest.offer.origin}.`
+                body: `Top smart balance: ${best.offer.origin} ➔ ${best.offer.destination} on ${best.offer.airlineName} at ${formatMoney(best.bagCalc.totalEur)} (door-to-airport ≈ ${doorCost}). Lowest: ${formatMoney(cheapest.bagCalc.totalEur)}.`
               });
             }
           } else {
@@ -2455,17 +3314,17 @@
             if (STATE.lang === 'ar') {
               points.push({
                 title: t('smartDoorTitle'),
-                body: `المسار الأقرب والأكفأ: ${best.oAp.iata} ➔ ${best.dAp.iata} (مسافة جوية ${best.airDist} كم ≈ ${formatDuration(best.durationMin)}). تكلفة الوصول للمطار تقديرياً ${driveCost} — تجنّب السفر لمطار يبعد أكثر من 180 كم إلا إذا كان الفرق يتجاوز ${formatMoney(45)}.`
+                body: `المسار الأقرب: ${best.oAp.iata} ➔ ${best.dAp.iata} (~${formatDuration(best.durationMin)}). تكلفة الوصول للمطار تقديرياً ${driveCost} — تجنّب السفر لمطار أبعد من 180 كم إلا إذا وفّرت أكثر من ${formatMoney(45)}.`
               });
             } else if (STATE.lang === 'de') {
               points.push({
                 title: t('smartDoorTitle'),
-                body: `Effizienteste Route: ${best.oAp.iata} ➔ ${best.dAp.iata} (${best.airDist} km Flugdistanz ≈ ${formatDuration(best.durationMin)}). Geschätzte Anfahrtskosten: ${driveCost} — ein Flughafen >180 km lohnt sich nur bei über ${formatMoney(45)} Ersparnis.`
+                body: `Nächste Route: ${best.oAp.iata} ➔ ${best.dAp.iata} (~${formatDuration(best.durationMin)}). Anfahrt ca. ${driveCost} — ein Flughafen >180 km lohnt sich nur ab ${formatMoney(45)} Ersparnis.`
               });
             } else {
               points.push({
                 title: t('smartDoorTitle'),
-                body: `Most efficient corridor: ${best.oAp.iata} ➔ ${best.dAp.iata} (${best.airDist} km air distance ≈ ${formatDuration(best.durationMin)}). Est. ground travel cost: ${driveCost} — driving >180 km only pays off if ticket savings exceed ${formatMoney(45)}.`
+                body: `Closest corridor: ${best.oAp.iata} ➔ ${best.dAp.iata} (~${formatDuration(best.durationMin)}). Est. drive cost: ${driveCost} — driving >180 km only pays off if savings exceed ${formatMoney(45)}.`
               });
             }
           }
@@ -2475,9 +3334,10 @@
         points.forEach((p) => {
           const el = document.createElement('div');
           el.className = 'smart-item';
-          el.innerHTML = `<strong>${p.title}</strong><span>${p.body}</span>`;
+          el.innerHTML = `<strong><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--green);"></i> ${p.title}</strong><span>${p.body}</span>`;
           grid.appendChild(el);
         });
+        refreshIcons();
 
         $('btnRunAiOptional').style.display = (STATE.settings.aiKey || (STATE.settings.aiUrl || '').toLowerCase().includes('freellm')) ? 'inline-flex' : 'none';
       }
@@ -2490,17 +3350,17 @@
         Object.entries(STATE.baggagePolicies).forEach(([code, p]) => {
           const tr = document.createElement('tr');
           const cabinTxt = p.cabinInc
-            ? `<span class="badge ok">${t('bagIncluded')} (${p.cabinKg}kg)</span>`
-            : `<span class="badge warn">+${formatMoney(p.cabinFeeEur)} (${p.cabinKg}kg)</span>`;
+            ? `<span class="mini-pill ok">${t('bagIncluded')} (${p.cabinKg}kg)</span>`
+            : `<span class="mini-pill warn">+${formatMoney(p.cabinFeeEur)} (${p.cabinKg}kg)</span>`;
           const chkTxt = p.checkedInc
-            ? `<span class="badge ok">${t('bagIncluded')} (${p.checkedKg}kg)</span>`
-            : `<span class="badge warn">+${formatMoney(p.checkedFeeEur)} (${p.checkedKg}kg)</span>`;
+            ? `<span class="mini-pill ok">${t('bagIncluded')} (${p.checkedKg}kg)</span>`
+            : `<span class="mini-pill warn">+${formatMoney(p.checkedFeeEur)} (${p.checkedKg}kg)</span>`;
           const verdict = p.checkedInc
-            ? `<span class="badge ok">${t('fullServiceCarrier')}</span>`
-            : `<span class="badge warn">${t('lowCostCarrier')}</span>`;
+            ? `<span class="mini-pill ok">${t('fullServiceCarrier')}</span>`
+            : `<span class="mini-pill warn">${t('lowCostCarrier')}</span>`;
           tr.innerHTML = `
             <td><strong>${p.name}</strong> <span class="ltr-code" style="color:var(--muted);">(${code})</span></td>
-            <td><span class="badge ok">${t('bagIncluded')} (${p.personalKg}kg)</span></td>
+            <td><span class="mini-pill ok">${t('bagIncluded')} (${p.personalKg}kg)</span></td>
             <td>${cabinTxt}</td>
             <td>${chkTxt}</td>
             <td>${verdict}</td>
@@ -2519,32 +3379,31 @@
         const incSmart = $('shIncSmart').checked;
         const incLink = $('shIncLink').checked;
         const footer = STATE.settings.shareFooter || '👑 A2G flights Radar';
-        const lines = [t('shareHeader'), ''];
+        const lines = [t('shareHeader'), `📅 ${formatHumanDate(STATE.departIso)}`, ''];
 
         if (item) {
           if (item.kind === 'live_offer') {
             const o = item.offer;
             if (incRoute) lines.push(`🛫 ${o.origin} ➔ ${o.destination} | ${o.airlineName} (${o.flightNumber || o.airlineCode})`);
-            lines.push(`💰 ${t('trueTotal')}: ${formatMoney(item.bagCalc.totalEur)} (${t('baseFare')}: ${formatMoney(o.basePriceEur)})`);
+            lines.push(`💰 ${t('trueTotal')}: ${formatMoney(item.bagCalc.totalEur)} [${item.cheapestDistributor}]`);
             if (incBag) lines.push(`🧳 ${item.bagCalc.included ? t('bagIncluded') : (t('bagExtraFee') + ' +' + formatMoney(item.bagCalc.feeEur))}`);
             if (incDist) lines.push(`📍 ${t('fromYourLoc')}: ${item.distFromUser} ${t('unitKm')} (~${formatDuration(item.driveMin)})`);
-            if (incLink) lines.push(`🔗 ${o.deepLink || item.links.google}`);
+            if (incLink) lines.push(`🔗 ${o.deepLink || item.distributors[0].url}`);
           } else {
             if (incRoute) lines.push(`🛫 ${item.oAp.iata} (${item.oAp.city}) ➔ ${item.dAp.iata} (${item.dAp.city})`);
             if (incDist) lines.push(`📍 ${t('fromYourLoc')}: ${item.distFromUser} ${t('unitKm')} | ✈️ ~${formatDuration(item.durationMin)}`);
-            if (incBag) lines.push(`🧳 ${STATE.baggageTier === 'checked' ? t('bagChecked') : (STATE.baggageTier === 'cabin' ? t('bagCabin') : t('bagPersonal'))}`);
-            if (incLink) lines.push(`🔗 Google Flights: ${item.links.google}\n🔎 Skyscanner: ${item.links.skyscanner}`);
+            if (incBag) lines.push(`🧳 ${getCompactWeightText()}`);
+            if (incLink) lines.push(`🔗 Google Flights: ${item.distributors[0].url}\n🔎 Skyscanner: ${item.distributors[1].url}`);
           }
         } else {
-          // Top Radar Summary
           const top = STATE.renderedItems.slice(0, 3);
           top.forEach((it, i) => {
             if (it.kind === 'live_offer') {
               lines.push(`${i + 1}. ${it.offer.origin} ➔ ${it.offer.destination} | ${it.offer.airlineName} | ${formatMoney(it.bagCalc.totalEur)}`);
-              if (incLink) lines.push(`   🔗 ${it.offer.deepLink || it.links.google}`);
+              if (incLink) lines.push(`   🔗 ${it.offer.deepLink || it.distributors[0].url}`);
             } else {
               lines.push(`${i + 1}. ${it.oAp.iata} (${it.oAp.city}) ➔ ${it.dAp.iata} (${it.dAp.city}) | 📍 ${it.distFromUser} ${t('unitKm')}`);
-              if (incLink) lines.push(`   🔗 ${it.links.google}`);
+              if (incLink) lines.push(`   🔗 ${it.distributors[0].url}`);
             }
           });
         }
@@ -2635,13 +3494,7 @@
           const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              appId: APP_ID,
-              lang: STATE.lang,
-              currency: STATE.currency,
-              message: $('sharePreviewText').value,
-              timestamp: new Date().toISOString()
-            })
+            body: JSON.stringify({ appId: APP_ID, lang: STATE.lang, currency: STATE.currency, message: $('sharePreviewText').value, timestamp: new Date().toISOString() })
           });
           if (res.ok) toast(t('toastWhSent'), 'ok');
           else toast('Webhook Error: HTTP ' + res.status, 'err');
@@ -2650,28 +3503,15 @@
         }
       }
 
-      /* ===================== OPTIONAL AI AUTO-DETECT CONNECTOR (FREELMAPI + ALL MODELS) ===================== */
+      /* ===================== OPTIONAL AI AUTO-DETECT CONNECTOR ===================== */
       function autoDetectAiProvider(rawUrl, rawKey) {
         const u = (rawUrl || '').trim().toLowerCase();
         const k = (rawKey || '').trim();
-        if (u.includes('freellmapi') || u.includes('apifreellm')) {
-          return { provider: 'freellmapi', endpoint: rawUrl.trim() || 'https://apifreellm.com/api/chat', model: 'freellmapi-auto' };
-        }
-        if (u.includes('generativelanguage.googleapis.com') || (!u && k.length > 30 && k.includes('AI'))) {
-          return { provider: 'gemini', endpoint: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-2.5-pro' };
-        }
-        if (u.includes('deepseek')) {
-          return { provider: 'deepseek', endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-reasoner' };
-        }
-        if (u.includes('openrouter')) {
-          return { provider: 'openrouter', endpoint: 'https://openrouter.ai/api/v1/chat/completions', model: 'anthropic/claude-3.7-sonnet' };
-        }
-        if (u.includes('groq')) {
-          return { provider: 'groq', endpoint: 'https://api.groq.com/openai/v1/chat/completions', model: 'llama-3.3-70b-versatile' };
-        }
-        if (u.includes('openai') || u.includes('/v1/chat/completions')) {
-          return { provider: 'openai', endpoint: rawUrl.trim() || 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o' };
-        }
+        if (u.includes('freellmapi') || u.includes('apifreellm')) return { provider: 'freellmapi', endpoint: rawUrl.trim() || 'https://apifreellm.com/api/chat', model: 'freellmapi-auto' };
+        if (u.includes('generativelanguage.googleapis.com') || (!u && k.length > 30 && k.includes('AI'))) return { provider: 'gemini', endpoint: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-2.5-pro' };
+        if (u.includes('deepseek')) return { provider: 'deepseek', endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-reasoner' };
+        if (u.includes('openrouter')) return { provider: 'openrouter', endpoint: 'https://openrouter.ai/api/v1/chat/completions', model: 'anthropic/claude-3.7-sonnet' };
+        if (u.includes('openai') || u.includes('/v1/chat/completions')) return { provider: 'openai', endpoint: rawUrl.trim() || 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o' };
         return { provider: 'freellmapi', endpoint: rawUrl.trim() || 'https://apifreellm.com/api/chat', model: 'auto' };
       }
 
@@ -2703,9 +3543,7 @@
         out.style.display = 'block';
         out.textContent = '⏳ ...';
         const info = autoDetectAiProvider(STATE.settings.aiUrl, STATE.settings.aiKey);
-        const summaryContext = buildShareText(null);
-        const prompt = `Language: ${STATE.lang}. Give a concise 3-bullet travel tip based ONLY on these real flight radar routes (never invent prices):\n${summaryContext}`;
-
+        const prompt = `Language: ${STATE.lang}. Give a concise 3-bullet travel tip based ONLY on these real flight radar routes (never invent prices):\n${buildShareText(null)}`;
         try {
           if (info.provider === 'freellmapi') {
             const r = await fetch(info.endpoint, {
@@ -2728,7 +3566,6 @@
             out.textContent = d.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(d);
             return;
           }
-          // OpenAI / DeepSeek / OpenRouter / Groq compatible
           const model = (STATE.settings.aiModel || info.model).split('::').pop().trim();
           const r = await fetch(info.endpoint, {
             method: 'POST',
@@ -2801,9 +3638,18 @@
         $('btnLocate').addEventListener('click', () => detectUserLocation(true));
         $('btnRefreshData').addEventListener('click', () => syncRemoteData(true));
         $('btnOpenShareSummary').addEventListener('click', () => openShareModal(null));
+        $('dockShareBtn').addEventListener('click', () => openShareModal(null));
         $('btnOpenSettings').addEventListener('click', () => {
           syncSettingsToInputs();
           openModal('settingsModal');
+        });
+
+        // Mobile bottom dock smooth scroll
+        document.querySelectorAll('[data-scroll-target]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = $(btn.getAttribute('data-scroll-target'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
         });
 
         $('manualCitySelect').addEventListener('change', (e) => {
@@ -2841,6 +3687,35 @@
           renderQuickCorridors();
           runRadarFilterAndRender();
         });
+
+        // 3-Part Date Selectors & Quick Presets
+        ['depDay', 'depMonth', 'depYear', 'retDay', 'retMonth', 'retYear'].forEach((id) => {
+          $(id).addEventListener('change', () => {
+            syncDateFromTriSelects();
+            runRadarFilterAndRender();
+          });
+        });
+        document.querySelectorAll('#depPresets [data-days]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const days = Number(btn.getAttribute('data-days'));
+            setDepartIso(addDaysIso(days));
+            runRadarFilterAndRender();
+          });
+        });
+        document.querySelectorAll('#retPresets [data-ret-offset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const off = Number(btn.getAttribute('data-ret-offset'));
+            if (off <= 0) {
+              setReturnIso('');
+            } else {
+              const base = STATE.departIso ? new Date(STATE.departIso) : new Date();
+              base.setDate(base.getDate() + off);
+              setReturnIso(`${base.getFullYear()}-${pad2(base.getMonth() + 1)}-${pad2(base.getDate())}`);
+            }
+            runRadarFilterAndRender();
+          });
+        });
+
         $('stopsFilter').addEventListener('change', (e) => { STATE.stops = e.target.value; runRadarFilterAndRender(); });
         $('airlineFilter').addEventListener('change', (e) => { STATE.airline = e.target.value; runRadarFilterAndRender(); });
         $('maxDistFilter').addEventListener('input', (e) => {
@@ -2849,9 +3724,7 @@
           saveCleanString('maxDistKm', String(STATE.maxDistKm));
           runRadarFilterAndRender();
         });
-        $('departDate').addEventListener('change', runRadarFilterAndRender);
-        $('returnDate').addEventListener('change', runRadarFilterAndRender);
-        $('btnScanRadar').addEventListener('click', runRadarFilterAndRender);
+        $('btnScanRadar').addEventListener('click', () => runRadarFilterAndRender());
 
         // Baggage selector
         document.querySelectorAll('#baggageBar .bag-opt').forEach((el) => {
@@ -2949,7 +3822,6 @@
           toast(t('toastSaved'), 'ok');
         });
 
-        // Close modals via button, overlay click, ESC, or physical back button
         document.querySelectorAll('[data-close-modal]').forEach((btn) => btn.addEventListener('click', closeAllModals));
         document.querySelectorAll('.modal-overlay').forEach((ov) => {
           ov.addEventListener('click', (e) => { if (e.target === ov) closeAllModals(); });
@@ -2957,7 +3829,6 @@
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllModals(); });
         window.addEventListener('popstate', () => closeAllModals());
 
-        // Infinite scroll IntersectionObserver for smooth pagination
         if ('IntersectionObserver' in window) {
           const io = new IntersectionObserver((entries) => {
             if (entries.some((e) => e.isIntersecting) && STATE.renderOffset < STATE.renderedItems.length) {
@@ -2969,18 +3840,17 @@
       }
 
       function boot() {
-        // Sync version badges automatically from A2G-META
-        const verStr = 'v' + (A2G_META.currentVersion || '1.0.0');
+        const verStr = 'v' + (A2G_META.currentVersion || '1.1.0');
         $('a2gTopVer').textContent = verStr;
         $('a2gAppVer').textContent = verStr;
 
-        // Default depart date (+21 days)
-        const defDate = new Date(Date.now() + 21 * 86400000).toISOString().slice(0, 10);
-        $('departDate').value = defDate;
+        populateDateSelects();
+        setDepartIso(addDaysIso(21));
+        setReturnIso('');
+
         $('maxDistFilter').value = String(STATE.maxDistKm);
         $('maxDistVal').textContent = String(STATE.maxDistKm);
 
-        // Reflect active baggage & sort pills
         document.querySelectorAll('#baggageBar .bag-opt').forEach((b) => {
           b.classList.toggle('active', b.getAttribute('data-bag') === STATE.baggageTier);
         });
@@ -2988,12 +3858,12 @@
           b.classList.toggle('active', b.getAttribute('data-sort') === STATE.sortBy);
         });
 
+        initRadarCanvas();
         bindEvents();
         applyLanguage();
         updateStatusStrip();
         syncRemoteData(false);
 
-        // Auto-detect nearest airport gently if still on default fallback
         if (STATE.userLoc.source === 'default') {
           detectUserLocation(false);
         }
