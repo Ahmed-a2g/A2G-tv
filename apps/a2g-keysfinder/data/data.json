@@ -1,17 +1,17 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-11T21:57:26Z",
+  "updatedAt": "2026-12-12T01:06:56Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 0,
+  "frontierQueueSize": 3,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 71,
-  "totalCodes": 3211,
+  "totalItems": 72,
+  "totalCodes": 3253,
   "programs": [
     "Aida64 Extreme Product",
     "Desandro Classie",
@@ -11640,7 +11640,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-11T21:57:06Z"
+      "checkedAt": "2026-12-12T01:06:09Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -15034,7 +15034,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-11T21:57:06Z"
+      "checkedAt": "2026-12-12T01:06:09Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -15276,6 +15276,237 @@
       "url": "https://github.com/hegdepavankumar/VMware-ESXi-License-Keys",
       "stars": 470,
       "checkedAt": "2026-12-10T13:27:13Z"
+    },
+    {
+      "id": "kf_cbb5682f0bc6",
+      "program": "VMware",
+      "aliases": [
+        "vmware",
+        "workstation",
+        "vsphere",
+        "esxi"
+      ],
+      "category": "key",
+      "title": "cyberdr1ft3r/Vmware-workstation-pro-17-license-keys-",
+      "extractedCodes": [
+        "AZ510-6TF8P-4840Z-HQQ7E-Z3KC4",
+        "AZ510-6TF8P-4840Z-HQQ7E",
+        "GF340-0EY1P-M8EHY-4YP7G-YYUE0",
+        "GF340-0EY1P-M8EHY-4YP7G",
+        "CV79H-23F10-08DGP-UMN5X-XLUY0",
+        "CV79H-23F10-08DGP-UMN5X",
+        "YG1MA-FAE4J-080RP-GPQ7T-PY894",
+        "YG1MA-FAE4J-080RP-GPQ7T",
+        "YC7NA-28Z9Q-489QY-R6XQE-NQAXF",
+        "YC7NA-28Z9Q-489QY-R6XQE",
+        "AV5TH-69DE6-H80ZZ-VFN59-ZGAT6",
+        "AV5TH-69DE6-H80ZZ-VFN59",
+        "ZY35K-DAY12-485EZ-GZQGE-XZAD0",
+        "ZY35K-DAY12-485EZ-GZQGE",
+        "ZA5RH-4HX41-48D6Z-5QY79-XVUG8",
+        "ZA5RH-4HX41-48D6Z-5QY79",
+        "FY5H0-86D0M-48DZZ-PNWZC-NVUU6",
+        "FY5H0-86D0M-48DZZ-PNWZC",
+        "FG1JU-4DE9H-481AZ-PEPEX-NCKEF",
+        "FG1JU-4DE9H-481AZ-PEPEX",
+        "VZ7T0-A7D8N-088TP-RPY7T-WLHFD",
+        "VZ7T0-A7D8N-088TP-RPY7T",
+        "ZY5T2-F4G9H-480XP-1FXGG-QYUW6",
+        "ZY5T2-F4G9H-480XP-1FXGG",
+        "GZ5R8-F8W03-M8D8Q-2GM5V-W3URD",
+        "GZ5R8-F8W03-M8D8Q-2GM5V",
+        "VC7XK-05F0Q-484XY-CZPNE-MF2Z2",
+        "VC7XK-05F0Q-484XY-CZPNE",
+        "YY54K-FNY8Q-480JZ-VYW5C-ZFRZD",
+        "YY54K-FNY8Q-480JZ-VYW5C",
+        "AY7E8-AFEEQ-080QZ-8MQEC-MG0Y2",
+        "AY7E8-AFEEQ-080QZ-8MQEC",
+        "VZ34K-6AG01-M816Q-A7WNX-MV2T6",
+        "VZ34K-6AG01-M816Q-A7WNX",
+        "AU5MK-6ZD0M-480LY-2YNZC-P3HVA",
+        "AU5MK-6ZD0M-480LY-2YNZC",
+        "FV7JK-88G92-M84CY-XENZV-P28TF",
+        "FV7JK-88G92-M84CY-XENZV",
+        "CF3DH-A6D02-085XY-FGP7E-QUARF",
+        "CF3DH-A6D02-085XY-FGP7E",
+        "VY3RH-FFYD3-08EEY-UYNNZ-ZQHV0",
+        "VY3RH-FFYD3-08EEY-UYNNZ"
+      ],
+      "labeledCodes": [
+        {
+          "label": "",
+          "code": "AZ510-6TF8P-4840Z-HQQ7E-Z3KC4"
+        },
+        {
+          "label": "Z3KC4",
+          "code": "AZ510-6TF8P-4840Z-HQQ7E"
+        },
+        {
+          "label": "",
+          "code": "GF340-0EY1P-M8EHY-4YP7G-YYUE0"
+        },
+        {
+          "label": "YYUE0",
+          "code": "GF340-0EY1P-M8EHY-4YP7G"
+        },
+        {
+          "label": "",
+          "code": "CV79H-23F10-08DGP-UMN5X-XLUY0"
+        },
+        {
+          "label": "XLUY0",
+          "code": "CV79H-23F10-08DGP-UMN5X"
+        },
+        {
+          "label": "",
+          "code": "YG1MA-FAE4J-080RP-GPQ7T-PY894"
+        },
+        {
+          "label": "PY894",
+          "code": "YG1MA-FAE4J-080RP-GPQ7T"
+        },
+        {
+          "label": "",
+          "code": "YC7NA-28Z9Q-489QY-R6XQE-NQAXF"
+        },
+        {
+          "label": "NQAXF",
+          "code": "YC7NA-28Z9Q-489QY-R6XQE"
+        },
+        {
+          "label": "",
+          "code": "AV5TH-69DE6-H80ZZ-VFN59-ZGAT6"
+        },
+        {
+          "label": "ZGAT6",
+          "code": "AV5TH-69DE6-H80ZZ-VFN59"
+        },
+        {
+          "label": "",
+          "code": "ZY35K-DAY12-485EZ-GZQGE-XZAD0"
+        },
+        {
+          "label": "XZAD0",
+          "code": "ZY35K-DAY12-485EZ-GZQGE"
+        },
+        {
+          "label": "",
+          "code": "ZA5RH-4HX41-48D6Z-5QY79-XVUG8"
+        },
+        {
+          "label": "XVUG8",
+          "code": "ZA5RH-4HX41-48D6Z-5QY79"
+        },
+        {
+          "label": "",
+          "code": "FY5H0-86D0M-48DZZ-PNWZC-NVUU6"
+        },
+        {
+          "label": "NVUU6",
+          "code": "FY5H0-86D0M-48DZZ-PNWZC"
+        },
+        {
+          "label": "",
+          "code": "FG1JU-4DE9H-481AZ-PEPEX-NCKEF"
+        },
+        {
+          "label": "NCKEF",
+          "code": "FG1JU-4DE9H-481AZ-PEPEX"
+        },
+        {
+          "label": "",
+          "code": "VZ7T0-A7D8N-088TP-RPY7T-WLHFD"
+        },
+        {
+          "label": "WLHFD",
+          "code": "VZ7T0-A7D8N-088TP-RPY7T"
+        },
+        {
+          "label": "",
+          "code": "ZY5T2-F4G9H-480XP-1FXGG-QYUW6"
+        },
+        {
+          "label": "QYUW6",
+          "code": "ZY5T2-F4G9H-480XP-1FXGG"
+        },
+        {
+          "label": "",
+          "code": "GZ5R8-F8W03-M8D8Q-2GM5V-W3URD"
+        },
+        {
+          "label": "W3URD",
+          "code": "GZ5R8-F8W03-M8D8Q-2GM5V"
+        },
+        {
+          "label": "",
+          "code": "VC7XK-05F0Q-484XY-CZPNE-MF2Z2"
+        },
+        {
+          "label": "MF2Z2",
+          "code": "VC7XK-05F0Q-484XY-CZPNE"
+        },
+        {
+          "label": "",
+          "code": "YY54K-FNY8Q-480JZ-VYW5C-ZFRZD"
+        },
+        {
+          "label": "ZFRZD",
+          "code": "YY54K-FNY8Q-480JZ-VYW5C"
+        },
+        {
+          "label": "",
+          "code": "AY7E8-AFEEQ-080QZ-8MQEC-MG0Y2"
+        },
+        {
+          "label": "MG0Y2",
+          "code": "AY7E8-AFEEQ-080QZ-8MQEC"
+        },
+        {
+          "label": "",
+          "code": "VZ34K-6AG01-M816Q-A7WNX-MV2T6"
+        },
+        {
+          "label": "MV2T6",
+          "code": "VZ34K-6AG01-M816Q-A7WNX"
+        },
+        {
+          "label": "",
+          "code": "AU5MK-6ZD0M-480LY-2YNZC-P3HVA"
+        },
+        {
+          "label": "P3HVA",
+          "code": "AU5MK-6ZD0M-480LY-2YNZC"
+        },
+        {
+          "label": "",
+          "code": "FV7JK-88G92-M84CY-XENZV-P28TF"
+        },
+        {
+          "label": "P28TF",
+          "code": "FV7JK-88G92-M84CY-XENZV"
+        },
+        {
+          "label": "",
+          "code": "CF3DH-A6D02-085XY-FGP7E-QUARF"
+        },
+        {
+          "label": "QUARF",
+          "code": "CF3DH-A6D02-085XY-FGP7E"
+        },
+        {
+          "label": "",
+          "code": "VY3RH-FFYD3-08EEY-UYNNZ-ZQHV0"
+        },
+        {
+          "label": "ZQHV0",
+          "code": "VY3RH-FFYD3-08EEY-UYNNZ"
+        }
+      ],
+      "snippet": "Deep-scanned 2 files inside cyberdr1ft3r/Vmware-workstation-pro-17-license-keys-.",
+      "source": "GitHub (Deep +1)",
+      "url": "https://github.com/cyberdr1ft3r/Vmware-workstation-pro-17-license-keys-",
+      "stars": 0,
+      "checkedAt": "2026-12-12T01:06:15Z"
     },
     {
       "id": "kf_4aa22c107b75",
@@ -16365,7 +16596,7 @@
       "source": "GitHub (Deep +1)",
       "url": "https://github.com/jamezantony/VMware-Workstation-17-pro-keys",
       "stars": 0,
-      "checkedAt": "2026-12-07T21:48:32Z"
+      "checkedAt": "2026-12-12T01:06:13Z"
     },
     {
       "id": "kf_1fdd2829c080",
@@ -16752,7 +16983,7 @@
       "source": "Web Crawl",
       "url": "https://gist.github.com/rafi021/bc18325a098a2a1eb4a92f601b70580e",
       "stars": 210,
-      "checkedAt": "2026-12-11T21:57:12Z"
+      "checkedAt": "2026-12-12T01:06:17Z"
     },
     {
       "id": "kf_36a6566d2202",
@@ -17532,7 +17763,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/desandro/classie",
       "stars": 853,
-      "checkedAt": "2026-12-11T13:14:06Z"
+      "checkedAt": "2026-12-12T01:06:56Z"
     },
     {
       "id": "kf_512ae215b0a5",
@@ -17736,7 +17967,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/multikrooster54/VMware-Workstation-Pro-Full-Version",
       "stars": 0,
-      "checkedAt": "2026-12-07T21:48:33Z"
+      "checkedAt": "2026-12-12T01:06:14Z"
     }
   ]
 }
