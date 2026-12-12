@@ -1,17 +1,17 @@
 {
   "schemaVersion": "4.0.0",
   "appId": "a2g-keysfinder",
-  "updatedAt": "2026-12-12T10:08:42Z",
+  "updatedAt": "2026-12-12T12:55:55Z",
   "crawlCycle": 1,
-  "frontierQueueSize": 0,
+  "frontierQueueSize": 13,
   "sourcesScanned": [
     "Microsoft Docs (GVLK)",
     "GitHub (Deep Tree & README)",
     "GitHub (Code Files)",
     "Web Crawl"
   ],
-  "totalItems": 72,
-  "totalCodes": 3253,
+  "totalItems": 73,
+  "totalCodes": 3254,
   "programs": [
     "Aida64 Extreme Product",
     "Desandro Classie",
@@ -11640,7 +11640,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 99999,
-      "checkedAt": "2026-12-12T10:08:25Z"
+      "checkedAt": "2026-12-12T12:55:24Z"
     },
     {
       "id": "kf_47acb77dedab",
@@ -12086,7 +12086,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
       "stars": 284,
-      "checkedAt": "2026-12-12T04:26:26Z"
+      "checkedAt": "2026-12-12T12:55:29Z"
     },
     {
       "id": "kf_45c8d4549556",
@@ -15034,7 +15034,7 @@
       "source": "Microsoft Docs",
       "url": "https://learn.microsoft.com/en-us/deployoffice/vlactivation/gvlks",
       "stars": 99999,
-      "checkedAt": "2026-12-12T10:08:25Z"
+      "checkedAt": "2026-12-12T12:55:24Z"
     },
     {
       "id": "kf_b69e1c9da715",
@@ -17309,7 +17309,7 @@
       "source": "Web Crawl",
       "url": "https://learn.microsoft.com/en-us/office/volume-license-activation/activate-office-by-using-kms",
       "stars": 202,
-      "checkedAt": "2026-12-12T04:26:28Z"
+      "checkedAt": "2026-12-12T12:55:31Z"
     },
     {
       "id": "kf_8653fcdf5f60",
@@ -17540,7 +17540,7 @@
       "source": "Web Crawl",
       "url": "https://massgrave.dev/",
       "stars": 201,
-      "checkedAt": "2026-12-12T04:26:40Z"
+      "checkedAt": "2026-12-12T12:55:42Z"
     },
     {
       "id": "kf_436afe6f5e01",
@@ -17565,7 +17565,7 @@
       "source": "Web Crawl",
       "url": "https://toxic-trr.github.io/IDM-Activator/",
       "stars": 201,
-      "checkedAt": "2026-12-12T04:26:47Z"
+      "checkedAt": "2026-12-12T12:55:48Z"
     },
     {
       "id": "kf_e3364e2b7055",
@@ -17650,7 +17650,7 @@
       "source": "Web Crawl",
       "url": "https://gist.github.com/cd2y0753/c2126403cd23e484827c56dba60b7064",
       "stars": 201,
-      "checkedAt": "2026-12-06T12:46:14Z"
+      "checkedAt": "2026-12-12T12:55:44Z"
     },
     {
       "id": "kf_2126ff7728fb",
@@ -17677,6 +17677,32 @@
       "url": "https://gist.github.com/adarsh-chakraborty/99e67dffc30003a477228e6144c5b0ff",
       "stars": 201,
       "checkedAt": "2026-12-11T04:29:58Z"
+    },
+    {
+      "id": "kf_5e109efb204b",
+      "program": "WinRAR",
+      "aliases": [
+        "winrar",
+        "rarreg",
+        "وينرار",
+        "ونرار"
+      ],
+      "category": "key",
+      "title": "Step 1: Create a file called rarreg.key Step 2: Paste into the file the ...",
+      "extractedCodes": [
+        "RAR registration data</td>\n        </tr>\n        <tr>\n          <td id=\"file-rarreg-key-L2\" class=\"blob-num js-line-number js-blob-rnum\" data-line-number=\"2\"></td>\n          <td id=\"file-rarreg-key-LC2\" class=\"blob-code blob-code-inner js-file-line\">WinRAR</td>\n        </tr>\n        <tr>\n          <td id=\"file-rarreg-key-L3\" class=\"blob-num js-line-number js-"
+      ],
+      "labeledCodes": [
+        {
+          "label": "WinRAR License (rarreg.key)",
+          "code": "RAR registration data</td>\n        </tr>\n        <tr>\n          <td id=\"file-rarreg-key-L2\" class=\"blob-num js-line-number js-blob-rnum\" data-line-number=\"2\"></td>\n          <td id=\"file-rarreg-key-LC2\" class=\"blob-code blob-code-inner js-file-line\">WinRAR</td>\n        </tr>\n        <tr>\n          <td id=\"file-rarreg-key-L3\" class=\"blob-num js-line-number js-"
+        }
+      ],
+      "snippet": "Crawled 1 real keys/commands directly from open web page.",
+      "source": "Web Crawl",
+      "url": "https://gist.github.com/MuhammadSaim/de84d1ca59952cf1efaa8c061aab81a1?permalink_comment_id=3859740",
+      "stars": 201,
+      "checkedAt": "2026-12-12T12:55:44Z"
     },
     {
       "id": "kf_e63de00981d5",
@@ -17731,7 +17757,7 @@
       "source": "GitHub (README)",
       "url": "https://github.com/MicrosoftDocs/windowsserverdocs",
       "stars": 1644,
-      "checkedAt": "2026-12-12T04:26:58Z"
+      "checkedAt": "2026-12-12T12:55:55Z"
     },
     {
       "id": "kf_16201e98ebeb",
